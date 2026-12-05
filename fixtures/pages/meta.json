@@ -1,0 +1,4 @@
+{
+  "_recorded": { "recordedAt": "2026-12-05T20:51:27Z", "by": "curl -L --max-redirs 5 --max-time 15, UA mini-promptwatch-spike/0.1, robots.txt checked (allows /pricing, /docs/)" },
+  "pages": { "pricing.html": "https://linear.app/pricing", "docs_billing-and-plans.html": "https://linear.app/docs/billing-and-plans" }
+}

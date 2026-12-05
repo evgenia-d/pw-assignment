@@ -1,0 +1,32 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# local data
+*.db
+*.db-wal
+*.db-shm
+data/
+
+# private working files: planning docs and AI setup stay local (decided 2026-12-05)
+plans/
+.claude/
+CLAUDE.md
+.superpowers/
+
+.DS_Store
+
+# throwaway spike scripts (Slice 0); findings live in plans/PLAN.md
+scripts/spikes/
+
+# spike recordings (Slice 0); real ones are recorded in Slices 2 and 6
+fixtures/answers/spike-*.json
+fixtures/judge/spike-*.json
