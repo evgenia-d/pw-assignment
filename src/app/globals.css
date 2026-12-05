@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens (plans/DESIGN-HANDOFF.md): zinc neutrals, outcome colors, warning yellow, brand highlight blue.
+ * Raw colors live only here; components use the token classes (bg-background, text-outcome-confirmed, ...).
+ * Names follow shadcn/ui's convention so its primitives pick them up in Slice 3.
+ */
+:root {
+  --background: #fafafa;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --border: #e4e4e7;
+  --ring: #a1a1aa;
+
+  --outcome-confirmed: #15803d;
+  --outcome-confirmed-bg: #f0fdf4;
+  --outcome-conflicting: #b91c1c;
+  --outcome-conflicting-bg: #fef2f2;
+  --outcome-inconclusive: #52525b;
+  --outcome-inconclusive-bg: #f4f4f5;
+
+  --warning: #854d0e;
+  --warning-bg: #fefce8;
+  --hedge: #a16207;
+  --brand-highlight: #dbeafe;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-outcome-confirmed: var(--outcome-confirmed);
+  --color-outcome-confirmed-bg: var(--outcome-confirmed-bg);
+  --color-outcome-conflicting: var(--outcome-conflicting);
+  --color-outcome-conflicting-bg: var(--outcome-conflicting-bg);
+  --color-outcome-inconclusive: var(--outcome-inconclusive);
+  --color-outcome-inconclusive-bg: var(--outcome-inconclusive-bg);
+
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-hedge: var(--hedge);
+  --color-brand-highlight: var(--brand-highlight);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+}

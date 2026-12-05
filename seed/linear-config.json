@@ -1,0 +1,40 @@
+{
+  "project": {
+    "name": "Linear",
+    "websiteUrl": "https://linear.app",
+    "domain": "linear.app"
+  },
+  "competitors": [
+    { "name": "Jira", "domain": null },
+    { "name": "GitHub Projects", "domain": null },
+    { "name": "Notion", "domain": "notion.com" },
+    { "name": "Monday", "domain": "monday.com" }
+  ],
+  "prompts": [
+    "Best issue tracker for a 20-person startup: Notion or something else?",
+    "Linear vs Jira for engineering teams",
+    "How much does Linear cost per user?",
+    "Is GitHub Projects enough, or do we need a dedicated tracker?",
+    "Is Linear SOC 2 compliant?",
+    "Alternatives to Jira and Monday for software teams",
+    "What does Linear's free plan include?",
+    "Is Linear good for product roadmaps?"
+  ],
+  "evidenceUrls": [
+    "https://linear.app/pricing",
+    "https://linear.app/docs/billing-and-plans",
+    "https://linear.app/security",
+    "https://linear.app/docs/security",
+    "https://linear.app/docs/saml-and-access-control",
+    "https://linear.app/enterprise",
+    "https://linear.app/",
+    "https://linear.app/ai",
+    "https://linear.app/agents",
+    "https://linear.app/insights",
+    "https://linear.app/asks",
+    "https://linear.app/integrations",
+    "https://linear.app/switch",
+    "https://linear.app/about",
+    "https://linear.app/customers"
+  ]
+}

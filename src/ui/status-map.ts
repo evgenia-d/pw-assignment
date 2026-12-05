@@ -1,0 +1,52 @@
+/**
+ * The one place outcome and verdict labels, icons and colors are defined. Badges, list grouping
+ * and aria-labels all read it, so a status is always shown as icon + text and never by color alone.
+ */
+import {
+  CircleAlert,
+  CircleCheck,
+  CircleDashed,
+  CircleHelp,
+  CircleMinus,
+  CircleSlash,
+  CircleX,
+  type LucideIcon,
+} from "lucide-react";
+import type { Outcome, Verdict } from "@/domain/verdicts";
+
+export interface StatusStyle {
+  label: string;
+  icon: LucideIcon;
+  /** Token classes for the icon and text. */
+  textClass: string;
+  /** Token classes for a tinted background (badges, highlighted rows). */
+  bgClass: string;
+}
+
+const confirmed = { textClass: "text-outcome-confirmed", bgClass: "bg-outcome-confirmed-bg" };
+const conflicting = { textClass: "text-outcome-conflicting", bgClass: "bg-outcome-conflicting-bg" };
+const inconclusive = { textClass: "text-outcome-inconclusive", bgClass: "bg-outcome-inconclusive-bg" };
+
+/** Claim outcomes, plus "check_failed": the judge failed, so the claim has no outcome ("Couldn't check"). */
+export type OutcomeStatus = Outcome | "check_failed";
+
+export const outcomeStatus: Record<OutcomeStatus, StatusStyle> = {
+  conflicting: { label: "Conflicting", icon: CircleX, ...conflicting },
+  inconclusive: { label: "Inconclusive", icon: CircleHelp, ...inconclusive },
+  confirmed: { label: "Confirmed", icon: CircleCheck, ...confirmed },
+  check_failed: { label: "Couldn't check", icon: CircleDashed, ...inconclusive },
+};
+
+/** Order of outcome groups in lists: problems first. */
+export const OUTCOME_ORDER: readonly OutcomeStatus[] = ["conflicting", "inconclusive", "confirmed", "check_failed"];
+
+/** Per-source verdicts, plus "unavailable": the page couldn't be read (not a verdict). */
+export type VerdictStatus = Verdict | "unavailable";
+
+export const verdictStatus: Record<VerdictStatus, StatusStyle> = {
+  supports: { label: "Supports", icon: CircleCheck, ...confirmed },
+  contradicts: { label: "Contradicts", icon: CircleX, ...conflicting },
+  mixed: { label: "Mixed", icon: CircleAlert, ...conflicting },
+  nothing_relevant: { label: "Nothing relevant", icon: CircleMinus, ...inconclusive },
+  unavailable: { label: "Unavailable", icon: CircleSlash, ...inconclusive },
+};
