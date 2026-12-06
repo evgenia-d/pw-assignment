@@ -2,7 +2,7 @@ import "server-only";
 import type { ErrorBody } from "@/contract/run";
 
 /** The one error shape: `{ error: { code, message } }`. Never a stack trace or a provider body. */
-export function errorResponse(status: 400 | 404 | 409 | 500, code: string, message: string): Response {
+export function errorResponse(status: 400 | 403 | 404 | 409 | 500, code: string, message: string): Response {
   const body: ErrorBody = { error: { code, message } };
   return Response.json(body, { status });
 }

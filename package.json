@@ -8,10 +8,10 @@
   },
   "scripts": {
     "predev": "npm run db:setup",
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
     "prestart": "npm run db:setup",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "db:setup": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/migrate-and-seed.ts",
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit",

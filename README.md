@@ -7,7 +7,7 @@ The demo brand is **Linear** (linear.app), compared with Jira, GitHub Projects, 
 ## Quick start
 
 ```bash
-npm install && npm run dev      # Node ≥ 22.12; open http://localhost:3000
+npm install && npm run dev      # Node ≥ 22.12; open http://localhost:3000 (listens on 127.0.0.1 only)
 ```
 
 `npm run dev` applies the migrations and, on an empty database, imports the **recorded run** (`seed/run-*.json`): a real Linear check, so every tab works **without any API key**. The header tags it "Recorded run · date".
@@ -129,7 +129,7 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 - **Mentions are exact.** "Monday" the weekday counts as Monday.com; a brand alias nobody configured is missed.
 - **Judge input**: one claim group's qualifiers are merged, so a group with mixed conditions ("billed yearly" and "monthly") is judged against both.
 - **Perplexity** isn't in the recorded run: its token prices aren't in the price table yet, so its cost would read "unknown". `[n]` markers render as superscripts, not links (stored citation positions are after dedupe).
-- **No auth.** Single local user; snapshot ids can be read across projects.
+- **No auth, local only.** Single local user: the server listens on 127.0.0.1, and a request for another host name (DNS rebinding) or a write from another site gets 403, and no other site may frame the app (clickjacking). Snapshot ids can be read across projects.
 - **Runs can't be cancelled**, and background jobs live only in the one server process.
 
 ## Skipped (and why)
@@ -157,4 +157,4 @@ Claude Code wrote the code. I wrote the spec (`plans/`, not committed) with it f
 
 ## Tests
 
-`npm run check` runs typecheck, lint and the Vitest suite (no network, no keys). It covers the domain rules (quote and span checks, normalization, mention matcher cases like "LinearB" and "**Linear**", verdict and outcome rules, score, grouping guard, cost math), the SSRF guard (private/loopback/link-local/metadata IPv4 and IPv6, IPv4-mapped, decimal/hex/octal forms, a public host redirecting to a private one), the pipeline end to end with fake LLM clients and saved Linear HTML (a page with instructions aimed at the model, a quote not on the page, a span not in the answer, 429 then success, a provider failing entirely, invalid JSON), the route handlers (400/404/409, cascading delete), the seed round trip, and every recorded fixture against its schema.
+`npm run check` runs typecheck, lint and the Vitest suite (no network, no keys). It covers the domain rules (quote and span checks, normalization, mention matcher cases like "LinearB" and "**Linear**", verdict and outcome rules, score, grouping guard, cost math), the SSRF guard (private/loopback/link-local/metadata IPv4 and IPv6, IPv4-mapped, decimal/hex/octal forms, a public host redirecting to a private one), the pipeline end to end with fake LLM clients and saved Linear HTML (a page with instructions aimed at the model, a quote not on the page, a span not in the answer, 429 then success, a provider failing entirely, invalid JSON), the route handlers (400/404/409, cascading delete), the local-only rule (403 for a foreign Host, a cross-site write or Origin `null`), the seed round trip, and every recorded fixture against its schema.
