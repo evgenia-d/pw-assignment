@@ -1,0 +1,198 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/anthropic/03-how-much-does-linear-cost-per-user.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear's Basic plan costs $10 per user per month on annual billing.",
+        "category": "pricing",
+        "subject": "Linear Basic plan",
+        "attribute": "price per user per month",
+        "value": "$10",
+        "polarity": "affirms",
+        "qualifiers": [
+          "annual billing"
+        ],
+        "span": "Linear charges per seat, and the current paid tiers are $10 per user per month (Basic) and $16 per user per month (Business), both on annual billing."
+      },
+      {
+        "text": "Linear's Business plan costs $16 per user per month on annual billing.",
+        "category": "pricing",
+        "subject": "Linear Business plan",
+        "attribute": "price per user per month",
+        "value": "$16",
+        "polarity": "affirms",
+        "qualifiers": [
+          "annual billing"
+        ],
+        "span": "Linear charges per seat, and the current paid tiers are $10 per user per month (Basic) and $16 per user per month (Business), both on annual billing."
+      },
+      {
+        "text": "Linear's Basic plan costs about $12 per user per month on monthly billing.",
+        "category": "pricing",
+        "subject": "Linear Basic plan",
+        "attribute": "price per user per month",
+        "value": "$12",
+        "polarity": "affirms",
+        "qualifiers": [
+          "about",
+          "monthly billing",
+          "per one source"
+        ],
+        "span": "Monthly billing costs more: about $12 for Basic and $18 for Business, according to one source that compares the two Basic is $12 per user per month and Business is $18 per user per month."
+      },
+      {
+        "text": "Linear's Business plan costs about $18 per user per month on monthly billing.",
+        "category": "pricing",
+        "subject": "Linear Business plan",
+        "attribute": "price per user per month",
+        "value": "$18",
+        "polarity": "affirms",
+        "qualifiers": [
+          "about",
+          "monthly billing",
+          "per one source"
+        ],
+        "span": "Monthly billing costs more: about $12 for Basic and $18 for Business, according to one source that compares the two Basic is $12 per user per month and Business is $18 per user per month."
+      },
+      {
+        "text": "Linear has a free plan.",
+        "category": "plans_limits",
+        "subject": "Linear",
+        "attribute": "free plan",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Free: A free tier exists with unlimited members, but capped at 2 teams and 250 issues."
+      },
+      {
+        "text": "Linear's Free plan allows unlimited members.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "members",
+        "value": "unlimited",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Free: A free tier exists with unlimited members, but capped at 2 teams and 250 issues."
+      },
+      {
+        "text": "Linear's Free plan is capped at 2 teams.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "team limit",
+        "value": "2 teams",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Free: A free tier exists with unlimited members, but capped at 2 teams and 250 issues."
+      },
+      {
+        "text": "Linear's Free plan is capped at 250 issues.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "issue limit",
+        "value": "250 issues",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Free: A free tier exists with unlimited members, but capped at 2 teams and 250 issues."
+      },
+      {
+        "text": "Linear's Basic plan allows 5 teams.",
+        "category": "plans_limits",
+        "subject": "Linear Basic plan",
+        "attribute": "team limit",
+        "value": "5 teams",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Basic ($10): Adds 5 teams and unlimited issues, plus cycles, roadmaps, and integrations."
+      },
+      {
+        "text": "Linear's Basic plan includes unlimited issues.",
+        "category": "plans_limits",
+        "subject": "Linear Basic plan",
+        "attribute": "issues",
+        "value": "unlimited",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Basic ($10): Adds 5 teams and unlimited issues, plus cycles, roadmaps, and integrations."
+      },
+      {
+        "text": "Linear's Business plan includes unlimited teams.",
+        "category": "plans_limits",
+        "subject": "Linear Business plan",
+        "attribute": "teams",
+        "value": "unlimited",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Business ($16): Adds unlimited teams, private teams, guest access, and AI features such as Triage Intelligence and Linear Insights."
+      },
+      {
+        "text": "Linear's Business plan includes private teams.",
+        "category": "features",
+        "subject": "Linear Business plan",
+        "attribute": "private teams",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Business ($16): Adds unlimited teams, private teams, guest access, and AI features such as Triage Intelligence and Linear Insights."
+      },
+      {
+        "text": "Linear's Business plan includes guest access.",
+        "category": "features",
+        "subject": "Linear Business plan",
+        "attribute": "guest access",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Business ($16): Adds unlimited teams, private teams, guest access, and AI features such as Triage Intelligence and Linear Insights."
+      },
+      {
+        "text": "Linear's Enterprise plan has custom pricing negotiated directly with Linear.",
+        "category": "pricing",
+        "subject": "Linear Enterprise plan",
+        "attribute": "price",
+        "value": "custom",
+        "polarity": "affirms",
+        "qualifiers": [
+          "negotiated directly with Linear"
+        ],
+        "span": "• Enterprise: Custom pricing negotiated directly with Linear."
+      },
+      {
+        "text": "Linear bills for every unsuspended user in the workspace, in any role.",
+        "category": "pricing",
+        "subject": "Linear billing",
+        "attribute": "billed users",
+        "value": "every unsuspended user in any role",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "First, Linear bills for every unsuspended user in the workspace, in any role."
+      },
+      {
+        "text": "Linear's Basic plan previously cost $8 per user per month on yearly billing, before rising to $10 between 8 October and 12 November 2025.",
+        "category": "pricing",
+        "subject": "Linear Basic plan",
+        "attribute": "previous price per user per month",
+        "value": "$8",
+        "polarity": "affirms",
+        "qualifiers": [
+          "previously",
+          "yearly rate",
+          "between 8 October and 12 November 2025"
+        ],
+        "span": "Prices were Basic went from $8 to $10 per user a month and Business from $14 to $16, both yearly rates, between 8 October and 12 November 2025."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2295,
+    "outputTokens": 2117,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

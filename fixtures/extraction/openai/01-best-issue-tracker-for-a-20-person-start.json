@@ -1,0 +1,86 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/openai/01-best-issue-tracker-for-a-20-person-start.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear links issues to GitHub branches.",
+        "category": "integrations",
+        "subject": "Linear GitHub integration",
+        "attribute": "GitHub branches linking",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear is my default if your team builds software: it’s purpose-built around issues and team workflows, and it links issues to GitHub branches, commits, and pull requests."
+      },
+      {
+        "text": "Linear links issues to GitHub commits.",
+        "category": "integrations",
+        "subject": "Linear GitHub integration",
+        "attribute": "GitHub commits linking",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear is my default if your team builds software: it’s purpose-built around issues and team workflows, and it links issues to GitHub branches, commits, and pull requests."
+      },
+      {
+        "text": "Linear links issues to GitHub pull requests.",
+        "category": "integrations",
+        "subject": "Linear GitHub integration",
+        "attribute": "GitHub pull requests linking",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear is my default if your team builds software: it’s purpose-built around issues and team workflows, and it links issues to GitHub branches, commits, and pull requests."
+      },
+      {
+        "text": "Linear's Basic plan is listed at $10 per user/month billed yearly.",
+        "category": "pricing",
+        "subject": "Linear Basic plan",
+        "attribute": "price per user per month",
+        "value": "$10",
+        "polarity": "affirms",
+        "qualifiers": [
+          "billed yearly",
+          "listed"
+        ],
+        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues."
+      },
+      {
+        "text": "Linear's Basic plan costs about $200/month for 20 people.",
+        "category": "pricing",
+        "subject": "Linear Basic plan",
+        "attribute": "monthly cost for 20 people",
+        "value": "$200",
+        "polarity": "affirms",
+        "qualifiers": [
+          "about",
+          "billed yearly"
+        ],
+        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues."
+      },
+      {
+        "text": "Linear's Basic plan includes unlimited issues.",
+        "category": "plans_limits",
+        "subject": "Linear Basic plan",
+        "attribute": "issues limit",
+        "value": "unlimited",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2319,
+    "outputTokens": 834,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

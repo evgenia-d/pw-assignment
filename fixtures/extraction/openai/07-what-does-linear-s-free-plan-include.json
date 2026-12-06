@@ -1,0 +1,164 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/openai/07-what-does-linear-s-free-plan-include.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear's Free plan costs $0.",
+        "category": "pricing",
+        "subject": "Linear Free plan",
+        "attribute": "price",
+        "value": "$0",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear’s Free plan is $0 and includes:"
+      },
+      {
+        "text": "Linear's Free plan includes unlimited members.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "members",
+        "value": "unlimited",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Unlimited members"
+      },
+      {
+        "text": "Linear's Free plan includes up to 2 teams.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "teams",
+        "value": "2 teams",
+        "polarity": "affirms",
+        "qualifiers": [
+          "up to"
+        ],
+        "span": "• Up to 2 teams"
+      },
+      {
+        "text": "Linear's Free plan includes 250 issues.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "issues limit",
+        "value": "250 issues",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• 250 issues (archived issues don’t count toward the limit)"
+      },
+      {
+        "text": "Linear's Free plan does not count archived issues toward the issue limit.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "archived issues count toward limit",
+        "value": "yes",
+        "polarity": "denies",
+        "qualifiers": [],
+        "span": "• 250 issues (archived issues don’t count toward the limit)"
+      },
+      {
+        "text": "Linear's Free plan includes issues.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "issues",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Core features such as issues, projects, cycles, and initiatives"
+      },
+      {
+        "text": "Linear's Free plan includes projects.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "projects",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Core features such as issues, projects, cycles, and initiatives"
+      },
+      {
+        "text": "Linear's Free plan includes cycles.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "cycles",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Core features such as issues, projects, cycles, and initiatives"
+      },
+      {
+        "text": "Linear's Free plan includes initiatives.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "initiatives",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Core features such as issues, projects, cycles, and initiatives"
+      },
+      {
+        "text": "Linear's Free plan includes API access.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "API access",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• API and webhook access, plus import/export"
+      },
+      {
+        "text": "Linear's Free plan includes webhook access.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "webhook access",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• API and webhook access, plus import/export"
+      },
+      {
+        "text": "Linear's Free plan includes import/export.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "import/export",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• API and webhook access, plus import/export"
+      },
+      {
+        "text": "Linear's Free plan has a 10 MB file upload limit.",
+        "category": "plans_limits",
+        "subject": "Linear Free plan",
+        "attribute": "file upload size",
+        "value": "10 MB",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• 10 MB file uploads"
+      },
+      {
+        "text": "Linear's Free plan includes Linear Agent and the agent platform.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "Linear Agent and agent platform",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "some AI usage may require credits"
+        ],
+        "span": "• Linear Agent and the agent platform; some AI usage may require credits"
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2026,
+    "outputTokens": 1374,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

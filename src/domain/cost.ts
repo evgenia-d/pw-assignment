@@ -58,7 +58,7 @@ export function costMicros(usage: TokenUsage, price: TokenPrice | undefined, sea
  * A timeout, a network drop or a response we couldn't process may have been billed: unknown.
  */
 export function failedAttemptCost(kind: FailureKind): number | null {
-  return kind === "client" || kind === "quota" || kind === "rate_limit" || kind === "server" ? 0 : null;
+  return kind === "run_ended" || kind === "client" || kind === "quota" || kind === "rate_limit" || kind === "server" ? 0 : null;
 }
 
 /** Total of several calls; unknown if any part is unknown (never a partial sum shown as the total). */

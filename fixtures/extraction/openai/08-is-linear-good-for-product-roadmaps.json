@@ -1,0 +1,70 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/openai/08-is-linear-good-for-product-roadmaps.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear lets you group projects under broader goals with Initiatives.",
+        "category": "features",
+        "subject": "Linear Initiatives",
+        "attribute": "group projects under broader goals",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
+      },
+      {
+        "text": "Linear lets you view projects on a timeline.",
+        "category": "features",
+        "subject": "Linear projects",
+        "attribute": "timeline view",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
+      },
+      {
+        "text": "Linear project timelines support dates.",
+        "category": "features",
+        "subject": "Linear project timeline",
+        "attribute": "dates",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
+      },
+      {
+        "text": "Linear project timelines support milestones.",
+        "category": "features",
+        "subject": "Linear project timeline",
+        "attribute": "milestones",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
+      },
+      {
+        "text": "Linear project timelines support dependencies.",
+        "category": "features",
+        "subject": "Linear project timeline",
+        "attribute": "dependencies",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2147,
+    "outputTokens": 597,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

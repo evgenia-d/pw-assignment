@@ -4,10 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { APICallError } from "ai";
 import type { ProviderAnswer } from "@/contract/answer";
+import { extractionOutputSchema } from "@/contract/llm/extraction";
+import { groupingOutputSchema } from "@/contract/llm/grouping";
+import type { TokenUsage } from "@/domain/cost";
 import type { Provider } from "@/domain/runs";
 import { type Db, migrateDatabase, openDatabase } from "@/server/db/client";
 import { projects } from "@/server/db/schema";
 import { parseSeedConfig, seedIfEmpty } from "@/server/db/seed";
+import type { CheckLlm, CheckRequest } from "@/server/llm/check-model";
 import { DEFAULT_STAGES } from "@/server/pipeline";
 import type { AnswerProvider } from "@/server/providers";
 import type { RunContext } from "@/server/runs/context";
@@ -76,11 +80,43 @@ export function fakeProvider(
   };
 }
 
+export const CHECK_USAGE: TokenUsage = { inputTokens: 2_000, outputTokens: 500, cacheReadTokens: 0, cacheWriteTokens: 0, searches: 0 };
+
+/** Which check step a request is for, told apart by its output schema. */
+export function stepOf(request: CheckRequest): "extract" | "group" {
+  if (request.schema === extractionOutputSchema) return "extract";
+  if (request.schema === groupingOutputSchema) return "group";
+  throw new Error("fakeCheckLlm: unknown request schema (add the new step here)");
+}
+
+type CheckReply = unknown;
+
+/**
+ * A fact-check client whose replies are scripted; `reply` sees the request and the call number for that
+ * step (0-based). Return an Error to make the call throw. Default: no claims, no groups.
+ */
+export function fakeCheckLlm(
+  reply: (request: CheckRequest, call: number) => CheckReply = (request) => (stepOf(request) === "extract" ? { claims: [] } : { groups: [] }),
+): CheckLlm & { requests: CheckRequest[] } {
+  const calls = { extract: 0, group: 0 };
+  const requests: CheckRequest[] = [];
+  return {
+    requests,
+    generate(request) {
+      requests.push(request);
+      const step = stepOf(request);
+      const value = reply(request, calls[step]++);
+      return value instanceof Error ? Promise.reject(value) : Promise.resolve({ value, usage: CHECK_USAGE });
+    },
+  };
+}
+
 export function testContext(db: Db, providers: AnswerProvider[], overrides: Partial<RunContext> = {}): RunContext {
   return {
     db,
     providers,
     tier: "dev",
+    checkLlm: fakeCheckLlm(),
     now: () => NOW,
     clock: () => 0,
     sleep: () => Promise.resolve(),

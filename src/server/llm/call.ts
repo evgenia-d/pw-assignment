@@ -22,6 +22,8 @@ export interface CallOptions<T> {
   /** Called after every attempt, ok or not, so each one gets a usage row. */
   onAttempt: (record: AttemptRecord) => void;
   sleep: (ms: number) => Promise<void>;
+  /** Checked before every attempt: true stops with `run_ended` and no call (the run ended elsewhere). */
+  shouldStop: () => boolean;
   /** Milliseconds, for latency only. */
   clock: () => number;
 }
@@ -34,6 +36,9 @@ export interface CallOptions<T> {
 export async function callWithRetry<T>(options: CallOptions<T>): Promise<CallResult<T>> {
   const started = options.clock();
   for (let retries = 0; ; retries++) {
+    if (options.shouldStop()) {
+      return { ok: false, kind: "run_ended", message: "Run ended", retries, latencyMs: options.clock() - started };
+    }
     const attemptStarted = options.clock();
     let outcome: { value: T; usage: TokenUsage } | undefined;
     let failure: ReturnType<typeof classifyError> | undefined;

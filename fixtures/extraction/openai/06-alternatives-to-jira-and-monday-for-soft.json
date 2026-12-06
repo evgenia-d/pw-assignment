@@ -1,0 +1,80 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/openai/06-alternatives-to-jira-and-monday-for-soft.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear keeps issues connected.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "issues",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
+      },
+      {
+        "text": "Linear includes projects.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "projects",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
+      },
+      {
+        "text": "Linear includes cycles.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "cycles",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
+      },
+      {
+        "text": "Linear includes roadmaps.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "roadmaps",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
+      },
+      {
+        "text": "Linear has GitHub automations.",
+        "category": "integrations",
+        "subject": "Linear",
+        "attribute": "GitHub automations",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
+      },
+      {
+        "text": "Linear has GitLab automations.",
+        "category": "integrations",
+        "subject": "Linear",
+        "attribute": "GitLab automations",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2487,
+    "outputTokens": 939,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

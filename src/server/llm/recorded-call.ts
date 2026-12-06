@@ -2,6 +2,7 @@ import "server-only";
 import type { z } from "zod";
 import { type TokenUsage, sumCosts } from "@/domain/cost";
 import type { Db } from "@/server/db/client";
+import { isRunLive } from "@/server/runs/live";
 import { type UsageTarget, recordAttempt } from "@/server/usage";
 import { type CallResult, callWithRetry } from "./call";
 
@@ -47,6 +48,8 @@ export async function callRecorded<T>(
       timeoutMs: options.timeoutMs,
       onAttempt: (record) => costs.push(recordAttempt(deps.db, target, record, deps.now())),
       sleep: deps.sleep,
+      // No paid attempt (first, retry or schema retry) for a run that ended elsewhere meanwhile.
+      shouldStop: () => !isRunLive(deps.db, target.runId),
       clock: deps.clock,
     });
 

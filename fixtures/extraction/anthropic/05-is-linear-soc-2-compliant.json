@@ -1,0 +1,102 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/anthropic/05-is-linear-soc-2-compliant.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear holds a SOC 2 Type II report.",
+        "category": "security_compliance",
+        "subject": "Linear",
+        "attribute": "SOC 2 Type II report",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per Linear's own claim"
+        ],
+        "span": "Yes. Linear says it holds a SOC 2 Type II report, though you'd need to request the report itself to verify the audit's scope."
+      },
+      {
+        "text": "Linear's security standards and policies have been independently verified in a SOC 2 Type II audit.",
+        "category": "security_compliance",
+        "subject": "Linear",
+        "attribute": "SOC 2 Type II audit",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per Linear's security page"
+        ],
+        "span": "• Linear's own claim: Its security page says Linear's high bar for security standards and policies has been independently verified in a SOC 2 Type II audit."
+      },
+      {
+        "text": "Linear undergoes SOC 2 regularly.",
+        "category": "security_compliance",
+        "subject": "Linear",
+        "attribute": "SOC 2 audit frequency",
+        "value": "regularly",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per Linear's security page"
+        ],
+        "span": "• Trust center: Linear's security page also describes SOC 2 as something it undergoes regularly, and points to a trust center where you can request the report."
+      },
+      {
+        "text": "Linear has a trust center where you can request the SOC 2 report.",
+        "category": "security_compliance",
+        "subject": "Linear",
+        "attribute": "trust center",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Trust center: Linear's security page also describes SOC 2 as something it undergoes regularly, and points to a trust center where you can request the report."
+      },
+      {
+        "text": "Linear is GDPR compliant.",
+        "category": "security_compliance",
+        "subject": "Linear",
+        "attribute": "GDPR compliance",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per third-party listings"
+        ],
+        "span": "• Third-party listings: Several review and vendor-tracking sites repeat the claim, such as Linear is SOC 2 Type II certified and GDPR compliant."
+      },
+      {
+        "text": "Linear's Enterprise plan includes audit logs.",
+        "category": "plans_limits",
+        "subject": "Linear Enterprise plan",
+        "attribute": "audit logs",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "on the Enterprise plan"
+        ],
+        "span": "The Enterprise plan also includes features that support compliance, such as audit logs, which are retained for 90 days."
+      },
+      {
+        "text": "Linear's Enterprise plan retains audit logs for 90 days.",
+        "category": "plans_limits",
+        "subject": "Linear Enterprise plan audit logs",
+        "attribute": "retention period",
+        "value": "90 days",
+        "polarity": "affirms",
+        "qualifiers": [
+          "on the Enterprise plan"
+        ],
+        "span": "The Enterprise plan also includes features that support compliance, such as audit logs, which are retained for 90 days."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2209,
+    "outputTokens": 976,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

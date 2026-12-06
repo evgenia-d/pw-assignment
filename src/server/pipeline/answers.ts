@@ -8,7 +8,7 @@ import { answers, citations, entities, projects, prompts, runs } from "@/server/
 import { callRecorded } from "@/server/llm/recorded-call";
 import { errorDetail, log } from "@/server/log";
 import type { AnswerProvider } from "@/server/providers";
-import type { PipelineStage, RunContext } from "@/server/runs/context";
+import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 
 /** SPEC: ~3 concurrent calls per provider. */
 const CONCURRENCY_PER_PROVIDER = 3;
@@ -159,5 +159,6 @@ export const answersStage: PipelineStage = {
         ),
       ),
     );
+    return NEXT_STAGE;
   },
 };

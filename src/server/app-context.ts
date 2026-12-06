@@ -3,6 +3,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { modelsFor } from "./config/models";
 import { getDb } from "./db/client";
 import { env } from "./env";
+import { createAnthropicCheckLlm } from "./llm/check-model";
 import { DEFAULT_STAGES } from "./pipeline";
 import { createAnswerProviders } from "./providers";
 import type { RunContext } from "./runs/context";
@@ -18,6 +19,7 @@ export function getRunContext(): RunContext {
     db: getDb(),
     providers: createAnswerProviders(env, modelsFor(env.MODEL_TIER)),
     tier: env.MODEL_TIER,
+    checkLlm: createAnthropicCheckLlm(env.ANTHROPIC_API_KEY),
     now: () => new Date().toISOString(),
     clock: () => performance.now(),
     sleep: (ms) => sleep(ms),

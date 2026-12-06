@@ -4,7 +4,7 @@ import { countMentions } from "@/domain/mentions";
 import { transaction } from "@/server/db/client";
 import { answers, mentions, runs } from "@/server/db/schema";
 import { loadEntities } from "@/server/projects/entities";
-import type { PipelineStage } from "@/server/runs/context";
+import { NEXT_STAGE, type PipelineStage } from "@/server/runs/context";
 
 /**
  * Stage 2: count mentions of the brand and every competitor in each successful answer's plainText,
@@ -35,6 +35,6 @@ export const mentionsStage: PipelineStage = {
         }
       }
     });
-    return Promise.resolve();
+    return Promise.resolve(NEXT_STAGE);
   },
 };

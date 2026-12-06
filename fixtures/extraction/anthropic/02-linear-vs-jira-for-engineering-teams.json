@@ -1,0 +1,56 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/anthropic/02-linear-vs-jira-for-engineering-teams.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear has a GitHub integration.",
+        "category": "integrations",
+        "subject": "Linear",
+        "attribute": "GitHub integration",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "commonly described as signature integration"
+        ],
+        "span": "• Git integration. It is commonly described as signature integration: GitHub."
+      },
+      {
+        "text": "Linear does not support on-premise deployment.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "on-premise deployment",
+        "value": "yes",
+        "polarity": "denies",
+        "qualifiers": [
+          "per one source"
+        ],
+        "span": "Another notes that Linear does not support on-premise deployment, which rules it out for some regulated environments."
+      },
+      {
+        "text": "Linear does not let teams restructure workflows or issue types to match idiosyncratic processes.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "restructuring workflows and issue types",
+        "value": "yes",
+        "polarity": "denies",
+        "qualifiers": [
+          "per one source"
+        ],
+        "span": "One source notes that teams can't restructure workflows or issue types to match idiosyncratic processes."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2822,
+    "outputTokens": 353,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

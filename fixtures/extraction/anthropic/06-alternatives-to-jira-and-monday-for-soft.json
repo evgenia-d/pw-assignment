@@ -1,0 +1,76 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/anthropic/06-alternatives-to-jira-and-monday-for-soft.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear's free plan covers 250 issues.",
+        "category": "plans_limits",
+        "subject": "Linear free plan",
+        "attribute": "issue limit",
+        "value": "250 issues",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
+      },
+      {
+        "text": "Linear's free plan covers 2 teams.",
+        "category": "plans_limits",
+        "subject": "Linear free plan",
+        "attribute": "team limit",
+        "value": "2 teams",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
+      },
+      {
+        "text": "Linear's paid plans start from $10, billed yearly.",
+        "category": "pricing",
+        "subject": "Linear paid plans",
+        "attribute": "starting price",
+        "value": "$10",
+        "polarity": "affirms",
+        "qualifiers": [
+          "from",
+          "billed yearly"
+        ],
+        "span": "Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
+      },
+      {
+        "text": "Linear has a free plan.",
+        "category": "plans_limits",
+        "subject": "Linear",
+        "attribute": "free plan",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
+      },
+      {
+        "text": "Linear costs $8/user.",
+        "category": "pricing",
+        "subject": "Linear paid plan",
+        "attribute": "price per user",
+        "value": "$8",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per one source",
+          "unconfirmed"
+        ],
+        "span": "One source lists $8/user, so confirm current pricing."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2873,
+    "outputTokens": 622,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

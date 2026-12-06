@@ -1,0 +1,40 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/openai/04-is-github-projects-enough-or-do-we-need-.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear offers project layers alongside issues.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "project layer",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Products such as Linear offer project and initiative layers alongside issues; whether that’s worth adding depends on whether those are real needs for your team. (linear.app)"
+      },
+      {
+        "text": "Linear offers initiative layers alongside issues.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "initiative layer",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Products such as Linear offer project and initiative layers alongside issues; whether that’s worth adding depends on whether those are real needs for your team. (linear.app)"
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2230,
+    "outputTokens": 258,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

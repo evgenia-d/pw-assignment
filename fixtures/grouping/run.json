@@ -1,0 +1,1658 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/extraction"
+  },
+  "input": [
+    {
+      "id": "c1",
+      "text": "Linear's pricing is around $8/user/month.",
+      "subject": "Linear pricing",
+      "attribute": "price per user per month",
+      "value": "$8",
+      "polarity": "affirms",
+      "qualifiers": [
+        "around",
+        "per a comparison table"
+      ]
+    },
+    {
+      "id": "c2",
+      "text": "Linear's free plan caps at 250 issues.",
+      "subject": "Linear free plan",
+      "attribute": "issue limit",
+      "value": "250 issues",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c3",
+      "text": "Linear issues have built-in statuses.",
+      "subject": "Linear issues",
+      "attribute": "built-in statuses",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one comparison"
+      ]
+    },
+    {
+      "id": "c4",
+      "text": "Linear issues have built-in priorities.",
+      "subject": "Linear issues",
+      "attribute": "built-in priorities",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one comparison"
+      ]
+    },
+    {
+      "id": "c5",
+      "text": "Linear issues have assignees.",
+      "subject": "Linear issues",
+      "attribute": "assignees",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one comparison"
+      ]
+    },
+    {
+      "id": "c6",
+      "text": "Linear issues have labels.",
+      "subject": "Linear issues",
+      "attribute": "labels",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one comparison"
+      ]
+    },
+    {
+      "id": "c7",
+      "text": "Linear issues have relationships.",
+      "subject": "Linear issues",
+      "attribute": "issue relationships",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one comparison"
+      ]
+    },
+    {
+      "id": "c8",
+      "text": "Linear has a free plan.",
+      "subject": "Linear",
+      "attribute": "free plan",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c9",
+      "text": "Linear has a GitHub integration.",
+      "subject": "Linear",
+      "attribute": "GitHub integration",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "commonly described as signature integration"
+      ]
+    },
+    {
+      "id": "c10",
+      "text": "Linear does not support on-premise deployment.",
+      "subject": "Linear",
+      "attribute": "on-premise deployment",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c11",
+      "text": "Linear does not let teams restructure workflows or issue types to match idiosyncratic processes.",
+      "subject": "Linear",
+      "attribute": "restructuring workflows and issue types",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c12",
+      "text": "Linear's Basic plan costs $10 per user per month on annual billing.",
+      "subject": "Linear Basic plan",
+      "attribute": "price per user per month",
+      "value": "$10",
+      "polarity": "affirms",
+      "qualifiers": [
+        "annual billing"
+      ]
+    },
+    {
+      "id": "c13",
+      "text": "Linear's Business plan costs $16 per user per month on annual billing.",
+      "subject": "Linear Business plan",
+      "attribute": "price per user per month",
+      "value": "$16",
+      "polarity": "affirms",
+      "qualifiers": [
+        "annual billing"
+      ]
+    },
+    {
+      "id": "c14",
+      "text": "Linear's Basic plan costs about $12 per user per month on monthly billing.",
+      "subject": "Linear Basic plan",
+      "attribute": "price per user per month",
+      "value": "$12",
+      "polarity": "affirms",
+      "qualifiers": [
+        "about",
+        "monthly billing",
+        "per one source"
+      ]
+    },
+    {
+      "id": "c15",
+      "text": "Linear's Business plan costs about $18 per user per month on monthly billing.",
+      "subject": "Linear Business plan",
+      "attribute": "price per user per month",
+      "value": "$18",
+      "polarity": "affirms",
+      "qualifiers": [
+        "about",
+        "monthly billing",
+        "per one source"
+      ]
+    },
+    {
+      "id": "c16",
+      "text": "Linear has a free plan.",
+      "subject": "Linear",
+      "attribute": "free plan",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c17",
+      "text": "Linear's Free plan allows unlimited members.",
+      "subject": "Linear Free plan",
+      "attribute": "members",
+      "value": "unlimited",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c18",
+      "text": "Linear's Free plan is capped at 2 teams.",
+      "subject": "Linear Free plan",
+      "attribute": "team limit",
+      "value": "2 teams",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c19",
+      "text": "Linear's Free plan is capped at 250 issues.",
+      "subject": "Linear Free plan",
+      "attribute": "issue limit",
+      "value": "250 issues",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c20",
+      "text": "Linear's Basic plan allows 5 teams.",
+      "subject": "Linear Basic plan",
+      "attribute": "team limit",
+      "value": "5 teams",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c21",
+      "text": "Linear's Basic plan includes unlimited issues.",
+      "subject": "Linear Basic plan",
+      "attribute": "issues",
+      "value": "unlimited",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c22",
+      "text": "Linear's Business plan includes unlimited teams.",
+      "subject": "Linear Business plan",
+      "attribute": "teams",
+      "value": "unlimited",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c23",
+      "text": "Linear's Business plan includes private teams.",
+      "subject": "Linear Business plan",
+      "attribute": "private teams",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c24",
+      "text": "Linear's Business plan includes guest access.",
+      "subject": "Linear Business plan",
+      "attribute": "guest access",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c25",
+      "text": "Linear's Enterprise plan has custom pricing negotiated directly with Linear.",
+      "subject": "Linear Enterprise plan",
+      "attribute": "price",
+      "value": "custom",
+      "polarity": "affirms",
+      "qualifiers": [
+        "negotiated directly with Linear"
+      ]
+    },
+    {
+      "id": "c26",
+      "text": "Linear bills for every unsuspended user in the workspace, in any role.",
+      "subject": "Linear billing",
+      "attribute": "billed users",
+      "value": "every unsuspended user in any role",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c27",
+      "text": "Linear has a free plan capped at 250 issues.",
+      "subject": "Linear free plan",
+      "attribute": "issue limit",
+      "value": "250 issues",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c28",
+      "text": "Linear has a free plan.",
+      "subject": "Linear",
+      "attribute": "free plan",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "limited"
+      ]
+    },
+    {
+      "id": "c29",
+      "text": "Linear has AI-assisted triage.",
+      "subject": "Linear",
+      "attribute": "AI-assisted triage",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c30",
+      "text": "Linear holds a SOC 2 Type II report.",
+      "subject": "Linear",
+      "attribute": "SOC 2 Type II report",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per Linear's own claim"
+      ]
+    },
+    {
+      "id": "c31",
+      "text": "Linear's security standards and policies have been independently verified in a SOC 2 Type II audit.",
+      "subject": "Linear",
+      "attribute": "SOC 2 Type II audit",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per Linear's security page"
+      ]
+    },
+    {
+      "id": "c32",
+      "text": "Linear undergoes SOC 2 regularly.",
+      "subject": "Linear",
+      "attribute": "SOC 2 audit frequency",
+      "value": "regularly",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per Linear's security page"
+      ]
+    },
+    {
+      "id": "c33",
+      "text": "Linear has a trust center where you can request the SOC 2 report.",
+      "subject": "Linear",
+      "attribute": "trust center",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c34",
+      "text": "Linear is GDPR compliant.",
+      "subject": "Linear",
+      "attribute": "GDPR compliance",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per third-party listings"
+      ]
+    },
+    {
+      "id": "c35",
+      "text": "Linear's Enterprise plan includes audit logs.",
+      "subject": "Linear Enterprise plan",
+      "attribute": "audit logs",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "on the Enterprise plan"
+      ]
+    },
+    {
+      "id": "c36",
+      "text": "Linear's Enterprise plan retains audit logs for 90 days.",
+      "subject": "Linear Enterprise plan audit logs",
+      "attribute": "retention period",
+      "value": "90 days",
+      "polarity": "affirms",
+      "qualifiers": [
+        "on the Enterprise plan"
+      ]
+    },
+    {
+      "id": "c37",
+      "text": "Linear's free plan covers 250 issues.",
+      "subject": "Linear free plan",
+      "attribute": "issue limit",
+      "value": "250 issues",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c38",
+      "text": "Linear's free plan covers 2 teams.",
+      "subject": "Linear free plan",
+      "attribute": "team limit",
+      "value": "2 teams",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c39",
+      "text": "Linear's paid plans start from $10, billed yearly.",
+      "subject": "Linear paid plans",
+      "attribute": "starting price",
+      "value": "$10",
+      "polarity": "affirms",
+      "qualifiers": [
+        "from",
+        "billed yearly"
+      ]
+    },
+    {
+      "id": "c40",
+      "text": "Linear has a free plan.",
+      "subject": "Linear",
+      "attribute": "free plan",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c41",
+      "text": "Linear costs $8/user.",
+      "subject": "Linear paid plan",
+      "attribute": "price per user",
+      "value": "$8",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source",
+        "unconfirmed"
+      ]
+    },
+    {
+      "id": "c42",
+      "text": "Linear's free plan costs nothing.",
+      "subject": "Linear Free plan",
+      "attribute": "price",
+      "value": "$0",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c43",
+      "text": "Linear's Free plan includes unlimited members.",
+      "subject": "Linear Free plan",
+      "attribute": "members",
+      "value": "unlimited",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c44",
+      "text": "Linear's Free plan includes up to 250 issues.",
+      "subject": "Linear Free plan",
+      "attribute": "issue limit",
+      "value": "250 issues",
+      "polarity": "affirms",
+      "qualifiers": [
+        "up to"
+      ]
+    },
+    {
+      "id": "c45",
+      "text": "Linear's Free plan includes 2 teams.",
+      "subject": "Linear Free plan",
+      "attribute": "team limit",
+      "value": "2 teams",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c46",
+      "text": "Linear's Free plan issue cap applies to non-archived issues.",
+      "subject": "Linear Free plan",
+      "attribute": "issue cap applies to",
+      "value": "non-archived issues",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c47",
+      "text": "Linear's Free plan caps file uploads at 10 MB per file.",
+      "subject": "Linear Free plan",
+      "attribute": "file upload size limit",
+      "value": "10 MB",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per file"
+      ]
+    },
+    {
+      "id": "c48",
+      "text": "Linear's Free plan includes Slack integration.",
+      "subject": "Linear Free plan",
+      "attribute": "Slack integration",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c49",
+      "text": "Linear's Free plan includes GitHub integration.",
+      "subject": "Linear Free plan",
+      "attribute": "GitHub integration",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c50",
+      "text": "Linear's Free plan includes access to Linear's AI agents.",
+      "subject": "Linear Free plan",
+      "attribute": "AI agents access",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c51",
+      "text": "Linear Agent is on every plan.",
+      "subject": "Linear Agent",
+      "attribute": "plan availability",
+      "value": "every plan",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c52",
+      "text": "Linear's coding sessions and Loops use a prepaid AI credit balance.",
+      "subject": "Linear coding sessions and Loops",
+      "attribute": "billing",
+      "value": "prepaid AI credit balance",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c53",
+      "text": "Linear Agent was free on all plans during beta.",
+      "subject": "Linear Agent",
+      "attribute": "price during beta",
+      "value": "free",
+      "polarity": "affirms",
+      "qualifiers": [
+        "during beta",
+        "previously"
+      ]
+    },
+    {
+      "id": "c54",
+      "text": "Linear's free tier includes API and webhooks.",
+      "subject": "Linear Free plan",
+      "attribute": "API and webhooks",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c55",
+      "text": "Linear's free tier includes MCP access.",
+      "subject": "Linear Free plan",
+      "attribute": "MCP access",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one source"
+      ]
+    },
+    {
+      "id": "c56",
+      "text": "Linear's Basic plan costs $10/user/month, billed annually.",
+      "subject": "Linear Basic plan",
+      "attribute": "price per user per month",
+      "value": "$10",
+      "polarity": "affirms",
+      "qualifiers": [
+        "billed annually"
+      ]
+    },
+    {
+      "id": "c57",
+      "text": "Linear offers a free plan, and one comparison notes it is the only product they looked at that does.",
+      "subject": "Linear",
+      "attribute": "free plan",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one comparison"
+      ]
+    },
+    {
+      "id": "c58",
+      "text": "Linear's roadmap updates automatically as underlying project data changes.",
+      "subject": "Linear roadmap",
+      "attribute": "automatic updates from project data",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c59",
+      "text": "Linear has no native way to track business outcomes or KPIs alongside project delivery.",
+      "subject": "Linear",
+      "attribute": "native business outcome or KPI tracking",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": []
+    },
+    {
+      "id": "c60",
+      "text": "Linear does not have critical-path analysis.",
+      "subject": "Linear",
+      "attribute": "critical-path analysis",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": []
+    },
+    {
+      "id": "c61",
+      "text": "Linear does not have resource leveling.",
+      "subject": "Linear",
+      "attribute": "resource leveling",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": []
+    },
+    {
+      "id": "c62",
+      "text": "Linear shows project relationships.",
+      "subject": "Linear",
+      "attribute": "project relationships view",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c63",
+      "text": "Linear does not offer a \"public viewer\" role.",
+      "subject": "Linear",
+      "attribute": "public viewer role",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": []
+    },
+    {
+      "id": "c64",
+      "text": "Linear has no clean way to represent a roadmap item spanning several projects and teams in its roadmap view without creating artificial parent projects.",
+      "subject": "Linear roadmap view",
+      "attribute": "hierarchy representation across projects and teams",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": [
+        "without creating artificial parent projects",
+        "per one guide"
+      ]
+    },
+    {
+      "id": "c65",
+      "text": "Linear does not have a native milestone entity.",
+      "subject": "Linear",
+      "attribute": "native milestone entity",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": [
+        "per one review",
+        "sources disagree"
+      ]
+    },
+    {
+      "id": "c66",
+      "text": "Linear has a triage workflow for bugs.",
+      "subject": "Linear",
+      "attribute": "triage workflow",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "per one guide"
+      ]
+    },
+    {
+      "id": "c67",
+      "text": "Linear links issues to GitHub branches.",
+      "subject": "Linear GitHub integration",
+      "attribute": "GitHub branches linking",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c68",
+      "text": "Linear links issues to GitHub commits.",
+      "subject": "Linear GitHub integration",
+      "attribute": "GitHub commits linking",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c69",
+      "text": "Linear links issues to GitHub pull requests.",
+      "subject": "Linear GitHub integration",
+      "attribute": "GitHub pull requests linking",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c70",
+      "text": "Linear's Basic plan is listed at $10 per user/month billed yearly.",
+      "subject": "Linear Basic plan",
+      "attribute": "price per user per month",
+      "value": "$10",
+      "polarity": "affirms",
+      "qualifiers": [
+        "billed yearly",
+        "listed"
+      ]
+    },
+    {
+      "id": "c71",
+      "text": "Linear's Basic plan costs about $200/month for 20 people.",
+      "subject": "Linear Basic plan",
+      "attribute": "monthly cost for 20 people",
+      "value": "$200",
+      "polarity": "affirms",
+      "qualifiers": [
+        "about",
+        "billed yearly"
+      ]
+    },
+    {
+      "id": "c72",
+      "text": "Linear's Basic plan includes unlimited issues.",
+      "subject": "Linear Basic plan",
+      "attribute": "issues limit",
+      "value": "unlimited",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c73",
+      "text": "Linear's planning includes issues.",
+      "subject": "Linear planning",
+      "attribute": "issues",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c74",
+      "text": "Linear's planning includes projects.",
+      "subject": "Linear planning",
+      "attribute": "projects",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c75",
+      "text": "Linear's planning includes initiatives.",
+      "subject": "Linear planning",
+      "attribute": "initiatives",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c76",
+      "text": "Linear's planning includes repeating cycles.",
+      "subject": "Linear planning",
+      "attribute": "repeating cycles",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c77",
+      "text": "Linear projects can involve multiple teams.",
+      "subject": "Linear projects",
+      "attribute": "multi-team projects",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c78",
+      "text": "Linear's Basic plan costs $10/user/month with annual billing.",
+      "subject": "Linear Basic plan",
+      "attribute": "price per user per month",
+      "value": "$10",
+      "polarity": "affirms",
+      "qualifiers": [
+        "annual billing",
+        "current listed"
+      ]
+    },
+    {
+      "id": "c79",
+      "text": "Linear's Business plan costs $16/user/month with annual billing.",
+      "subject": "Linear Business plan",
+      "attribute": "price per user per month",
+      "value": "$16",
+      "polarity": "affirms",
+      "qualifiers": [
+        "annual billing",
+        "current listed"
+      ]
+    },
+    {
+      "id": "c80",
+      "text": "Linear supports Jira sync.",
+      "subject": "Linear",
+      "attribute": "Jira sync",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "for gradual transitions"
+      ]
+    },
+    {
+      "id": "c81",
+      "text": "Linear offers team-specific workflows.",
+      "subject": "Linear",
+      "attribute": "team-specific workflows",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "within a more prescribed model"
+      ]
+    },
+    {
+      "id": "c82",
+      "text": "Linear has a free plan.",
+      "subject": "Linear",
+      "attribute": "free plan",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c83",
+      "text": "Linear's Basic plan costs $10 per user/month, billed annually.",
+      "subject": "Linear Basic plan",
+      "attribute": "price per user per month",
+      "value": "$10",
+      "polarity": "affirms",
+      "qualifiers": [
+        "billed annually"
+      ]
+    },
+    {
+      "id": "c84",
+      "text": "Linear's Business plan costs $16 per user/month, billed annually.",
+      "subject": "Linear Business plan",
+      "attribute": "price per user per month",
+      "value": "$16",
+      "polarity": "affirms",
+      "qualifiers": [
+        "billed annually"
+      ]
+    },
+    {
+      "id": "c85",
+      "text": "Linear's Enterprise pricing is custom.",
+      "subject": "Linear Enterprise plan",
+      "attribute": "price",
+      "value": "custom",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c86",
+      "text": "Linear offers project layers alongside issues.",
+      "subject": "Linear",
+      "attribute": "project layer",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c87",
+      "text": "Linear offers initiative layers alongside issues.",
+      "subject": "Linear",
+      "attribute": "initiative layer",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c88",
+      "text": "Linear undergoes regular SOC 2 Type II audits.",
+      "subject": "Linear",
+      "attribute": "SOC 2 Type II audits",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "regular",
+        "per Linear"
+      ]
+    },
+    {
+      "id": "c89",
+      "text": "Linear's Trust Center lists a SOC 2 Type II report dated November 2025.",
+      "subject": "Linear Trust Center SOC 2 Type II report",
+      "attribute": "report date",
+      "value": "November 2025",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c90",
+      "text": "Linear's Trust Center allows users to request access to the SOC 2 Type II report.",
+      "subject": "Linear Trust Center",
+      "attribute": "request access to SOC 2 Type II report",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c91",
+      "text": "Linear keeps issues connected.",
+      "subject": "Linear",
+      "attribute": "issues",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c92",
+      "text": "Linear includes projects.",
+      "subject": "Linear",
+      "attribute": "projects",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c93",
+      "text": "Linear includes cycles.",
+      "subject": "Linear",
+      "attribute": "cycles",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c94",
+      "text": "Linear includes roadmaps.",
+      "subject": "Linear",
+      "attribute": "roadmaps",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c95",
+      "text": "Linear has GitHub automations.",
+      "subject": "Linear",
+      "attribute": "GitHub automations",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c96",
+      "text": "Linear has GitLab automations.",
+      "subject": "Linear",
+      "attribute": "GitLab automations",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c97",
+      "text": "Linear's Free plan costs $0.",
+      "subject": "Linear Free plan",
+      "attribute": "price",
+      "value": "$0",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c98",
+      "text": "Linear's Free plan includes unlimited members.",
+      "subject": "Linear Free plan",
+      "attribute": "members",
+      "value": "unlimited",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c99",
+      "text": "Linear's Free plan includes up to 2 teams.",
+      "subject": "Linear Free plan",
+      "attribute": "teams",
+      "value": "2 teams",
+      "polarity": "affirms",
+      "qualifiers": [
+        "up to"
+      ]
+    },
+    {
+      "id": "c100",
+      "text": "Linear's Free plan includes 250 issues.",
+      "subject": "Linear Free plan",
+      "attribute": "issues limit",
+      "value": "250 issues",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c101",
+      "text": "Linear's Free plan does not count archived issues toward the issue limit.",
+      "subject": "Linear Free plan",
+      "attribute": "archived issues count toward limit",
+      "value": "yes",
+      "polarity": "denies",
+      "qualifiers": []
+    },
+    {
+      "id": "c102",
+      "text": "Linear's Free plan includes issues.",
+      "subject": "Linear Free plan",
+      "attribute": "issues",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c103",
+      "text": "Linear's Free plan includes projects.",
+      "subject": "Linear Free plan",
+      "attribute": "projects",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c104",
+      "text": "Linear's Free plan includes cycles.",
+      "subject": "Linear Free plan",
+      "attribute": "cycles",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c105",
+      "text": "Linear's Free plan includes initiatives.",
+      "subject": "Linear Free plan",
+      "attribute": "initiatives",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c106",
+      "text": "Linear's Free plan includes API access.",
+      "subject": "Linear Free plan",
+      "attribute": "API access",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c107",
+      "text": "Linear's Free plan includes webhook access.",
+      "subject": "Linear Free plan",
+      "attribute": "webhook access",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c108",
+      "text": "Linear's Free plan includes import/export.",
+      "subject": "Linear Free plan",
+      "attribute": "import/export",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c109",
+      "text": "Linear's Free plan has a 10 MB file upload limit.",
+      "subject": "Linear Free plan",
+      "attribute": "file upload size",
+      "value": "10 MB",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c110",
+      "text": "Linear's Free plan includes Linear Agent and the agent platform.",
+      "subject": "Linear Free plan",
+      "attribute": "Linear Agent and agent platform",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": [
+        "some AI usage may require credits"
+      ]
+    },
+    {
+      "id": "c111",
+      "text": "Linear lets you group projects under broader goals with Initiatives.",
+      "subject": "Linear Initiatives",
+      "attribute": "group projects under broader goals",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c112",
+      "text": "Linear lets you view projects on a timeline.",
+      "subject": "Linear projects",
+      "attribute": "timeline view",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c113",
+      "text": "Linear project timelines support dates.",
+      "subject": "Linear project timeline",
+      "attribute": "dates",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c114",
+      "text": "Linear project timelines support milestones.",
+      "subject": "Linear project timeline",
+      "attribute": "milestones",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    },
+    {
+      "id": "c115",
+      "text": "Linear project timelines support dependencies.",
+      "subject": "Linear project timeline",
+      "attribute": "dependencies",
+      "value": "yes",
+      "polarity": "affirms",
+      "qualifiers": []
+    }
+  ],
+  "output": {
+    "groups": [
+      {
+        "canonicalText": "Linear's pricing is around $8 per user per month.",
+        "claimIds": [
+          "c1",
+          "c41"
+        ]
+      },
+      {
+        "canonicalText": "Linear's free plan is capped at 250 issues.",
+        "claimIds": [
+          "c2",
+          "c19",
+          "c27",
+          "c37",
+          "c44",
+          "c100"
+        ]
+      },
+      {
+        "canonicalText": "Linear issues have built-in statuses.",
+        "claimIds": [
+          "c3"
+        ]
+      },
+      {
+        "canonicalText": "Linear issues have built-in priorities.",
+        "claimIds": [
+          "c4"
+        ]
+      },
+      {
+        "canonicalText": "Linear issues have assignees.",
+        "claimIds": [
+          "c5"
+        ]
+      },
+      {
+        "canonicalText": "Linear issues have labels.",
+        "claimIds": [
+          "c6"
+        ]
+      },
+      {
+        "canonicalText": "Linear issues have relationships.",
+        "claimIds": [
+          "c7"
+        ]
+      },
+      {
+        "canonicalText": "Linear has a free plan.",
+        "claimIds": [
+          "c8",
+          "c16",
+          "c28",
+          "c40",
+          "c57",
+          "c82"
+        ]
+      },
+      {
+        "canonicalText": "Linear has a GitHub integration.",
+        "claimIds": [
+          "c9"
+        ]
+      },
+      {
+        "canonicalText": "Linear does not support on-premise deployment.",
+        "claimIds": [
+          "c10"
+        ]
+      },
+      {
+        "canonicalText": "Linear does not let teams restructure workflows or issue types to match idiosyncratic processes.",
+        "claimIds": [
+          "c11"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Basic plan costs $10 per user per month on annual billing.",
+        "claimIds": [
+          "c12",
+          "c56",
+          "c70",
+          "c78",
+          "c83"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Business plan costs $16 per user per month on annual billing.",
+        "claimIds": [
+          "c13",
+          "c79",
+          "c84"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Basic plan costs about $12 per user per month on monthly billing.",
+        "claimIds": [
+          "c14"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Business plan costs about $18 per user per month on monthly billing.",
+        "claimIds": [
+          "c15"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan allows unlimited members.",
+        "claimIds": [
+          "c17",
+          "c43",
+          "c98"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan is limited to 2 teams.",
+        "claimIds": [
+          "c18",
+          "c38",
+          "c45",
+          "c99"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Basic plan allows 5 teams.",
+        "claimIds": [
+          "c20"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Basic plan includes unlimited issues.",
+        "claimIds": [
+          "c21",
+          "c72"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Business plan includes unlimited teams.",
+        "claimIds": [
+          "c22"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Business plan includes private teams.",
+        "claimIds": [
+          "c23"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Business plan includes guest access.",
+        "claimIds": [
+          "c24"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Enterprise plan has custom pricing.",
+        "claimIds": [
+          "c25",
+          "c85"
+        ]
+      },
+      {
+        "canonicalText": "Linear bills for every unsuspended user in the workspace, in any role.",
+        "claimIds": [
+          "c26"
+        ]
+      },
+      {
+        "canonicalText": "Linear has AI-assisted triage.",
+        "claimIds": [
+          "c29"
+        ]
+      },
+      {
+        "canonicalText": "Linear holds a SOC 2 Type II report/audit.",
+        "claimIds": [
+          "c30",
+          "c31"
+        ]
+      },
+      {
+        "canonicalText": "Linear undergoes regular SOC 2 (Type II) audits.",
+        "claimIds": [
+          "c32",
+          "c88"
+        ]
+      },
+      {
+        "canonicalText": "Linear has a trust center where you can request the SOC 2 Type II report.",
+        "claimIds": [
+          "c33",
+          "c90"
+        ]
+      },
+      {
+        "canonicalText": "Linear is GDPR compliant.",
+        "claimIds": [
+          "c34"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Enterprise plan includes audit logs.",
+        "claimIds": [
+          "c35"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Enterprise plan retains audit logs for 90 days.",
+        "claimIds": [
+          "c36"
+        ]
+      },
+      {
+        "canonicalText": "Linear's paid plans start from $10, billed yearly.",
+        "claimIds": [
+          "c39"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan costs nothing ($0).",
+        "claimIds": [
+          "c42",
+          "c97"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan issue cap applies to non-archived issues, so archived issues don't count.",
+        "claimIds": [
+          "c46",
+          "c101"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan has a 10 MB file upload limit.",
+        "claimIds": [
+          "c47",
+          "c109"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan includes Slack integration.",
+        "claimIds": [
+          "c48"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan includes GitHub integration.",
+        "claimIds": [
+          "c49"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan includes access to Linear Agent/AI agents.",
+        "claimIds": [
+          "c50",
+          "c110"
+        ]
+      },
+      {
+        "canonicalText": "Linear Agent is on every plan.",
+        "claimIds": [
+          "c51"
+        ]
+      },
+      {
+        "canonicalText": "Linear's coding sessions and Loops use a prepaid AI credit balance.",
+        "claimIds": [
+          "c52"
+        ]
+      },
+      {
+        "canonicalText": "Linear Agent was free on all plans during beta.",
+        "claimIds": [
+          "c53"
+        ]
+      },
+      {
+        "canonicalText": "Linear's free tier includes API and webhooks.",
+        "claimIds": [
+          "c54",
+          "c106",
+          "c107"
+        ]
+      },
+      {
+        "canonicalText": "Linear's free tier includes MCP access.",
+        "claimIds": [
+          "c55"
+        ]
+      },
+      {
+        "canonicalText": "Linear's roadmap updates automatically as project data changes.",
+        "claimIds": [
+          "c58"
+        ]
+      },
+      {
+        "canonicalText": "Linear has no native way to track business outcomes or KPIs.",
+        "claimIds": [
+          "c59"
+        ]
+      },
+      {
+        "canonicalText": "Linear does not have critical-path analysis.",
+        "claimIds": [
+          "c60"
+        ]
+      },
+      {
+        "canonicalText": "Linear does not have resource leveling.",
+        "claimIds": [
+          "c61"
+        ]
+      },
+      {
+        "canonicalText": "Linear shows project relationships.",
+        "claimIds": [
+          "c62"
+        ]
+      },
+      {
+        "canonicalText": "Linear does not offer a public viewer role.",
+        "claimIds": [
+          "c63"
+        ]
+      },
+      {
+        "canonicalText": "Linear has no clean way to represent a roadmap item spanning several projects and teams without artificial parent projects.",
+        "claimIds": [
+          "c64"
+        ]
+      },
+      {
+        "canonicalText": "Linear does not have a native milestone entity.",
+        "claimIds": [
+          "c65"
+        ]
+      },
+      {
+        "canonicalText": "Linear has a triage workflow for bugs.",
+        "claimIds": [
+          "c66"
+        ]
+      },
+      {
+        "canonicalText": "Linear links issues to GitHub branches.",
+        "claimIds": [
+          "c67"
+        ]
+      },
+      {
+        "canonicalText": "Linear links issues to GitHub commits.",
+        "claimIds": [
+          "c68"
+        ]
+      },
+      {
+        "canonicalText": "Linear links issues to GitHub pull requests.",
+        "claimIds": [
+          "c69"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Basic plan costs about $200/month for 20 people.",
+        "claimIds": [
+          "c71"
+        ]
+      },
+      {
+        "canonicalText": "Linear's planning includes issues.",
+        "claimIds": [
+          "c73",
+          "c91",
+          "c102"
+        ]
+      },
+      {
+        "canonicalText": "Linear includes projects.",
+        "claimIds": [
+          "c74",
+          "c92",
+          "c103"
+        ]
+      },
+      {
+        "canonicalText": "Linear includes initiatives.",
+        "claimIds": [
+          "c75",
+          "c105"
+        ]
+      },
+      {
+        "canonicalText": "Linear includes repeating cycles.",
+        "claimIds": [
+          "c76",
+          "c93",
+          "c104"
+        ]
+      },
+      {
+        "canonicalText": "Linear projects can involve multiple teams.",
+        "claimIds": [
+          "c77"
+        ]
+      },
+      {
+        "canonicalText": "Linear supports Jira sync.",
+        "claimIds": [
+          "c80"
+        ]
+      },
+      {
+        "canonicalText": "Linear offers team-specific workflows.",
+        "claimIds": [
+          "c81"
+        ]
+      },
+      {
+        "canonicalText": "Linear offers project layers alongside issues.",
+        "claimIds": [
+          "c86"
+        ]
+      },
+      {
+        "canonicalText": "Linear offers initiative layers alongside issues.",
+        "claimIds": [
+          "c87"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Trust Center lists a SOC 2 Type II report dated November 2025.",
+        "claimIds": [
+          "c89"
+        ]
+      },
+      {
+        "canonicalText": "Linear includes roadmaps.",
+        "claimIds": [
+          "c94"
+        ]
+      },
+      {
+        "canonicalText": "Linear has GitHub automations.",
+        "claimIds": [
+          "c95"
+        ]
+      },
+      {
+        "canonicalText": "Linear has GitLab automations.",
+        "claimIds": [
+          "c96"
+        ]
+      },
+      {
+        "canonicalText": "Linear's Free plan includes import/export.",
+        "claimIds": [
+          "c108"
+        ]
+      },
+      {
+        "canonicalText": "Linear lets you group projects under broader goals with Initiatives.",
+        "claimIds": [
+          "c111"
+        ]
+      },
+      {
+        "canonicalText": "Linear lets you view projects on a timeline.",
+        "claimIds": [
+          "c112"
+        ]
+      },
+      {
+        "canonicalText": "Linear project timelines support dates.",
+        "claimIds": [
+          "c113"
+        ]
+      },
+      {
+        "canonicalText": "Linear project timelines support milestones.",
+        "claimIds": [
+          "c114"
+        ]
+      },
+      {
+        "canonicalText": "Linear project timelines support dependencies.",
+        "claimIds": [
+          "c115"
+        ]
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 9785,
+    "outputTokens": 2950,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

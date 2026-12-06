@@ -2,7 +2,7 @@ import "server-only";
 import { asc, eq, inArray, sql } from "drizzle-orm";
 import { type Alias, type EntityKind, buildAliases } from "@/domain/aliases";
 import type { Db, Tx } from "@/server/db/client";
-import { entities, entityAliases, mentions, projects } from "@/server/db/schema";
+import { entities, entityAliases, mentions, projects, runs } from "@/server/db/schema";
 
 export interface EntityWithAliases {
   id: string;
@@ -69,4 +69,12 @@ export function replaceAliases(tx: Tx, entityId: string, entity: EntityInput): v
  */
 export function markConfigChanged(tx: Tx, projectId: string, now: string): void {
   tx.update(projects).set({ configChangedAt: now }).where(eq(projects.id, projectId)).run();
+}
+
+/** The brand of the run's project, with its aliases (check prompts and the "names the brand" rule). */
+export function brandForRun(db: Db | Tx, runId: string): EntityWithAliases {
+  const run = db.select({ projectId: runs.projectId }).from(runs).where(eq(runs.id, runId)).get();
+  const brand = run ? loadEntities(db, run.projectId).find((e) => e.kind === "brand") : undefined;
+  if (!brand) throw new Error(`run ${runId} or its brand not found`);
+  return brand;
 }

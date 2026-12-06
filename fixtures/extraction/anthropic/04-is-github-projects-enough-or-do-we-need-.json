@@ -1,0 +1,54 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/anthropic/04-is-github-projects-enough-or-do-we-need-.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear has a free plan capped at 250 issues.",
+        "category": "plans_limits",
+        "subject": "Linear free plan",
+        "attribute": "issue limit",
+        "value": "250 issues",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Its free plan is limited, with a free plan capped at 250 issues."
+      },
+      {
+        "text": "Linear has a free plan.",
+        "category": "plans_limits",
+        "subject": "Linear",
+        "attribute": "free plan",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "limited"
+        ],
+        "span": "Its free plan is limited, with a free plan capped at 250 issues."
+      },
+      {
+        "text": "Linear has AI-assisted triage.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "AI-assisted triage",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per one source"
+        ],
+        "span": "One source says it wins for product-engineering teams of 5 to 75 that want speed and AI-assisted triage."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 2677,
+    "outputTokens": 325,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

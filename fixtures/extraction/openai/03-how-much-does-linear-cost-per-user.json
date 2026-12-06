@@ -1,0 +1,64 @@
+{
+  "recorded": {
+    "modelId": "claude-sonnet-5-5",
+    "effort": "medium",
+    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "script": "scripts/record-claims.ts",
+    "source": "fixtures/answers/openai/03-how-much-does-linear-cost-per-user.json"
+  },
+  "output": {
+    "claims": [
+      {
+        "text": "Linear has a free plan.",
+        "category": "plans_limits",
+        "subject": "Linear",
+        "attribute": "free plan",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Linear has a free plan."
+      },
+      {
+        "text": "Linear's Basic plan costs $10 per user/month, billed annually.",
+        "category": "pricing",
+        "subject": "Linear Basic plan",
+        "attribute": "price per user per month",
+        "value": "$10",
+        "polarity": "affirms",
+        "qualifiers": [
+          "billed annually"
+        ],
+        "span": "Paid plans are $10 per user/month for Basic and $16 per user/month for Business, billed annually."
+      },
+      {
+        "text": "Linear's Business plan costs $16 per user/month, billed annually.",
+        "category": "pricing",
+        "subject": "Linear Business plan",
+        "attribute": "price per user per month",
+        "value": "$16",
+        "polarity": "affirms",
+        "qualifiers": [
+          "billed annually"
+        ],
+        "span": "Paid plans are $10 per user/month for Basic and $16 per user/month for Business, billed annually."
+      },
+      {
+        "text": "Linear's Enterprise pricing is custom.",
+        "category": "pricing",
+        "subject": "Linear Enterprise plan",
+        "attribute": "price",
+        "value": "custom",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Enterprise pricing is custom."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 1925,
+    "outputTokens": 433,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

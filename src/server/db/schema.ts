@@ -136,6 +136,8 @@ export const runs = sqliteTable(
     recordedAt: text("recorded_at"),
     /** Grouping failed twice: every claim is its own group and the Claims tab shows a banner. */
     groupingFailed: integer("grouping_failed", { mode: "boolean" }).notNull().default(false),
+    /** Extracted claims dropped because their span wasn't in the answer (Claims tab footer). */
+    claimsRejected: integer("claims_rejected").notNull().default(0),
     errorMessage: text("error_message"),
     createdAt: text("created_at").notNull(),
     startedAt: text("started_at"),
@@ -177,6 +179,8 @@ export const answers = sqliteTable(
     plainText: text("plain_text"),
     errorType: text("error_type"),
     errorMessage: text("error_message"),
+    /** Claim extraction failed for this answer (a failure kind, e.g. "invalid_response"); null = extracted or skipped. */
+    extractError: text("extract_error"),
     retries: integer("retries").notNull().default(0),
     latencyMs: integer("latency_ms"),
     inputTokens: integer("input_tokens"),

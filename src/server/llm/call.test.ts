@@ -15,6 +15,7 @@ async function run(outcomes: (Error | "ok")[], timeoutMs = 1_000) {
   const attempts: AttemptRecord[] = [];
   let calls = 0;
   const result = await callWithRetry({
+    shouldStop: () => false,
     timeoutMs,
     attempt: () => {
       const next = outcomes[calls++];
@@ -76,6 +77,7 @@ describe("callWithRetry", () => {
     const sleeps: number[] = [];
     let calls = 0;
     const result = await callWithRetry({
+    shouldStop: () => false,
       timeoutMs: 10,
       attempt: (signal) => {
         calls++;
@@ -101,6 +103,7 @@ describe("callWithRetry when recording the attempt fails", () => {
   it("propagates our own error instead of recording a second, failed provider attempt", async () => {
     const attempts: AttemptRecord[] = [];
     const call = callWithRetry({
+    shouldStop: () => false,
       timeoutMs: 1_000,
       attempt: () => Promise.resolve({ value: "answer", usage }),
       onAttempt: (a) => {
@@ -163,5 +166,41 @@ describe("classifyError", () => {
 
   it("keeps the message short", () => {
     expect(classifyError(new Error("x".repeat(2_000))).message.length).toBeLessThanOrEqual(300);
+  });
+});
+
+describe("callWithRetry when the run has ended", () => {
+  it("makes no attempt and fails with run_ended", async () => {
+    let calls = 0;
+    const result = await callWithRetry({
+      shouldStop: () => true,
+      timeoutMs: 1_000,
+      attempt: () => {
+        calls++;
+        return Promise.resolve({ value: "answer", usage });
+      },
+      onAttempt: () => undefined,
+      sleep: () => Promise.resolve(),
+      clock: () => 0,
+    });
+    expect(result).toMatchObject({ ok: false, kind: "run_ended" });
+    expect(calls).toBe(0);
+  });
+
+  it("doesn't retry once the run ends after a failed attempt", async () => {
+    let calls = 0;
+    const result = await callWithRetry({
+      shouldStop: () => calls > 0,
+      timeoutMs: 1_000,
+      attempt: () => {
+        calls++;
+        return Promise.reject(apiError(429));
+      },
+      onAttempt: () => undefined,
+      sleep: () => Promise.resolve(),
+      clock: () => 0,
+    });
+    expect(result).toMatchObject({ ok: false, kind: "run_ended", retries: 1 });
+    expect(calls).toBe(1);
   });
 });

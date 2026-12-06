@@ -3,7 +3,7 @@
  * an out-of-credits 429 fails at once; a 120s timeout fails the cell).
  */
 
-export const FAILURE_KINDS = ["rate_limit", "quota", "server", "network", "timeout", "client", "invalid_response"] as const;
+export const FAILURE_KINDS = ["rate_limit", "quota", "server", "network", "timeout", "client", "invalid_response", "run_ended"] as const;
 export type FailureKind = (typeof FAILURE_KINDS)[number];
 
 export const MAX_RETRIES = 2;

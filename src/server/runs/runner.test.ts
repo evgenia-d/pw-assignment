@@ -1,9 +1,10 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { answers, citations, prompts, runs, usage } from "@/server/db/schema";
 import { type TestDb, answer, fakeProvider, httpError, seededTestDb, testContext } from "@/server/testing/helpers";
 import { answersStage } from "@/server/pipeline/answers";
 import { interruptUnfinishedRuns, startRun } from "./runner";
+import { NEXT_STAGE } from "./context";
 import { runJob, waitForRun } from "./registry";
 
 let t: TestDb;
@@ -56,7 +57,7 @@ describe("startRun", () => {
     const flaky = fakeProvider("anthropic", (_p, n) => (n === 0 ? httpError(429) : ok()));
     const { runId, rows } = await startAndWait(testContext(t.db, [flaky]));
     expect(rows.every((r) => r.status === "succeeded" && r.retries === 1)).toBe(true);
-    const rowsUsage = t.db.select().from(usage).where(eq(usage.runId, runId)).all();
+    const rowsUsage = t.db.select().from(usage).where(and(eq(usage.runId, runId), eq(usage.step, "answer"))).all();
     expect(rowsUsage).toHaveLength(16);
     expect(rowsUsage.filter((u) => !u.ok).every((u) => u.errorType === "rate_limit" && u.costMicros === 0)).toBe(true);
   });
@@ -104,14 +105,14 @@ describe("startRun", () => {
       name: "answers" as const,
       run: (_ctx: unknown, runId: string) => {
         interruptUnfinishedRunsFromAnotherProcess(runId);
-        return Promise.resolve();
+        return Promise.resolve(NEXT_STAGE);
       },
     };
     const next = {
       name: "mentions" as const,
       run: () => {
         nextCalled = true;
-        return Promise.resolve();
+        return Promise.resolve(NEXT_STAGE);
       },
     };
     const { run } = await startAndWait(testContext(t.db, [fakeProvider("anthropic", ok)], { stages: [interruptedElsewhere, next] }));
@@ -204,7 +205,7 @@ describe("startRun", () => {
 
   it("logs an unknown search count as null in the usage row, not 0", async () => {
     const { runId } = await startAndWait(testContext(t.db, [fakeProvider("anthropic", () => answer("x", [], null))]));
-    expect(t.db.select().from(usage).where(eq(usage.runId, runId)).all().every((u) => u.searches === null)).toBe(true);
+    expect(t.db.select().from(usage).where(and(eq(usage.runId, runId), eq(usage.step, "answer"))).all().every((u) => u.searches === null)).toBe(true);
   });
 
   it("refuses a second run while one is active (409)", () => {
@@ -249,7 +250,7 @@ describe("interruptUnfinishedRuns", () => {
   it("leaves a run alone while its job is still running in this process (hot reload)", async () => {
     let release = (): void => undefined;
     const gate = new Promise<void>((resolve) => (release = resolve));
-    const slow = { name: "answers" as const, run: () => gate };
+    const slow = { name: "answers" as const, run: () => gate.then(() => NEXT_STAGE) };
     const started = startRun(testContext(t.db, [fakeProvider("anthropic", ok)], { stages: [slow] }), t.projectId);
     if (!started.ok) throw new Error("start failed");
 

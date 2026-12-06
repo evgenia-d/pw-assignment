@@ -96,7 +96,12 @@ async function executeRun(ctx: RunContext, runId: string): Promise<void> {
       log("warn", "run.ended_elsewhere", { runId, stage: stage.name });
       return;
     }
-    await stage.run(ctx, runId);
+    const result = await stage.run(ctx, runId);
+    if (result.failRun !== null) {
+      const failed = ctx.db.update(runs).set({ status: "failed", errorMessage: result.failRun, finishedAt: ctx.now() }).where(isRun(runId, "running")).run();
+      log(failed.changes > 0 ? "warn" : "info", failed.changes > 0 ? "run.stage_failed_run" : "run.ended_elsewhere", { runId, stage: stage.name });
+      return;
+    }
   }
 
   const succeeded = ctx.db
