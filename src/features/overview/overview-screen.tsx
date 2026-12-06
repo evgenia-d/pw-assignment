@@ -9,6 +9,7 @@ import { EmptyState } from "@/ui/empty-state";
 import { ErrorCard } from "@/ui/error-card";
 import { PreviousRunNote } from "@/ui/previous-run-note";
 import { useApi } from "@/ui/use-api";
+import { AccuracyCard } from "./accuracy-card";
 import { VisibilitySection } from "./visibility-section";
 
 /** `?prompts=unprompted` keeps the toggle in the URL, so a link can open Overview on the fair view. */
@@ -45,8 +46,8 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
   if (overview.status === "loading") return <OverviewSkeleton />;
   if (overview.status === "error") return <ErrorCard message={overview.message} onRetry={overview.retry} />;
 
-  const { run, visibility } = overview.data;
-  if (!run || !visibility) {
+  const { brand, run, visibility, accuracy } = overview.data;
+  if (!run || !visibility || !accuracy) {
     return (
       <section className="rounded-[10px] border bg-card">
         <EmptyState
@@ -68,6 +69,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
     <>
       {activeRunId ? <PreviousRunNote projectId={projectId} run={run} /> : null}
       <VisibilitySection projectId={projectId} visibility={visibility} mode={mode} onModeChange={setMode} />
+      <AccuracyCard projectId={projectId} domain={brand.domain} accuracy={accuracy} />
     </>
   );
 }

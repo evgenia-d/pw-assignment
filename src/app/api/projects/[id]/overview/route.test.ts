@@ -8,6 +8,7 @@ import { startRecheck } from "@/server/runs/recheck";
 import { startRun } from "@/server/runs/runner";
 import { waitForRun } from "@/server/runs/registry";
 import { type TestDb, answer, fakeProvider, httpError, seededTestDb, testContext } from "@/server/testing/helpers";
+import { runScenario } from "@/server/testing/scenario";
 import { GET } from "./route";
 
 const g = globalThis as typeof globalThis & { __promptwatchDb?: Db };
@@ -42,7 +43,7 @@ describe("GET /api/projects/:id/overview", () => {
   });
 
   it("returns no run and no visibility before the first run", async () => {
-    expect(await overview()).toEqual({ run: null, visibility: null });
+    expect(await overview()).toEqual({ brand: { name: "Linear", domain: "linear.app" }, run: null, visibility: null, accuracy: null });
   });
 
   it("returns both visibility sets for the latest succeeded run", async () => {
@@ -64,6 +65,63 @@ describe("GET /api/projects/:id/overview", () => {
     expect(v.sets.unprompted.rows.find((r) => r.entityId === jiraId)?.allModels).toEqual({ mentioned: 0, total: 6 });
     expect(v.sets.all.rows[0]?.entityId).toBe(v.brandId);
     expect(v.sets.all.brandMissing).toBe(0);
+  });
+});
+
+describe("GET /api/projects/:id/overview accuracy", () => {
+  it("has no score when nothing was checked", async () => {
+    await runOnce();
+    const acc = (await overview()).accuracy;
+    expect(acc?.overall).toEqual({ confirmed: 0, conflicting: 0, inconclusive: 0, checked: 0, score: null });
+    expect(acc?.worthALook.conflicting.facts).toBe(0);
+  });
+
+  it("scores claim mentions overall and per model from the outcomes Claims shows", async () => {
+    await runScenario(t.db, t.projectId);
+    const acc = (await overview()).accuracy;
+    if (!acc) throw new Error("no accuracy");
+    // Claude: $10 (Confirmed) + 7 × free plan (Inconclusive). GPT: $8 (Conflicting, one group for both
+    // sentences) + 5 × free plan; it skipped Linear on the Jira prompt and failed on SOC 2.
+    expect(acc.byProvider.map((p) => [p.provider, p.accuracy.confirmed, p.accuracy.checked])).toEqual([
+      ["anthropic", 1, 8],
+      ["openai", 0, 6],
+    ]);
+    expect(acc.overall).toMatchObject({ confirmed: 1, conflicting: 1, inconclusive: 12, checked: 14 });
+    expect(acc.overall.score).toBeCloseTo(1 / 14);
+  });
+
+  it("says which facts are worth a look, and that linear.app decided the conflict", async () => {
+    await runScenario(t.db, t.projectId);
+    const look = (await overview()).accuracy?.worthALook;
+    expect(look).toEqual({
+      conflicting: { facts: 1, answers: 1, prompts: 1, allDecidedByOwnSite: true },
+      inconclusive: { facts: 1, answers: 12 },
+      needsUpdate: 0,
+      couldntCheck: 0,
+    });
+  });
+
+  it("splits the run's cost by stage from the usage log", async () => {
+    await runScenario(t.db, t.projectId);
+    const cost = (await overview()).accuracy?.cost;
+    if (!cost) throw new Error("no cost");
+    expect(cost.answersReused).toBe(false);
+    expect(cost.groupsChecked).toBe(3);
+    const stages = [cost.answer, cost.extract, cost.group, cost.judge];
+    expect(stages.every((c) => c !== null && c > 0)).toBe(true);
+    expect(cost.total).toBe(stages.reduce<number>((a, c) => a + (c ?? 0), 0));
+    expect(cost.perGroupChecked).toBe(Math.round(((cost.extract ?? 0) + (cost.group ?? 0) + (cost.judge ?? 0)) / 3));
+  });
+
+  it("marks a Re-check's answer cost as reused", async () => {
+    await runScenario(t.db, t.projectId);
+    const { scenarioContext } = await import("@/server/testing/scenario");
+    const started = startRecheck(scenarioContext(t.db), t.projectId);
+    if (!started.ok) throw new Error(started.code);
+    await waitForRun(started.runId);
+    const cost = (await overview()).accuracy?.cost;
+    expect(cost?.answersReused).toBe(true);
+    expect(cost?.answer).toBe(0);
   });
 });
 

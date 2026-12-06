@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { ErrorCard } from "@/ui/error-card";
 import { dateTime, hostOf, plural } from "@/ui/format";
 import { PROVIDER_LABELS, SOURCE_TYPE_LABELS, failureLabel } from "@/ui/labels";
+import { claimsHref } from "@/ui/links";
 import { ModalDialog } from "@/ui/modal-dialog";
 import { SourceLink } from "@/ui/source-link";
 import { OUTCOME_ORDER, outcomeStatus } from "@/ui/status-map";
@@ -36,7 +37,7 @@ function claimNote(c: AnswerClaim): string {
 }
 
 function claimHref(projectId: string, c: AnswerClaim): string {
-  return `/projects/${projectId}/claims?${new URLSearchParams({ outcome: c.status, claim: c.groupId }).toString()}`;
+  return claimsHref(projectId, { outcome: c.status, claim: c.groupId });
 }
 
 function ClaimLink({ projectId, claim, note }: { projectId: string; claim: AnswerClaim; note: boolean }) {

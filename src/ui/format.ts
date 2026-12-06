@@ -46,3 +46,15 @@ export function pageLabel(url: string): string {
     return url;
   }
 }
+
+/**
+ * Micro-dollars as money: "$2.84"; three decimals under $0.10 so a per-claim cost reads "$0.066", not
+ * "$0.07"; null (a call with no known price) → "unknown", never "$0".
+ */
+export function money(micros: number | null): string {
+  if (micros === null) return "unknown";
+  if (micros === 0) return "$0";
+  const dollars = micros / 1_000_000;
+  if (dollars < 0.001) return "<$0.001";
+  return `$${dollars.toFixed(dollars < 0.1 ? 3 : 2)}`;
+}

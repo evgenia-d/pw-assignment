@@ -63,7 +63,7 @@ describe("groupVerdicts", () => {
   const third = (id: string, verdict: StoredSource["verdict"]) => ({ id, tier: "third_party" as const, verdict });
 
   it("is Couldn't check for a group whose check failed, with no deciding pages", () => {
-    expect(groupVerdicts("failed", [own("a", "supports")])).toEqual({ status: "check_failed", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false, decidedBy: [], pagesDisagree: [], thirdPartyDisagreeing: [] });
+    expect(groupVerdicts("failed", [own("a", "supports")])).toEqual({ status: "check_failed", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false, decidingTier: null, decidedBy: [], pagesDisagree: [], thirdPartyDisagreeing: [] });
   });
 
   it("is Couldn't check for a group never checked", () => {
@@ -72,7 +72,7 @@ describe("groupVerdicts", () => {
 
   it("lists every own page that decided a conflict", () => {
     const v = groupVerdicts("checked", [own("a", "contradicts"), own("b", "nothing_relevant"), own("c", "mixed"), third("d", "supports")]);
-    expect(v).toMatchObject({ status: "conflicting", decidedBy: ["a", "c"], pagesDisagree: [], thirdPartyDisagrees: true, thirdPartyDisagreeing: ["d"] });
+    expect(v).toMatchObject({ status: "conflicting", decidingTier: "own", decidedBy: ["a", "c"], pagesDisagree: [], thirdPartyDisagrees: true, thirdPartyDisagreeing: ["d"] });
   });
 
   it("pairs own pages that disagree", () => {
@@ -82,10 +82,10 @@ describe("groupVerdicts", () => {
 
   it("is Confirmed third-party only when the own site is silent", () => {
     const v = groupVerdicts("checked", [own("a", "nothing_relevant"), third("d", "supports")]);
-    expect(v).toMatchObject({ status: "confirmed", thirdPartyOnly: true, decidedBy: ["d"] });
+    expect(v).toMatchObject({ status: "confirmed", thirdPartyOnly: true, decidingTier: "third_party", decidedBy: ["d"] });
   });
 
   it("is Inconclusive with no deciding pages when nobody speaks", () => {
-    expect(groupVerdicts("checked", [own("a", null), third("d", "nothing_relevant")])).toMatchObject({ status: "inconclusive", decidedBy: [] });
+    expect(groupVerdicts("checked", [own("a", null), third("d", "nothing_relevant")])).toMatchObject({ status: "inconclusive", decidingTier: null, decidedBy: [] });
   });
 });

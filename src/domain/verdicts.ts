@@ -51,7 +51,7 @@ const against = (s: CheckedSource) => s.verdict === "contradicts" || s.verdict =
 const speaks = (s: CheckedSource) => supports(s) || against(s);
 
 /** The tier whose pages decide: the own site whenever any own page speaks, else third-party pages. Null = nobody speaks. */
-function decidingTier(sources: readonly CheckedSource[]): EvidenceTier | null {
+export function decidingTier(sources: readonly CheckedSource[]): EvidenceTier | null {
   if (sources.some((s) => s.tier === "own" && speaks(s))) return "own";
   if (sources.some((s) => s.tier === "third_party" && speaks(s))) return "third_party";
   return null;

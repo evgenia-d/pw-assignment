@@ -3,6 +3,7 @@ import type { ClaimGroupView } from "@/contract/claims";
 import { GROUP_STATUSES, type GroupStatus } from "@/domain/claim-view";
 import { CLAIM_CATEGORIES, type ClaimCategory } from "@/domain/claims";
 import { PROVIDERS, type Provider } from "@/domain/runs";
+import { CLAIM_PARAMS, NEEDS_UPDATE_ON } from "@/ui/links";
 import { OUTCOME_ORDER } from "@/ui/status-map";
 
 export interface ClaimFilters {
@@ -14,8 +15,8 @@ export interface ClaimFilters {
   claim: string | null;
 }
 
-/** URL keys: `?outcome=conflicting&category=pricing&model=openai&needs=update&claim=<id>`. */
-export const FILTER_PARAMS = { outcome: "outcome", category: "category", model: "model", needsUpdate: "needs", claim: "claim" } as const;
+/** URL keys, shared with the links other tabs build (`claimsHref`). */
+export const FILTER_PARAMS = CLAIM_PARAMS;
 
 function oneOf<T extends string>(values: readonly T[], raw: string | null): T | null {
   return values.find((v) => v === raw) ?? null;
@@ -27,7 +28,7 @@ export function parseFilters(params: URLSearchParams): ClaimFilters {
     outcome: oneOf(GROUP_STATUSES, params.get(FILTER_PARAMS.outcome)),
     category: oneOf(CLAIM_CATEGORIES, params.get(FILTER_PARAMS.category)),
     model: oneOf(PROVIDERS, params.get(FILTER_PARAMS.model)),
-    needsUpdate: params.get(FILTER_PARAMS.needsUpdate) === "update",
+    needsUpdate: params.get(FILTER_PARAMS.needsUpdate) === NEEDS_UPDATE_ON,
     claim: params.get(FILTER_PARAMS.claim),
   };
 }

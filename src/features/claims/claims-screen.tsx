@@ -18,6 +18,7 @@ import { OUTCOME_ORDER, outcomeStatus } from "@/ui/status-map";
 import { useApi } from "@/ui/use-api";
 import { ClaimList } from "./claim-list";
 import { ClaimPanel } from "./claim-panel";
+import { NEEDS_UPDATE_ON } from "@/ui/links";
 import { FILTER_PARAMS, filterGroups, parseFilters, sections, selectedGroup } from "./filters";
 
 function ClaimsSkeleton() {
@@ -139,9 +140,9 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
           />
           <FilterChips
             label="Needs update"
-            chips={[{ id: "update", label: "Needs update", count: needsUpdateCount, pressed: filters.needsUpdate }]}
+            chips={[{ id: NEEDS_UPDATE_ON, label: "Needs update", count: needsUpdateCount, pressed: filters.needsUpdate }]}
             onToggle={(id) => {
-              toggle(FILTER_PARAMS.needsUpdate, id, filters.needsUpdate ? "update" : null);
+              toggle(FILTER_PARAMS.needsUpdate, id, filters.needsUpdate ? NEEDS_UPDATE_ON : null);
             }}
           />
           {modelChips.length > 1 ? (

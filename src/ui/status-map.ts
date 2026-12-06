@@ -22,11 +22,13 @@ export interface StatusStyle {
   textClass: string;
   /** Token classes for a tinted background (badges, highlighted rows). */
   bgClass: string;
+  /** Token classes for a solid fill (the Overview breakdown bar). */
+  barClass: string;
 }
 
-const confirmed = { textClass: "text-outcome-confirmed", bgClass: "bg-outcome-confirmed-bg" };
-const conflicting = { textClass: "text-outcome-conflicting", bgClass: "bg-outcome-conflicting-bg" };
-const inconclusive = { textClass: "text-outcome-inconclusive", bgClass: "bg-outcome-inconclusive-bg" };
+const confirmed = { textClass: "text-outcome-confirmed", bgClass: "bg-outcome-confirmed-bg", barClass: "bg-outcome-confirmed" };
+const conflicting = { textClass: "text-outcome-conflicting", bgClass: "bg-outcome-conflicting-bg", barClass: "bg-outcome-conflicting" };
+const inconclusive = { textClass: "text-outcome-inconclusive", bgClass: "bg-outcome-inconclusive-bg", barClass: "bg-outcome-inconclusive/40" };
 
 /** Claim outcomes, plus "check_failed": the judge failed, so the claim has no outcome ("Couldn't check"). */
 export type OutcomeStatus = GroupStatus;

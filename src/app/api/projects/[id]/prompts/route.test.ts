@@ -4,6 +4,7 @@ import { errorBodySchema } from "@/contract/run";
 import { eq } from "drizzle-orm";
 import { answers, claims, groupSources, projects, quotes } from "@/server/db/schema";
 import type { RunContext } from "@/server/runs/context";
+import { getPromptTable } from "@/server/prompt-table";
 import { NOW, type TestDb, seededTestDb } from "@/server/testing/helpers";
 import { JIRA_PROMPT, PRICE_PROMPT, SOC2_PROMPT, runScenario, scenarioContext } from "@/server/testing/scenario";
 import { GET, POST } from "./route";
@@ -49,6 +50,11 @@ describe("GET /api/projects/:id/prompts", () => {
 
   it("lists providers without a key as not configured", async () => {
     expect((await body()).notConfigured).toEqual(["perplexity"]);
+  });
+
+  it("doesn't call a provider skipped when the shown run has its answers (the recorded run without keys)", async () => {
+    await runScenario(t.db, t.projectId);
+    expect(getPromptTable(t.db, t.projectId, [])?.notConfigured).toEqual(["perplexity"]);
   });
 
   it("counts an answer's conflicting claim mentions once per claim group", async () => {

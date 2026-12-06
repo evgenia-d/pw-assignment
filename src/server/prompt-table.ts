@@ -68,11 +68,14 @@ export function getPromptTable(db: Db, projectId: string, configured: readonly P
     cellsByPrompt.set(a.promptId, [...(cellsByPrompt.get(a.promptId) ?? []), cell]);
   }
 
+  const providers = answerModels(answerRows);
   return {
     run: run ? { id: run.id, createdAt: run.createdAt, finishedAt: run.finishedAt } : null,
     brand: { name: brand.name, domain: project.domain },
-    providers: answerModels(answerRows),
-    notConfigured: PROVIDERS.filter((p) => !configured.includes(p)),
+    providers,
+    // "…isn't set up, so it was skipped" explains a missing column; a provider the shown run has (e.g. the
+    // recorded run on an install without keys) isn't missing.
+    notConfigured: PROVIDERS.filter((p) => !configured.includes(p) && !providers.some((c) => c.provider === p)),
     prompts: promptRows.map((p) => ({
       ...p,
       namesBrand: mentionsEntity(p.text, brand.aliases),
