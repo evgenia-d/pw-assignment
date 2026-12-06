@@ -25,7 +25,7 @@ describe("worthALookLines", () => {
   });
 
   it("explains the empty Needs update case and leaves out lines with nothing to show", () => {
-    expect(texts(none)).toEqual(["No fact contradicts a checked page.", "Needs update: none. No two linear.app pages disagree."]);
+    expect(texts(none)).toEqual(["No fact contradicts linear.app.", "Needs update: none. No two linear.app pages disagree."]);
   });
 
   it("doesn't say no fact contradicts a page when nothing was checked", () => {
@@ -34,7 +34,7 @@ describe("worthALookLines", () => {
 
   it("adds inconclusive, Needs update and Couldn't check lines when they have a count", () => {
     expect(texts({ ...none, inconclusive: { facts: 2, answers: 5 }, needsUpdate: 1, couldntCheck: 4 }).slice(1)).toEqual([
-      "2 facts aren't stated on any checked page, from 5 answers.",
+      "2 facts aren't settled by any checked page, from 5 answers.",
       "Needs update: 1. linear.app pages disagree on 1 fact.",
       "4 facts couldn't be checked, so the score leaves them out.",
     ]);

@@ -1,6 +1,6 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { answers, citations, claimGroups, mentions, runs, usage } from "@/server/db/schema";
+import { answers, citations, claimGroups, claims, mentions, runs, usage } from "@/server/db/schema";
 import { groupByValue, judgeBasicPrice, lineClaims } from "@/server/testing/check-fakes";
 import { type TestDb, answer, fakeCheckLlm, fakeProvider, httpError, seededTestDb, stepOf, testContext } from "@/server/testing/helpers";
 import { startRecheck } from "./recheck";
@@ -21,7 +21,7 @@ function setup() {
   const anthropic = fakeProvider("anthropic", (prompt) =>
     prompt === PRICE_PROMPT ? answer("Linear Basic costs $10 per user per month.", ["https://linear.app/pricing", "https://reviews.example/linear"]) : answer("Linear has a free plan."),
   );
-  // OpenAI fails on every prompt but the price one: failed answers are not copied.
+  // OpenAI fails on every prompt but the price one: failed answers are copied as failed (cells stay Failed).
   const openai = fakeProvider("openai", (prompt) => (prompt === PRICE_PROMPT ? answer("Linear Basic costs $8 per user per month.") : httpError(400)));
   const checkLlm = fakeCheckLlm((request) => {
     const step = stepOf(request);
@@ -56,17 +56,28 @@ describe("startRecheck", () => {
     expect(anthropic.calls.length + openai.calls.length).toBe(calls);
   });
 
-  it("copies the latest run's successful answers, each pointing at the answer it copies", async () => {
+  it("copies every answer of the latest run, failed ones included, each pointing at the answer it copies", async () => {
     const { ctx } = setup();
     const sourceRunId = await runOnce(ctx);
     const runId = await recheck(ctx);
-    const source = answersOf(sourceRunId).filter((a) => a.status === "succeeded");
+    const source = answersOf(sourceRunId);
     const copies = answersOf(runId);
     expect(copies).toHaveLength(source.length);
     expect(copies.map((a) => a.copiedFromAnswerId)).toEqual(source.map((a) => a.id));
     for (const [i, copy] of copies.entries()) {
-      expect(copy).toMatchObject({ status: "succeeded", text: source[i]?.text, plainText: source[i]?.plainText, promptText: source[i]?.promptText, provider: source[i]?.provider, modelId: source[i]?.modelId });
+      expect(copy).toMatchObject({ status: source[i]?.status, text: source[i]?.text, plainText: source[i]?.plainText, promptText: source[i]?.promptText, provider: source[i]?.provider, modelId: source[i]?.modelId });
     }
+  });
+
+  it("keeps a failed answer failed, with its error, and extracts nothing from it", async () => {
+    const { ctx } = setup();
+    await runOnce(ctx);
+    const runId = await recheck(ctx);
+    const failed = answersOf(runId).filter((a) => a.status === "failed");
+    expect(failed.length).toBeGreaterThan(0);
+    expect(failed.every((a) => a.provider === "openai" && a.errorType === "client" && a.text === null)).toBe(true);
+    const claimed = t.db.select({ answerId: claims.answerId }).from(claims).where(inArray(claims.answerId, failed.map((a) => a.id))).all();
+    expect(claimed).toHaveLength(0);
   });
 
   it("copies each answer's citations and mentions", async () => {
@@ -137,7 +148,7 @@ describe("startRecheck", () => {
     const started = startRecheck(ctx, t.projectId);
     if (!started.ok) throw new Error(started.code);
     const statuses = t.db.select({ status: answers.status }).from(answers).where(and(eq(answers.runId, started.runId))).all();
-    expect(statuses.every((s) => s.status === "succeeded")).toBe(true);
+    expect(statuses.every((s) => s.status === "succeeded" || s.status === "failed")).toBe(true);
     await waitForRun(started.runId);
   });
 });
@@ -157,5 +168,19 @@ describe("the Re-check run's model config", () => {
       judge: { modelId: "claude-opus-5-5" },
     });
     expect(config).not.toHaveProperty("answers");
+  });
+
+  it("keeps a provider that failed on every prompt among the answer models (its column stays, like Run now)", async () => {
+    const anthropic = fakeProvider("anthropic", () => answer("Linear has a free plan."));
+    const openai = fakeProvider("openai", () => httpError(400));
+    const checkLlm = fakeCheckLlm((request) => {
+      const step = stepOf(request);
+      return step === "extract" ? lineClaims(request) : step === "group" ? groupByValue(request) : judgeBasicPrice(request);
+    });
+    const ctx = testContext(t.db, [anthropic, openai], { checkLlm });
+    await runOnce(ctx);
+    const runId = await recheck(ctx);
+    const config = JSON.parse(t.db.select().from(runs).where(eq(runs.id, runId)).get()?.modelConfig ?? "{}") as { answerModels?: { provider: string }[] };
+    expect(config.answerModels?.map((m) => m.provider)).toEqual(["anthropic", "openai"]);
   });
 });

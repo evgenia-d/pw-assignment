@@ -6,6 +6,7 @@ import type { CheckStatus } from "@/domain/claims";
 import { mentionCounts } from "@/domain/claim-mentions";
 import { groupBy } from "@/domain/collections";
 import { aiStatement } from "@/domain/comparison";
+import { checkedChars, judgedText } from "@/domain/evidence";
 import { pageLink } from "@/domain/text-fragment";
 import type { Db } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, groupSources, projects, quotes, snapshots } from "@/server/db/schema";
@@ -72,7 +73,9 @@ export function loadCheckedPages(db: Db, groupIds: readonly string[]): Map<strin
   const pages = rows.map((s): CheckedPage & { groupId: string } => {
     const stored = (quotesBySource.get(s.id) ?? []).map(({ id, text, label, start, end }) => ({ id, text, label, start, end }));
     const pageText = textBySnapshot.get(s.snapshotId) ?? null;
-    const verified = verifyStoredSource({ id: s.id, tier: s.tier, verdict: s.verdict, sourceValue: s.sourceValue, rationale: s.rationale, quotes: stored }, pageText);
+    // Checked against the text the judge read (a cited page's first 15k characters; a prefix, so offsets hold).
+    const judged = pageText === null ? null : judgedText(pageText, s.tier);
+    const verified = verifyStoredSource({ id: s.id, tier: s.tier, verdict: s.verdict, sourceValue: s.sourceValue, rationale: s.rationale, quotes: stored }, judged);
     if (verified.dropped > 0 && pageText !== null) log("warn", "claims.quote_unverified", { groupSourceId: s.id, dropped: verified.dropped });
     return {
       groupId: s.groupId,
@@ -86,7 +89,7 @@ export function loadCheckedPages(db: Db, groupIds: readonly string[]): Map<strin
         sourceType: s.sourceType,
         verdict: verified.verdict,
         unavailableReason: pageText === null ? s.unavailableReason : null,
-        truncated: s.truncated,
+        checkedChars: pageText === null ? null : checkedChars(s.tier, pageText.length, s.truncated),
         sourceValue: verified.sourceValue,
         rationale: verified.rationale,
         citedByCount: s.citedByCount,
@@ -210,6 +213,7 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
         thirdPartyOnly: verdicts.thirdPartyOnly,
         thirdPartyDisagrees: verdicts.thirdPartyDisagrees,
         needsUpdate: verdicts.needsUpdate,
+        sourcesDisagree: verdicts.sourcesDisagree,
         mentions: mentionCounts(
           members.flatMap((c) => {
             const a = answerById.get(c.answerId);

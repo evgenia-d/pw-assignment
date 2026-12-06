@@ -12,6 +12,7 @@ const group = (id: string, over: Partial<ClaimGroupView> = {}): ClaimGroupView =
   thirdPartyOnly: false,
   thirdPartyDisagrees: false,
   needsUpdate: false,
+  sourcesDisagree: false,
   mentions: { total: 1, byProvider: { anthropic: 1 } },
   sources: [],
   decidedBy: [],

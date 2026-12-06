@@ -13,6 +13,8 @@ export const answerClaimSchema = z.object({
   /** The answer's own claim text (the group's first claim in this answer). */
   text: z.string(),
   status: z.enum(GROUP_STATUSES),
+  /** Inconclusive because third-party pages disagree among themselves (the own site is silent). */
+  sourcesDisagree: z.boolean(),
   /** Offsets into `plainText` of this answer's claims in the group, bounds-checked. */
   spans: z.array(spanSchema),
   /** For Conflicting: the page that decided it and its value ("linear.app says $10"); value null = no short value. */

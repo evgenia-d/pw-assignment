@@ -5,7 +5,7 @@
  */
 import type { CheckStatus } from "./claims";
 import type { EvidenceTier } from "./evidence";
-import { OUTCOMES, type QuoteLabel, type Verdict, decidedBy, decidingTier, needsUpdate, outcomeFor, thirdPartyDisagreeing, verdictFor } from "./verdicts";
+import { OUTCOMES, type QuoteLabel, type Verdict, decidedBy, decidingTier, needsUpdate, outcomeFor, thirdPartyDisagreeing, thirdPartySplit, verdictFor } from "./verdicts";
 
 export interface StoredQuote {
   id: string;
@@ -66,6 +66,8 @@ export interface GroupVerdicts {
   thirdPartyOnly: boolean;
   thirdPartyDisagrees: boolean;
   needsUpdate: boolean;
+  /** Inconclusive because the own site is silent and third-party pages disagree among themselves. */
+  sourcesDisagree: boolean;
   /** The tier whose pages decided the outcome; null when nobody spoke or the check failed. */
   decidingTier: EvidenceTier | null;
   /** Source ids under "Decided by", in list order. */
@@ -79,7 +81,7 @@ export interface GroupVerdicts {
 /** A group's status and deciding pages from its (verified) sources. A group not checked is "Couldn't check". */
 export function groupVerdicts(checkStatus: CheckStatus, sources: readonly { id: string; tier: EvidenceTier; verdict: Verdict | null }[]): GroupVerdicts {
   if (checkStatus !== "checked") {
-    return { status: "check_failed", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false, decidingTier: null, decidedBy: [], pagesDisagree: [], thirdPartyDisagreeing: [] };
+    return { status: "check_failed", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false, sourcesDisagree: false, decidingTier: null, decidedBy: [], pagesDisagree: [], thirdPartyDisagreeing: [] };
   }
   const result = outcomeFor(sources);
   return {
@@ -87,6 +89,7 @@ export function groupVerdicts(checkStatus: CheckStatus, sources: readonly { id: 
     thirdPartyOnly: result.thirdPartyOnly,
     thirdPartyDisagrees: result.thirdPartyDisagrees,
     needsUpdate: result.needsUpdate,
+    sourcesDisagree: thirdPartySplit(sources),
     decidingTier: decidingTier(sources),
     decidedBy: decidedBy(sources, result.outcome).map((s) => s.id),
     pagesDisagree: needsUpdate(sources).map((s) => s.id),

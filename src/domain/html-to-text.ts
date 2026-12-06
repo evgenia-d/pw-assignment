@@ -96,9 +96,22 @@ export function htmlToText(html: string): { text: string; truncated: boolean } |
 
   const text = normalizeText($("body").text());
   if (text.length <= MAX_PAGE_CHARS) return { text, truncated: false };
-  let cut = MAX_PAGE_CHARS;
-  // Don't leave half of a surrogate pair at the end.
+  return { text: cutText(text, MAX_PAGE_CHARS), truncated: true };
+}
+
+/**
+ * At most the first `max` characters of `text` (a prefix, so offsets into it are offsets into `text`). Cut
+ * at the last whitespace before `max` when there is one in the last tenth, so a number isn't cut in two
+ * ("$10" sent as "$1" would verify as a quote); never on half a surrogate pair.
+ */
+export function cutText(text: string, max: number): string {
+  if (text.length <= max) return text;
+  let cut = max;
+  if (!/\s/.test(text.charAt(cut))) {
+    const space = text.slice(0, cut).search(/\s\S*$/);
+    if (space >= max * 0.9) cut = space;
+  }
   const last = text.charCodeAt(cut - 1);
   if (last >= 0xd800 && last <= 0xdbff) cut -= 1;
-  return { text: text.slice(0, cut).trimEnd(), truncated: true };
+  return text.slice(0, cut).trimEnd();
 }

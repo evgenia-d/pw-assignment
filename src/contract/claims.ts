@@ -23,7 +23,8 @@ export const sourceSchema = z.object({
   sourceType: z.enum(SOURCE_TYPES),
   verdict: z.enum(VERDICTS).nullable(),
   unavailableReason: z.enum(UNAVAILABLE_REASONS).nullable(),
-  truncated: z.boolean(),
+  /** How many characters of the page the judge read ("Only the first 15,000…"); null = the whole page. */
+  checkedChars: count.nullable(),
   /** Only when it is an exact substring of one of `quotes`. */
   sourceValue: z.string().nullable(),
   /** Only when a quote verified (it is model text about the page). */
@@ -58,6 +59,8 @@ export const claimGroupSchema = z.object({
   thirdPartyOnly: z.boolean(),
   thirdPartyDisagrees: z.boolean(),
   needsUpdate: z.boolean(),
+  /** Inconclusive because the own site is silent and third-party pages disagree among themselves. */
+  sourcesDisagree: z.boolean(),
   mentions: z.object({ total: count, byProvider: z.partialRecord(z.enum(PROVIDERS), count) }),
   /** In evidence-list order: own pages first, then third-party pages most-cited first. */
   sources: z.array(sourceSchema),

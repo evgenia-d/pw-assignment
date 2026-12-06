@@ -83,8 +83,8 @@ function soloGroup(claim: GroupableClaim): Group {
  * Proposed groups → final groups. Each claim ends up in exactly one group: unknown ids are ignored, a
  * claim listed twice stays in its first group, a claim left out gets its own group. A group whose
  * claims differ in value or polarity (or attribute, for yes/no values) is split by that key, and each part then uses its first
- * claim's text, since the model's canonical text may state the other value. An unsplit group keeps the
- * model's canonical text only if it states the group's value.
+ * claim's text, since the model's canonical text may state the other value. A one-claim group keeps the
+ * claim's own text. Any other unsplit group keeps the model's canonical text only if it states the group's value.
  */
 export function guardGroups(proposed: readonly ProposedGroup[], claims: readonly GroupableClaim[]): Group[] {
   const byId = new Map(claims.map((c) => [c.id, c]));
@@ -108,7 +108,9 @@ export function guardGroups(proposed: readonly ProposedGroup[], claims: readonly
     for (const part of parts.values()) {
       const first = part[0];
       if (!first) continue;
-      groups.push({ canonicalText: split ? first.text : canonicalFor(group.canonicalText, first), claimIds: part.map((m) => m.id), category: first.category });
+      // A one-claim group has nothing to summarize: the claim's own text keeps conditions a rewrite can drop.
+      const own = split || part.length === 1;
+      groups.push({ canonicalText: own ? first.text : canonicalFor(group.canonicalText, first), claimIds: part.map((m) => m.id), category: first.category });
     }
   }
 

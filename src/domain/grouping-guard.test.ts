@@ -65,9 +65,15 @@ describe("guardGroups", () => {
     const claims = [c("a", "$10"), c("b", "$16", { text: "Linear Business costs $16." })];
     const groups = guardGroups([{ canonicalText: "Basic is $10.", claimIds: ["a"] }], claims);
     expect(groups).toEqual([
-      { canonicalText: "Basic is $10.", claimIds: ["a"], category: "pricing" },
+      { canonicalText: claims[0]?.text, claimIds: ["a"], category: "pricing" },
       { canonicalText: "Linear Business costs $16.", claimIds: ["b"], category: "pricing" },
     ]);
+  });
+
+  it("gives a one-claim group the claim's own text, never the model's rewrite (it can drop a condition)", () => {
+    const text = "Linear's Business plan previously cost $14 per user per month, before rising to $16 in October 2025.";
+    const groups = guardGroups([{ canonicalText: "Linear's Business plan previously cost $14 per user per month.", claimIds: ["a"] }], [c("a", "$14", { text })]);
+    expect(groups[0]?.canonicalText).toBe(text);
   });
 
   it("keeps a claim the model put in two groups only in the first", () => {

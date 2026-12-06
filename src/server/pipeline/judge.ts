@@ -2,7 +2,7 @@ import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import { type JudgeOutput, judgeOutputSchema } from "@/contract/llm/judge";
 import { parseQualifiers } from "@/domain/claims";
-import type { EvidenceTier } from "@/domain/evidence";
+import { type EvidenceTier, judgedText } from "@/domain/evidence";
 import { type JudgedPage, failedQuotes, judgePages } from "@/domain/quotes";
 import type { FailureKind } from "@/domain/retry";
 import { modelsFor } from "@/server/config/models";
@@ -67,7 +67,11 @@ function loadGroups(ctx: RunContext, runId: string): Group[] {
     const qualifiers = [...new Set(claimRows.filter((c) => c.groupId === g.id).flatMap((c) => parseQualifiers(c.qualifiers)))];
     const sources = sourceRows
       .filter((s) => s.groupId === g.id)
-      .map((s) => ({ id: s.id, tier: s.tier, url: s.url, text: textBySnapshot.get(s.snapshotId) ?? null }));
+      .map((s) => {
+        // What the judge reads (a cited page's first 15k characters); quotes are checked against the same text.
+        const text = textBySnapshot.get(s.snapshotId);
+        return { id: s.id, tier: s.tier, url: s.url, text: text === undefined ? null : judgedText(text, s.tier) };
+      });
     return { id: g.id, claim: { text: g.canonicalText, qualifiers }, sources };
   });
 }

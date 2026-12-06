@@ -2,7 +2,7 @@
  * Evidence vocabularies, shared by the schema (CHECK constraints) and the evidence and judge stages, and
  * the rule that picks which pages are checked for which claim group (SPEC "Evidence pages").
  */
-import { MIN_PAGE_CHARS, htmlToText } from "./html-to-text";
+import { MAX_PAGE_CHARS, MIN_PAGE_CHARS, cutText, htmlToText } from "./html-to-text";
 import { type SourceType, normalizeUrl } from "./url";
 
 export const SNAPSHOT_STATUSES = ["ok", "unavailable"] as const;
@@ -11,6 +11,31 @@ export type SnapshotStatus = (typeof SNAPSHOT_STATUSES)[number];
 /** Which pages may decide an outcome: the brand's own, or a third party's. */
 export const EVIDENCE_TIERS = ["own", "third_party"] as const;
 export type EvidenceTier = (typeof EVIDENCE_TIERS)[number];
+
+/**
+ * How much of a cited third-party page the judge reads (SPEC, settled 2026-12-06). Third-party pages are
+ * sent uncached in every judge call and were most of its cost; the facts a blog states about the brand
+ * are rarely past its first 15k characters. Own pages are read whole (they are the authority, and cached).
+ */
+export const MAX_CITED_JUDGE_CHARS = 15_000;
+
+/** The most of a page's stored text the judge reads: the cap for a cited page, null (all of it) for an own page. */
+function judgeCharLimit(tier: EvidenceTier): number | null {
+  return tier === "third_party" ? MAX_CITED_JUDGE_CHARS : null;
+}
+
+/** The part of a page's stored text the judge reads, and its quotes are checked against: a prefix, so offsets hold for the stored text. */
+export function judgedText(text: string, tier: EvidenceTier): string {
+  const limit = judgeCharLimit(tier);
+  return limit === null ? text : cutText(text, limit);
+}
+
+/** How many characters of a readable page were checked, as the note shows it; null when the whole page was. */
+export function checkedChars(tier: EvidenceTier, storedLength: number, storedTruncated: boolean): number | null {
+  const limit = judgeCharLimit(tier);
+  if (limit !== null && storedLength > limit) return limit;
+  return storedTruncated ? MAX_PAGE_CHARS : null;
+}
 
 /** Why a page couldn't be used as evidence. Stored on the snapshot; the UI shows the label. */
 export const UNAVAILABLE_REASONS = [

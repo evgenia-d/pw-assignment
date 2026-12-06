@@ -50,17 +50,32 @@ const supports = (s: CheckedSource) => s.verdict === "supports";
 const against = (s: CheckedSource) => s.verdict === "contradicts" || s.verdict === "mixed";
 const speaks = (s: CheckedSource) => supports(s) || against(s);
 
-/** The tier whose pages decide: the own site whenever any own page speaks, else third-party pages. Null = nobody speaks. */
+/**
+ * The own site is silent and third-party pages say both: one supports the claim (Supports or Mixed) and
+ * one is against it (Contradicts or Mixed; a lone Mixed page says both). No tier decides: there is no
+ * authoritative page, and one stale blog shouldn't make the AI "wrong" (SPEC, settled 2026-12-06).
+ */
+export function thirdPartySplit(sources: readonly CheckedSource[]): boolean {
+  if (sources.some((s) => s.tier === "own" && speaks(s))) return false;
+  const third = sources.filter((s) => s.tier === "third_party");
+  return third.some((s) => s.verdict === "supports" || s.verdict === "mixed") && third.some(against);
+}
+
+/**
+ * The tier whose pages decide: the own site whenever any own page speaks, else third-party pages unless
+ * they disagree among themselves. Null = nobody decides (nobody speaks, or a third-party split).
+ */
 export function decidingTier(sources: readonly CheckedSource[]): EvidenceTier | null {
   if (sources.some((s) => s.tier === "own" && speaks(s))) return "own";
-  if (sources.some((s) => s.tier === "third_party" && speaks(s))) return "third_party";
+  if (sources.some((s) => s.tier === "third_party" && speaks(s)) && !thirdPartySplit(sources)) return "third_party";
   return null;
 }
 
 /**
  * The group's outcome: the own site is authoritative; third-party pages decide only when the own site is
- * silent. Within the deciding tier, any Supports and no Contradicts/Mixed → Confirmed; otherwise
- * Conflicting (own pages that disagree are Conflicting + Needs update). Nobody speaks → Inconclusive.
+ * silent and they agree. Within the deciding tier, any Supports and no Contradicts/Mixed → Confirmed;
+ * otherwise Conflicting (own pages that disagree are Conflicting + Needs update). Nobody decides →
+ * Inconclusive.
  */
 export function outcomeFor(sources: readonly CheckedSource[]): OutcomeResult {
   const tier = decidingTier(sources);

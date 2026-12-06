@@ -31,7 +31,7 @@ function claimNote(c: AnswerClaim): string {
     const host = hostOf(c.pageSays.url);
     return c.pageSays.value && c.pageSays.value.length <= MAX_INLINE_VALUE ? `${host} says ${c.pageSays.value}` : `${host} disagrees`;
   }
-  if (c.status === "inconclusive") return "Not stated on any checked page";
+  if (c.status === "inconclusive") return c.sourcesDisagree ? "Third-party pages disagree" : "Not stated on any checked page";
   if (c.status === "check_failed") return "Couldn't check this claim";
   return "";
 }

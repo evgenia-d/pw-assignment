@@ -1,6 +1,6 @@
 import "server-only";
-import { and, asc, eq, inArray } from "drizzle-orm";
-import { RECHECK_SKIPPED_STAGES, type RunStage } from "@/domain/runs";
+import { and, asc, eq, inArray, notInArray } from "drizzle-orm";
+import { RECHECK_SKIPPED_STAGES, type RunStage, UNFINISHED_ANSWER_STATUSES } from "@/domain/runs";
 import { modelsFor } from "@/server/config/models";
 import type { Tx } from "@/server/db/client";
 import { answers, citations, mentions } from "@/server/db/schema";
@@ -10,9 +10,13 @@ import { type StartRunResult, createRun } from "./runner";
 
 const skipped: readonly RunStage[] = RECHECK_SKIPPED_STAGES;
 
+/** A succeeded run's answers are all finished; the filter only guards against a row left behind. */
+const finished = (runId: string) => and(eq(answers.runId, runId), notInArray(answers.status, [...UNFINISHED_ANSWER_STATUSES]));
+
 /**
- * Copies one run's successful answers into another, each with its citations and mention counts and a
- * pointer to the answer it copies. Fields are listed one by one, so a new answer column has to be
+ * Copies one run's answers into another, each with its citations and mention counts and a pointer to the
+ * answer it copies. Failed and interrupted answers come along as they are, so their cells still say Failed
+ * (nothing was re-asked); the stages after them only read succeeded answers. Fields are listed one by one, so a new answer column has to be
  * decided here. `extractError` isn't copied: extraction runs again. Usage columns come along: they describe that answer, and the run's
  * own cost comes from its usage rows (a Re-check makes no answer calls, so its answer cost is 0).
  */
@@ -20,7 +24,7 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
   const source = tx
     .select()
     .from(answers)
-    .where(and(eq(answers.runId, fromRunId), eq(answers.status, "succeeded")))
+    .where(finished(fromRunId))
     .orderBy(asc(answers.createdAt))
     .all();
   if (source.length === 0) return;
@@ -70,7 +74,7 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
 
 /**
  * Re-check claims (SPEC +A2, D2): a run with trigger "recheck" that copies the latest succeeded run's
- * successful answers (with citations and mentions) in one BEGIN IMMEDIATE transaction, then runs stages
+ * answers (with citations and mentions) in one BEGIN IMMEDIATE transaction, then runs stages
  * 3→7 on them. It never calls the answer providers. Same one-active-run lock as Run now (→ 409).
  */
 export function startRecheck(ctx: RunContext, projectId: string): StartRunResult {
@@ -82,12 +86,13 @@ export function startRecheck(ctx: RunContext, projectId: string): StartRunResult
       if (!source) {
         return { ok: false, status: 400, code: "no_run", message: "Run your prompts before re-checking claims." };
       }
-      // The answers come from the source run, so its answer models are recorded, not this tier's.
+      // The answers come from the source run, so its answer models are recorded, not this tier's (failed
+      // ones too: like Run now, a provider that failed everywhere keeps its column).
       const { extract, group, judge } = modelsFor(ctx.tier);
       const answerModels = tx
         .selectDistinct({ provider: answers.provider, modelId: answers.modelId })
         .from(answers)
-        .where(and(eq(answers.runId, source.id), eq(answers.status, "succeeded")))
+        .where(finished(source.id))
         .orderBy(asc(answers.provider))
         .all();
       return {

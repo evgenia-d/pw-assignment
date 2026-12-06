@@ -198,10 +198,10 @@ describe("group stage", () => {
     expect(rows.every((r) => r.claim.groupId !== null)).toBe(true);
   });
 
-  it("stores the model's groups with canonical text and points every claim at one", async () => {
+  it("stores the model's groups with canonical text (a one-claim group keeps its claim's text) and points every claim at one", async () => {
     const { runId } = await run();
     const groups = t.db.select().from(claimGroups).where(eq(claimGroups.runId, runId)).orderBy(claimGroups.position).all();
-    expect(groups.map((g) => g.canonicalText)).toEqual(["Linear: $10.", "Linear: available.", "Linear: $8."]);
+    expect(groups.map((g) => g.canonicalText)).toEqual(["Linear: $10.", "Linear: available.", "Linear Basic costs $8 per user per month."]);
     const rows = claimRows(runId);
     const tenGroup = groups[0]?.id;
     // 7 anthropic answers name Linear and each says $10.

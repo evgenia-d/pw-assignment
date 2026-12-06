@@ -64,10 +64,10 @@ The database enforces one active run per project (a partial unique index, so a s
 ## How claims, evidence and verdicts work
 
 - **Claim**: one checkable fact about Linear from one answer ("Linear's Basic plan costs $10 per user per month"), with category, attribute, value, polarity (affirms / denies) and qualifiers ("billed yearly", "around"). Opinions ("a solid pick") are not claims. Comparisons keep only the Linear side.
-- **Evidence**: the brand's own pages are the authority. Third-party pages an answer cited are read too, but they decide only when the own site says nothing. Pages are fetched fresh for each check: robots.txt respected, honest User-Agent, 15 s, 2 MB, HTML only, text capped at 40,000 characters (flagged "truncated"). A page that can't be read is **Unavailable** with a reason, never "Nothing relevant".
+- **Evidence**: the brand's own pages are the authority. Third-party pages an answer cited are read too, but they decide only when the own site says nothing. Pages are fetched fresh for each check: robots.txt respected, honest User-Agent, 15 s, 2 MB, HTML only, text capped at 40,000 characters (flagged "truncated"). The judge reads own pages whole and the first 15,000 characters of each cited third-party page (cited pages are sent uncached on every call and were most of its cost); the Claims panel says so on each page it applies to. A page that can't be read is **Unavailable** with a reason, never "Nothing relevant".
 - **Quote**: 20–400 characters of the page text, compared after one normalization of both sides (curly quotes, dashes, NBSP, whitespace). A quote the judge returns that isn't on the page gets one retry, then it is dropped and counted ("3 quotes dropped" at the bottom of Claims). No quote, no verdict.
 - **Verdict per page** (code, from the verified quote labels): Supports (≥1 supports, 0 contradicts), Contradicts (the reverse), Mixed (both), Nothing relevant (only related quotes or none).
-- **Outcome per claim**: own pages first. Any Supports and no Contradicts/Mixed → **Confirmed**; otherwise **Conflicting**. If no own page speaks, the same rule over third-party pages (Confirmed this way is marked "third-party only"). Nobody speaks → **Inconclusive**. If the judge fails after retries → **Couldn't check** (no outcome, left out of the score).
+- **Outcome per claim**: own pages first. Any Supports and no Contradicts/Mixed → **Confirmed**; otherwise **Conflicting**. If no own page speaks, third-party pages decide, but only when they agree: all supporting → Confirmed (marked "third-party only"), all against → Conflicting; some for and some against → **Inconclusive** ("third-party pages disagree"), because no page is the authority and one stale blog shouldn't make the AI "wrong". Nobody speaks → **Inconclusive**. If the judge fails after retries → **Couldn't check** (no outcome, left out of the score).
 - **Decided by**: the pages at the deciding tier whose verdict produced the outcome, all of them, not one picked by a ranking rule.
 - **Needs update**: two Linear pages disagree on a claim (one supports, another contradicts). Nothing tells us which page is right, so both are listed with their quotes.
 - **Read-time check**: every screen re-verifies each stored quote against the stored page text before showing it and works out the outcome again from the quotes that pass, so Overview, Prompts and Claims always agree and nothing unverified reaches the screen.
@@ -106,7 +106,9 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 | Mentions | deterministic word-boundary matcher, competitors cost no calls | testable, free | LLM mention detection | aliases missed common variants |
 | Grouping | one LLM call + a code guard that splits differing values | embeddings merge "$8" with "$10"; a wrong merge hides an error | embeddings, field-key rules | runs grew past ~150 claims |
 | Evidence | all 15 own pages as one prompt-cached bundle + ≤3 cited pages per claim | retrieval misses silently turn true claims Inconclusive | keyword top-K passages | own pages exceeded ~50 |
-| Authority | own site decides; third party only when the own site is silent | the brand's site is the ground truth about the brand | symmetric rules | — |
+| Authority | own site decides; third party only when the own site is silent, and only if third-party pages agree (else Inconclusive) | the brand's site is the ground truth about the brand; one stale blog shouldn't make the AI "wrong" | symmetric rules; any third-party "against" page → Conflicting | — |
+| Cited page cap | the judge reads the first 15,000 characters of a cited third-party page; own pages whole | cited pages are uncached in every judge call and were most of its cost | send the stored 40,000 | a fact the AI cited sat deep in long pages |
+| Claim text | a one-claim group is judged on the claim's own sentence; a merged group on the grouper's canonical sentence (kept only if it states the group's value) | the grouper's rewrite once dropped "before rising to $16 in October 2025" and a true claim turned Conflicting | always the canonical sentence | merged groups lost conditions too |
 | Verdicts | computed in code from verified quote labels | no verdict without a verified quote | LLM verdicts | — |
 | Quote cap | keeps the first supports and first contradicts quote first | the cap can never change a verdict | model order | — |
 | Read path | quotes re-verified and outcomes re-derived at read time on every tab | tabs can't disagree; nothing unverified shown | trust stored columns (a mismatch is logged) | read cost mattered |
@@ -127,6 +129,8 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 - **Own evidence is the configured page list.** An unlisted linear.app page an answer cited is not fetched; old blog or changelog posts are out on purpose.
 - **Needs update needs two own pages that disagree.** Linear's pages may simply agree, so the demo may show "Needs update: none".
 - **Mentions are exact.** "Monday" the weekday counts as Monday.com; a brand alias nobody configured is missed.
+- **A cited page can sway labels, not quotes.** Third-party pages share the judge call with the own pages. An injected page can't plant a quote (every quote must be on the page it's attributed to) and can't set an outcome (that's code), but it could push the model to label a real linear.app quote "contradicts". Next step: judge cited pages in a separate call from the own pages.
+- **Grouping prefers splitting.** Yes/no claims group only when their attribute matches after normalization, so "request the SOC 2 report via the Trust Center" worded two ways can show as two rows. A missed merge shows one fact twice; a wrong merge would check one claim against another's evidence.
 - **Judge input**: one claim group's qualifiers are merged, so a group with mixed conditions ("billed yearly" and "monthly") is judged against both.
 - **Perplexity** isn't in the recorded run: its token prices aren't in the price table yet, so its cost would read "unknown". `[n]` markers render as superscripts, not links (stored citation positions are after dedupe).
 - **No auth, local only.** Single local user: the server listens on 127.0.0.1, and a request for another host name (DNS rebinding) or a write from another site gets 403, and no other site may frame the app (clickjacking). Snapshot ids can be read across projects.
@@ -148,7 +152,7 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 - Claim identity across runs: per-claim history, marks (B1), and a daily scheduled run (B4).
 - Several runs per prompt to report visibility with a range instead of one sample.
 - Render JavaScript-only pages in a headless browser when the static text looks empty.
-- Cap third-party page text sent to the judge (most of the judge's uncached input) and measure the cost drop.
+- Measure the cost drop of the 15,000-character cap on cited third-party pages, and whether it misses facts.
 - Perplexity end to end, with `[n]` linked to the provider's original citation index.
 
 ## How AI tools were used

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { MAX_CITED_JUDGE_CHARS } from "@/domain/evidence";
 import { decidedBy, needsUpdate } from "@/domain/verdicts";
 import { claimGroups, groupSources, quotes, runs, snapshots, usage } from "@/server/db/schema";
 import type { CheckRequest } from "@/server/llm/check-model";
@@ -39,8 +40,8 @@ const providers = () => [
 
 type JudgeReply = (request: CheckRequest, call: number) => unknown;
 
-async function run(judge: JudgeReply = judgeBasicPrice) {
-  const { fetcher } = testPageFetcher(ROUTES);
+async function run(judge: JudgeReply = judgeBasicPrice, routes: Record<string, FakeResponse> = ROUTES) {
+  const { fetcher } = testPageFetcher(routes);
   const checkLlm = fakeCheckLlm((request, call) => {
     const step = stepOf(request);
     if (step === "extract") return lineClaims(request);
@@ -85,6 +86,20 @@ function quotesOf(groupId: string) {
 const isRetry = (request: CheckRequest) => request.prompt.includes("<failed_quotes>");
 
 describe("judge and outcomes stages", () => {
+  it("gives the judge only the first 15,000 characters of a cited third-party page, and own pages whole", async () => {
+    const filler = "<p>Plans, seats and billing details for software teams vary by vendor and by team size.</p>".repeat(400);
+    const routes = { ...ROUTES, [INJECTED]: { body: `<html><body><main>${filler}<p>LATE-MARKER Linear Basic costs $12 per user.</p></main></body></html>` } };
+    const { judgeRequests } = await run(judgeBasicPrice, routes);
+    const pages = judgeRequests.flatMap(pagesIn);
+    const cited = pages.filter((p) => p.url.includes("injected.example"));
+    expect(cited.length).toBeGreaterThan(0);
+    for (const p of cited) {
+      expect(p.text.length).toBeLessThanOrEqual(MAX_CITED_JUDGE_CHARS);
+      expect(p.text).not.toContain("LATE-MARKER");
+    }
+    expect(pages.some((p) => p.url.includes("linear.app") && p.text.length > 0)).toBe(true);
+  });
+
   it("confirms the true price and conflicts the wrong one from /pricing, and the run succeeds", async () => {
     const { runId } = await run();
     expect(t.db.select().from(runs).where(eq(runs.id, runId)).get()).toMatchObject({ status: "succeeded", stage: "outcomes" });
@@ -201,6 +216,23 @@ describe("quotes that aren't on the page", () => {
       const pricing = pagesIn(request).find((p) => p.url === "https://linear.app/pricing");
       return { sources: [{ sourceId: pricing?.id ?? "", quotes: [{ text: "Linear Basic is priced at $10 per user every month.", label: "contradicts" }], sourceValue: "$10", rationale: "Price differs." }] };
     };
+
+  it("drops a cited-page quote that is only past the first 15,000 characters (the judge never read it)", async () => {
+    const late = "Linear Basic costs $10 per user per month on the Basic plan.";
+    const filler = "<p>Plans, seats and billing details for software teams vary by vendor and by team size.</p>".repeat(400);
+    const routes = { ...ROUTES, [INJECTED]: { body: `<html><body><main>${filler}<p>${late}</p></main></body></html>` } };
+    // Quotes the late sentence on the cited page, first pass and retry alike.
+    const pastTheCap: JudgeReply = (request) => {
+      if (!claimIn(request).includes("$10")) return { sources: [] };
+      const cited = pagesIn(request).find((p) => p.url.includes("injected.example"));
+      return { sources: [{ sourceId: cited?.id ?? "", quotes: [{ text: late, label: "supports" }], sourceValue: "$10", rationale: "States the price." }] };
+    };
+    const { runId, judgeRequests } = await run(pastTheCap, routes);
+    expect(judgeRequests.filter(isRetry)).toHaveLength(1);
+    const ten = groupOf(runId, "$10");
+    expect(ten).toMatchObject({ outcome: "inconclusive", quotesDropped: 1 });
+    expect(quotesOf(ten.id)).toEqual([]);
+  });
 
   it("retries once listing the failed quote, then drops and counts it", async () => {
     const { runId, judgeRequests } = await run(inventing(() => ({ sources: [] })));

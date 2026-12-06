@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CheckedSource, decidedBy, needsUpdate, outcomeFor, verdictFor, disagreeSides } from "./verdicts";
+import { type CheckedSource, decidedBy, decidingTier, needsUpdate, outcomeFor, thirdPartySplit, verdictFor, disagreeSides } from "./verdicts";
 
 const own = (verdict: CheckedSource["verdict"], id = "own"): CheckedSource & { id: string } => ({ id, tier: "own", verdict });
 const third = (verdict: CheckedSource["verdict"], id = "third"): CheckedSource & { id: string } => ({ id, tier: "third_party", verdict });
@@ -80,8 +80,20 @@ describe("outcomeFor (per claim group)", () => {
     expect(outcomeFor([own("nothing_relevant"), third("contradicts")])).toEqual({ outcome: "conflicting", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false });
   });
 
-  it("is Conflicting without Needs update when third-party pages disagree among themselves", () => {
-    expect(outcomeFor([third("supports", "a"), third("contradicts", "b")])).toEqual({ outcome: "conflicting", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false });
+  it("is Inconclusive when the own site is silent and third-party pages disagree among themselves", () => {
+    expect(outcomeFor([own("nothing_relevant"), third("supports", "a"), third("contradicts", "b")])).toEqual({ outcome: "inconclusive", thirdPartyOnly: false, thirdPartyDisagrees: false, needsUpdate: false });
+  });
+
+  it("is Inconclusive when the own site is silent and the only third-party page that speaks is Mixed", () => {
+    expect(outcomeFor([own("nothing_relevant"), third("mixed"), third("nothing_relevant", "b")]).outcome).toBe("inconclusive");
+  });
+
+  it("is Conflicting when the own site is silent and every third-party page that speaks contradicts", () => {
+    expect(outcomeFor([third("contradicts", "a"), third("nothing_relevant", "b"), third("contradicts", "c")]).outcome).toBe("conflicting");
+  });
+
+  it("lets the own site decide even when third-party pages disagree among themselves", () => {
+    expect(outcomeFor([own("supports"), third("supports", "a"), third("contradicts", "b")])).toEqual({ outcome: "confirmed", thirdPartyOnly: false, thirdPartyDisagrees: true, needsUpdate: false });
   });
 
   it("is Inconclusive when nobody speaks", () => {
@@ -122,6 +134,11 @@ describe("decidedBy", () => {
     expect(decidedBy(sources, "confirmed").map((s) => s.id)).toEqual(["a"]);
   });
 
+  it("is empty when third-party pages disagree among themselves (Inconclusive)", () => {
+    const sources = [third("supports", "a"), third("contradicts", "b")];
+    expect(decidedBy(sources, outcomeFor(sources).outcome)).toEqual([]);
+  });
+
   it("is empty for Inconclusive", () => {
     expect(decidedBy([own("nothing_relevant"), third(null)], "inconclusive")).toEqual([]);
   });
@@ -152,5 +169,23 @@ describe("needsUpdate", () => {
 
   it("is empty when only a third-party page disagrees with the own site", () => {
     expect(needsUpdate([own("supports", "a"), third("contradicts", "b")])).toEqual([]);
+  });
+});
+
+describe("thirdPartySplit", () => {
+  it("is true when the own site is silent and third-party pages say both", () => {
+    expect(thirdPartySplit([own("nothing_relevant"), third("supports", "a"), third("contradicts", "b")])).toBe(true);
+  });
+
+  it("is false when the own site speaks", () => {
+    expect(thirdPartySplit([own("supports"), third("supports", "a"), third("contradicts", "b")])).toBe(false);
+  });
+
+  it("is false when the third-party pages agree", () => {
+    expect(thirdPartySplit([third("contradicts", "a"), third("contradicts", "b")])).toBe(false);
+  });
+
+  it("leaves no deciding tier", () => {
+    expect(decidingTier([third("supports", "a"), third("mixed", "b")])).toBeNull();
   });
 });

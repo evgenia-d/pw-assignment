@@ -31,7 +31,7 @@ function sourceNotes(s: SourceView, group: ClaimGroupView, brandDomain: string):
   if (s.tier === "third_party") notes.push(group.thirdPartyDisagreeing.includes(s.id) ? `Third-party, disagrees with ${brandDomain}` : "Third-party");
   if (s.citedByCount > 0) notes.push(`cited by ${plural(s.citedByCount, "answer")}`);
   if (s.verdict === null) notes.push(`${s.unavailableReason ? UNAVAILABLE_REASON_LABELS[s.unavailableReason] : "couldn't read the page"}, not read`);
-  if (s.truncated) notes.push("Only the first 40,000 characters were checked");
+  if (s.checkedChars !== null && group.status !== "check_failed") notes.push(`Only the first ${s.checkedChars.toLocaleString("en-US")} characters were checked`);
   return notes;
 }
 
@@ -241,7 +241,13 @@ function CitedNote({ group }: { group: ClaimGroupView }) {
 
 /** The one line a Confirmed, Inconclusive or Couldn't-check claim gets instead of a comparison. */
 function summaryLine(group: ClaimGroupView, brandDomain: string): string | null {
-  if (group.status === "confirmed") return group.thirdPartyOnly ? `${brandDomain} doesn't mention this. If it matters, state it on your own site.` : `${brandDomain} states this.`;
+  // "Doesn't mention" only when at least one own page was read; otherwise it is unknown, not silent.
+  const ownRead = group.sources.some((s) => s.tier === "own" && s.verdict !== null);
+  if (group.status === "confirmed" && group.thirdPartyOnly) {
+    return ownRead ? `${brandDomain} doesn't mention this. If it matters, state it on your own site.` : `No ${brandDomain} page could be read; third-party pages state this.`;
+  }
+  if (group.status === "confirmed") return `${brandDomain} states this.`;
+  if (group.status === "inconclusive" && group.sourcesDisagree) return `${ownRead ? `${brandDomain} doesn't mention this` : `No ${brandDomain} page could be read`}, and third-party pages disagree.`;
   if (group.status === "inconclusive") return group.sources.some((s) => s.verdict !== null) ? "No checked page states this." : "No checked page could be read.";
   return null;
 }

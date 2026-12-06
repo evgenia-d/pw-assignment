@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { type CitedPage, MAX_PAGE_BYTES, MAX_THIRD_PARTY_PER_GROUP, UNAVAILABLE_REASON_LABELS, planEvidence, snapshotFromPage } from "./evidence";
-import { MIN_PAGE_CHARS } from "./html-to-text";
+import { type CitedPage, MAX_CITED_JUDGE_CHARS, MAX_PAGE_BYTES, MAX_THIRD_PARTY_PER_GROUP, UNAVAILABLE_REASON_LABELS, checkedChars, judgedText, planEvidence, snapshotFromPage } from "./evidence";
+import { MAX_PAGE_CHARS, MIN_PAGE_CHARS } from "./html-to-text";
 import { normalizeUrl } from "./url";
 
 function cite(answerId: string, url: string, sourceType: CitedPage["sourceType"] = "third_party"): CitedPage {
@@ -138,5 +138,53 @@ describe("snapshotFromPage", () => {
 describe("UNAVAILABLE_REASON_LABELS", () => {
   it("states the size cap from the constant the fetcher uses", () => {
     expect(UNAVAILABLE_REASON_LABELS.too_large).toBe(`page over ${String(MAX_PAGE_BYTES / 1024 / 1024)} MB`);
+  });
+});
+
+describe("judgedText", () => {
+  const long = "a".repeat(MAX_CITED_JUDGE_CHARS + 500);
+
+  it("gives the judge only the first 15,000 characters of a cited third-party page", () => {
+    expect(judgedText(long, "third_party")).toBe("a".repeat(MAX_CITED_JUDGE_CHARS));
+  });
+
+  it("gives the judge an own page whole", () => {
+    expect(judgedText(long, "own")).toBe(long);
+  });
+
+  it("leaves a short third-party page whole", () => {
+    expect(judgedText("Linear Basic costs $10 per user per month.", "third_party")).toBe("Linear Basic costs $10 per user per month.");
+  });
+
+  it("never cuts a word or number in two: \"$10\" across the cap is left out whole, not sent as \"$1\"", () => {
+    // "w " × 7,493 + "Basic costs " puts "$1" at 14,998–14,999 and its "0" at 15,000, just past the cap.
+    const head = "w ".repeat((MAX_CITED_JUDGE_CHARS - 14) / 2);
+    const text = `${head}Basic costs $10 per user.`;
+    expect(text.indexOf("$10") + 2).toBe(MAX_CITED_JUDGE_CHARS);
+    const judged = judgedText(text, "third_party");
+    expect(text.startsWith(judged)).toBe(true);
+    expect(judged).not.toContain("$1");
+    expect(judged.endsWith("costs")).toBe(true);
+  });
+
+  it("never ends on half of a surrogate pair", () => {
+    const text = `${"a".repeat(MAX_CITED_JUDGE_CHARS - 1)}😀 tail`;
+    expect(judgedText(text, "third_party")).toBe("a".repeat(MAX_CITED_JUDGE_CHARS - 1));
+  });
+});
+
+describe("checkedChars", () => {
+  it("is the third-party cap when a cited page is longer than it", () => {
+    expect(checkedChars("third_party", MAX_CITED_JUDGE_CHARS + 1, false)).toBe(MAX_CITED_JUDGE_CHARS);
+    expect(checkedChars("third_party", MAX_PAGE_CHARS, true)).toBe(MAX_CITED_JUDGE_CHARS);
+  });
+
+  it("is the stored-text cap for an own page cut when it was fetched", () => {
+    expect(checkedChars("own", MAX_PAGE_CHARS, true)).toBe(MAX_PAGE_CHARS);
+  });
+
+  it("is null when the whole page was checked", () => {
+    expect(checkedChars("own", 9_000, false)).toBeNull();
+    expect(checkedChars("third_party", MAX_CITED_JUDGE_CHARS, false)).toBeNull();
   });
 });

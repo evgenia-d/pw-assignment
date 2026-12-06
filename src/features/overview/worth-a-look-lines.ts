@@ -32,7 +32,9 @@ export function worthALookLines(look: WorthALook, projectId: string, domain: str
       ],
     });
   } else if (checkedMentions > 0) {
-    lines.push({ kind: "conflicting", parts: ["No fact contradicts a checked page."] });
+    // True in every case with no Conflicting fact: an own page against a claim always makes it Conflicting
+    // (third-party pages that disagree among themselves make it Inconclusive, so "a checked page" would be false).
+    lines.push({ kind: "conflicting", parts: [`No fact contradicts ${domain}.`] });
   }
 
   const i = look.inconclusive;
@@ -40,7 +42,7 @@ export function worthALookLines(look: WorthALook, projectId: string, domain: str
     lines.push({
       kind: "inconclusive",
       parts: [
-        { text: `${facts(i.facts)} ${i.facts === 1 ? "isn't" : "aren't"} stated on any checked page`, href: claimsHref(projectId, { outcome: "inconclusive" }) },
+        { text: `${facts(i.facts)} ${i.facts === 1 ? "isn't" : "aren't"} settled by any checked page`, href: claimsHref(projectId, { outcome: "inconclusive" }) },
         `, from ${plural(i.answers, "answer")}.`,
       ],
     });

@@ -102,6 +102,21 @@ describe("GET /api/projects/:id/claims", () => {
     expect(after.status).not.toBe("conflicting");
   });
 
+  it("hides a cited-page quote past the first 15,000 characters (the judge never read it)", async () => {
+    await runOnce();
+    const late = "Linear Basic costs $10 per user per month, billed yearly.";
+    const text = `${"Linear review. ".repeat(1_100)}${late}`;
+    const start = text.indexOf(late);
+    expect(start).toBeGreaterThan(15_000);
+    t.db.update(snapshots).set({ status: "ok", unavailableReason: null, text }).where(eq(snapshots.normalizedUrl, "https://reviews.example/linear")).run();
+    const source = byAi((await claimsBody()).groups, "$10").sources.find((s) => s.url.includes("reviews.example"));
+    if (!source) throw new Error("no reviews.example source");
+    t.db.insert(quotes).values({ groupSourceId: source.id, text: late, label: "supports", start, end: start + late.length, position: 9 }).run();
+    const after = byAi((await claimsBody()).groups, "$10").sources.find((s) => s.id === source.id);
+    expect(after?.quotes.map((q) => q.text)).not.toContain(late);
+    expect(after?.verdict).not.toBe("supports");
+  });
+
   it("shows a group whose check failed as Couldn't check with its reason", async () => {
     await runOnce((request) => {
       const step = stepOf(request);
@@ -112,6 +127,14 @@ describe("GET /api/projects/:id/claims", () => {
     const wrong = byAi((await claimsBody()).groups, "$8");
     expect(wrong).toMatchObject({ status: "check_failed", decidedBy: [] });
     expect(wrong.checkError).toBeTruthy();
+  });
+
+  it("says how much of each page was checked: the first 15,000 characters of a long cited page, own pages whole", async () => {
+    await runOnce();
+    t.db.update(snapshots).set({ status: "ok", unavailableReason: null, text: "Linear review. ".repeat(1_400) }).where(eq(snapshots.normalizedUrl, "https://reviews.example/linear")).run();
+    const sources = byAi((await claimsBody()).groups, "$10").sources;
+    expect(sources.find((s) => s.url.includes("reviews.example"))?.checkedChars).toBe(15_000);
+    expect(sources.find((s) => s.url.includes("linear.app/pricing"))?.checkedChars).toBeNull();
   });
 
   it("totals the run's rejected claims and dropped quotes for the footer", async () => {

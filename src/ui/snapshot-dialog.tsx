@@ -39,7 +39,7 @@ function SnapshotText({ snapshot, quote }: { snapshot: SnapshotResponse; quote: 
           text
         )}
       </div>
-      {snapshot.truncated ? <p className="text-[12px] text-muted-foreground">Only the first 40,000 characters were stored and checked.</p> : null}
+      {snapshot.truncated ? <p className="text-[12px] text-muted-foreground">Only the first 40,000 characters were stored.</p> : null}
     </>
   );
 }
