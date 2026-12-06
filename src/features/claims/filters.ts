@@ -22,15 +22,37 @@ function oneOf<T extends string>(values: readonly T[], raw: string | null): T | 
   return values.find((v) => v === raw) ?? null;
 }
 
-/** Unknown values are ignored, so a stale link shows everything rather than nothing. */
+/**
+ * Unknown values are ignored, so a stale link shows everything rather than nothing. Needs update is its own
+ * view (see `withFilter`), so a URL that also carries dropdown values shows only Needs update.
+ */
 export function parseFilters(params: URLSearchParams): ClaimFilters {
+  const needsUpdate = params.get(FILTER_PARAMS.needsUpdate) === NEEDS_UPDATE_ON;
+  const dropdown = <T extends string>(values: readonly T[], key: ClaimParam) => (needsUpdate ? null : oneOf(values, params.get(key)));
   return {
-    outcome: oneOf(GROUP_STATUSES, params.get(FILTER_PARAMS.outcome)),
-    category: oneOf(CLAIM_CATEGORIES, params.get(FILTER_PARAMS.category)),
-    model: oneOf(PROVIDERS, params.get(FILTER_PARAMS.model)),
-    needsUpdate: params.get(FILTER_PARAMS.needsUpdate) === NEEDS_UPDATE_ON,
+    outcome: dropdown(GROUP_STATUSES, FILTER_PARAMS.outcome),
+    category: dropdown(CLAIM_CATEGORIES, FILTER_PARAMS.category),
+    model: dropdown(PROVIDERS, FILTER_PARAMS.model),
+    needsUpdate,
     claim: params.get(FILTER_PARAMS.claim),
   };
+}
+
+type ClaimParam = (typeof FILTER_PARAMS)[keyof typeof FILTER_PARAMS];
+const DROPDOWNS: readonly ClaimParam[] = [FILTER_PARAMS.outcome, FILTER_PARAMS.category, FILTER_PARAMS.model];
+
+/**
+ * The URL after one filter change. Needs update is its own view: every such claim is Conflicting and there are
+ * only a few, so stacking it on the dropdowns mostly gives an empty list. Turning it on clears the dropdowns;
+ * changing a dropdown turns it off. The selected claim is kept (it falls back to the first visible one).
+ */
+export function withFilter(params: URLSearchParams, key: ClaimParam, value: string | null): URLSearchParams {
+  const q = new URLSearchParams(params);
+  if (value === null) q.delete(key);
+  else q.set(key, value);
+  if (key === FILTER_PARAMS.needsUpdate && value !== null) for (const k of DROPDOWNS) q.delete(k);
+  if (DROPDOWNS.includes(key)) q.delete(FILTER_PARAMS.needsUpdate);
+  return q;
 }
 
 export function filterGroups(groups: readonly ClaimGroupView[], f: ClaimFilters): ClaimGroupView[] {

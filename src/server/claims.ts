@@ -10,6 +10,7 @@ import { pageLink } from "@/domain/text-fragment";
 import type { Db } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, groupSources, projects, quotes, snapshots } from "@/server/db/schema";
 import { log } from "@/server/log";
+import { readablePageTexts } from "@/server/snapshot-text";
 import { loadEntities } from "@/server/projects/entities";
 import { latestSucceededRun } from "@/server/runs/latest";
 import { answerModels } from "@/server/runs/models";
@@ -48,13 +49,13 @@ export function loadCheckedPages(db: Db, groupIds: readonly string[]): Map<strin
       status: snapshots.status,
       unavailableReason: snapshots.unavailableReason,
       truncated: snapshots.truncated,
-      text: snapshots.text,
     })
     .from(groupSources)
     .innerJoin(snapshots, eq(snapshots.id, groupSources.snapshotId))
     .where(inArray(groupSources.groupId, [...groupIds]))
     .orderBy(asc(groupSources.position))
     .all();
+  const textBySnapshot = readablePageTexts(db, rows.map((s) => s.snapshotId));
   const quotesBySource =
     rows.length === 0
       ? new Map<string, never[]>()
@@ -70,7 +71,7 @@ export function loadCheckedPages(db: Db, groupIds: readonly string[]): Map<strin
 
   const pages = rows.map((s): CheckedPage & { groupId: string } => {
     const stored = (quotesBySource.get(s.id) ?? []).map(({ id, text, label, start, end }) => ({ id, text, label, start, end }));
-    const pageText = s.status === "ok" ? s.text : null;
+    const pageText = textBySnapshot.get(s.snapshotId) ?? null;
     const verified = verifyStoredSource({ id: s.id, tier: s.tier, verdict: s.verdict, sourceValue: s.sourceValue, rationale: s.rationale, quotes: stored }, pageText);
     if (verified.dropped > 0 && pageText !== null) log("warn", "claims.quote_unverified", { groupSourceId: s.id, dropped: verified.dropped });
     return {

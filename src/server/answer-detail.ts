@@ -56,7 +56,28 @@ function answerClaims(db: Db, answerId: string, plainText: string | null): Answe
 
 /** One answer for the overlay. Null for an unknown id. */
 export function getAnswerDetail(db: Db, answerId: string): AnswerDetail | null {
-  const a = db.select().from(answers).where(eq(answers.id, answerId)).get();
+  // Named columns: the raw provider response (~25 KB) isn't shown.
+  const a = db
+    .select({
+      id: answers.id,
+      runId: answers.runId,
+      promptId: answers.promptId,
+      provider: answers.provider,
+      modelId: answers.modelId,
+      status: answers.status,
+      errorType: answers.errorType,
+      retries: answers.retries,
+      searches: answers.searches,
+      createdAt: answers.createdAt,
+      startedAt: answers.startedAt,
+      finishedAt: answers.finishedAt,
+      promptText: answers.promptText,
+      plainText: answers.plainText,
+      extractError: answers.extractError,
+    })
+    .from(answers)
+    .where(eq(answers.id, answerId))
+    .get();
   if (!a) return null;
   const run = db.select({ projectId: runs.projectId, status: runs.status }).from(runs).where(eq(runs.id, a.runId)).get();
   if (!run) return null;

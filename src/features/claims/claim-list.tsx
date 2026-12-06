@@ -1,3 +1,4 @@
+import { Globe } from "lucide-react";
 import type { ClaimGroupView } from "@/contract/claims";
 import { cn } from "@/lib/utils";
 import { CollapsibleGroup } from "@/ui/collapsible-group";
@@ -14,11 +15,11 @@ function ClaimRow({ group, selected, onSelect }: { group: ClaimGroupView; select
         aria-current={selected ? "true" : undefined}
         onClick={onSelect}
         className={cn(
-          "flex w-full flex-col gap-1 border-b px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-          selected ? "bg-muted" : "hover:bg-muted/60",
+          "flex w-full flex-col gap-1 border-b border-muted py-2.5 pl-[34px] pr-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+          selected ? "bg-muted shadow-[inset_3px_0_0_var(--color-primary)]" : "hover:bg-muted/60",
         )}
       >
-        <span className="text-sm leading-snug">
+        <span className="text-[13.5px] font-medium leading-[19px]">
           <span className="sr-only">{outcomeStatus[group.status].label}: </span>
           {group.canonicalText}
         </span>
@@ -26,7 +27,12 @@ function ClaimRow({ group, selected, onSelect }: { group: ClaimGroupView; select
           <span>
             {CATEGORY_LABELS[group.category]} · ×{group.mentions.total}
           </span>
-          {group.thirdPartyOnly ? <span className="rounded bg-muted px-1.5 py-px text-foreground/70">Third-party only</span> : null}
+          {group.thirdPartyOnly ? (
+            <span className="inline-flex items-center gap-1 text-foreground/80">
+              <Globe className="size-3" aria-hidden="true" />
+              Third-party only
+            </span>
+          ) : null}
           {group.needsUpdate ? <span className="rounded bg-warning-bg px-1.5 py-px font-medium text-warning">Needs update</span> : null}
         </span>
       </button>
@@ -46,8 +52,8 @@ export function ClaimList({ sections, selectedId, onSelect }: { sections: readon
             key={s.status}
             header={
               <span className="flex flex-1 items-center gap-2">
-                <Icon className={cn("size-4", style.textClass)} aria-hidden="true" />
-                <span className={cn("font-medium", style.textClass)}>{style.label}</span>
+                <Icon className={cn("size-3.5", style.textClass)} aria-hidden="true" />
+                <span className={cn("text-[12.5px] font-semibold", style.textClass)}>{style.label}</span>
                 <span className="ml-auto text-[12px] text-muted-foreground">
                   {plural(s.groups.length, "claim")} · {plural(s.mentions, "mention")}
                 </span>

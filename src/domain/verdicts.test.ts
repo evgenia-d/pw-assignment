@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CheckedSource, decidedBy, needsUpdate, outcomeFor, verdictFor } from "./verdicts";
+import { type CheckedSource, decidedBy, needsUpdate, outcomeFor, verdictFor, disagreeSides } from "./verdicts";
 
 const own = (verdict: CheckedSource["verdict"], id = "own"): CheckedSource & { id: string } => ({ id, tier: "own", verdict });
 const third = (verdict: CheckedSource["verdict"], id = "third"): CheckedSource & { id: string } => ({ id, tier: "third_party", verdict });
@@ -129,6 +129,14 @@ describe("decidedBy", () => {
   it("lists two decisive own pages (with different values) both", () => {
     const sources = [own("contradicts", "pricing"), own("contradicts", "docs")];
     expect(decidedBy(sources, "conflicting").map((s) => s.id)).toEqual(["pricing", "docs"]);
+  });
+});
+
+describe("disagreeSides", () => {
+  it("puts Supports pages on the agreeing side and Contradicts or Mixed pages on the other, each in list order", () => {
+    const sides = disagreeSides([own("contradicts", "a"), own("supports", "b"), own("mixed", "c"), own("supports", "d")]);
+    expect(sides.agree.map((s) => s.id)).toEqual(["b", "d"]);
+    expect(sides.disagree.map((s) => s.id)).toEqual(["a", "c"]);
   });
 });
 

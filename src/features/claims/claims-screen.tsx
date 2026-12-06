@@ -1,15 +1,15 @@
 "use client";
-import { RefreshCw } from "lucide-react";
+import { ChevronDown, FileText } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import { type ClaimsResponse, type QuoteView, type SourceView, claimsResponseSchema, snapshotResponseSchema } from "@/contract/claims";
 import { CLAIM_CATEGORIES } from "@/domain/claims";
 import { useProjectRun } from "@/features/project/run-context";
 import { EmptyState } from "@/ui/empty-state";
 import { ErrorCard } from "@/ui/error-card";
-import { FilterChips } from "@/ui/filter-chips";
 import { plural } from "@/ui/format";
 import { CATEGORY_LABELS, PROVIDER_LABELS } from "@/ui/labels";
 import { PreviousRunNote } from "@/ui/previous-run-note";
@@ -19,7 +19,7 @@ import { useApi } from "@/ui/use-api";
 import { ClaimList } from "./claim-list";
 import { ClaimPanel } from "./claim-panel";
 import { NEEDS_UPDATE_ON } from "@/ui/links";
-import { FILTER_PARAMS, filterGroups, parseFilters, sections, selectedGroup } from "./filters";
+import { FILTER_PARAMS, filterGroups, parseFilters, sections, selectedGroup, withFilter } from "./filters";
 
 function ClaimsSkeleton() {
   return (
@@ -57,6 +57,39 @@ function Footer({ run, brandName }: { run: NonNullable<ClaimsResponse["run"]>; b
   );
 }
 
+interface FilterOption {
+  id: string;
+  label: string;
+  count: number;
+}
+
+/** One filter as a native select: "All …" plus each value with its claim count (0 disabled unless chosen). */
+function FilterSelect({ label, allLabel, value, options, onChange }: { label: string; allLabel: string; value: string | null; options: readonly FilterOption[]; onChange: (value: string | null) => void }) {
+  return (
+    <label className="relative inline-flex">
+      <span className="sr-only">{label}</span>
+      <select
+        value={value ?? ""}
+        onChange={(e) => {
+          onChange(e.target.value === "" ? null : e.target.value);
+        }}
+        className={cn(
+          "h-8 appearance-none rounded-md border bg-card pr-8 pl-2.5 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          value === null ? "text-foreground" : "border-primary font-medium",
+        )}
+      >
+        <option value="">{allLabel}</option>
+        {options.map((o) => (
+          <option key={o.id} value={o.id} disabled={o.count === 0 && o.id !== value}>
+            {o.label} ({o.count})
+          </option>
+        ))}
+      </select>
+      <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
+    </label>
+  );
+}
+
 export function ClaimsScreen({ projectId }: { projectId: string }) {
   const { activeRunId, resultsVersion, runNow, recheck, starting } = useProjectRun();
   const claims = useApi(`/api/projects/${projectId}/claims`, claimsResponseSchema, resultsVersion);
@@ -65,16 +98,11 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
   const params = useSearchParams();
   const [snapshot, setSnapshot] = useState<SnapshotTarget | null>(null);
   const filters = parseFilters(params);
+  const needsUpdateHintId = useId();
 
-  const setParam = (key: string, value: string | null) => {
-    const q = new URLSearchParams(params);
-    if (value === null) q.delete(key);
-    else q.set(key, value);
-    const qs = q.toString();
+  const setParam = (key: Parameters<typeof withFilter>[1], value: string | null) => {
+    const qs = withFilter(params, key, value).toString();
     router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
-  };
-  const toggle = (key: string, value: string, current: string | null) => {
-    setParam(key, current === value ? null : value);
   };
 
   if (claims.status === "loading") return <ClaimsSkeleton />;
@@ -105,20 +133,28 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
     visible.flatMap((s) => s.groups),
     filters.claim,
   );
-  const outcomeChips = OUTCOME_ORDER.filter((status) => status !== "check_failed" || groups.some((g) => g.status === status)).map((status) => ({
+  // A value chosen in the URL keeps its option (count 0) even when this run has none, so the select never reads
+  // "All …" over a filtered list.
+  const outcomeOptions = OUTCOME_ORDER.filter((status) => status !== "check_failed" || status === filters.outcome || groups.some((g) => g.status === status)).map((status) => ({
     id: status,
     label: outcomeStatus[status].label,
     count: groups.filter((g) => g.status === status).length,
-    pressed: filters.outcome === status,
   }));
   const needsUpdateCount = groups.filter((g) => g.needsUpdate).length;
-  const modelChips = providers.map(({ provider }) => ({
+  const needsUpdateOff = needsUpdateCount === 0 && !filters.needsUpdate;
+  const needsUpdateHint = `No two ${brand.domain} pages disagree`;
+  const modelIds = providers.map((p) => p.provider);
+  if (filters.model !== null && !modelIds.includes(filters.model)) modelIds.push(filters.model);
+  const modelOptions = modelIds.map((provider) => ({
     id: provider,
     label: PROVIDER_LABELS[provider],
     count: groups.filter((g) => (g.mentions.byProvider[provider] ?? 0) > 0).length,
-    pressed: filters.model === provider,
   }));
-  const categories = CLAIM_CATEGORIES.filter((c) => groups.some((g) => g.category === c));
+  const categoryOptions = CLAIM_CATEGORIES.filter((c) => c === filters.category || groups.some((g) => g.category === c)).map((c) => ({
+    id: c,
+    label: CATEGORY_LABELS[c],
+    count: groups.filter((g) => g.category === c).length,
+  }));
 
   return (
     <>
@@ -129,55 +165,68 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
         </p>
       ) : null}
 
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <FilterChips
-            label="Filter by outcome"
-            chips={outcomeChips}
-            onToggle={(id) => {
-              toggle(FILTER_PARAMS.outcome, id, filters.outcome);
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <FilterSelect
+            label="Outcome"
+            allLabel="All outcomes"
+            value={filters.outcome}
+            options={outcomeOptions}
+            onChange={(v) => {
+              setParam(FILTER_PARAMS.outcome, v);
             }}
           />
-          <FilterChips
-            label="Needs update"
-            chips={[{ id: NEEDS_UPDATE_ON, label: "Needs update", count: needsUpdateCount, pressed: filters.needsUpdate }]}
-            onToggle={(id) => {
-              toggle(FILTER_PARAMS.needsUpdate, id, filters.needsUpdate ? NEEDS_UPDATE_ON : null);
+          <FilterSelect
+            label="Category"
+            allLabel="All categories"
+            value={filters.category}
+            options={categoryOptions}
+            onChange={(v) => {
+              setParam(FILTER_PARAMS.category, v);
             }}
           />
-          {modelChips.length > 1 ? (
-            <FilterChips
-              label="Filter by model"
-              chips={modelChips}
-              onToggle={(id) => {
-                toggle(FILTER_PARAMS.model, id, filters.model);
+          {modelOptions.length > 1 || filters.model !== null ? (
+            <FilterSelect
+              label="Model"
+              allLabel="All models"
+              value={filters.model}
+              options={modelOptions}
+              onChange={(v) => {
+                setParam(FILTER_PARAMS.model, v);
               }}
             />
           ) : null}
-          <label className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
-            <span className="sr-only">Category</span>
-            <select
-              value={filters.category ?? ""}
-              onChange={(e) => {
-                setParam(FILTER_PARAMS.category, e.target.value === "" ? null : e.target.value);
-              }}
-              className="h-7 rounded-md border bg-card px-2 text-[13px] text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <option value="">All categories</option>
-              {categories.map((c) => (
-                <option key={c} value={c}>
-                  {CATEGORY_LABELS[c]}
-                </option>
-              ))}
-            </select>
-          </label>
+          <button
+            type="button"
+            aria-pressed={filters.needsUpdate}
+            // aria-disabled, not disabled: the button stays focusable so its reason can be read.
+            aria-disabled={needsUpdateOff}
+            aria-describedby={needsUpdateOff ? needsUpdateHintId : undefined}
+            title={needsUpdateOff ? needsUpdateHint : undefined}
+            onClick={() => {
+              if (needsUpdateOff) return;
+              setParam(FILTER_PARAMS.needsUpdate, filters.needsUpdate ? null : NEEDS_UPDATE_ON);
+            }}
+            className={cn(
+              "inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring aria-disabled:cursor-not-allowed aria-disabled:text-muted-foreground",
+              filters.needsUpdate ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-muted/60",
+            )}
+          >
+            <FileText className="size-3.5" aria-hidden="true" />
+            Needs update
+            <span className={cn("tabular-nums", filters.needsUpdate ? "text-primary-foreground/80" : "text-muted-foreground")}>{needsUpdateCount}</span>
+          </button>
+          {needsUpdateOff ? (
+            <span id={needsUpdateHintId} className="sr-only">
+              {needsUpdateHint}
+            </span>
+          ) : null}
         </div>
-        <div className="flex max-w-xs flex-col items-end gap-1 text-right">
-          <Button variant="outline" size="sm" onClick={recheck} disabled={busy}>
-            <RefreshCw aria-hidden="true" />
+        <div className="flex items-center gap-2.5">
+          <p className="max-w-[300px] text-right text-[12px] text-muted-foreground">Uses stored answers, re-reads the site. To see whether AI answers changed, use Run now.</p>
+          <Button variant="outline" size="sm" className="h-8" onClick={recheck} disabled={busy}>
             Re-check claims
           </Button>
-          <p className="text-[12px] text-muted-foreground">Uses stored answers, re-reads the site. To see whether AI answers changed, use Run now.</p>
         </div>
       </div>
 
@@ -186,8 +235,9 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
           <EmptyState title="No claims checked yet" description={`No answer in this run stated a checkable fact about ${brand.name}.`} />
         </section>
       ) : (
-        <div className="grid min-h-[480px] grid-cols-[400px_1fr] items-start rounded-[10px] border bg-card">
-          <div className="max-h-[calc(100vh-220px)] overflow-y-auto border-r">
+        <div className="grid grid-cols-[400px_minmax(0,1fr)] items-start gap-4">
+          {/* Its own scroll box: the sticky group headers stay inside the rounded corners and the border always closes. */}
+          <div className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto rounded-[10px] border bg-card">
             {visible.length === 0 ? (
               <EmptyState
                 title="No claims match these filters"
@@ -214,16 +264,18 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
             )}
           </div>
           {selected ? (
-            <ClaimPanel
-              group={selected}
-              providers={providers.map((p) => p.provider)}
-              brandDomain={brand.domain}
-              onSnapshot={(source, quote) => {
-                setSnapshot({ source, quote });
-              }}
-              onRecheck={recheck}
-              recheckDisabled={busy}
-            />
+            <div className="min-w-0 rounded-[10px] border bg-card">
+              <ClaimPanel
+                group={selected}
+                providers={providers.map((p) => p.provider)}
+                brandDomain={brand.domain}
+                onSnapshot={(source, quote) => {
+                  setSnapshot({ source, quote });
+                }}
+                onRecheck={recheck}
+                recheckDisabled={busy}
+              />
+            </div>
           ) : null}
         </div>
       )}

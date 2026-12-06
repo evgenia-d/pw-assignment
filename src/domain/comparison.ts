@@ -46,3 +46,18 @@ export function differingWords(text: string, other: string): TextPart[] {
   }
   return parts;
 }
+
+/** Longest first token still shown large as a figure ("$1,000", "99.9%"). */
+const MAX_LEAD = 10;
+
+/**
+ * A value split for display: the leading figure ("$10") and its unit ("per user / month"). Only a short
+ * first token with a digit counts as a figure; anything else stays whole in `lead`.
+ */
+export function splitLead(value: string): { lead: string; rest: string } {
+  const text = value.trim();
+  const match = /^(\S+)\s+([\s\S]+)$/.exec(text);
+  const first = match?.[1] ?? text;
+  if (first.length > MAX_LEAD || !/\d/.test(first)) return { lead: text, rest: "" };
+  return { lead: first, rest: match?.[2] ?? "" };
+}

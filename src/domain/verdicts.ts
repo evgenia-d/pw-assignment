@@ -106,3 +106,11 @@ export function needsUpdate<T extends CheckedSource>(sources: readonly T[]): T[]
   if (!ownPages.some(supports) || !ownPages.some(against)) return [];
   return ownPages.filter(speaks);
 }
+
+/**
+ * The two sides of a Needs update, for display: own pages that agree with the AI answers (Supports) and
+ * those that don't (Contradicts/Mixed), each in list order. Neither side is marked right.
+ */
+export function disagreeSides<T extends CheckedSource>(pages: readonly T[]): { agree: T[]; disagree: T[] } {
+  return { agree: pages.filter(supports), disagree: pages.filter(against) };
+}

@@ -13,6 +13,7 @@ import { callRecorded } from "@/server/llm/recorded-call";
 import { log } from "@/server/log";
 import { brandForRun } from "@/server/projects/entities";
 import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@/server/prompts/judge";
+import { readablePageTexts } from "@/server/snapshot-text";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 import { isRunLive } from "@/server/runs/live";
 
@@ -52,12 +53,13 @@ function loadGroups(ctx: RunContext, runId: string): Group[] {
     .orderBy(asc(claims.position))
     .all();
   const sourceRows = ctx.db
-    .select({ id: groupSources.id, groupId: groupSources.groupId, tier: groupSources.tier, status: snapshots.status, text: snapshots.text, url: snapshots.normalizedUrl })
+    .select({ id: groupSources.id, groupId: groupSources.groupId, tier: groupSources.tier, snapshotId: groupSources.snapshotId, url: snapshots.normalizedUrl })
     .from(groupSources)
     .innerJoin(snapshots, eq(snapshots.id, groupSources.snapshotId))
     .where(inArray(groupSources.groupId, groupIds))
     .orderBy(asc(groupSources.position))
     .all();
+  const textBySnapshot = readablePageTexts(ctx.db, sourceRows.map((s) => s.snapshotId));
 
   return groupRows.map((g) => {
     // Qualifiers from any of the group's claims, deduped in claim order (accepted risk: the guard groups
@@ -65,7 +67,7 @@ function loadGroups(ctx: RunContext, runId: string): Group[] {
     const qualifiers = [...new Set(claimRows.filter((c) => c.groupId === g.id).flatMap((c) => parseQualifiers(c.qualifiers)))];
     const sources = sourceRows
       .filter((s) => s.groupId === g.id)
-      .map((s) => ({ id: s.id, tier: s.tier, url: s.url, text: s.status === "ok" ? s.text : null }));
+      .map((s) => ({ id: s.id, tier: s.tier, url: s.url, text: textBySnapshot.get(s.snapshotId) ?? null }));
     return { id: g.id, claim: { text: g.canonicalText, qualifiers }, sources };
   });
 }

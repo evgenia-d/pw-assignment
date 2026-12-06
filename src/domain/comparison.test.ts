@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aiStatement, differingWords, pageStatement } from "./comparison";
+import { aiStatement, differingWords, pageStatement, splitLead } from "./comparison";
 
 describe("aiStatement", () => {
   it("is the claimed value for a value claim", () => {
@@ -51,5 +51,23 @@ describe("pageStatement", () => {
 
   it("is null when the page has nothing that decides", () => {
     expect(pageStatement({ sourceValue: null, quotes: [{ label: "related", text: "Billed yearly" }] }, "conflicting")).toBeNull();
+  });
+});
+
+describe("splitLead", () => {
+  it("splits a leading figure from its unit", () => {
+    expect(splitLead("$10 per user / month, billed yearly")).toEqual({ lead: "$10", rest: "per user / month, billed yearly" });
+  });
+
+  it("keeps a figure with no unit whole", () => {
+    expect(splitLead("$14")).toEqual({ lead: "$14", rest: "" });
+  });
+
+  it("doesn't split a value that starts with a word", () => {
+    expect(splitLead("around $50 per user")).toEqual({ lead: "around $50 per user", rest: "" });
+  });
+
+  it("doesn't split a long first token", () => {
+    expect(splitLead("2019-01-15T00:00 founded")).toEqual({ lead: "2019-01-15T00:00 founded", rest: "" });
   });
 });

@@ -9,7 +9,7 @@ export function CollapsibleGroup({ header, children, defaultOpen = true }: { hea
   const id = useId();
   return (
     <section>
-      <h3 className="sticky top-0 z-10 bg-card">
+      <h3 className="sticky top-0 z-10 bg-background">
         <button
           type="button"
           aria-expanded={open}

@@ -11,6 +11,8 @@ export default defineConfig({
   },
   test: {
     environment: "node",
+    // Whole-run tests (Run now, Re-check, seed round trip) take 1–4 s alone and passed 5 s under load.
+    testTimeout: 15_000,
     include: ["src/**/*.test.ts", "scripts/**/*.test.ts"],
   },
 });
