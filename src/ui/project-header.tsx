@@ -89,8 +89,13 @@ export function ProjectHeader({ header, tab, running, starting, onRunNow, now }:
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="outline" size="icon" asChild>
-              <Link href={`/projects/${header.id}/settings`} aria-label="Project settings" aria-current={tab === "settings" ? "page" : undefined}>
+            <Button variant="outline" size="icon" asChild className={cn(tab === "settings" && "border-foreground/70 bg-muted")}>
+              <Link
+                href={`/projects/${header.id}/settings`}
+                aria-label="Project settings"
+                title="Project settings"
+                aria-current={tab === "settings" ? "page" : undefined}
+              >
                 <Settings aria-hidden="true" />
               </Link>
             </Button>
@@ -120,7 +125,8 @@ export function ProjectHeader({ header, tab, running, starting, onRunNow, now }:
               href={t.href}
               aria-current={tab === t.id ? "page" : undefined}
               className={cn(
-                "border-b-2 px-3 py-2 text-sm",
+                // Inset outline: the scrolling nav would clip one drawn outside the link.
+                "border-b-2 px-3 py-2 text-sm focus-visible:-outline-offset-2",
                 tab === t.id ? "border-foreground font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground",
               )}
             >

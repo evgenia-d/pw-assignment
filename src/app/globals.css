@@ -12,7 +12,8 @@
   --muted: #f4f4f5;
   --muted-foreground: #71717a;
   --border: #e4e4e7;
-  --ring: #a1a1aa;
+  /* Focus indicator: needs >= 3:1 against white and the muted grays (WCAG 2.4.13); matches the canvas outline. */
+  --ring: #18181b;
   --input: #e4e4e7;
   --primary: #18181b;
   --primary-foreground: #fafafa;
@@ -87,5 +88,11 @@
   label[for],
   select:not(:disabled) {
     cursor: pointer;
+  }
+  /* Plain links (tabs, breadcrumb, project rows) get the same visible focus as buttons and inputs. */
+  a:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
   }
 }

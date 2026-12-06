@@ -14,6 +14,7 @@ import { ErrorCard } from "@/ui/error-card";
 import { timeAgo } from "@/ui/format";
 import { useApi } from "@/ui/use-api";
 import { Field } from "@/ui/field";
+import { useFocusFirstInvalid } from "@/ui/use-focus-first-invalid";
 
 /** "Jira" or "Jira, atlassian.com" per line. */
 function parseCompetitors(text: string): NonNullable<CreateProjectRequest["competitors"]> {
@@ -36,6 +37,7 @@ function CreateProjectForm() {
   const [competitors, setCompetitors] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState(false);
+  const { formRef, focusFirstInvalid } = useFocusFirstInvalid();
 
   const submit = (e: SyntheticEvent) => {
     e.preventDefault();
@@ -49,6 +51,7 @@ function CreateProjectForm() {
         else if (field === "name" || field === "websiteUrl") next[field] ??= issue.message;
       }
       setErrors(next);
+      focusFirstInvalid();
       return;
     }
     setErrors({});
@@ -64,16 +67,16 @@ function CreateProjectForm() {
   };
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-[10px] border bg-card p-5">
+    <form ref={formRef} onSubmit={submit} noValidate className="flex flex-col gap-4 rounded-[10px] border bg-card p-5">
       <h2 className="text-[15px] font-semibold">New project</h2>
       <Field id="name" label="Brand name" error={errors.name}>
-        <Input id="name" value={name} onChange={(e) => { setName(e.target.value); }} placeholder="Linear" aria-invalid={errors.name ? true : undefined} />
+        {(control) => <Input {...control} value={name} onChange={(e) => { setName(e.target.value); }} placeholder="Linear" />}
       </Field>
       <Field id="website" label="Website" hint="We add https:// and keep only the site address." error={errors.websiteUrl}>
-        <Input id="website" value={website} onChange={(e) => { setWebsite(e.target.value); }} placeholder="linear.app" aria-invalid={errors.websiteUrl ? true : undefined} />
+        {(control) => <Input {...control} value={website} onChange={(e) => { setWebsite(e.target.value); }} placeholder="linear.app" />}
       </Field>
       <Field id="competitors" label="Competitors (optional)" hint="One per line: a name, or a name and its domain, e.g. “Notion, notion.com”." error={errors.competitors}>
-        <Textarea id="competitors" rows={4} value={competitors} onChange={(e) => { setCompetitors(e.target.value); }} aria-invalid={errors.competitors ? true : undefined} />
+        {(control) => <Textarea {...control} rows={4} value={competitors} onChange={(e) => { setCompetitors(e.target.value); }} />}
       </Field>
       {errors.form ? <p role="alert" className="text-sm text-outcome-conflicting">{errors.form}</p> : null}
       <Button type="submit" disabled={saving} className="self-start">
