@@ -70,3 +70,31 @@ export function sumCosts(costs: readonly (number | null)[]): number | null {
   }
   return total;
 }
+
+export interface StageCosts {
+  answer: number | null;
+  extract: number | null;
+  group: number | null;
+  judge: number | null;
+  total: number | null;
+  /** (extract + group + judge) ÷ claim groups checked, rounded; null when none was checked or a cost is unknown. */
+  perGroupChecked: number | null;
+}
+
+/**
+ * Cost per check (SPEC Definitions): one run's usage rows split by stage, plus the average fact-check
+ * cost per claim group checked. A stage with an unknown call is unknown, and so is every sum it's in.
+ */
+export function costByStage(rows: readonly { step: UsageStep; costMicros: number | null }[], groupsChecked: number): StageCosts {
+  const stage = (step: UsageStep) => sumCosts(rows.filter((r) => r.step === step).map((r) => r.costMicros));
+  const [answer, extract, group, judge] = [stage("answer"), stage("extract"), stage("group"), stage("judge")];
+  const factCheck = sumCosts([extract, group, judge]);
+  return {
+    answer,
+    extract,
+    group,
+    judge,
+    total: sumCosts([answer, factCheck]),
+    perGroupChecked: factCheck === null || groupsChecked === 0 ? null : Math.round(factCheck / groupsChecked),
+  };
+}

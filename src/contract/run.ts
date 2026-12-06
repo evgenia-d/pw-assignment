@@ -5,7 +5,7 @@ import { ANSWER_STATUSES, RUN_STAGES, RUN_STATUSES, RUN_TRIGGERS } from "@/domai
 export const errorBodySchema = z.object({ error: z.object({ code: z.string(), message: z.string() }) });
 export type ErrorBody = z.infer<typeof errorBodySchema>;
 
-/** POST /api/projects/:id/runs. Re-check (Slice 8) adds its trigger here. */
+/** POST /api/projects/:id/runs. Re-check has its own endpoint (POST /api/projects/:id/recheck, no body). */
 export const startRunRequestSchema = z.strictObject({ trigger: z.literal("run").optional() });
 export type StartRunRequest = z.infer<typeof startRunRequestSchema>;
 

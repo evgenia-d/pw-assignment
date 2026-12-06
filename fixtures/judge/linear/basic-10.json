@@ -1,0 +1,114 @@
+{
+  "recorded": {
+    "modelId": "claude-opus-5-5",
+    "effort": "high",
+    "recordedAt": "2026-12-06T11:19:09.693Z",
+    "script": "scripts/record-judge.ts",
+    "source": "fixtures/pages/linear"
+  },
+  "input": {
+    "claim": {
+      "text": "Linear Basic costs $10 per user per month.",
+      "qualifiers": []
+    },
+    "pages": [
+      {
+        "id": "P1",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "id": "P2",
+        "url": "https://linear.app/docs/billing-and-plans"
+      },
+      {
+        "id": "P3",
+        "url": "https://linear.app/security"
+      },
+      {
+        "id": "P4",
+        "url": "https://linear.app/docs/security"
+      },
+      {
+        "id": "P5",
+        "url": "https://linear.app/docs/saml-and-access-control"
+      },
+      {
+        "id": "P6",
+        "url": "https://linear.app/enterprise"
+      },
+      {
+        "id": "P7",
+        "url": "https://linear.app/"
+      },
+      {
+        "id": "P8",
+        "url": "https://linear.app/ai"
+      },
+      {
+        "id": "P9",
+        "url": "https://linear.app/agents"
+      },
+      {
+        "id": "P10",
+        "url": "https://linear.app/insights"
+      },
+      {
+        "id": "P11",
+        "url": "https://linear.app/asks"
+      },
+      {
+        "id": "P12",
+        "url": "https://linear.app/integrations"
+      },
+      {
+        "id": "P13",
+        "url": "https://linear.app/switch"
+      },
+      {
+        "id": "P14",
+        "url": "https://linear.app/about"
+      },
+      {
+        "id": "P15",
+        "url": "https://linear.app/customers"
+      }
+    ]
+  },
+  "output": {
+    "sources": [
+      {
+        "sourceId": "P1",
+        "quotes": [
+          {
+            "text": "Basic\n$10 per user/month\nBilled yearly",
+            "label": "supports"
+          }
+        ],
+        "sourceValue": "$10 per user/month",
+        "rationale": "The pricing page lists the Basic plan at $10 per user/month, billed yearly."
+      },
+      {
+        "sourceId": "P2",
+        "quotes": [
+          {
+            "text": "For billing frequency, we offer either monthly or yearly options. On our Enterprise plan, we exclusively offer a yearly option.",
+            "label": "related"
+          },
+          {
+            "text": "You can switch to yearly at a later date when you are ready to commit longer term and take advantage of the discounted rates.",
+            "label": "related"
+          }
+        ],
+        "sourceValue": null,
+        "rationale": "Mentions billing options and discounted yearly rates but no Basic price."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 32275,
+    "outputTokens": 269,
+    "cacheReadTokens": 0,
+    "cacheWriteTokens": 32233,
+    "searches": 0
+  }
+}

@@ -16,3 +16,5 @@ export const ANSWER_STATUSES = ["queued", "running", "succeeded", "failed", "int
 export type AnswerStatus = (typeof ANSWER_STATUSES)[number];
 /** Answer statuses a cell can still leave (the run's catch and restart recovery finish these). */
 export const UNFINISHED_ANSWER_STATUSES = ["queued", "running"] as const satisfies readonly AnswerStatus[];
+/** Stages a Re-check skips: it copies the latest run's answers and their mentions instead (SPEC D2: stages 3→7). */
+export const RECHECK_SKIPPED_STAGES = ["answers", "mentions"] as const satisfies readonly RunStage[];

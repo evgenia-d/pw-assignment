@@ -3,15 +3,27 @@ import { and, asc, count, eq, inArray, notInArray } from "drizzle-orm";
 import type { StartRunRequest } from "@/contract/run";
 import { ACTIVE_RUN_STATUSES, type RunStage, UNFINISHED_ANSWER_STATUSES } from "@/domain/runs";
 import { modelsFor } from "@/server/config/models";
-import { type Db, transaction } from "@/server/db/client";
+import { type Db, type Tx, transaction } from "@/server/db/client";
 import { answers, projects, prompts, runs } from "@/server/db/schema";
 import { errorDetail, log } from "@/server/log";
-import type { RunContext } from "./context";
+import type { PipelineStage, RunContext } from "./context";
 import { activeRunIds, runJob } from "./registry";
 
-export type StartRunResult =
-  | { ok: true; runId: string }
-  | { ok: false; status: 400 | 404 | 409; code: "not_found" | "not_configured" | "no_prompts" | "run_active"; message: string };
+export type StartFailure = {
+  ok: false;
+  status: 400 | 404 | 409;
+  code: "not_found" | "not_configured" | "no_prompts" | "no_run" | "run_active";
+  message: string;
+};
+export type StartRunResult = { ok: true; runId: string } | StartFailure;
+
+/** What one kind of run (Run now, Re-check) puts in its run row and fills in, in the creating transaction. */
+export interface RunPlan {
+  trigger: (typeof runs.$inferInsert)["trigger"];
+  modelConfig: string;
+  /** Writes the run's starting rows (queued answers, or copied ones). */
+  fill: (tx: Tx, runId: string) => void;
+}
 
 const NO_ANSWERS = "No provider returned an answer";
 /** Shown to the client instead of the thrown error, whose text can carry SQL params (answer text). */
@@ -26,44 +38,34 @@ function isActiveRunConflict(error: unknown): boolean {
 }
 
 /**
- * Creates the run and one queued answer per prompt × configured provider in one BEGIN IMMEDIATE
- * transaction, then starts the job without awaiting it. The database refuses a second active run
- * (partial unique index), so two quick clicks can't both start one.
+ * Creates a run in one BEGIN IMMEDIATE transaction and starts its job over `stages` without awaiting it.
+ * Every kind of run gets the same refusals: unknown project (404), no Anthropic key (400: the fact check
+ * runs on Anthropic, so the run couldn't finish; no run row written), and a second active run (409: the
+ * database's partial unique index refuses it, so two quick clicks can't both start one). `plan` adds its
+ * own refusal or says what to write.
  */
-export function startRun(ctx: RunContext, projectId: string, trigger: StartRunRequest["trigger"] = "run"): StartRunResult {
+export function createRun(
+  ctx: RunContext,
+  projectId: string,
+  plan: (tx: Tx, now: string) => StartFailure | RunPlan,
+  stages: readonly PipelineStage[],
+): StartRunResult {
   const now = ctx.now();
-  const models = modelsFor(ctx.tier);
-  const modelConfig = JSON.stringify({ tier: ctx.tier, ...models, answerModels: ctx.providers.map((p) => ({ provider: p.provider, modelId: p.modelId })) });
-
   try {
     const result = transaction(ctx.db, (tx): StartRunResult => {
       if (!tx.select({ id: projects.id }).from(projects).where(eq(projects.id, projectId)).get()) {
         return { ok: false, status: 404, code: "not_found", message: "Project not found." };
       }
-      // The fact check runs on Anthropic, so a run without its key can't finish (SPEC: 400, no run row).
       if (!ctx.providers.some((p) => p.provider === "anthropic")) {
         return { ok: false, status: 400, code: "not_configured", message: "Set ANTHROPIC_API_KEY in .env.local to run checks." };
       }
-      const promptRows = tx.select().from(prompts).where(eq(prompts.projectId, projectId)).orderBy(asc(prompts.position)).all();
-      if (promptRows.length === 0) {
-        return { ok: false, status: 400, code: "no_prompts", message: "Add at least one prompt before running." };
-      }
-      const run = tx.insert(runs).values({ projectId, trigger, status: "queued", modelConfig, createdAt: now }).returning({ id: runs.id }).get();
-      for (const prompt of promptRows) {
-        for (const provider of ctx.providers) {
-          tx.insert(answers)
-            .values({ runId: run.id, promptId: prompt.id, promptText: prompt.text, provider: provider.provider, modelId: provider.modelId, status: "queued", createdAt: now })
-            .run();
-        }
-      }
+      const planned = plan(tx, now);
+      if ("ok" in planned) return planned;
+      const run = tx.insert(runs).values({ projectId, trigger: planned.trigger, status: "queued", modelConfig: planned.modelConfig, createdAt: now }).returning({ id: runs.id }).get();
+      planned.fill(tx, run.id);
       return { ok: true, runId: run.id };
     });
-    if (result.ok) {
-      const { runId } = result;
-      runJob(runId, () => executeRun(ctx, runId), (error) => {
-        markRunFailed(ctx, runId, error);
-      });
-    }
+    if (result.ok) launchRun(ctx, result.runId, stages);
     return result;
   } catch (error) {
     if (isActiveRunConflict(error)) {
@@ -71,6 +73,42 @@ export function startRun(ctx: RunContext, projectId: string, trigger: StartRunRe
     }
     throw error;
   }
+}
+
+/** Run now: one queued answer per prompt × configured provider, then every stage. */
+export function startRun(ctx: RunContext, projectId: string, trigger: StartRunRequest["trigger"] = "run"): StartRunResult {
+  const modelConfig = JSON.stringify({ tier: ctx.tier, ...modelsFor(ctx.tier), answerModels: ctx.providers.map((p) => ({ provider: p.provider, modelId: p.modelId })) });
+  return createRun(
+    ctx,
+    projectId,
+    (tx, now) => {
+      const promptRows = tx.select().from(prompts).where(eq(prompts.projectId, projectId)).orderBy(asc(prompts.position)).all();
+      if (promptRows.length === 0) {
+        return { ok: false, status: 400, code: "no_prompts", message: "Add at least one prompt before running." };
+      }
+      return {
+        trigger,
+        modelConfig,
+        fill: (fillTx, runId) => {
+          for (const prompt of promptRows) {
+            for (const provider of ctx.providers) {
+              fillTx.insert(answers)
+                .values({ runId, promptId: prompt.id, promptText: prompt.text, provider: provider.provider, modelId: provider.modelId, status: "queued", createdAt: now })
+                .run();
+            }
+          }
+        },
+      };
+    },
+    ctx.stages,
+  );
+}
+
+/** Starts a created run's job in the background over `stages`; the job's one catch marks the run failed. */
+function launchRun(ctx: RunContext, runId: string, stages: readonly PipelineStage[]): void {
+  runJob(runId, () => executeRun(ctx, runId, stages), (error) => {
+    markRunFailed(ctx, runId, error);
+  });
 }
 
 /** The run row, only while it still has the expected status (backend rules: conditional status changes). */
@@ -83,7 +121,7 @@ function isRun(runId: string, status: "queued" | "running") {
  * ended elsewhere (another server process's startup recovery marked it interrupted), and a run that is
  * no longer live must not start paid work or overwrite how it ended.
  */
-async function executeRun(ctx: RunContext, runId: string): Promise<void> {
+async function executeRun(ctx: RunContext, runId: string, stages: readonly PipelineStage[]): Promise<void> {
   const started = ctx.db.update(runs).set({ status: "running", startedAt: ctx.now() }).where(isRun(runId, "queued")).run();
   if (started.changes === 0) {
     log("warn", "run.not_queued", { runId });
@@ -91,7 +129,7 @@ async function executeRun(ctx: RunContext, runId: string): Promise<void> {
   }
   log("info", "run.started", { runId });
 
-  for (const stage of ctx.stages) {
+  for (const stage of stages) {
     if (!setStage(ctx.db, runId, stage.name)) {
       log("warn", "run.ended_elsewhere", { runId, stage: stage.name });
       return;

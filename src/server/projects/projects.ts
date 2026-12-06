@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, count, eq } from "drizzle-orm";
+import { asc, count, eq, min } from "drizzle-orm";
 import type { CreateProjectInput, ProjectHeader, ProjectListResponse } from "@/contract/project";
 import { FAILED_RUN_STATUSES, type RunStatus } from "@/domain/runs";
 import { normalizeUrl } from "@/domain/url";
@@ -47,6 +47,14 @@ export function createProject(db: Db, input: CreateProjectInput, now: string): {
   });
 }
 
+/**
+ * When the shown run's answers were asked: its creation, or for a Re-check the oldest copied answer's
+ * (copies keep their original time), so a Re-check doesn't clear the stale banner.
+ */
+function answersAskedAt(db: Db, run: { id: string; createdAt: string }): string {
+  return db.select({ at: min(answers.createdAt) }).from(answers).where(eq(answers.runId, run.id)).get()?.at ?? run.createdAt;
+}
+
 /** The header every tab renders. Null for an unknown project. */
 export function getProjectHeader(db: Db, projectId: string): ProjectHeader | null {
   const project = db.select().from(projects).where(eq(projects.id, projectId)).get();
@@ -82,7 +90,8 @@ export function getProjectHeader(db: Db, projectId: string): ProjectHeader | nul
     shownRun,
     laterFailedRun,
     activeRunId: active?.id ?? null,
-    // ISO UTC strings compare in time order. A run in progress will pick the changes up, so no banner then.
-    stale: shown !== undefined && active === undefined && project.configChangedAt > shown.createdAt,
+    // ISO UTC strings compare in time order. A Run now in progress will pick the changes up, so no banner
+    // then; a Re-check won't (it reuses stored answers and mentions).
+    stale: shown !== undefined && active?.trigger !== "run" && project.configChangedAt > answersAskedAt(db, shown),
   };
 }

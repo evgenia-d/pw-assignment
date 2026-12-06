@@ -10,6 +10,7 @@ import { RESPONSE_PARSERS } from "@/server/providers/parsers";
 import { z } from "zod";
 import { extractionOutputSchema } from "./extraction";
 import { groupingInputClaimSchema, groupingOutputSchema } from "./grouping";
+import { judgeOutputSchema } from "./judge";
 import { recordedCheckSchema } from "./recorded";
 
 
@@ -62,5 +63,17 @@ describe("recorded grouping fixture", () => {
       const keys = new Set(g.claimIds.map((id) => `${byId.get(id)?.polarity ?? ""}|${valueKey(byId.get(id)?.value ?? "")}`));
       expect(keys.size).toBe(1);
     }
+  });
+});
+
+const judgeFiles = readdirSync("fixtures/judge/linear").filter((f) => f.endsWith(".json")).map((f) => join("fixtures/judge/linear", f));
+
+describe("recorded judge fixtures", () => {
+  it("exist", () => {
+    expect(judgeFiles.length).toBeGreaterThan(0);
+  });
+
+  it.each(judgeFiles)("%s parses against the judge schema", (file) => {
+    expect(judgeOutputSchema.safeParse(load(file).output).success).toBe(true);
   });
 });

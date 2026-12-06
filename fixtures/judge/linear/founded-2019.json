@@ -1,0 +1,99 @@
+{
+  "recorded": {
+    "modelId": "claude-opus-5-5",
+    "effort": "high",
+    "recordedAt": "2026-12-06T11:19:09.693Z",
+    "script": "scripts/record-judge.ts",
+    "source": "fixtures/pages/linear"
+  },
+  "input": {
+    "claim": {
+      "text": "Linear was founded in 2019.",
+      "qualifiers": []
+    },
+    "pages": [
+      {
+        "id": "P1",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "id": "P2",
+        "url": "https://linear.app/docs/billing-and-plans"
+      },
+      {
+        "id": "P3",
+        "url": "https://linear.app/security"
+      },
+      {
+        "id": "P4",
+        "url": "https://linear.app/docs/security"
+      },
+      {
+        "id": "P5",
+        "url": "https://linear.app/docs/saml-and-access-control"
+      },
+      {
+        "id": "P6",
+        "url": "https://linear.app/enterprise"
+      },
+      {
+        "id": "P7",
+        "url": "https://linear.app/"
+      },
+      {
+        "id": "P8",
+        "url": "https://linear.app/ai"
+      },
+      {
+        "id": "P9",
+        "url": "https://linear.app/agents"
+      },
+      {
+        "id": "P10",
+        "url": "https://linear.app/insights"
+      },
+      {
+        "id": "P11",
+        "url": "https://linear.app/asks"
+      },
+      {
+        "id": "P12",
+        "url": "https://linear.app/integrations"
+      },
+      {
+        "id": "P13",
+        "url": "https://linear.app/switch"
+      },
+      {
+        "id": "P14",
+        "url": "https://linear.app/about"
+      },
+      {
+        "id": "P15",
+        "url": "https://linear.app/customers"
+      }
+    ]
+  },
+  "output": {
+    "sources": [
+      {
+        "sourceId": "P14",
+        "quotes": [
+          {
+            "text": "Founded in 2019, Linear has become the tool of choice for more than 50,000 companies (including OpenAI, Coinbase, and Ramp) to plan, build, and ship their products.",
+            "label": "supports"
+          }
+        ],
+        "sourceValue": "2019",
+        "rationale": "The about page states Linear was founded in 2019."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 32270,
+    "outputTokens": 133,
+    "cacheReadTokens": 32233,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

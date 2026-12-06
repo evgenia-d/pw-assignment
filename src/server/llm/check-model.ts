@@ -1,6 +1,6 @@
 import "server-only";
 import { createAnthropic } from "@ai-sdk/anthropic";
-import { type LanguageModel, NoObjectGeneratedError, Output, generateText } from "ai";
+import { type LanguageModel, type ModelMessage, NoObjectGeneratedError, Output, generateText } from "ai";
 import type { z } from "zod";
 import type { TokenUsage } from "@/domain/cost";
 import type { CheckModel } from "@/server/config/models";
@@ -11,6 +11,11 @@ export interface CheckRequest {
   model: CheckModel;
   /** Instructions only; untrusted text goes in `prompt`, inside delimited data blocks. */
   system: string;
+  /**
+   * A prefix identical across many calls (the judge's own-page bundle), sent before `prompt` with an
+   * Anthropic prompt-cache breakpoint, so later calls read it from the cache.
+   */
+  cachedPrompt?: string;
   prompt: string;
   /** Sent to the provider as the output format. The caller still parses the value (`callRecorded`). */
   schema: z.ZodType;
@@ -29,6 +34,24 @@ export interface CheckLlm {
 
 /** Check calls never search: 0, not null, so their cost is known. */
 const NO_SEARCHES = 0;
+
+const CACHE_BREAKPOINT = { anthropic: { cacheControl: { type: "ephemeral" } } } as const;
+
+/** The prompt as the SDK takes it: a plain string, or the cached prefix and the rest as two parts of one user message. */
+function promptOf(request: CheckRequest): { prompt: string } | { messages: ModelMessage[] } {
+  if (request.cachedPrompt === undefined) return { prompt: request.prompt };
+  return {
+    messages: [
+      {
+        role: "user",
+        content: [
+          { type: "text", text: request.cachedPrompt, providerOptions: CACHE_BREAKPOINT },
+          { type: "text", text: request.prompt },
+        ],
+      },
+    ],
+  };
+}
 
 function parseJson(text: string | undefined): unknown {
   if (text === undefined) return undefined;
@@ -50,7 +73,7 @@ export function createCheckLlm(model: (modelId: string) => LanguageModel): Check
         const result = await generateText({
           model: model(request.model.modelId),
           instructions: request.system,
-          prompt: request.prompt,
+          ...promptOf(request),
           output: Output.object({ schema: request.schema }),
           providerOptions: { anthropic: { effort: request.model.effort } },
           maxRetries: 0,

@@ -4,6 +4,7 @@ import { overviewResponseSchema } from "@/contract/overview";
 import type { Db } from "@/server/db/client";
 import { projects, runs } from "@/server/db/schema";
 import { getProjectHeader } from "@/server/projects/projects";
+import { startRecheck } from "@/server/runs/recheck";
 import { startRun } from "@/server/runs/runner";
 import { waitForRun } from "@/server/runs/registry";
 import { type TestDb, answer, fakeProvider, httpError, seededTestDb, testContext } from "@/server/testing/helpers";
@@ -79,6 +80,24 @@ describe("project header", () => {
     t.db.update(projects).set({ configChangedAt: "2026-12-06T00:00:00.000Z" }).where(eq(projects.id, t.projectId)).run();
     t.db.insert(runs).values({ projectId: t.projectId, trigger: "run", status: "running", modelConfig: "{}", createdAt: "2026-12-06T01:00:00.000Z" }).run();
     expect(getProjectHeader(t.db, t.projectId)?.stale).toBe(false);
+  });
+
+  it("stays stale after a Re-check: its answers were asked before the change", async () => {
+    await runOnce();
+    t.db.update(projects).set({ configChangedAt: "2026-12-06T00:00:00.000Z" }).where(eq(projects.id, t.projectId)).run();
+    const later = testContext(t.db, [fakeProvider("anthropic", () => answer("Linear."))], { now: () => "2026-12-06T01:00:00.000Z" });
+    const recheck = startRecheck(later, t.projectId);
+    if (!recheck.ok) throw new Error(recheck.code);
+    await waitForRun(recheck.runId);
+    expect(getProjectHeader(t.db, t.projectId)?.shownRun?.id).toBe(recheck.runId);
+    expect(getProjectHeader(t.db, t.projectId)?.stale).toBe(true);
+  });
+
+  it("stays stale while a Re-check is active (it won't pick the changes up)", async () => {
+    await runOnce();
+    t.db.update(projects).set({ configChangedAt: "2026-12-06T00:00:00.000Z" }).where(eq(projects.id, t.projectId)).run();
+    t.db.insert(runs).values({ projectId: t.projectId, trigger: "recheck", status: "running", modelConfig: "{}", createdAt: "2026-12-06T01:00:00.000Z" }).run();
+    expect(getProjectHeader(t.db, t.projectId)?.stale).toBe(true);
   });
 
   it("counts the shown run's successful and total answers", async () => {

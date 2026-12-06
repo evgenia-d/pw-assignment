@@ -86,3 +86,9 @@ export function verifyClaims(plainText: string, extracted: readonly ExtractedCla
   }
   return { claims, rejected, capped };
 }
+
+/** The stored `claims.qualifiers` JSON column → its strings (anything else in it is ignored). */
+export function parseQualifiers(json: string): string[] {
+  const parsed: unknown = JSON.parse(json);
+  return Array.isArray(parsed) ? parsed.filter((q): q is string => typeof q === "string") : [];
+}

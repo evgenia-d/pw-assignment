@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costMicros, failedAttemptCost, sumCosts } from "./cost";
+import { costByStage, costMicros, failedAttemptCost, sumCosts } from "./cost";
 
 const M = 1_000_000;
 const opus = { inputPerMTok: 4 * M, outputPerMTok: 20 * M, cacheReadPerMTok: 200_000, cacheWritePerMTok: 5 * M };
@@ -66,5 +66,31 @@ describe("sumCosts", () => {
 
   it("is unknown when any part is unknown, never a partial sum", () => {
     expect(sumCosts([150, null])).toBeNull();
+  });
+});
+
+describe("costByStage", () => {
+  const row = (step: "answer" | "extract" | "group" | "judge", costMicros: number | null) => ({ step, costMicros });
+
+  it("sums each stage and the run total", () => {
+    const result = costByStage([row("answer", 300), row("answer", 200), row("extract", 100), row("group", 50), row("judge", 400), row("judge", 450)], 2);
+    expect(result).toMatchObject({ answer: 500, extract: 100, group: 50, judge: 850, total: 1_500 });
+  });
+
+  it("averages the fact-check cost (extract + group + judge) over the claim groups checked, rounded to a micro-dollar", () => {
+    expect(costByStage([row("answer", 1_000), row("extract", 100), row("group", 1), row("judge", 900)], 3).perGroupChecked).toBe(334);
+  });
+
+  it("has no average when no group was checked", () => {
+    expect(costByStage([row("extract", 100)], 0).perGroupChecked).toBeNull();
+  });
+
+  it("is unknown for a stage, the total and the average when any call in them has an unknown cost", () => {
+    const result = costByStage([row("answer", 100), row("judge", null), row("judge", 50)], 1);
+    expect(result).toMatchObject({ answer: 100, judge: null, total: null, perGroupChecked: null });
+  });
+
+  it("is 0 for a stage with no calls (a Re-check makes no answer calls)", () => {
+    expect(costByStage([row("judge", 70)], 1)).toMatchObject({ answer: 0, extract: 0, group: 0, judge: 70, total: 70, perGroupChecked: 70 });
   });
 });

@@ -36,3 +36,42 @@ export function groupByValue(request: CheckRequest) {
   return { groups: [...byValue].map(([value, ids]) => ({ canonicalText: `Linear: ${value}.`, claimIds: ids })) };
 }
 
+
+export interface SeenPage {
+  id: string;
+  url: string;
+  text: string;
+}
+
+/** The pages a judge request sends: the cached own bundle first, then the cited pages. */
+export function pagesIn(request: CheckRequest): SeenPage[] {
+  const all = `${request.cachedPrompt ?? ""}\n${request.prompt}`;
+  return [...all.matchAll(/<page id="([^"]+)" url="([^"]+)">\n([\s\S]*?)\n<\/page>/g)].map((m) => ({ id: m[1] ?? "", url: m[2] ?? "", text: m[3] ?? "" }));
+}
+
+/** The claim sentence a judge request checks (first line of its <claim> block). */
+export function claimIn(request: CheckRequest): string {
+  return /<claim>\n([^\n]*)/.exec(request.prompt)?.[1] ?? "";
+}
+
+/**
+ * A judge that reads plan prices the way it should: on a page with a "Basic" line followed by a price
+ * line, it quotes both lines; supports when the price matches the claim's "$N", contradicts otherwise.
+ * Pages without that pattern, and claims without a price, get nothing.
+ */
+export function judgeBasicPrice(request: CheckRequest) {
+  const claimed = /\$\d+/.exec(claimIn(request))?.[0];
+  if (!claimed) return { sources: [] };
+  const sources = pagesIn(request).flatMap((page) => {
+    const lines = page.text.split("\n");
+    const at = lines.findIndex((l, i) => l === "Basic" && /^\$\d+/.test(lines[i + 1] ?? ""));
+    const price = lines[at + 1];
+    if (at === -1 || price === undefined) return [];
+    const supports = new RegExp(`^\\${claimed}\\b`).test(price);
+    return [{ sourceId: page.id, quotes: [{ text: `Basic\n${price}`, label: supports ? "supports" : "contradicts" }], sourceValue: price, rationale: `The page lists Basic at ${price}.` }];
+  });
+  return { sources };
+}
+
+/** A judge reply with nothing to say about any page (every group Inconclusive). */
+export const NO_QUOTES = { sources: [] };

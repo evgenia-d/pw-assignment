@@ -48,3 +48,23 @@ describe("createCheckLlm", () => {
     expect(out.usage.inputTokens).toBe(1_200);
   });
 });
+
+describe("createCheckLlm prompt caching", () => {
+  it("sends a cached prefix as its own text part with an Anthropic cache breakpoint, before the rest of the prompt", async () => {
+    const model = modelReturning('{"groups":[]}');
+    const llm = createCheckLlm(() => model);
+    await llm.generate({ ...request, cachedPrompt: "<page>own pages</page>", prompt: "<claim>c</claim>" }, AbortSignal.timeout(1_000));
+    const user = model.doGenerateCalls[0]?.prompt.find((m) => m.role === "user");
+    expect(user?.content).toEqual([
+      { type: "text", text: "<page>own pages</page>", providerOptions: { anthropic: { cacheControl: { type: "ephemeral" } } } },
+      { type: "text", text: "<claim>c</claim>" },
+    ]);
+  });
+
+  it("sends a plain prompt without a cache breakpoint", async () => {
+    const model = modelReturning('{"groups":[]}');
+    await createCheckLlm(() => model).generate(request, AbortSignal.timeout(1_000));
+    const user = model.doGenerateCalls[0]?.prompt.find((m) => m.role === "user");
+    expect(JSON.stringify(user?.content)).not.toContain("cacheControl");
+  });
+});

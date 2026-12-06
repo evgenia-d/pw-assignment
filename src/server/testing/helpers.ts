@@ -6,6 +6,7 @@ import { APICallError } from "ai";
 import type { ProviderAnswer } from "@/contract/answer";
 import { extractionOutputSchema } from "@/contract/llm/extraction";
 import { groupingOutputSchema } from "@/contract/llm/grouping";
+import { judgeOutputSchema } from "@/contract/llm/judge";
 import type { TokenUsage } from "@/domain/cost";
 import type { Provider } from "@/domain/runs";
 import { type Db, migrateDatabase, openDatabase } from "@/server/db/client";
@@ -84,22 +85,25 @@ export function fakeProvider(
 export const CHECK_USAGE: TokenUsage = { inputTokens: 2_000, outputTokens: 500, cacheReadTokens: 0, cacheWriteTokens: 0, searches: 0 };
 
 /** Which check step a request is for, told apart by its output schema. */
-export function stepOf(request: CheckRequest): "extract" | "group" {
+export function stepOf(request: CheckRequest): "extract" | "group" | "judge" {
   if (request.schema === extractionOutputSchema) return "extract";
   if (request.schema === groupingOutputSchema) return "group";
+  if (request.schema === judgeOutputSchema) return "judge";
   throw new Error("fakeCheckLlm: unknown request schema (add the new step here)");
 }
 
 type CheckReply = unknown;
 
+const EMPTY_REPLY = { extract: { claims: [] }, group: { groups: [] }, judge: { sources: [] } } as const;
+
 /**
  * A fact-check client whose replies are scripted; `reply` sees the request and the call number for that
- * step (0-based). Return an Error to make the call throw. Default: no claims, no groups.
+ * step (0-based). Return an Error to make the call throw. Default: no claims, no groups, no quotes.
  */
 export function fakeCheckLlm(
-  reply: (request: CheckRequest, call: number) => CheckReply = (request) => (stepOf(request) === "extract" ? { claims: [] } : { groups: [] }),
+  reply: (request: CheckRequest, call: number) => CheckReply = (request) => EMPTY_REPLY[stepOf(request)],
 ): CheckLlm & { requests: CheckRequest[] } {
-  const calls = { extract: 0, group: 0 };
+  const calls = { extract: 0, group: 0, judge: 0 };
   const requests: CheckRequest[] = [];
   return {
     requests,

@@ -4,7 +4,7 @@ import { MAX_THIRD_PARTY_PER_GROUP } from "@/domain/evidence";
 import { claimGroups, groupSources, runs, snapshots } from "@/server/db/schema";
 import { waitForRun } from "@/server/runs/registry";
 import { startRun } from "@/server/runs/runner";
-import { groupByValue, lineClaims } from "@/server/testing/check-fakes";
+import { NO_QUOTES, groupByValue, lineClaims } from "@/server/testing/check-fakes";
 import { type FakeResponse, linearRoutes, testPageFetcher } from "@/server/testing/fetch-fakes";
 import { type TestDb, answer, fakeCheckLlm, fakeProvider, seededTestDb, stepOf, testContext } from "@/server/testing/helpers";
 import { evidenceStage } from "./evidence";
@@ -55,7 +55,7 @@ function openaiReply(prompt: string) {
 
 async function run(routes = ROUTES, providers = [fakeProvider("anthropic", anthropicReply), fakeProvider("openai", openaiReply)]) {
   const { transport, fetcher } = testPageFetcher(routes);
-  const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "extract" ? lineClaims(request) : groupByValue(request)));
+  const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "judge" ? NO_QUOTES : stepOf(request) === "extract" ? lineClaims(request) : groupByValue(request)));
   const ctx = testContext(t.db, providers, { checkLlm, openPageFetcher: () => fetcher });
   const started = startRun(ctx, t.projectId);
   if (!started.ok) throw new Error(started.code);
@@ -78,7 +78,7 @@ function sourcesOf(runId: string, value: string) {
   const group = t.db.select().from(claimGroups).where(eq(claimGroups.runId, runId)).all().find((g) => g.canonicalText.includes(value));
   if (!group) throw new Error(`no group for ${value}`);
   return t.db
-    .select({ url: snapshots.normalizedUrl, tier: groupSources.tier, citedByCount: groupSources.citedByCount, verdict: groupSources.verdict })
+    .select({ url: snapshots.normalizedUrl, tier: groupSources.tier, citedByCount: groupSources.citedByCount })
     .from(groupSources)
     .innerJoin(snapshots, eq(snapshots.id, groupSources.snapshotId))
     .where(eq(groupSources.groupId, group.id))
@@ -112,7 +112,7 @@ describe("evidence stage", () => {
   it("merges an own-site citation with tracking params into the configured own page", async () => {
     const { runId } = await run();
     expect(snapshotRows(runId).filter((r) => r.normalizedUrl.startsWith("https://linear.app/pricing"))).toHaveLength(1);
-    expect(sourcesOf(runId, "$10")[0]).toEqual({ url: "https://linear.app/pricing", tier: "own", citedByCount: 1, verdict: null });
+    expect(sourcesOf(runId, "$10")[0]).toEqual({ url: "https://linear.app/pricing", tier: "own", citedByCount: 1 });
   });
 
   it("checks every group against all own pages, then its own cited third-party pages", async () => {
@@ -120,9 +120,9 @@ describe("evidence stage", () => {
     const ten = sourcesOf(runId, "$10");
     expect(ten.slice(0, OWN_PAGES).every((s) => s.tier === "own")).toBe(true);
     expect(ten.slice(OWN_PAGES)).toEqual([
-      { url: REVIEWS, tier: "third_party", citedByCount: 1, verdict: null },
-      { url: METADATA, tier: "third_party", citedByCount: 1, verdict: null },
-      { url: JS_ONLY, tier: "third_party", citedByCount: 1, verdict: null },
+      { url: REVIEWS, tier: "third_party", citedByCount: 1 },
+      { url: METADATA, tier: "third_party", citedByCount: 1 },
+      { url: JS_ONLY, tier: "third_party", citedByCount: 1 },
     ]);
     const free = sourcesOf(runId, "available");
     expect(free).toHaveLength(OWN_PAGES);

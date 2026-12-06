@@ -12,7 +12,7 @@ import type { CheckRequest } from "@/server/llm/check-model";
 import { RESPONSE_PARSERS } from "@/server/providers/parsers";
 import { waitForRun } from "@/server/runs/registry";
 import { startRun } from "@/server/runs/runner";
-import { answerIn, claimsIn, groupByValue, lineClaims } from "@/server/testing/check-fakes";
+import { NO_QUOTES, answerIn, claimsIn, groupByValue, lineClaims } from "@/server/testing/check-fakes";
 import { type TestDb, answer, fakeCheckLlm, fakeProvider, httpError, seededTestDb, stepOf, testContext } from "@/server/testing/helpers";
 import { extractStage } from "./extract";
 import { groupStage } from "./group";
@@ -47,7 +47,7 @@ function mergeAll(request: CheckRequest) {
 type Reply = (request: CheckRequest, call: number) => unknown;
 
 async function run(extract: Reply = lineClaims, group: Reply = groupByValue) {
-  const checkLlm = fakeCheckLlm((request, call) => (stepOf(request) === "extract" ? extract(request, call) : group(request, call)));
+  const checkLlm = fakeCheckLlm((request, call) => (stepOf(request) === "judge" ? NO_QUOTES : stepOf(request) === "extract" ? extract(request, call) : group(request, call)));
   const ctx = testContext(t.db, [fakeProvider("anthropic", anthropicReply), fakeProvider("openai", openaiReply)], { checkLlm });
   const started = startRun(ctx, t.projectId);
   if (!started.ok) throw new Error(started.code);
@@ -175,7 +175,7 @@ describe("extract stage", () => {
       t.db.update(runs).set({ status: "interrupted" }).where(eq(runs.id, runId)).run();
       return lineClaims(request);
     };
-    const checkLlm = fakeCheckLlm((request, call) => (stepOf(request) === "extract" ? endRunOnFirstCall(request, call) : groupByValue(request)));
+    const checkLlm = fakeCheckLlm((request, call) => (stepOf(request) === "judge" ? NO_QUOTES : stepOf(request) === "extract" ? endRunOnFirstCall(request, call) : groupByValue(request)));
     const ctx = testContext(t.db, [fakeProvider("anthropic", anthropicReply)], { checkLlm });
     const started = startRun(ctx, t.projectId);
     if (!started.ok) throw new Error(started.code);
@@ -275,7 +275,7 @@ describe("extract stage on recorded outputs", () => {
   it("stores every recorded claim with a span that points into its answer", async () => {
     const { answersByKey, extractionByText } = recorded();
     const reply = (provider: "anthropic" | "openai") => (prompt: string) => answersByKey.get(`${provider}|${prompt}`) ?? httpError(500);
-    const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "extract" ? extractionByText.get(answerIn(request)) : groupByValue(request)));
+    const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "judge" ? NO_QUOTES : stepOf(request) === "extract" ? extractionByText.get(answerIn(request)) : groupByValue(request)));
     const ctx = testContext(t.db, [fakeProvider("anthropic", reply("anthropic")), fakeProvider("openai", reply("openai"))], { checkLlm });
     const started = startRun(ctx, t.projectId);
     if (!started.ok) throw new Error(started.code);

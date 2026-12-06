@@ -2,6 +2,7 @@ import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import { type GroupingInputClaim, type GroupingOutput, groupingOutputSchema } from "@/contract/llm/grouping";
 import { type Group, type GroupableClaim, guardGroups, ungrouped } from "@/domain/grouping-guard";
+import { parseQualifiers } from "@/domain/claims";
 import { modelsFor } from "@/server/config/models";
 import { transaction } from "@/server/db/client";
 import { answers, claimGroups, claims, prompts, runs } from "@/server/db/schema";
@@ -18,11 +19,6 @@ interface RunClaim extends GroupableClaim {
   subject: string;
   attribute: string;
   qualifiers: string[];
-}
-
-function parseQualifiers(json: string): string[] {
-  const parsed: unknown = JSON.parse(json);
-  return Array.isArray(parsed) ? parsed.filter((q): q is string => typeof q === "string") : [];
 }
 
 function loadClaims(ctx: RunContext, runId: string): { brand: string; claims: RunClaim[] } {
