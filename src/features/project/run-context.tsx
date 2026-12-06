@@ -1,10 +1,13 @@
 "use client";
 import { createContext, useContext } from "react";
+import type { RunStatusResponse } from "@/contract/run";
 
 export interface ProjectRun {
   projectId: string;
   /** The queued or running run, if any. */
   activeRunId: string | null;
+  /** The active run's latest poll (null until it answers, and when no run is active): header progress and live Prompts cells. */
+  runStatus: RunStatusResponse | null;
   /** Bumps each time a run ends, so tab screens refetch their one API call. */
   resultsVersion: number;
   runNow: () => void;

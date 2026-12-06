@@ -58,3 +58,11 @@ export function entitiesNamedIn(text: string, entities: readonly { id: string; a
 export function mentionsEntity(text: string, aliases: readonly Alias[]): boolean {
   return findMentions(text, aliases).length > 0;
 }
+
+/**
+ * Whether an answer mentions the brand, from its stored count. No count = unknown: the brand's names changed
+ * after the run and its counts were cleared (shown "—" on Overview, never as "Not mentioned").
+ */
+export function brandMentioned(count: number | undefined): boolean | null {
+  return count === undefined ? null : count > 0;
+}

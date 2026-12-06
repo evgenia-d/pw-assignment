@@ -1,0 +1,118 @@
+import "server-only";
+import { and, count, eq, inArray, isNotNull, max, ne, notExists, sql } from "drizzle-orm";
+import type { PromptImpact, PromptView } from "@/contract/prompts";
+import { type Db, type Tx, transaction } from "@/server/db/client";
+import { answers, citations, claimGroups, claims, groupSources, projects, prompts, snapshots } from "@/server/db/schema";
+import { activeRun } from "@/server/runs/latest";
+import { markConfigChanged } from "./entities";
+
+type Failure<S extends number, C extends string> = { ok: false; status: S; code: C; message: string };
+const notFound = { ok: false, status: 404, code: "not_found", message: "Prompt not found." } as const;
+const duplicate = { ok: false, status: 409, code: "duplicate_prompt", message: "This prompt is already in the project." } as const;
+
+export type PromptWriteResult = { ok: true; prompt: PromptView } | Failure<404, "not_found"> | Failure<409, "duplicate_prompt">;
+export type DeletePromptResult = { ok: true; deleted: { answers: number; claimMentions: number } } | Failure<404, "not_found"> | Failure<409, "run_active">;
+
+const promptColumns = { id: prompts.id, text: prompts.text, position: prompts.position };
+
+/** Exact text after trimming: unique per project (the database's unique index says the same). */
+function takenBy(tx: Tx, projectId: string, text: string, exceptId?: string): boolean {
+  const where = and(eq(prompts.projectId, projectId), eq(prompts.text, text), exceptId ? ne(prompts.id, exceptId) : undefined);
+  return tx.select({ id: prompts.id }).from(prompts).where(where).get() !== undefined;
+}
+
+/** Answers and claim mentions (distinct answer × group) the prompt has across all runs: what a delete cascades. */
+function impactOf(db: Db | Tx, promptId: string): { answers: number; claimMentions: number } {
+  const answerCount = db.select({ n: count() }).from(answers).where(eq(answers.promptId, promptId)).get()?.n ?? 0;
+  const pairs = db
+    .selectDistinct({ answerId: claims.answerId, groupId: claims.groupId })
+    .from(claims)
+    .innerJoin(answers, eq(answers.id, claims.answerId))
+    .where(and(eq(answers.promptId, promptId), isNotNull(claims.groupId)))
+    .all();
+  return { answers: answerCount, claimMentions: pairs.length };
+}
+
+/** A new prompt at the end of the list. Raises the stale banner. 409 for text already in the project. */
+export function addPrompt(db: Db, projectId: string, text: string, now: string): PromptWriteResult {
+  return transaction(db, (tx): PromptWriteResult => {
+    if (!tx.select({ id: projects.id }).from(projects).where(eq(projects.id, projectId)).get()) return { ...notFound, message: "Project not found." };
+    if (takenBy(tx, projectId, text)) return duplicate;
+    const last = tx.select({ position: max(prompts.position) }).from(prompts).where(eq(prompts.projectId, projectId)).get()?.position;
+    const prompt = tx
+      .insert(prompts)
+      .values({ projectId, text, position: last == null ? 0 : last + 1, createdAt: now, updatedAt: now })
+      .returning(promptColumns)
+      .get();
+    markConfigChanged(tx, projectId, now);
+    return { ok: true, prompt };
+  });
+}
+
+/**
+ * Edits the text in place; past answers keep the prompt as asked (their own snapshot). Unchanged text is
+ * a no-op (no stale banner). 409 for the text of another prompt.
+ */
+export function editPrompt(db: Db, promptId: string, text: string, now: string): PromptWriteResult {
+  return transaction(db, (tx): PromptWriteResult => {
+    const current = tx.select({ ...promptColumns, projectId: prompts.projectId }).from(prompts).where(eq(prompts.id, promptId)).get();
+    if (!current) return notFound;
+    const { projectId, ...view } = current;
+    if (current.text === text) return { ok: true, prompt: view };
+    if (takenBy(tx, projectId, text, promptId)) return duplicate;
+    tx.update(prompts).set({ text, updatedAt: now }).where(eq(prompts.id, promptId)).run();
+    markConfigChanged(tx, projectId, now);
+    return { ok: true, prompt: { ...view, text } };
+  });
+}
+
+/** The prompt and what deleting it would remove (the confirm dialog's counts). */
+export function getPromptImpact(db: Db, promptId: string): PromptImpact | null {
+  const prompt = db.select({ ...promptColumns, projectId: prompts.projectId }).from(prompts).where(eq(prompts.id, promptId)).get();
+  return prompt ? { ...prompt, ...impactOf(db, promptId) } : null;
+}
+
+/**
+ * Deletes the prompt; the database cascades its answers, their citations, mentions and claims. Claim
+ * groups left with no claims are deleted too (their checked pages and quotes cascade), so no screen
+ * shows a group nobody stated; surviving groups get their pages' "cited by" counts recounted. Refused (409) while a run is active: the job would write rows for a
+ * prompt that just vanished. One transaction.
+ */
+export function deletePrompt(db: Db, promptId: string, now: string): DeletePromptResult {
+  return transaction(db, (tx): DeletePromptResult => {
+    const prompt = tx.select({ projectId: prompts.projectId }).from(prompts).where(eq(prompts.id, promptId)).get();
+    if (!prompt) return notFound;
+    if (activeRun(tx, prompt.projectId)) return { ok: false, status: 409, code: "run_active", message: "A run is in progress. Delete the prompt when it finishes." };
+
+    const deleted = impactOf(tx, promptId);
+    const touchedGroups = tx
+      .selectDistinct({ id: claims.groupId })
+      .from(claims)
+      .innerJoin(answers, eq(answers.id, claims.answerId))
+      .where(and(eq(answers.promptId, promptId), isNotNull(claims.groupId)))
+      .all()
+      .flatMap((r) => (r.id ? [r.id] : []));
+
+    tx.delete(prompts).where(eq(prompts.id, promptId)).run();
+    if (touchedGroups.length > 0) {
+      tx.delete(claimGroups)
+        .where(and(inArray(claimGroups.id, touchedGroups), notExists(tx.select({ id: claims.id }).from(claims).where(eq(claims.groupId, claimGroups.id)))))
+        .run();
+      // Surviving groups: "cited by N answers" counted again over the answers they still have (the
+      // evidence stage's rule: distinct answers of the group whose citations point at the page).
+      tx.update(groupSources)
+        .set({
+          citedByCount: sql`(
+            select count(distinct ${citations.answerId}) from ${claims}
+            join ${citations} on ${citations.answerId} = ${claims.answerId}
+            join ${snapshots} on ${snapshots.id} = ${groupSources.snapshotId}
+            where ${claims.groupId} = ${groupSources.groupId} and ${citations.normalizedUrl} = ${snapshots.normalizedUrl}
+          )`,
+        })
+        .where(inArray(groupSources.groupId, touchedGroups))
+        .run();
+    }
+    markConfigChanged(tx, prompt.projectId, now);
+    return { ok: true, deleted };
+  });
+}

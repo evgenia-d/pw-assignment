@@ -1,6 +1,6 @@
 /** Request and response shapes of the run endpoints. */
 import { z } from "zod";
-import { ANSWER_STATUSES, RUN_STAGES, RUN_STATUSES, RUN_TRIGGERS } from "@/domain/runs";
+import { ANSWER_STATUSES, PROVIDERS, RUN_STAGES, RUN_STATUSES, RUN_TRIGGERS } from "@/domain/runs";
 
 export const errorBodySchema = z.object({ error: z.object({ code: z.string(), message: z.string() }) });
 export type ErrorBody = z.infer<typeof errorBodySchema>;
@@ -18,6 +18,20 @@ const answerCounts = z.object({
   byStatus: z.record(z.enum(ANSWER_STATUSES), z.number().int()),
 });
 
+/** One prompt × model cell of a run, for the live Prompts table. */
+export const liveCellSchema = z.object({
+  answerId: z.string(),
+  promptId: z.string(),
+  provider: z.enum(PROVIDERS),
+  /** The model being asked (a run may use another tier than the one shown). */
+  modelId: z.string(),
+  status: z.enum(ANSWER_STATUSES),
+  /** When the call started ("Asking · 12s"). */
+  startedAt: z.string().nullable(),
+  errorType: z.string().nullable(),
+});
+export type LiveCell = z.infer<typeof liveCellSchema>;
+
 /** GET /api/runs/:id: what the header stage counter and live cells poll. */
 export const runStatusResponseSchema = z.object({
   run: z.object({
@@ -32,5 +46,7 @@ export const runStatusResponseSchema = z.object({
     finishedAt: z.string().nullable(),
   }),
   answers: answerCounts,
+  /** Every cell of the run, for the live Prompts table. */
+  cells: z.array(liveCellSchema),
 });
 export type RunStatusResponse = z.infer<typeof runStatusResponseSchema>;

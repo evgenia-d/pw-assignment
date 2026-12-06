@@ -6,6 +6,7 @@ import type { RunStatusResponse } from "@/contract/run";
 import { cn } from "@/lib/utils";
 import { shortDate, timeAgo } from "./format";
 import { STAGE_LABELS } from "./labels";
+import { promptsHref } from "./links";
 
 export type ProjectTab = "overview" | "prompts" | "claims" | "settings";
 
@@ -46,7 +47,7 @@ function RunMeta({ header, now }: { header: HeaderData; now: number }) {
       {failed > 0 ? (
         <>
           <span aria-hidden="true">·</span>
-          <Link href={`/projects/${header.id}/prompts?show=failed`} className="inline-flex items-center gap-1 text-outcome-conflicting underline decoration-outcome-conflicting/40 underline-offset-[3px]">
+          <Link href={promptsHref(header.id, "failed")} className="inline-flex items-center gap-1 text-outcome-conflicting underline decoration-outcome-conflicting/40 underline-offset-[3px]">
             <CircleX className="size-3.5" aria-hidden="true" />
             {failed} failed
           </Link>

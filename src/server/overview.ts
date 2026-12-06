@@ -2,12 +2,12 @@ import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import type { OverviewResponse } from "@/contract/overview";
 import { entitiesNamedIn } from "@/domain/mentions";
-import { PROVIDERS } from "@/domain/runs";
 import { type VisibilityAnswer, type VisibilityMode, type VisibilitySet, visibility } from "@/domain/visibility";
 import type { Db } from "@/server/db/client";
 import { answers, mentions, projects } from "@/server/db/schema";
 import { loadEntities } from "@/server/projects/entities";
 import { latestSucceededRun } from "@/server/runs/latest";
+import { answerModels } from "@/server/runs/models";
 
 /**
  * Overview for the latest succeeded run: visibility for both toggle positions, computed from stored
@@ -64,10 +64,7 @@ export function getOverview(db: Db, projectId: string): OverviewResponse | null 
   }));
 
   // Columns: the models that were asked in this run (a provider without a key has no answers, so no column).
-  const providers = PROVIDERS.flatMap((provider) => {
-    const row = answerRows.find((a) => a.provider === provider);
-    return row ? [{ provider, modelId: row.modelId }] : [];
-  });
+  const providers = answerModels(answerRows);
 
   const prompts = new Map(answerRows.map((a) => [a.promptId, a.promptText]));
   const named = [...prompts.values()].filter((text) => promptNames(text).has(brand.id)).length;

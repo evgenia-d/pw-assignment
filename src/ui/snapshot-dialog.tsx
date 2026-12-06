@@ -7,14 +7,9 @@ import type { QuoteView, SnapshotResponse } from "@/contract/claims";
 import { quoteOnPage } from "@/domain/claim-view";
 import { UNAVAILABLE_REASON_LABELS } from "@/domain/evidence";
 import { ErrorCard } from "./error-card";
-import { pageLabel } from "./format";
+import { dateTime, pageLabel } from "./format";
 import { SourceLink } from "./source-link";
 import type { ApiState } from "./use-api";
-
-/** "Dec 6, 2026, 13:20 UTC". */
-function fetchTime(iso: string): string {
-  return new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" }) + " UTC";
-}
 
 function SnapshotText({ snapshot, quote }: { snapshot: SnapshotResponse; quote: QuoteView }) {
   const markRef = useRef<HTMLElement>(null);
@@ -74,7 +69,7 @@ export function SnapshotDialog({ page, quote, state, onClose }: { page: { url: s
             Snapshot · {pageLabel(page.finalUrl ?? page.url)}
           </h2>
           <p className="text-[12px] text-muted-foreground">
-            {state.status === "ok" ? `Fetched ${fetchTime(state.data.fetchedAt)} · ` : null}The live page may have changed since. ·{" "}
+            {state.status === "ok" ? `Fetched ${dateTime(state.data.fetchedAt)} · ` : null}The live page may have changed since. ·{" "}
             <SourceLink page={page} quote={quote.text} label="Open live page" />
           </p>
         </div>

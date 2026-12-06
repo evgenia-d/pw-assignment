@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { promptTextSchema } from "@/contract/prompts";
 import { insertEntity } from "@/server/projects/entities";
 import { type Db, transaction } from "./client";
 import { evidenceUrls, projects, prompts } from "./schema";
@@ -11,7 +12,7 @@ const seedConfigSchema = z.object({
   competitors: z.array(z.object({ name: z.string().trim().min(1), domain: z.string().trim().min(1).nullable() })),
   // Same rules as prompts entered in the UI: trimmed, 10–500 chars, unique per project.
   prompts: z
-    .array(z.string().trim().min(10).max(500))
+    .array(promptTextSchema)
     .refine((list) => new Set(list).size === list.length, "duplicate prompt"),
   evidenceUrls: z.array(httpsUrl).refine((list) => new Set(list).size === list.length, "duplicate URL"),
 });

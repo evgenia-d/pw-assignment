@@ -85,8 +85,8 @@ export function ProjectShell({ header, children }: { header: HeaderData; childre
   }, [start]);
 
   const ctx = useMemo<ProjectRun>(
-    () => ({ projectId: header.id, activeRunId, resultsVersion, runNow, recheck, starting }),
-    [header.id, activeRunId, resultsVersion, runNow, recheck, starting],
+    () => ({ projectId: header.id, activeRunId, runStatus: activeRunId ? status : null, resultsVersion, runNow, recheck, starting }),
+    [header.id, activeRunId, status, resultsVersion, runNow, recheck, starting],
   );
 
   return (

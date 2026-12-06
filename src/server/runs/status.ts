@@ -1,11 +1,11 @@
 import "server-only";
-import { count, eq } from "drizzle-orm";
+import { asc, count, eq } from "drizzle-orm";
 import type { RunStatusResponse } from "@/contract/run";
 import { ANSWER_STATUSES, type AnswerStatus } from "@/domain/runs";
 import type { Db } from "@/server/db/client";
-import { answers, runs } from "@/server/db/schema";
+import { answers, prompts, runs } from "@/server/db/schema";
 
-/** Run status, stage and answer counts for the progress header; null for an unknown run. */
+/** Run status, stage and answer counts for the progress header, and every cell for the live Prompts table; null for an unknown run. */
 export function getRunStatus(db: Db, runId: string): RunStatusResponse | null {
   const run = db
     .select({
@@ -31,5 +31,12 @@ export function getRunStatus(db: Db, runId: string): RunStatusResponse | null {
     byStatus[row.status] = row.n;
     total += row.n;
   }
-  return { run, answers: { total, byStatus } };
+  const cells = db
+    .select({ answerId: answers.id, promptId: answers.promptId, provider: answers.provider, modelId: answers.modelId, status: answers.status, startedAt: answers.startedAt, errorType: answers.errorType })
+    .from(answers)
+    .innerJoin(prompts, eq(prompts.id, answers.promptId))
+    .where(eq(answers.runId, runId))
+    .orderBy(asc(prompts.position), asc(answers.provider))
+    .all();
+  return { run, answers: { total, byStatus }, cells };
 }

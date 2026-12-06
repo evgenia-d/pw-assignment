@@ -1,5 +1,6 @@
 import { CircleMinus, Plus } from "lucide-react";
 import Link from "next/link";
+import { promptsHref } from "@/ui/links";
 import { Button } from "@/components/ui/button";
 import type { OverviewResponse } from "@/contract/overview";
 import { type Share, type VisibilityMode, formatShare, sharePercent } from "@/domain/visibility";
@@ -125,7 +126,7 @@ export function VisibilitySection({ projectId, visibility, mode, onModeChange }:
           <>
             {brandName} is missing from {plural(set.brandMissing, "answer")}
             {mode === "unprompted" ? " to prompts that don't name it" : ""}.
-            <Link href={`/projects/${projectId}/prompts?show=not-mentioned`} className="font-medium underline decoration-ring underline-offset-[3px]">
+            <Link href={promptsHref(projectId, "not_mentioned")} className="font-medium underline decoration-ring underline-offset-[3px]">
               See which prompts
             </Link>
           </>

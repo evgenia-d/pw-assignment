@@ -1,10 +1,12 @@
-import { EmptyState } from "@/ui/empty-state";
+import { Suspense } from "react";
+import { PromptsScreen } from "@/features/prompts/prompts-screen";
 
-/** Placeholder until Slice 8 builds this tab, so header links don't 404. */
-export default function PromptsPage() {
+export default async function PromptsPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  // useSearchParams (filters, search and the open answer) needs a Suspense boundary.
   return (
-    <section className="rounded-[10px] border bg-card">
-      <EmptyState title="Prompts isn't built yet" description="This tab arrives in a later build step." />
-    </section>
+    <Suspense>
+      <PromptsScreen projectId={id} />
+    </Suspense>
   );
 }

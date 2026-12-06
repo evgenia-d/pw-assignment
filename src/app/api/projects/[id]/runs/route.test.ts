@@ -64,6 +64,16 @@ describe("GET /api/runs/:id", () => {
     expect(body.answers).toEqual({ total: 8, byStatus: { queued: 0, running: 0, succeeded: 8, failed: 0, interrupted: 0 } });
   });
 
+  it("returns every cell of the run with its prompt, model and status (live Prompts cells)", async () => {
+    const { runId } = startRunResponseSchema.parse(await (await post(t.projectId)).json());
+    await waitForRun(runId);
+    const body = runStatusResponseSchema.parse(await (await get(runId)).json());
+    expect(body.cells).toHaveLength(8);
+    expect(new Set(body.cells.map((c) => c.promptId)).size).toBe(8);
+    expect(body.cells[0]).toMatchObject({ provider: "anthropic", modelId: "claude-haiku-5-5", status: "succeeded", errorType: null });
+    expect(body.cells[0]?.startedAt).toBeTruthy();
+  });
+
   it("returns 404 for an unknown run", async () => {
     expect((await get("unknown")).status).toBe(404);
   });

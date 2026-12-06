@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Alias } from "./aliases";
-import { countMentions, entitiesNamedIn, findMentions, mentionsEntity } from "./mentions";
+import { brandMentioned, countMentions, entitiesNamedIn, findMentions, mentionsEntity } from "./mentions";
 
 const linear: Alias[] = [
   { text: "Linear", kind: "name" },
@@ -108,5 +108,13 @@ describe("mention matcher", () => {
 
   it("finds nothing in empty text", () => {
     expect(countMentions("", linear)).toBe(0);
+  });
+});
+
+describe("brandMentioned", () => {
+  it("is unknown without a stored count (names changed since the run), else whether the count is above 0", () => {
+    expect(brandMentioned(undefined)).toBeNull();
+    expect(brandMentioned(0)).toBe(false);
+    expect(brandMentioned(3)).toBe(true);
   });
 });

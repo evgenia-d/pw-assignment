@@ -6,13 +6,13 @@ import type { CheckStatus } from "@/domain/claims";
 import { mentionCounts } from "@/domain/claim-mentions";
 import { groupBy } from "@/domain/collections";
 import { aiStatement } from "@/domain/comparison";
-import { PROVIDERS } from "@/domain/runs";
 import { pageLink } from "@/domain/text-fragment";
 import type { Db } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, groupSources, projects, quotes, snapshots } from "@/server/db/schema";
 import { log } from "@/server/log";
 import { loadEntities } from "@/server/projects/entities";
 import { latestSucceededRun } from "@/server/runs/latest";
+import { answerModels } from "@/server/runs/models";
 
 type AnswerRow = Pick<typeof answers.$inferSelect, "id" | "provider" | "modelId" | "promptText" | "plainText">;
 type ClaimRow = Pick<typeof claims.$inferSelect, "answerId" | "groupId" | "value" | "polarity" | "spanStart" | "spanEnd" | "position">;
@@ -103,6 +103,25 @@ export function verdictsOf(group: { id: string; checkStatus: CheckStatus; outcom
   return verdicts;
 }
 
+export interface CheckedGroup {
+  pages: CheckedPage[];
+  verdicts: GroupVerdicts;
+}
+
+/**
+ * Each group's verified pages and its status derived from them: the one way every screen (Claims, the
+ * Prompts table, the answer overlay) learns a group's outcome, so they can't disagree.
+ */
+export function checkGroups(db: Db, groups: readonly { id: string; checkStatus: CheckStatus; outcome: string | null }[]): Map<string, CheckedGroup> {
+  const pagesByGroup = loadCheckedPages(db, groups.map((g) => g.id));
+  return new Map(
+    groups.map((g) => {
+      const pages = pagesByGroup.get(g.id) ?? [];
+      return [g.id, { pages, verdicts: verdictsOf(g, pages) }];
+    }),
+  );
+}
+
 /** One mention per answer (first claim of that answer in the group), with the answer sentence by offsets. */
 function claimMentionsOf(members: readonly ClaimRow[], answerById: Map<string, AnswerRow>, citesOf: (answerId: string) => { url: string }[]): ClaimMention[] {
   const seen = new Set<string>();
@@ -142,10 +161,7 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
   const answerIds = answerRows.map((a) => a.id);
   const answerById = new Map(answerRows.map((a) => [a.id, a]));
   const answerOrder = new Map(answerIds.map((id, i) => [id, i]));
-  const providers = PROVIDERS.flatMap((provider) => {
-    const row = answerRows.find((a) => a.provider === provider);
-    return row ? [{ provider, modelId: row.modelId }] : [];
-  });
+  const providers = answerModels(answerRows);
 
   const groupRows = db.select().from(claimGroups).where(eq(claimGroups.runId, run.id)).orderBy(asc(claimGroups.position)).all();
   const groupIds = groupRows.map((g) => g.id);
@@ -161,7 +177,7 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
     // Answer order, then claim order within the answer: the group's "first claim" is stable.
     .sort((a, b) => (answerOrder.get(a.answerId) ?? 0) - (answerOrder.get(b.answerId) ?? 0) || a.position - b.position);
   const claimsByGroup = groupBy(claimRows, (c) => c.groupId);
-  const pagesByGroup = loadCheckedPages(db, groupIds);
+  const checked = checkGroups(db, groupRows);
   const citationsByAnswer = groupBy(
     db.select({ answerId: citations.answerId, url: citations.url, normalizedUrl: citations.normalizedUrl }).from(citations).where(inArray(citations.answerId, answerIds)).orderBy(asc(citations.position)).all(),
     (c) => c.answerId,
@@ -172,8 +188,7 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
     const first = members[0];
     // A group with no claims left (e.g. its answer was deleted) has nothing to show.
     if (!first) return [];
-    const pages = pagesByGroup.get(g.id) ?? [];
-    const verdicts = verdictsOf(g, pages);
+    const { pages, verdicts } = checked.get(g.id) ?? { pages: [], verdicts: verdictsOf(g, []) };
 
     // "cites site ↗" on a mention: the answer's citations that are among this group's checked pages.
     const checkedUrls = new Set(pages.map((p) => p.normalizedUrl));
