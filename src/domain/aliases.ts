@@ -20,3 +20,16 @@ export function deriveAliases(entity: { name: string; domain: string | null }): 
   if (domain) aliases.push({ text: domain, kind: "domain" });
   return aliases;
 }
+
+/** Derived aliases plus the user's "other names" (custom, matched case-sensitively); blanks and repeats dropped. */
+export function buildAliases(entity: { name: string; domain: string | null; otherNames: readonly string[] }): Alias[] {
+  const aliases = deriveAliases(entity);
+  const seen = new Set(aliases.map((a) => a.text));
+  for (const raw of entity.otherNames) {
+    const text = raw.trim();
+    if (text === "" || seen.has(text)) continue;
+    seen.add(text);
+    aliases.push({ text, kind: "custom" });
+  }
+  return aliases;
+}

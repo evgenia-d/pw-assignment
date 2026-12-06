@@ -58,7 +58,7 @@ describe("GET /api/runs/:id", () => {
     const { runId } = startRunResponseSchema.parse(await (await post(t.projectId)).json());
     await waitForRun(runId);
     const body = runStatusResponseSchema.parse(await (await get(runId)).json());
-    expect(body.run).toMatchObject({ id: runId, status: "succeeded", stage: "answers" });
+    expect(body.run).toMatchObject({ id: runId, status: "succeeded", stage: "mentions" });
     expect(body.answers).toEqual({ total: 8, byStatus: { queued: 0, running: 0, succeeded: 8, failed: 0, interrupted: 0 } });
   });
 

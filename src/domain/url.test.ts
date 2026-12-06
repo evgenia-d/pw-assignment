@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { classifySource, dedupeCitations, normalizeUrl } from "./url";
+import { classifySource, dedupeCitations, isOnDomain, normalizeDomain, normalizeUrl, normalizeWebsite } from "./url";
 
 describe("normalizeUrl", () => {
   it("lowercases the host", () => {
@@ -71,5 +71,62 @@ describe("dedupeCitations", () => {
 
   it("drops a URL that isn't http(s)", () => {
     expect(dedupeCitations([{ url: "javascript:alert(1)" }])).toEqual([]);
+  });
+});
+
+describe("normalizeWebsite", () => {
+  it("adds https to a website without a scheme and keeps only the origin", () => {
+    expect(normalizeWebsite("linear.app/pricing")).toEqual({ websiteUrl: "https://linear.app", domain: "linear.app" });
+  });
+
+  it("drops a trailing dot from the host", () => {
+    expect(normalizeWebsite("linear.app.")).toEqual({ websiteUrl: "https://linear.app", domain: "linear.app" });
+  });
+
+  it("upgrades http to https", () => {
+    expect(normalizeWebsite("http://linear.app")).toEqual({ websiteUrl: "https://linear.app", domain: "linear.app" });
+  });
+
+  it("drops www. from the domain but keeps it in the website URL", () => {
+    expect(normalizeWebsite("https://WWW.Monday.com/")).toEqual({ websiteUrl: "https://www.monday.com", domain: "monday.com" });
+  });
+
+  it("rejects input that isn't a public-looking host", () => {
+    expect(normalizeWebsite("")).toBeNull();
+    expect(normalizeWebsite("not a url")).toBeNull();
+    expect(normalizeWebsite("localhost")).toBeNull();
+    expect(normalizeWebsite("ftp://linear.app")).toBeNull();
+    expect(normalizeWebsite("https://user:pw@linear.app")).toBeNull();
+  });
+
+  it("rejects IP addresses, including the decimal form of one", () => {
+    expect(normalizeWebsite("127.0.0.1")).toBeNull();
+    expect(normalizeWebsite("http://169.254.169.254")).toBeNull();
+    expect(normalizeWebsite("https://2130706433")).toBeNull();
+    expect(normalizeWebsite("https://[::1]")).toBeNull();
+  });
+});
+
+describe("normalizeDomain", () => {
+  it("accepts a bare domain or a URL and returns the host without www.", () => {
+    expect(normalizeDomain("monday.com")).toBe("monday.com");
+    expect(normalizeDomain("https://www.Notion.so/product")).toBe("notion.so");
+  });
+
+  it("rejects input without a dotted host", () => {
+    expect(normalizeDomain("jira")).toBeNull();
+  });
+});
+
+describe("isOnDomain", () => {
+  it("accepts the domain itself, www. and subdomains", () => {
+    expect(isOnDomain("https://linear.app/pricing", "linear.app")).toBe(true);
+    expect(isOnDomain("https://www.linear.app/", "linear.app")).toBe(true);
+    expect(isOnDomain("https://docs.linear.app/x", "linear.app")).toBe(true);
+  });
+
+  it("rejects another host that ends with the same letters", () => {
+    expect(isOnDomain("https://notlinear.app/", "linear.app")).toBe(false);
+    expect(isOnDomain("https://linear.app.evil.com/", "linear.app")).toBe(false);
   });
 });

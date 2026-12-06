@@ -1,0 +1,88 @@
+import "server-only";
+import { asc, count, eq } from "drizzle-orm";
+import type { CreateProjectInput, ProjectHeader, ProjectListResponse } from "@/contract/project";
+import { FAILED_RUN_STATUSES, type RunStatus } from "@/domain/runs";
+import { normalizeUrl } from "@/domain/url";
+import { type Db, transaction } from "@/server/db/client";
+import { answers, evidenceUrls, projects, prompts } from "@/server/db/schema";
+import { activeRun, latestFinishedRun, latestSucceededRun } from "@/server/runs/latest";
+import { insertEntity } from "./entities";
+
+function isFailedStatus(status: RunStatus): status is (typeof FAILED_RUN_STATUSES)[number] {
+  return (FAILED_RUN_STATUSES as readonly RunStatus[]).includes(status);
+}
+
+export function listProjects(db: Db): ProjectListResponse {
+  const rows = db.select().from(projects).orderBy(asc(projects.createdAt)).all();
+  return {
+    projects: rows.map((p) => ({
+      id: p.id,
+      name: p.name,
+      websiteUrl: p.websiteUrl,
+      domain: p.domain,
+      lastRunAt: latestSucceededRun(db, p.id)?.finishedAt ?? null,
+    })),
+  };
+}
+
+/**
+ * Creates the project, its brand and competitors with derived aliases, in one transaction. The site's
+ * home page is the first page to check, so a new project's claims have one own-site page; the user adds
+ * more in settings.
+ */
+export function createProject(db: Db, input: CreateProjectInput, now: string): { id: string } {
+  return transaction(db, (tx) => {
+    const project = tx
+      .insert(projects)
+      .values({ name: input.name, websiteUrl: input.websiteUrl.websiteUrl, domain: input.websiteUrl.domain, createdAt: now, configChangedAt: now })
+      .returning({ id: projects.id })
+      .get();
+    insertEntity(tx, project.id, { kind: "brand", name: input.name, domain: input.websiteUrl.domain, otherNames: [], position: 0 }, now);
+    input.competitors.forEach((c, i) => {
+      insertEntity(tx, project.id, { kind: "competitor", ...c, position: i + 1 }, now);
+    });
+    const home = normalizeUrl(input.websiteUrl.websiteUrl);
+    if (home) tx.insert(evidenceUrls).values({ projectId: project.id, url: home, position: 0, createdAt: now }).run();
+    return { id: project.id };
+  });
+}
+
+/** The header every tab renders. Null for an unknown project. */
+export function getProjectHeader(db: Db, projectId: string): ProjectHeader | null {
+  const project = db.select().from(projects).where(eq(projects.id, projectId)).get();
+  if (!project) return null;
+
+  const shown = latestSucceededRun(db, projectId);
+  const finished = latestFinishedRun(db, projectId);
+  const active = activeRun(db, projectId);
+  const promptCount = db.select({ n: count() }).from(prompts).where(eq(prompts.projectId, projectId)).get()?.n ?? 0;
+
+  let shownRun: ProjectHeader["shownRun"] = null;
+  if (shown) {
+    const byStatus = db.select({ status: answers.status, n: count() }).from(answers).where(eq(answers.runId, shown.id)).groupBy(answers.status).all();
+    shownRun = {
+      id: shown.id,
+      finishedAt: shown.finishedAt,
+      recordedAt: shown.recordedAt,
+      succeeded: byStatus.find((r) => r.status === "succeeded")?.n ?? 0,
+      total: byStatus.reduce((sum, r) => sum + r.n, 0),
+    };
+  }
+
+  const laterFailedRun =
+    finished && finished.id !== shown?.id && isFailedStatus(finished.status)
+      ? { id: finished.id, finishedAt: finished.finishedAt, status: finished.status }
+      : null;
+
+  return {
+    id: project.id,
+    name: project.name,
+    domain: project.domain,
+    promptCount,
+    shownRun,
+    laterFailedRun,
+    activeRunId: active?.id ?? null,
+    // ISO UTC strings compare in time order. A run in progress will pick the changes up, so no banner then.
+    stale: shown !== undefined && active === undefined && project.configChangedAt > shown.createdAt,
+  };
+}

@@ -23,9 +23,12 @@
     "@ai-sdk/anthropic": "^4.0.115",
     "@ai-sdk/openai": "^4.0.130",
     "@ai-sdk/perplexity": "^5.0.42",
+    "@radix-ui/react-slot": "^1.5.1",
     "ai": "^7.1.1",
     "better-sqlite3": "^13.2.0",
     "cheerio": "^1.2.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
     "geist": "^1.9.2",
     "lucide-react": "^1.88.0",
@@ -33,6 +36,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

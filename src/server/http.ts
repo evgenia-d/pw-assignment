@@ -17,3 +17,10 @@ export async function readJsonBody(request: Request): Promise<{ ok: true; value:
     return { ok: false };
   }
 }
+
+/** 400 for a body that failed its schema: the first issue, with its field path, e.g. "competitors.1.name: Enter a name." */
+export function invalidBody(error: { issues: readonly { path: readonly PropertyKey[]; message: string }[] }): Response {
+  const issue = error.issues[0];
+  const path = issue?.path.map(String).join(".") ?? "";
+  return errorResponse(400, "invalid_body", issue ? (path ? `${path}: ${issue.message}` : issue.message) : "Invalid request body.");
+}

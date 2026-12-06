@@ -1,8 +1,8 @@
 import "server-only";
 import { z } from "zod";
-import { deriveAliases } from "@/domain/aliases";
+import { insertEntity } from "@/server/projects/entities";
 import { type Db, transaction } from "./client";
-import { entities, entityAliases, evidenceUrls, projects, prompts } from "./schema";
+import { evidenceUrls, projects, prompts } from "./schema";
 
 const httpsUrl = z.url({ protocol: /^https$/ });
 
@@ -43,14 +43,7 @@ export function seedIfEmpty(db: Db, config: SeedConfig, now: string): boolean {
       ...config.competitors.map((c) => ({ kind: "competitor" as const, ...c })),
     ];
     all.forEach((entity, position) => {
-      const row = tx
-        .insert(entities)
-        .values({ projectId: project.id, ...entity, position, createdAt: now })
-        .returning({ id: entities.id })
-        .get();
-      for (const alias of deriveAliases(entity)) {
-        tx.insert(entityAliases).values({ entityId: row.id, ...alias }).run();
-      }
+      insertEntity(tx, project.id, { ...entity, otherNames: [], position }, now);
     });
 
     config.prompts.forEach((text, position) => {

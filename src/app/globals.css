@@ -13,6 +13,16 @@
   --muted-foreground: #71717a;
   --border: #e4e4e7;
   --ring: #a1a1aa;
+  --input: #e4e4e7;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #b91c1c;
+  --brand-bar: #18181b;
+  --competitor-bar: #a1a1aa;
 
   --outcome-confirmed: #15803d;
   --outcome-confirmed-bg: #f0fdf4;
@@ -35,6 +45,16 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-brand-bar: var(--brand-bar);
+  --color-competitor-bar: var(--competitor-bar);
 
   --color-outcome-confirmed: var(--outcome-confirmed);
   --color-outcome-confirmed-bg: var(--outcome-confirmed-bg);
@@ -59,5 +79,13 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+  /* Tailwind v4 dropped the browser's pointer cursor on buttons; restore it for everything clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select:not(:disabled) {
+    cursor: pointer;
   }
 }

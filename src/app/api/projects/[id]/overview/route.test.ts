@@ -1,0 +1,88 @@
+import { eq } from "drizzle-orm";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { overviewResponseSchema } from "@/contract/overview";
+import type { Db } from "@/server/db/client";
+import { projects, runs } from "@/server/db/schema";
+import { getProjectHeader } from "@/server/projects/projects";
+import { startRun } from "@/server/runs/runner";
+import { waitForRun } from "@/server/runs/registry";
+import { type TestDb, answer, fakeProvider, httpError, seededTestDb, testContext } from "@/server/testing/helpers";
+import { GET } from "./route";
+
+const g = globalThis as typeof globalThis & { __promptwatchDb?: Db };
+let t: TestDb;
+beforeEach(() => {
+  t = seededTestDb();
+  g.__promptwatchDb = t.db;
+});
+afterEach(() => {
+  delete g.__promptwatchDb;
+  t.close();
+});
+
+const get = async (id = t.projectId) => GET(new Request("http://localhost/x"), { params: Promise.resolve({ id }) });
+const overview = async () => overviewResponseSchema.parse(await (await get()).json());
+
+/** Claude names Linear everywhere (and Jira on Jira prompts); GPT fails every call. */
+async function runOnce() {
+  const ctx = testContext(t.db, [
+    fakeProvider("anthropic", (p) => answer(p.includes("Jira") ? "Linear or Jira." : "Linear.")),
+    fakeProvider("openai", () => httpError(400)),
+  ]);
+  const started = startRun(ctx, t.projectId);
+  if (!started.ok) throw new Error(started.code);
+  await waitForRun(started.runId);
+  return started.runId;
+}
+
+describe("GET /api/projects/:id/overview", () => {
+  it("returns 404 for an unknown project", async () => {
+    expect((await get("nope")).status).toBe(404);
+  });
+
+  it("returns no run and no visibility before the first run", async () => {
+    expect(await overview()).toEqual({ run: null, visibility: null });
+  });
+
+  it("returns both visibility sets for the latest succeeded run", async () => {
+    const runId = await runOnce();
+    const body = await overview();
+    expect(body.run?.id).toBe(runId);
+    const v = body.visibility;
+    if (!v) throw new Error("no visibility");
+    expect(v.providers.map((p) => p.provider)).toEqual(["anthropic", "openai"]);
+    // The seed's 8 prompts: 5 name Linear.
+    expect(v.promptsNamingBrand).toEqual({ named: 5, total: 8 });
+
+    const jiraId = v.entities.find((e) => e.name === "Jira")?.id;
+    const jira = v.sets.all.rows.find((r) => r.entityId === jiraId);
+    expect(jira?.allModels).toEqual({ mentioned: 2, total: 8 });
+    // GPT failed everything: an empty share ("—"), not 0/8.
+    expect(jira?.byProvider.find((c) => c.provider === "openai")?.share).toEqual({ mentioned: 0, total: 0 });
+    // Both Jira prompts name Jira, so unprompted Jira visibility counts the other 6.
+    expect(v.sets.unprompted.rows.find((r) => r.entityId === jiraId)?.allModels).toEqual({ mentioned: 0, total: 6 });
+    expect(v.sets.all.rows[0]?.entityId).toBe(v.brandId);
+    expect(v.sets.all.brandMissing).toBe(0);
+  });
+});
+
+describe("project header", () => {
+  it("is stale when settings changed after the shown run started, not before", async () => {
+    await runOnce();
+    expect(getProjectHeader(t.db, t.projectId)?.stale).toBe(false);
+    t.db.update(projects).set({ configChangedAt: "2026-12-06T00:00:00.000Z" }).where(eq(projects.id, t.projectId)).run();
+    expect(getProjectHeader(t.db, t.projectId)?.stale).toBe(true);
+  });
+
+  it("is not stale while a run is active", async () => {
+    await runOnce();
+    t.db.update(projects).set({ configChangedAt: "2026-12-06T00:00:00.000Z" }).where(eq(projects.id, t.projectId)).run();
+    t.db.insert(runs).values({ projectId: t.projectId, trigger: "run", status: "running", modelConfig: "{}", createdAt: "2026-12-06T01:00:00.000Z" }).run();
+    expect(getProjectHeader(t.db, t.projectId)?.stale).toBe(false);
+  });
+
+  it("counts the shown run's successful and total answers", async () => {
+    await runOnce();
+    expect(getProjectHeader(t.db, t.projectId)?.shownRun).toMatchObject({ succeeded: 8, total: 16 });
+  });
+});

@@ -4,6 +4,10 @@ export type Provider = (typeof PROVIDERS)[number];
 export const RUN_TRIGGERS = ["run", "recheck", "retry"] as const;
 export const RUN_STATUSES = ["queued", "running", "succeeded", "failed", "interrupted"] as const;
 export type RunStatus = (typeof RUN_STATUSES)[number];
+/** Statuses of a run that has ended. */
+export const FINISHED_RUN_STATUSES = ["succeeded", "failed", "interrupted"] as const satisfies readonly RunStatus[];
+/** Ended without results: the header says so when one is newer than the run shown. */
+export const FAILED_RUN_STATUSES = ["failed", "interrupted"] as const satisfies readonly RunStatus[];
 /** Statuses that hold the one-active-run-per-project lock. */
 export const ACTIVE_RUN_STATUSES = ["queued", "running"] as const;
 export const RUN_STAGES = ["answers", "mentions", "extract", "group", "evidence", "judge", "outcomes"] as const;
