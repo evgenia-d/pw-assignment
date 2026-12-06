@@ -2,6 +2,7 @@ import "server-only";
 import type { RunStage } from "@/domain/runs";
 import type { ModelTier } from "@/server/config/models";
 import type { Db } from "@/server/db/client";
+import type { PageFetcher } from "@/server/fetch/fetch-page";
 import type { CheckLlm } from "@/server/llm/check-model";
 import type { AnswerProvider } from "@/server/providers";
 
@@ -13,6 +14,11 @@ export interface RunContext {
   tier: ModelTier;
   /** The fact-check model client (extraction, grouping, judging). */
   checkLlm: CheckLlm;
+  /**
+   * A page fetcher for one check (its robots.txt cache lives as long as it does). Every page fetch goes
+   * through it: SSRF guard, robots.txt, 15s, 2MB, HTML only.
+   */
+  openPageFetcher: () => PageFetcher;
   /** ISO UTC timestamp for rows. */
   now: () => string;
   /** Milliseconds, for latency. */

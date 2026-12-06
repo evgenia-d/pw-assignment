@@ -13,7 +13,7 @@ import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-o
 import { ALIAS_KINDS, ENTITY_KINDS } from "@/domain/aliases";
 import { CHECK_STATUSES, CLAIM_CATEGORIES, POLARITIES } from "@/domain/claims";
 import { USAGE_STEPS } from "@/domain/cost";
-import { EVIDENCE_TIERS, SNAPSHOT_STATUSES } from "@/domain/evidence";
+import { EVIDENCE_TIERS, SNAPSHOT_STATUSES, UNAVAILABLE_REASONS } from "@/domain/evidence";
 import {
   ACTIVE_RUN_STATUSES,
   ANSWER_STATUSES,
@@ -324,8 +324,8 @@ export const snapshots = sqliteTable(
     finalUrl: text("final_url"),
     sourceType: text("source_type", { enum: SOURCE_TYPES }).notNull(),
     status: text("status", { enum: SNAPSHOT_STATUSES }).notNull(),
-    /** Why the page couldn't be used, e.g. "blocked by robots", "blocked: private address". */
-    unavailableReason: text("unavailable_reason"),
+    /** Why the page couldn't be used: a code from UNAVAILABLE_REASONS (labels in UNAVAILABLE_REASON_LABELS). */
+    unavailableReason: text("unavailable_reason", { enum: UNAVAILABLE_REASONS }),
     httpStatus: integer("http_status"),
     contentType: text("content_type"),
     /** Normalized page text; quotes are verified as exact substrings of it. */

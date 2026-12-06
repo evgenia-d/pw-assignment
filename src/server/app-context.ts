@@ -3,6 +3,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { modelsFor } from "./config/models";
 import { getDb } from "./db/client";
 import { env } from "./env";
+import { createLivePageFetcher } from "./fetch/fetch-page";
 import { createAnthropicCheckLlm } from "./llm/check-model";
 import { DEFAULT_STAGES } from "./pipeline";
 import { createAnswerProviders } from "./providers";
@@ -20,6 +21,7 @@ export function getRunContext(): RunContext {
     providers: createAnswerProviders(env, modelsFor(env.MODEL_TIER)),
     tier: env.MODEL_TIER,
     checkLlm: createAnthropicCheckLlm(env.ANTHROPIC_API_KEY),
+    openPageFetcher: createLivePageFetcher,
     now: () => new Date().toISOString(),
     clock: () => performance.now(),
     sleep: (ms) => sleep(ms),

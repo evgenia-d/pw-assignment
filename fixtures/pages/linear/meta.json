@@ -1,0 +1,130 @@
+{
+  "_recorded": {
+    "by": "scripts/save-linear-pages.ts",
+    "recordedAt": "2026-12-06T10:23:08.651Z",
+    "userAgent": "MiniPromptwatch/0.1 (local fact-check tool; reads a few pages per check; respects robots.txt)"
+  },
+  "pages": [
+    {
+      "url": "https://linear.app/pricing",
+      "file": "pricing.html",
+      "finalUrl": "https://linear.app/pricing",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:04.584Z"
+    },
+    {
+      "url": "https://linear.app/docs/billing-and-plans",
+      "file": "docs_billing-and-plans.html",
+      "finalUrl": "https://linear.app/docs/billing-and-plans",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:04.877Z"
+    },
+    {
+      "url": "https://linear.app/security",
+      "file": "security.html",
+      "finalUrl": "https://linear.app/security",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:05.163Z"
+    },
+    {
+      "url": "https://linear.app/docs/security",
+      "file": "docs_security.html",
+      "finalUrl": "https://linear.app/docs/security",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:05.441Z"
+    },
+    {
+      "url": "https://linear.app/docs/saml-and-access-control",
+      "file": "docs_saml-and-access-control.html",
+      "finalUrl": "https://linear.app/docs/saml-and-access-control",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:05.758Z"
+    },
+    {
+      "url": "https://linear.app/enterprise",
+      "file": "enterprise.html",
+      "finalUrl": "https://linear.app/enterprise",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:06.091Z"
+    },
+    {
+      "url": "https://linear.app/",
+      "file": "home.html",
+      "finalUrl": "https://linear.app/",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:06.388Z"
+    },
+    {
+      "url": "https://linear.app/ai",
+      "file": "ai.html",
+      "finalUrl": "https://linear.app/ai",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:06.673Z"
+    },
+    {
+      "url": "https://linear.app/agents",
+      "file": "agents.html",
+      "finalUrl": "https://linear.app/agents",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:06.971Z"
+    },
+    {
+      "url": "https://linear.app/insights",
+      "file": "insights.html",
+      "finalUrl": "https://linear.app/insights",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:07.239Z"
+    },
+    {
+      "url": "https://linear.app/asks",
+      "file": "asks.html",
+      "finalUrl": "https://linear.app/asks",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:07.523Z"
+    },
+    {
+      "url": "https://linear.app/integrations",
+      "file": "integrations.html",
+      "finalUrl": "https://linear.app/integrations",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:07.780Z"
+    },
+    {
+      "url": "https://linear.app/switch",
+      "file": "switch.html",
+      "finalUrl": "https://linear.app/switch",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:08.067Z"
+    },
+    {
+      "url": "https://linear.app/about",
+      "file": "about.html",
+      "finalUrl": "https://linear.app/about",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:08.364Z"
+    },
+    {
+      "url": "https://linear.app/customers",
+      "file": "customers.html",
+      "finalUrl": "https://linear.app/customers",
+      "httpStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "fetchedAt": "2026-12-06T10:23:08.648Z"
+    }
+  ],
+  "unavailable": []
+}

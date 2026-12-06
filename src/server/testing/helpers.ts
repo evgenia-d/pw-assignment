@@ -15,6 +15,7 @@ import type { CheckLlm, CheckRequest } from "@/server/llm/check-model";
 import { DEFAULT_STAGES } from "@/server/pipeline";
 import type { AnswerProvider } from "@/server/providers";
 import type { RunContext } from "@/server/runs/context";
+import { testPageFetcher } from "./fetch-fakes";
 
 export const NOW = "2026-12-05T12:00:00.000Z";
 
@@ -117,6 +118,7 @@ export function testContext(db: Db, providers: AnswerProvider[], overrides: Part
     providers,
     tier: "dev",
     checkLlm: fakeCheckLlm(),
+    openPageFetcher: () => testPageFetcher().fetcher,
     now: () => NOW,
     clock: () => 0,
     sleep: () => Promise.resolve(),

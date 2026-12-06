@@ -5,13 +5,14 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { type ProviderAnswer, recordedAnswerSchema } from "@/contract/answer";
 import { extractionOutputSchema } from "@/contract/llm/extraction";
 import { recordedCheckSchema } from "@/contract/llm/recorded";
-import { type ExtractedClaim, MAX_CLAIMS_PER_ANSWER } from "@/domain/claims";
+import { MAX_CLAIMS_PER_ANSWER } from "@/domain/claims";
 import { toPlainText } from "@/domain/plain-text";
 import { answers, claimGroups, claims, runs, usage } from "@/server/db/schema";
 import type { CheckRequest } from "@/server/llm/check-model";
 import { RESPONSE_PARSERS } from "@/server/providers/parsers";
 import { waitForRun } from "@/server/runs/registry";
 import { startRun } from "@/server/runs/runner";
+import { answerIn, claimsIn, groupByValue, lineClaims } from "@/server/testing/check-fakes";
 import { type TestDb, answer, fakeCheckLlm, fakeProvider, httpError, seededTestDb, stepOf, testContext } from "@/server/testing/helpers";
 import { extractStage } from "./extract";
 import { groupStage } from "./group";
@@ -38,43 +39,9 @@ function openaiReply(prompt: string) {
   return answer("Linear has a free plan.");
 }
 
-function answerIn(request: CheckRequest): string {
-  return /<answer>\n([\s\S]*)\n<\/answer>/.exec(request.prompt)?.[1] ?? "";
-}
-
-/** A fake extractor: one claim per answer line naming Linear, its span the line itself. */
-function lineClaims(request: CheckRequest): { claims: ExtractedClaim[] } {
-  const lines = answerIn(request).split("\n").filter((l) => l.includes("Linear"));
-  return {
-    claims: lines.map((line) => ({
-      text: line,
-      category: line.includes("$") ? "pricing" : "plans_limits",
-      subject: "Linear",
-      attribute: line.includes("$") ? "Basic price" : "free plan",
-      value: /\$\d+/.exec(line)?.[0] ?? "available",
-      polarity: "affirms",
-      qualifiers: [],
-      span: line,
-    })),
-  };
-}
-
-/** The grouping model's view: short ids in a JSON-lines data block. */
-function claimsIn(request: CheckRequest): { id: string; value: string }[] {
-  const body = /<claims>\n([\s\S]*)\n<\/claims>/.exec(request.prompt)?.[1] ?? "";
-  return body.split("\n").map((l) => JSON.parse(l) as { id: string; value: string });
-}
-
 /** A grouping model that wrongly merges every claim into one group. */
 function mergeAll(request: CheckRequest) {
   return { groups: [{ canonicalText: "Linear facts.", claimIds: claimsIn(request).map((c) => c.id) }] };
-}
-
-/** A grouping model that groups by value, as it should. */
-function groupByValue(request: CheckRequest) {
-  const byValue = new Map<string, string[]>();
-  for (const c of claimsIn(request)) byValue.set(c.value, [...(byValue.get(c.value) ?? []), c.id]);
-  return { groups: [...byValue].map(([value, ids]) => ({ canonicalText: `Linear: ${value}.`, claimIds: ids })) };
 }
 
 type Reply = (request: CheckRequest, call: number) => unknown;

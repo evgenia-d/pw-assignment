@@ -1,0 +1,13 @@
+<!-- Hand-written test data (PLAN D3): a pricing card whose prices exist only inside <template> (shadow DOM),
+     so a text extractor that strips <template> sees no price. Not a recording. -->
+<!doctype html>
+<html><body><main>
+<section><h3>Basic</h3>
+<div class="price"><number-flow aria-label="$10 per user/month"><template shadowrootmode="open"><span>$</span><span>1</span><span>0</span><span> per user/month</span></template></number-flow></div>
+<p>Everything a small team needs to plan and build products together, with unlimited members.</p>
+</section>
+<section><h3>Business</h3>
+<div class="price"><number-flow aria-label="$16 per user/month"><template shadowrootmode="open"><span>$</span><span>1</span><span>6</span><span> per user/month</span></template></number-flow></div>
+<p>For growing companies that need private teams, insights, and support for advanced workflows.</p>
+</section>
+</main></body></html>

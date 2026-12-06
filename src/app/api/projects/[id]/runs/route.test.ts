@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { errorBodySchema, runStatusResponseSchema, startRunResponseSchema } from "@/contract/run";
+import { DEFAULT_STAGES } from "@/server/pipeline";
 import type { RunContext } from "@/server/runs/context";
 import { waitForRun } from "@/server/runs/registry";
 import { type TestDb, answer, fakeProvider, seededTestDb, testContext } from "@/server/testing/helpers";
@@ -58,7 +59,8 @@ describe("GET /api/runs/:id", () => {
     const { runId } = startRunResponseSchema.parse(await (await post(t.projectId)).json());
     await waitForRun(runId);
     const body = runStatusResponseSchema.parse(await (await get(runId)).json());
-    expect(body.run).toMatchObject({ id: runId, status: "succeeded", stage: "group" });
+    // A finished run ends on the pipeline's last stage.
+    expect(body.run).toMatchObject({ id: runId, status: "succeeded", stage: DEFAULT_STAGES.at(-1)?.name });
     expect(body.answers).toEqual({ total: 8, byStatus: { queued: 0, running: 0, succeeded: 8, failed: 0, interrupted: 0 } });
   });
 
