@@ -57,26 +57,36 @@ export function ProjectShell({ header, children }: { header: HeaderData; childre
     router.refresh();
   });
 
+  /** POSTs to start a run (Run now) or a re-check; the header then follows it like any run. */
+  const start = useCallback(
+    (path: "runs" | "recheck", failure: string) => {
+      setStarting(true);
+      setRunError(null);
+      requestJson(`/api/projects/${header.id}/${path}`, startRunResponseSchema, { method: "POST", body: "{}" })
+        .then(({ runId }) => {
+          setActiveRunId(runId);
+        })
+        .catch((error: unknown) => {
+          setRunError(error instanceof ApiError ? error.message : failure);
+          // 409: a run is already going; pick it up from the server.
+          if (error instanceof ApiError && error.status === 409) router.refresh();
+        })
+        .finally(() => {
+          setStarting(false);
+        });
+    },
+    [header.id, router],
+  );
   const runNow = useCallback(() => {
-    setStarting(true);
-    setRunError(null);
-    requestJson(`/api/projects/${header.id}/runs`, startRunResponseSchema, { method: "POST", body: "{}" })
-      .then(({ runId }) => {
-        setActiveRunId(runId);
-      })
-      .catch((error: unknown) => {
-        setRunError(error instanceof ApiError ? error.message : "Couldn't start the run. Try again.");
-        // 409: a run is already going; pick it up from the server.
-        if (error instanceof ApiError && error.status === 409) router.refresh();
-      })
-      .finally(() => {
-        setStarting(false);
-      });
-  }, [header.id, router]);
+    start("runs", "Couldn't start the run. Try again.");
+  }, [start]);
+  const recheck = useCallback(() => {
+    start("recheck", "Couldn't start the re-check. Try again.");
+  }, [start]);
 
   const ctx = useMemo<ProjectRun>(
-    () => ({ projectId: header.id, activeRunId, resultsVersion, runNow, starting }),
-    [header.id, activeRunId, resultsVersion, runNow, starting],
+    () => ({ projectId: header.id, activeRunId, resultsVersion, runNow, recheck, starting }),
+    [header.id, activeRunId, resultsVersion, runNow, recheck, starting],
   );
 
   return (

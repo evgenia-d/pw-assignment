@@ -1,5 +1,6 @@
 import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
+import { groupBy } from "@/domain/collections";
 import { type CheckedSource, outcomeFor } from "@/domain/verdicts";
 import { transaction } from "@/server/db/client";
 import { claimGroups, groupSources } from "@/server/db/schema";
@@ -26,8 +27,7 @@ export const outcomesStage: PipelineStage = {
         .where(inArray(groupSources.groupId, groups.map((g) => g.id)))
         .orderBy(asc(groupSources.position))
         .all();
-      const byGroup = new Map<string, CheckedSource[]>();
-      for (const s of sources) byGroup.set(s.groupId, [...(byGroup.get(s.groupId) ?? []), s]);
+      const byGroup: Map<string, CheckedSource[]> = groupBy(sources, (s) => s.groupId);
       for (const g of groups) {
         const fields = g.checkStatus === "checked" ? outcomeFor(byGroup.get(g.id) ?? []) : NO_OUTCOME;
         tx.update(claimGroups).set(fields).where(eq(claimGroups.id, g.id)).run();

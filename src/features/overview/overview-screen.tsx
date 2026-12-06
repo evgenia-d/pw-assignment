@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -8,7 +7,7 @@ import type { VisibilityMode } from "@/domain/visibility";
 import { useProjectRun } from "@/features/project/run-context";
 import { EmptyState } from "@/ui/empty-state";
 import { ErrorCard } from "@/ui/error-card";
-import { timeAgo } from "@/ui/format";
+import { PreviousRunNote } from "@/ui/previous-run-note";
 import { useApi } from "@/ui/use-api";
 import { VisibilitySection } from "./visibility-section";
 
@@ -67,14 +66,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
 
   return (
     <>
-      {activeRunId ? (
-        <p role="status" className="text-[13px] text-foreground/70" suppressHydrationWarning>
-          Showing results from the run {timeAgo(run.finishedAt ?? run.createdAt, Date.now())} until the new one finishes ·{" "}
-          <Link href={`/projects/${projectId}/prompts`} className="font-medium text-foreground underline decoration-ring underline-offset-[3px]">
-            See progress
-          </Link>
-        </p>
-      ) : null}
+      {activeRunId ? <PreviousRunNote projectId={projectId} run={run} /> : null}
       <VisibilitySection projectId={projectId} visibility={visibility} mode={mode} onModeChange={setMode} />
     </>
   );

@@ -68,15 +68,22 @@ export function outcomeFor(sources: readonly CheckedSource[]): OutcomeResult {
 
   const deciding = sources.filter((s) => s.tier === tier);
   const outcome: Outcome = deciding.some(against) ? "conflicting" : "confirmed";
-  const ownDisagree = needsUpdate(sources).length > 0;
-  // When the own pages disagree among themselves there is no own-site answer for a third party to dispute.
-  const disagreeing = tier === "own" && !ownDisagree && sources.some((s) => s.tier === "third_party" && (outcome === "confirmed" ? against(s) : supports(s)));
   return {
     outcome,
     thirdPartyOnly: tier === "third_party" && outcome === "confirmed",
-    thirdPartyDisagrees: disagreeing,
-    needsUpdate: ownDisagree,
+    thirdPartyDisagrees: thirdPartyDisagreeing(sources, outcome).length > 0,
+    needsUpdate: needsUpdate(sources).length > 0,
   };
+}
+
+/**
+ * Third-party pages that say the opposite of what the own site decided (flag "third-party source
+ * disagrees"; the outcome stands), in list order. Empty when the own site didn't decide, or when its
+ * pages disagree among themselves (no own-site answer to dispute).
+ */
+export function thirdPartyDisagreeing<T extends CheckedSource>(sources: readonly T[], outcome: Outcome): T[] {
+  if (outcome === "inconclusive" || decidingTier(sources) !== "own" || needsUpdate(sources).length > 0) return [];
+  return sources.filter((s) => s.tier === "third_party" && (outcome === "confirmed" ? against(s) : supports(s)));
 }
 
 /**

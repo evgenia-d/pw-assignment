@@ -12,7 +12,8 @@ import {
   CircleX,
   type LucideIcon,
 } from "lucide-react";
-import type { Outcome, Verdict } from "@/domain/verdicts";
+import type { GroupStatus } from "@/domain/claim-view";
+import type { Verdict } from "@/domain/verdicts";
 
 export interface StatusStyle {
   label: string;
@@ -28,7 +29,7 @@ const conflicting = { textClass: "text-outcome-conflicting", bgClass: "bg-outcom
 const inconclusive = { textClass: "text-outcome-inconclusive", bgClass: "bg-outcome-inconclusive-bg" };
 
 /** Claim outcomes, plus "check_failed": the judge failed, so the claim has no outcome ("Couldn't check"). */
-export type OutcomeStatus = Outcome | "check_failed";
+export type OutcomeStatus = GroupStatus;
 
 export const outcomeStatus: Record<OutcomeStatus, StatusStyle> = {
   conflicting: { label: "Conflicting", icon: CircleX, ...conflicting },

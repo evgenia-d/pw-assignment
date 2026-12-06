@@ -42,6 +42,11 @@ export function valueKey(value: string): string {
 /** Values that only say "it has it": the fact is in the attribute, so the canonical text can't be checked for them. */
 const PRESENCE_VALUES = new Set(["yes", "no"]);
 
+/** True for "yes"/"no" values, whose fact is in the attribute ("has a free plan"). */
+export function isPresenceValue(value: string): boolean {
+  return PRESENCE_VALUES.has(valueKey(value));
+}
+
 /**
  * True when `text` states `value` as a whole token ("$8" in "costs $8/user", not in "costs $80"),
  * under the same normalization as the guard's value key.
@@ -59,14 +64,14 @@ export function statesValue(text: string, value: string): boolean {
  * own text. The grouper must never "correct" a group (members say $8, canonical text says $10).
  */
 function canonicalFor(proposed: string, first: GroupableClaim): string {
-  if (PRESENCE_VALUES.has(valueKey(first.value))) return proposed;
+  if (isPresenceValue(first.value)) return proposed;
   return statesValue(proposed, first.value) ? proposed : first.text;
 }
 
 /** What must match for two claims to share a group: polarity and value, plus the attribute when the value is yes/no. */
 function key(claim: GroupableClaim): string {
   const value = valueKey(claim.value);
-  const attribute = PRESENCE_VALUES.has(value) ? normalizeText(claim.attribute).toLowerCase().replace(/\s+/g, " ") : "";
+  const attribute = isPresenceValue(value) ? normalizeText(claim.attribute).toLowerCase().replace(/\s+/g, " ") : "";
   return `${claim.polarity}\u0000${value}\u0000${attribute}`;
 }
 
