@@ -1,0 +1,501 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "Is GitHub Projects enough, or do we need a dedicated tracker?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "**Probably—start with GitHub Projects unless you can name a specific gap.**\n\nGitHub Projects now covers a lot: table, board, and roadmap views; custom fields; iterations; charts; status updates; and automation. It also stays linked to GitHub issues and pull requests, which helps keep work and code in one place. ([docs.github.com](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects?utm_source=openai))\n\n**It’s likely enough if** your team is mostly engineering, work maps to repos/issues/PRs, and you need a straightforward backlog, board, or roadmap.\n\n**Consider a dedicated tracker if** you need a substantially different workflow—such as product or business teams managing work outside GitHub, richer cross-team planning, or reporting and intake that your GitHub setup can’t handle comfortably. Products such as Linear offer project and initiative layers alongside issues; whether that’s worth adding depends on whether those are real needs for your team. ([linear.app](https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai))\n\n**Practical test:** try GitHub Projects for a few weeks. Add a tracker only if people are maintaining duplicate records, avoiding the workflow, or repeatedly missing a capability you actually need. Keep one system as the source of truth.",
+    "usage": {
+      "inputTokens": 20802,
+      "inputTokenDetails": {
+        "noCacheTokens": 16349,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 18
+      },
+      "outputTokens": 715,
+      "outputTokenDetails": {
+        "textTokens": 276,
+        "reasoningTokens": 439
+      },
+      "totalTokens": 21517,
+      "raw": {
+        "input_tokens": 20802,
+        "input_tokens_details": {
+          "cache_write_tokens": 18,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 18
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 715,
+        "output_tokens_details": {
+          "reasoning_tokens": 439
+        },
+        "total_tokens": 21517
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "guR7S644cfombuBT",
+        "url": "https://linear.app/docs/projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "UO6yR21NxABMd7ip",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-issue-fields"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "PxXMerVogetKFFof",
+        "url": "https://linear.app/docs/initiatives"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "JQ28CaQDnKNK1WW9",
+        "url": "https://linear.app/docs/default-team-pages"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EYwqd00lmxAiFfsL",
+        "url": "https://linear.app/docs/projects?_rsc=1x8md"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nxZJV2l30LqrsvmS",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Y0oFDx15fyhJfVz6",
+        "url": "https://linear.app/docs/custom-views"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "1wRhB8FGRgiBY0x1",
+        "url": "https://linear.app/docs/use-cycles?_rsc=15f04"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "1EKYUTaMDKqd1uT8",
+        "url": "https://linear.app/docs/initiative-and-project-updates"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "u264OGlmW9xjaJN7",
+        "url": "https://linear.app/learn/intro-to-linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "WIE3k1tvlY8Zdo23",
+        "url": "https://linear.app/docs/timeline"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "QqOKdsJUY6mldSC8",
+        "url": "https://linear.app/docs/project-graph"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BHale95bfrKVh8W1",
+        "url": "https://docs.github.com/assets/images/help/site-policy/github-statement-against-modern-slavery-and-child-labor.pdf#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "yrawTcbP6PkYUqs0",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "tja9WnoTkYYkZyUp",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?pubDate=20251001"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "AyC9oGm9grSnvkM2",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout?utm_source=ganttify_blog"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LaGZXSspOtqe0Eha",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "TzMk2mAJiGrclM1A",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view?apiVersion=2022-11-28"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "KEE14dg1TLeDFmfN",
+        "url": "https://docs.github.com/en/enterprise-cloud%40latest/issues/planning-and-tracking-with-projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BRe7vFqOecNPMS0r",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "u8PhYJkihpcoR82w",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "sqQ2G9Rk3QoWSX94",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects?apiVersion=2022-11-28"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vZ8kj5DZ4y2oIEw8",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "1Ay8FLV8Le9TwYCZ",
+        "url": "https://docs.github.com/en/issues?x=1"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Pmztj3CuAe446JwD",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "swLdmyqED7stnUQ6",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "G075LxmCS6YvHHLV",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_06d0bc0ef0e42a73006b148b30d16c87d28699e427e9c2ee58",
+      "object": "response",
+      "created_at": 1796508464,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508474,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_06d0bc0ef0e42a73006b148b32e91887d28e22e2799d2cbb46",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIs6JxWZNT4xHE4_p49RG71RkfeHpDs5oTiFSZvOn2WNR__Q9nOMN8QDFSZTUDBlvEkvTAxp-Ti1pKAXNI_weSokjYqMc1lzYamk7BgNZytBF1be4sSsBWFw-9hRNAValRaEyyL6Ps3Zg_WAJAPEUKoptkYiiv-pFjY97pBOqkSKqB-H2SN2_lqncIduh_b4YIHupiWKfP4sc5fRHCxwubjXDLx3QiooqlI--O9PD5dEiLhI77qa2_JQeHzWUHsjYo3S2yMagMLsjAd_bpF1zBUk27cWUnai-moE7MdOv353rTSZMlS1NTnMgt2uUyn3SfoX9906TZA8X_xBNWH9SB0JlQkmNJ-ak2hcwAWH46f57YtlIAFKWbo672HU2dYn46xYJYhOweH3j_PhmG13SJRug_e2vEWnJ7eoeHD53pmscJNv8CBDgXYTKLNFY9nkPIt6LzQIUxsU6SB6ANi9lE3YNx_mlqpoxacPDpYA2S8_FgAtLip-AIjcGizt_wJeqwnsEdd-MTQTB2QxNZ9kHGEyTSaK20hs0WzN4KE3PZnt0__Meq5mdydydTRHpArNXQTMLJ_LofemxXGPMyH7Dw3BM-dicnQztT-FQGE5tUjYdNpz4ij0SbYqIltEjj7dd-k8jqB6IaKwKX4wfQzPNaK5YxK2mgfH1Qj-24g0XZvboxbQA8rCyxFt17U0zeP6NuONfhoxmripKH8nPWpQ6gRok0jrTZMkMQA7mmDqu8BRgWHGGfFMqBZQgkPfdZJqxV2bk-HXrbKMKd6p7OFfQTmp4ifToFRD8enk2FQqS83ms0KLNB82huyrUmL0f8bGBEfo7HJo4z5RcWd69vfZTbHnNqOw2amBcfc0jP1bqZGElX9q_JdBqVnuOJKU41d_lk1sEOmCqb_dCVXxvBWzS163QBBXdm27hcfmY9x429pj3xo9kfcBiasIkivwum6momIPUqyDhTioEnILzyN7yxM5ZOoKnrixkyyJTdYOTk_xR_XZ_RZMCCAopNUtP_ggFC38JQp9AIw_i9D5ypdMWJmimz86QCoQP7woifxcGfuNurDVulbZ_G6bSZNfsjQz1cSVwNFGJUiUZFmDZUQJPYVFjsUt6zpmyhg4HLCSrJ6rtdeKBhEYWw2Fl7p2EhESFa9kMlERUz4SmdHT5dGXfMNpM_KqTSw7bbv7bQ-sJ5OucncmvKVHZHQ0r93Qt2UflUviwcXg0C5VctwTVkkr-rcxMheJpcVA3VzyTv6_CFQho3v2nQ0Cam7YWCWAE-2kmdSq2KlJacCYTbEGyXd1a-91tfmMLP0MoFFSh_wH0udhbn2jA_SgRF4HXOMqQguXg3hL5Bgy2ipgEQ3bisHd3IWw7d3XDCPcIuea4Hk9Ic5aKyGjejk595hpIZ_kDmh6IwvMs1-LLiDBUOsmDqzyUGJlhEEgcTvIckc5T5qNRAGEHiCXDpSlzJq843psOKBcPHi4PhHYtKOdF2uFhmUwXLirF01XiDFs0CC55MGzn0JaERohy7nTlZS_kh_zuLhs4ExG9Yl6O9WQ0Xb9w-OXbah_lCPvLC6huwtDuEM3RJVdWKf2qe8aDIQ0IET0pKGV3g3MRR86ySw-3bIHqxYuxeaDwYEDSfxGcsRHTG_kpJxE8olZfDbJ9UkuLSdCc3q8xUdxVzMIFHvfY95d8Uq-VHqEfE4gDOYJDlfiQuIE8UdCHxoexuVuF2cZNcDeoZHDu-ea5wFMdr27Lg2Pw-MZKyITYm7Tn_HCcbLHphHLNvsNCXihP8mgXYtf1ogZpvYvW267hMm5KTyNZJ2_JV45Rq79getFXj1SOLHoUCGOL_i_4rkNnOWGmopRtQm-0U3GnKRiyd4FzgdhT6msvW-d97KF1ANdsamrhG22NURCPMv9BO_JzUr6vs4uJ_jFl1fOd-2G_d9v4BiIDXRUSV4JhL0pJrRj78tl3TfiW70d9t_ToniuD5p1gk_vbd5Ec0ZE06kkgr5WdQMpg6M3BHY21J0Ta2lDWsSHdtXRZRIbBoDBgN5r04hbdh24QGKozoYC07PIFVUs9SCCHzJx35cZRMX4ftrshaH2aYYhBWWLEYTWQ5alQn67OEFSkRA6eyNkE6Zn2XCHh1NsDVJQQzpYkm5QdroqeYuSkwF37KqfxkowY2HKQEJFqCB5-w_5l6o6cFxiGGdpge6-QH9AfuXpoq-4xq-k-pFpkgSjfyYJI9z8tW7ijuxByZ53uiDk0l4wzYIhut0xYhAN2x7LSFjcZ9Y0oMhPjcs9LMUIfpIEC4aRz8UozFPpZV7u7yi8GwflXhb00ZZ1-tB_OhMnYrc1vWOtzMsOi74DfG9VYBTSwXLuoOYmD6XUPNriOiKRpavHI9XUnOC5NxyMOMHLTUerthfGpc5W-6pIPaz1Myecs4vSAqfw6wNRkhL-UhRsDDs6mHOw8Cni7f1Q0_T_LmFDlIJoeHPqt_2_YFrmlhFP8p2blF4wUgt8iLhtz1S_h0qRynXUfRwPbFdpHApuCSniLLAs0ihi_gsoLtFIoxUqN68TKEGHtVTJXH8TQcOE1Zoh2HxczA4Aja1ConkWbMkhQuRVfCCUew-cubaQGAMMPkjpO47bUrq0VZmKQRVKtj4qq4HhFkthjKuaGIBX2BJtRlt9tvyQnxMk9q49DoxcXWmup94zPPbQh8jywdw9xqjT2cn3Tqt0qNqZs7N5m07RTJH_NvGp9toxz17FTbYvH9MPjxHO9w5uiLN77KXlQ--8trY52LGKx2hgCXW3Q53G2L4-l2nRF5nNd6JRi7IiZOzbhPinBqskrX9mGZAv_Dsc0vVbHC2lsr3dFVGFCetJv2cub9h3oED6Uw0OE9XcRV0IOjGtXhodfJWwn03ez0LnXcQNEfVnHZIJOUlyKmZGMXlLrjKpUoI-KhUB_sXLqu94TWs5KuChd-fp0PHdFgZGLG1m3ojlheZoq2OPYOwecPfjjWrsKf_qICkUKVdPceTOnratP9Jq93WbnS8Xw_96x5h0hsIu8DziLPzHTvI9O7GY5oKWtK8i1KoYGSbIvY7ak71hLULwa4sl1NuE0pLRB6MNqHwZ4rjaATAuIzf22vgVOa4tlCOrOKLgN-RTfrF2GWpC7fgfV43kEY7wQOjCbYPGtr0HM_CZF3SvnNehA-Kjnmm3YLEslJseCXZQn17eJ0uVqQau07lW5fqhiuah1cuU0taudPv6ed4LbXhFJAhqFTCciT9mWRhTPVGYzSZN3wOdF4cRt3JEnuDe_nqmw_xOXiC0oKJTiaCkEUe7sB1zB8gCgBwwu_pZWAFxmxMcn9LxXdvEs5I2lBnKnRNP5X5b_xgwn556xWNU8mCM-5Ln10CBtvr7QDbFd2u-g7cJOp1LIjqZo6HSuePwu79tedOw9vKliSvxR7LPKvlk25pBn8JpwBLm97ELkCxRsq331I5vkjCQb9mB-A-JqgYJPtv22zcqWTRBPZ0umdARfY9M779xwlGmTvgjYW-pa36uRbi0EDY-pGScgmwFnUHhkUA3",
+          "summary": []
+        },
+        {
+          "id": "ws_06d0bc0ef0e42a73006b148b335fc087d2acc6540193f84e98",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:docs.github.com issues planning tracking with projects views automation fields GitHub Projects",
+              "site:linear.app/docs project management issues cycles initiatives roadmaps Linear docs",
+              "site:support.atlassian.com jira projects issue tracking workflows dashboards automation documentation"
+            ],
+            "query": "site:docs.github.com issues planning tracking with projects views automation fields GitHub Projects",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/projects"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-issue-fields"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/initiatives"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/default-team-pages"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/projects?_rsc=1x8md"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/custom-views"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/use-cycles?_rsc=15f04"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/initiative-and-project-updates"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/intro-to-linear"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/timeline"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/project-graph"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/assets/images/help/site-policy/github-statement-against-modern-slavery-and-child-labor.pdf#page=2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_06d0bc0ef0e42a73006b148b351d4487d29899d79538545d61",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIs6KIpnL7mMN0Bg7WnSoIPTS6DCmbRgmAu0iGl-Z5PNXJFEq5VkKera9kJ2d051y5bAELzCS-t1Rq3K0R55QzXkoDN3ZkZyYpUNppNQerlg1DrAyfSVjvdM2MNJGLVVO_8AZm9CtN509n5PYPaVixZiKaudQAp4Xgvv4zsNSKrAdG_pi2X8wP9r6ZcjUcoJMT3nEW0tdI7PRMNcYxfS68ou51hsO0z5K3JgR8SacagCoui00OvC1-lfyuSYQQ18PG0uZmfTCO19z6aLJ_L6K9koVe62U1J9VDLRYJcCXnlMAjIebvcpRAtGqbMNPpD_EOPRcj73Rhxi1zZUq63XO6NPEdmYBBHQOBF5nTV6gACawoVWEH7vC28WvP6R8IO0DS-DG_SgYujv_AUBmlvAnGMkuXantRFAlqCeDfD8EmPlsVlJsQpAbUyyECR7G0eyIZj_hhwS8bNgGwzANAkJutswqISJPznuG6IAr3NvQgHgd6YJess-zuscDY-rioEv3g7rc0j0n4sxVMkK4dtPF3MUuEPC7m_SbO7wmkd1Ycyh8h5RLObT2llIOlKjyQz0fGC1w3yUEzoPlFFnLfzw29yqeRZb6TCZAdCJYryyUcxR9qCfIU0Epldggdn9XtnNG2P2ywMuqsyicXFUP9RmQrYrViBtzwrN33c4y6NejQbgd7j1OLLO6zCqLk9_Vr6yZQRhIsKuboYS3f6S3LE-lRCEyBHCH7NspEWL7XoemxrEGsIRI5Nccgi9aXHWRLwp0Pt-5loUhRp_6mc9ebEiwZc8AWioyyFBarHG20mJpfRPvQkHg5N1IGvoJ1QquvmlHdsog3ZENGTg-oXw-FxFvlW4PHii1xluoHzDGUnNfaEsAms4PVrFTP3u-epbNcR1H7PeFMONoMB2RPLGf2UVmbMxAIMN4PF-_MaKrj9BWYTaGv7NCd4wuS1AsWjS9UYJfDm5RBai0JvCNihNZgi-H6B8Yvhtpd6DBkQd7JZRxNqPgcWowu7YAwyMH34kfXdn5oHEl8jXCImTcGnlr-FNwU-Csm-pwcx_lFikBvminm3ldgYs_j7kM6g8gRo93JMy90m2rwhutW8oQKpVx2emE3_Oy9B340KSVXT3OCNAYKVZLXfeAp-k-JHMl7ol4fLMPwlspYsgA6mjLmwOS9QbSkLpg3atKoXNt6N2JWUI74URPKu-dNK3q4KpKDGhspMMwJDjaEYec6rnqGVPv2MOO0HAM7B6sEcPQJqN3FiLUfk0jZlzPokHY13FVIu9B39gppoDeJoqyn-Lnb6VAcmq6H8Dh3QJRfbNAOZrolARGSx9g90TtFkrWDBkh8otCMeOxCu9PsllPUdxH54XzghRZ_xPxAFSfy0QwlBYBbtzfdiTBrLVWcxHfovnICHG_JIU9k0GTWmW_OEnQtP3F-HWPFnZFRqHWOm797uX7U1pI3ADm2gaXSuG_sGfV4F7UHepoe4fRLhcOhJWzzudyXSfpYU_YfOf44nRtqz_xS2qnHeEE6Lr0W-Nqq0porEIHYTOerYLZI2UgA-YI1lVxi6q8qRZOFVzH78GWwoNdQ1QTEPhZqnixALTRSLkclBwLypAYC7NzYTeMAgUpdmQjP26loyrPrvRZPyIzT6oj3UPt2q7_V-SZr2qqHim2k18-TZ2W8LzSlua7GdzaBta3Nw9v1pzdCWTRa9XCPhN_CtdW3aGTb-DjzxwXjrRD8IkCI6Zl9tDpB6HRfG9oq_tTObOxtj3o8xKHOVlNn9DndlVtYCf-kFZJk6FRBG1ydy66rkkpzY3CPjEMPOBiYoU7Izk-yn93h9_oJHTk5NxZCUcy3fcvkJBLRwd-Ew8V3_Jhi8Yxo0W5Xb_20JHdO59raWCOB-Muw4_MI1R7RdgApGSgxZtgtiUc3d5C0hMhgNZ4kvz2WZobNcmRf4lSx2gk2lQScrn5MR0mLuC5t8UsAjm4Rj9HbYfmlK9GCwD0o8W2L0AO_v7zZNqERR-5BzLh2a869uhhNxPw18oM_9YTRfwYmP4H7kBuDqW8_j3fsPRIetUMlfEKkox_Ju9ntl6EPKMQvsppuYzdzQB_UeD8trKf7YVzgvQD-B74QFsQ8pnVqCfqdnzvUnowIn0X6HqR3T-IZOyu7-vCZgPHRJt1fdim9nEG9fMAQSFvu2d76-uFwSrBbGhFQruXbtsEIjCNwAmg2zdWYhC2Y7u3fDbQ2fkbk4JwD-YQC-N5-g6CxNZcO13JPapD-Ja9nwivEXo5jDarIIu-g8SxD2Kc2399oKnfO2wm3321G0NmFzvLk_uk93uGjBHCD2LP35ZEOWE1mHW0tWrxhB36Es9OLk-Dhba4oWMMT4M-jJhceNlX50xtw6cublv858p26Hn1XiS7N5TLeIAE-Ni2nTcWR_3IH2gifqSXbQotPSTc1Ngwv1cjdedYUFHQWwhHHogrkPLC4X-fUstes47xRBacav9mLRfL587VcReHqmn5aCV7XCuNCAGrpmZJ5LWJpThtJEHnfFwsXbX_FVEy2rcuggVa3auttL210ZAR8b5B6dEyHIWeltti3H1rc-ivR0azISYU2k_oY256mUr2zyqPwTavapA3MqSAuL-n14A0uM_ICkGWoxPT7dYix06lSG9vyx2A1KqESLGITQ06O-6ucUHO6ZmRsuqdO858gi7RvnIO8eC_cOTc2AxswUXjnkqADrL1P-A1DBGAYgtCiWKpGtAx_SgdStAM4sMcbzjMf8DhXDhcEfjUrPOdanHX07k2rFgnKYY_gmf8IiEPHPTZDRssMiao5e-yCOvwTMXq8kDLCf4NaCl8q-_SpAXOHemZXeZE6c8C8_E01m2wza8lxANrj_JS4EKLvT9anTW46gf_SJ3Hp38EdgxZwVeuBUwr1X1HP8WsDMZxo6OEy3JT-LEBd0Mgh0i3oXzctAQNWGY2mn1njvPDvQFbb_3UlcVGrzHVggbrwPw9oOEjPTiE_LftL9kD1oaq5LtL4wuOBUlXFXBzsC61cHLcJpVq0pkt5M_dgPyYiS0m1pt34aR4dL_E_-7iGHkfdGaiQ-Kr0-RxRrWT5PuT-CskPSz6ZMoW2yuVGfbTC1NamTNwjLgFNthg9df32yJNfybPH5BX-VPUKkL6jVlueSg9wt_uAHoQNwCRPBBqPakmRQTdELudDnvGvNcbdCQKHE8wC2yQZ9H97zKKRrT8HK9t_HpcFok0i0A2K-wsriTgMnA9VO4F5D7UCqfyUp0V2FjBAKYuTxMZS_Vt-aAUmSkqFxeqQ_qB3KwAPrlUv9-FIMlOBFMfHMU6KeqBCs2sGTlTeZxySclKvETq50QHeQEJFXY8riyAoMMPpop1pjzWRyroDnWdoAC2BPUMFg2Plip4aB53rl1LfHYdWvbecGGzqxTUN9rjr9X5iBS2ZZtojN3U5Tfl8J1_ZqYfraNDG7gv7qz-wZf9W8Y0ujM4gFP6WS3cpt85QXACJsbz9-daMLy_XoLCvq7od0Y2XOXpT-jRSTbYFWsM1GjDyM2Zpf203mxk5hhBWcoWXvER4r3X52S3Z9MwdofUkaYuECK4DMnkMtuG23Y-FQGB4QR11ZSYj5E-oLMlYMuBAeL7qoHBgHHnf3QsUj2UOGn2eQiheNVA6fLiyYqUbaxrNuVy35DmySf0PmUo-J6L5173cJ2xtZqYVhQKs6ZF5j08aee-oUrzpoRckzSit8ZEYke7uQ7J6-QrGtxsdPtS_nKMqueXpbrVKpz-5SiOXMdixPcDy5DX6P5p304rR_w4u3AFZxVtG8YvwxJpNv2UzckwHmOE2VpzRexf5kpTmjGoht6P_eYDyl3B0agds1FQ6PXP_NsN4OicWlVSJc_sOt_Y3DUSNUb0n-ky2YCRkvL1bDfGwApmzKcUH7bZfyYDKWFJeiZuqtkFRh-XentM09M5m1QkALL8VillDMFTwZHFieKbkSp5dgxTKIoOHVptJ7EXWEJx4S4TXmtsnGeLSMFhSlEJkufuxCsztaNNhLcwqKwgU2EtKidF8lpUX5SHT9vFzljCw_N4s8YgsxPetIaMn6rBYa_UpUHXVS5B7SjEw9kdgNMkOs708eVMjacE7Wnv6lF8bBBEKT7WG5g3Q5tn75sc9w7_eBLXb-nSiA1J83BAI8Pw0qtZXOGxShm0OxCrSmeHHs4wswIPkMknF4dV4DjLaXC8VK2Bm86fObIIFiOutCGcNp_Qa2jAmWJWbbDetjAnrj5DH3J6_C6atfGMrYM249U2SKcil1EUfI2HHbUp2MnEG2ZMXzNjUEKJsOdXlAh62EeaxjuZaAx5SWQPtB0ZIQc4PF4lyuMcQBdyJ_OpQWgsLsqKBiKkxC2OFvjLKmYfrhgB-jXshblWdkxbzEJ-xVdB_qQTykNCnsiDu60ejOz0H4JsZZN1WOLw7qEOrzqegrmB-vXtwRMCHRlfzOyRgObNlxg3GmVmr8wgn6mBXTvtXg2R-XKAuS6WjSYSC9ZASFFS9HrMuBZZUCKTywpCnSMbmVmUEMi94Ut95pFmgXgnHxaFIh2MJhQ0u1mDqNU-kHBLWZutZkg9_88RORR8r2RLIYN1rUC_J8XJFn2ER_-wV2lK3uGMlRXSfSPC8pS4PNSv5QLlCJf7rLn-NXhV9xqbDkj8o3sIavKWIIkaafxuumZfpZ9gcfrFaVMmqb9WFoEH7sLOIJnRIvjF-wgf4oCjLpzoigqX3qz9sc5LYZ58uGZlPmPCgq8u6nMDXvqqCIf2aNjUqWME0-O5dyehPxbVoMYu_aaC2S2ZT7dfM0HnrWcHfsOhvsqu2Hlv5NoL0vs7xsce6IhH12k7BPZab54iG2YHC17zqJ24-cS4ETo-qPHUo7iZWBUKTZO_uS_2YQFETwLZMhv5MWqRKTdtqRtsjsZSMueXrmxjsTiLgun7f0sgHzDuq8cmV5Ao33RXd-TTK_erFTYqQWHV_OEyPf_CpUKwxmmjypzZao5Wwq4HX1ymRMvn6T29IQMzruq",
+          "summary": []
+        },
+        {
+          "id": "ws_06d0bc0ef0e42a73006b148b357c4087d28c256922e1076c38",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:docs.github.com/en/issues/planning-and-tracking-with-projects \"About Projects\" views automation charts",
+              "site:docs.github.com/en/issues/planning-and-tracking-with-projects \"Project workflows\" automation",
+              "site:docs.github.com/en/issues/planning-and-tracking-with-projects \"Roadmap layout\" GitHub Projects"
+            ],
+            "query": "site:docs.github.com/en/issues/planning-and-tracking-with-projects \"About Projects\" views automation charts",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?pubDate=20251001"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout?utm_source=ganttify_blog"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/best-practices-for-projects"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view?apiVersion=2022-11-28"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/enterprise-cloud%40latest/issues/planning-and-tracking-with-projects"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects?apiVersion=2022-11-28"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues?x=1"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-iteration-fields"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_06d0bc0ef0e42a73006b148b373f7087d2b44c312459a976ff",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIs6BBHssRehtqXQcojnrMokXviQySzMikcqc3By8pLMANOW-uZ3f9uR2tgDgNELPP0-LkUp8iFKP_xWUYJQlIKRjt1M1KJ3nBWpJ1fSDF45uyUaDNnYgyWUuEjkoOBvBfBSHtL9Zr-EBOGsOARJYpR6Win2d-a7Sdq71EXroZbTySPhnw0oCynWYA7I1cBj2WEKS6ceoBYaRgpxyNdH0VaLxjd_WcxaZqcMcAcgxaWkEWsv0VcdpB1gYovdOb4Py7DDQHeSdR4ZTXycPegQj2M9GCre6OS-5Sd64CzqbKu3bOjoiD-r4DJxCs9OFzJoGOTgDlfYVGAN7GZTEG9EnnZw8P45q_XAmLVkIvH-FULHES2SlLgUKpzsMKtb7LkB-6NLs5Imr--c2Y0FCs7zaLj93p8ep-FQh-WbGRxLcoSJy8JOW4ScuMcboqY1ejavAUJHmgUQzIA3Ut3AGtk50kmDNYhywRf46bGUt-G0V6wnPwAByqTUj6WOt9BZVoxJWPyLb9wsVn7NkyenZoQLEiPi8SJ9rHQLUHSvqFDoA267xBormtah8JvXxuruEnN1UcZ9TKT512f6LfZSBem4u0qmg45YGrWoW3cHWxcHhRLQ6p5QF5qoXfFGOBfZ20JEhmPWclVJlHR61PlvcCOjc09uH6JN_kkQ6RlAo1MAEuVke7JhU5r7XVpKB4_QoWXpRIND8X7Pn-T9z7vMBgC5hPuy2LsdgpmcvU-EFi59NksCqnJWeT6Mvg8jPYEMET6U9mb8SwtJQwcZ5-JVZM2mDCzwgJJRIy8kgH1_VplR18_1vGjKam-pVj2U27UPmWWbwlwid50g6D22FRK-3UWFNKQuRdvPpihHmEm3bD9rbONc_z0JZQ6fZNmtA2WaoA6I0ugwPwO3kx63TosCjWMOBEJZav20Qy3Cvv8FHtsFY4EGstMy0GZ70RF1EQZ72TuTmJKFYxWmNeaVeARunhsVHuAvbQTIObYAZR2-joeVRPuwmX8YiQKw6V4znXXXswQ8wxkqtIyYkFVsCtfwPLfNg-BKXksCtE-5WtfYxb8QfB_GnYkrfzBXH4P-soWjg_vWwXA3JgIK-8hGMYNVVYoEGYTd8mXmAu5mPoTNHQ63K2QWT5Q7eIM7A50heNamyZjgJAx5ZztAbYmOvsYf1k7WM5YFU5dfl4Urci0jJr73fUSvQKzpKfE3VUAl-BWXYsplwBlAeC-o-eYT5aoDBqVT6ocUWEaZAJNr_VIWrSZANcUHHc5QRL0qrzn19s5X1MK_mT09QGouoaICqTqZb8Fjgmc5jW57qFKRFnAYZwK4i0o8fMu9obzpOUUyzjEOBB_qONd9Lx75VMUkMwAnBiFQZ3sTB99Fg8L5tC6c7UFM_fr9zKeivbJATf8zZ4Im23yn9imNo8HfVPtOpTjttP-hkOkEEiWBYPywFv1pdmxCNO2mjegIqaLbnK1SM7XOniqBXMBR2-J-LqyFjEh7ZdOFMemC3nzmdfv39FuulWgBvcuTAFPCDYKe8k46YIde5QJ-IKIUNkoXq-k1XrrhKCEvCdL1v8mqmgQKVeoCE2ckYUU2h8104ZBhH9qGTuiUh0RQITyGnaDI7B6bMzUQMStfdLAgJc4xy0qZikaCQdqdJsRZhAfWd8IkrtwNCbG-fWM47DIM1eW_1GRgQ6ujveU7RflhJv5CBu17cc_eSSmtW-7CTC3-m2iIhvPlVK0VkUPuptQ9gvov29bTO41ICC6aE_77uigp0gy0VqCnA763Yppg6gQJ3jFQ2HjgD-TasHwlmYrcCq-toDgBeteQBCkR57asvXQvWPgVfUOlX72WY-tlYVW9upIpqK9DdV1vJXfO4GyxlYRzazlbYnOM0vwO0jqX-Xn3af1a9zvM5f1Wt3_E9OzT3Df-FNaBfkMziy9eQwZT_aiPe8jSTuK1WbnMlmYynpMkActhxJroiWsdpc-LStH502UrQExbUBmowckB6uVjNH8TBPF6yi4ztu_--HjXyiIGG8ztQI13TaTPiS85Ey_CRuE--feY8GmBVkNOLCquAxKZYMe-KajHjIp3771DNRGBNQMCXRDnHP54RmVxiqnFy9MiZQYj9-rupR1zJInylvQTliLnOmRJspm2itHGoakwZ8Ix07YIIm-TFV2hFNS1-rWY1xOKrmPJsfEw73EmwdftVaYZlSzSrDzlBEK7MDj7TIDONitdQ2Kptwbhlo9ehfN6ZHXMCyf46iQ7jPaMrrdDhzt9N4Evdf8Z_DEhXQ6NODgTunE05ILTucLMo6wrmBsoxm5D12SHUX9X1GuT9yv8rd0pHpTRrBcEGwJzBjs7QqsOSqre9kYbe5hwIqf3rdb7sdt3fJXVuSY71mh956fnq5QzKHI5XFytRDQ1JAXi7kRmpFaEaXpT9DyPrjNlsQjMTwGFqRivEoyWRjI-GfRe8931-tHCREQLJ0n4Cat02z-u3vejb0GbmNGhg1z9FWsPe_XSkFYhN9jJUwA2C2uqPT_epyi2wsjTqAJ2LwLP-zn1H_Tpg0vvtIajzqr--EI6E9r9loA2PA6aR9cCm0QhGutN1CC-OAoiHtutQow6sMyamoBh-2hv4k2iPIIY6rMTxNl9WsEEpzXf8aj9AVkO9nMNmq0RiFS88Jr5m0Csx-3INUFqkvOML7onwALcE89JSNvjYkYQlAvoKyaPGD0iLTuC2M-wN9pg6RHYSUsBnjre8R8EMH2QncQEL9BBIoRbIMupGpHG0STnoVyCOzRK17MCDUEwiTFq-jGxkHbA9efjqOeOVbJxxZOyBLAfz7G87WfmK-I8grCYqVMzQZerOpxFDvOiOBstRwGrh_CBT89mviunZo-2hLR6hZsUetkqf43Bj47_kC5TQuNC1654B5lBubY5ip4J5r7NTzmpzy4djVeM4FcEKBnYmW123tLx45U6F-xcLBrFR6qm3uDwbdhhH_d1vBDZpjQzj-H4Tp1VGME7EqEu5RP7G0aXpJhhCU1Ue6IuBZ0MTzMLezUo8KHlKKRP_P7XIbk-huQdC-k8DD3Dy7lF9M7GyZuJTFxREzO_0yQtMKkERNTUNh6Xr0CAv4lT79ieaVBN6kpZSD6vImnTl9vse8jUc6Csz2EZDiFR7_ro0fhdVpsvaqvl0ZcbC0Ts1yjSqHmEhwRQt2oZxYhqbAEEciZCjv4CRlCpOq9zndx4sXnf6xZVCp5JK-1O1qtoQPwm2SGV2L5qhpT0OObCPavjpQyOXJs3y09PuNNFZWhFK7bNttevb1NctE3qcBIcezJ5dukrO0PnNkYLkttWotoGNKfosXGGzO1_QuaR1mMtIzhvuauzhgJpes_VR5OD53XuhGeYv57QR7XdKSNh5uf3-oZyNIVn31jYw9N8Gbk2DCmHFb9gc0t_G4WIEQvFkuac0C_dZ1CdPGkT4N1fUkIIzKRWMppj-0wzNtW-Bk2X0J6AybdOc1KOc7AhlT6zlZIcXpb1b9hB7upYjKVP0uUt4OhV-KXHULwIyVRYah_thiGhyiZUKbGs3zsYZBmQg9ub1c5eRE3VYYkFl41TYXOM3pQqKs2FU3UeZO7tSIAnbjHia9KhRAKCTuFp6o1VFnV41pq-nL_6j8gv4qkiaSZY9lXjtk_OZSP8dvs_6p_TGDQyAubmXv0dbFCjJ1IRe_L9uCr70HTLyZIZMeK246hf40cXEH6lgmoO09l9YCIrggztfgGhYMj2a0hE5R2pbNOBtV6gYTdJC5h5DKgHMzLuGsDZBBuEsJNFrwsthg4_qmX8J6Gc01i7gDhp9sAGqO10oDmD9PFYuFWXuFFoaZFYXErn2DpCQZ1jOr34bswZffMZQUNZxNbUQF3C4rC8iOeYl5hBh3ylc35u1udTVG6ZW5F-hY7KwUurwrqYNuqz7VFLD-1NpOFvD9PcxVxVYnpCfP3IHYWZesuMtJZKzyaPeCdfb3g5R_EeGzPTUT4_A2KN-paq4cRdmzE3ShqeRBUU-rK2ugNvkOR4irq1s6eDl4DPxnI0uCNRWYZbTULkArmkFiQ0FfObmsU4rwQMiIl42osuDsJJRuLfIGQPJlnE9dm1dOTmD8ZqzRc-ordFLAjRYBcj-NoBlUcm9sh7HYIK6Y8hSrhVXp5lzBNow_V2w-rGpg7P-DZtaoK1PjX_yCcAlwpb6Jhvvmu8QHs_gwDl1Ac6Zlqcl038c5tvzpqeK4fWoJtCcw6oTuJuG3ggWrwfyZ7ChdJ6ZRHI7qRDpWE2L-hIWaBj-xGefZatsJNLNV6syeaeQpLmaI8RtBWqO6iAmXi1QO2JZhxvVJY_IOW1dzJkLT_RrqttSofzZiA_nWVG3TmiUi1UOWwsgfUGn5_BcWHVQo2CiW-nOB3ivN1cjFpUXHNJ5R5VqZDIuYVge28_LGn-LHga4iPc5UynFwKDY8HCXvdQLBioXps-GnfRUcf0iibWXwcaVb2MHMZTvhdRed2IwAmFML8g2Y4rOtDPpQQCFxi7bgEwSbS26wQaUhrFKDWxjtJRAk6EQZfK7OldsjMYXrYgETx55s4RtVtuB0_OlhXgSSK2tu9V0FakNhPLQQdORndhCtTc2tuxdO5auqvWisKXT_GEkojIF0omIBuRe-bHPDIodY7Le06m3KetxDvqmw7wJC3OmBZ1wqfENJaCGKNUxQL23Uni55HnkBt1yMGuEeqtdSR8GXkPPwHiLeOOpSGbWXNddlQK-czF8-hX_aXtrs8BY5LL2tf_awIKTSCnjje6wKGjOdElRxTcfm-8pPfJX7pKPa-174YgkmPr3aQ3-Hgt0RJQvzlogjOwJqC2D9rbJVfs499G3N4W3HQ7msV7J4OVdhaDcON4BZ6R14ST5T5BFs9OfEyPSCntbV9DPJ9-kRKyQbl92TBOpBuzkNGSOk_HO425_aPD9w_N_3GbTuvPmBBB1x9fDJwxto02niOxmLnhR8rOPq2XouADj7GadP9OF7ZIHO82Bo16SpNZOoUXJLH54DeZcObTCoOdy8PFBsAkc-N2f7NdJuw6acOkOss42WLc0ipwtverJxKRTE2mUTHTAFV211n3rWfWKxwjhgSTHtitFnDSkTBBvnQo5ZHsSQmjkcf38RS4G3D-Na18LqblfEQv4qqaL-LMQXjNuBensEdxvI25byPN5KxK_JhFsvDxsT2BQaiRl_a3NBBNE8sUX0LlKB-fPygZc3LgQO93WaVRlFDv-JvNyM7ZbbHikUJCRLcc9bQY6Ay-_Fc4WHw3I9T_2P0rSTGmiMqWk_Ks__xR6crsHMlkkYgz7eruvEpoToIVODkxb7JRLD0lHXkobNvFyXYUat949_BT16yq6AZUjRixYpjKtUq86V5D7vmwC5MsrYsBLWPZPqpLoexJnQw7rJp8jeiraph8XoNJ7sXChwXFJATwu8kr3Mn09koEmct7CZBL0z9uTZ4K_FwNx3NgQEDHGb0fu46Ax7tYUxVBPzfoW_WJIMUDAfJ_0XivuyaqZ9itLw-cCVy2qiQ5on9ONngrQ_NEQulxLgHQq6P6f8JO8kBQ5bfUQyHllhw2j1JqPbn8oGx7zXZNDVsoz9Rvyi8cKLOaggt5DCUQHmtRJr3GMc4VaKMNpl6-E2Jv4I1dU16KNHPzmSPQSVHk3y85iG2_JApufA8Kxm_ODn2Mw3BPi575_RUv7pGqdT-vJ7kVK0qv_Y-YYPyFqlgvSEn5ZdybOfgLXPSFH77tyrvtNNrJ3WS5zgcDCLSK1pma5LCP8QDqpu7KccT1nXciHHPWmwnPE2-XYGPICZDlFapwiWLBQ_oyMAZxfmqWL3ZEEJiLnWmrpPXjuZSSdFLxc7fSN7wtF3o8DVEgY7M1u734PsvWNwrL8wzpfhBeBK7spjEU-tT4oDAgP_yS_y9vLZIlGw6j9OA6dY3AgReU1JkYMh4_mRrPNvMxsnQXuqBfUGAs9NE8B5Yf2AUAMrW_MMKWbHv71fhUveArypS58Ka76k2tXJljv5_KiWQne-p-hXdG1jxKi0pTtvyK4dG1aiuCywkmtlXXFqmkpSqfC7-2r_kjnEhbu3KkeJy-T4VIOJHmwxoNoNnVRw-GbL6mxGaz62hLp6vOhbSYktIM7JZtdJkfZ3EE7iOVKd1FwH2qIXW-v7NrtMXve_Na34Klpj4OdWLGTxu4cYJAS_0OLVbx-f09Es1ga7OwcibkHqhz-f3qccy_imfi_wSNmQiF1x0twnN6NnVGVh31rLThogmOLkfuJCzNEVOX3k58dcLY2glF22v0wo2XvBT9hOlFyiPyvmW_1jehSvm4zuw8kY820nrKUQbsQdNGDfxOLpNFGs4rQjD4BBH7XSFrLaucvSQMNOxI3gVDwSmaPxop24E_avAKUVtEmC-207NeBGa8mjo98ADN-Wjo3Sk8_HnATFtRAyBfnHO3dG97VPWik-4HzYqskIQz2J56u02YIC8dPLJdflVMqWnCYMaiYFBWH2PH3t-vTFc3dvN2FFtbQL1M8SLVM7R1h_qxe9gwLHER5lSCsAVXQnEAGoyrzknL1Duqi-WHh6ORWakaQy0CdmZMCDz4CZjEZENEKrMAJ4fGFvyypINy4FCtAIuleAXQYk2EyPYULi-oPurdQ_z3676KNjvNb54UWCuPU62t02SStE_A0eJUAkYIGx9N-hD9x2Ma-x1g0Lh83u1qre00LfkDXPLaNjHtBH_ZAHeP3H7ap3XKlawKeevCai3Ws6ObLY9IdmooHZzeBFWD2IFvzDViJoNDy0_PPPATgAC6C2h0xvG9MU8CiejAIN-iLzkkXOOWy5q2LiBEC6e9e0MiAaSAJc9GSgwkLwgOPrX9nRFJ8rfHjPuFgK5WWQwxIFb9hSIi1BdIP9C-uL2qbvSFSviIUEr9z1D-TMiXtJ79r3HAwX1a-0S31zboFDMxtMf9npKxYX2-bufmnBCjwaZc_osHl-AWDeI_upFeZ6e6eQArpmhIShpTnq6LtE0K_iS8w9zQ36RrC1Y0oJHWetqhXrn81ZfHabbxOCRF0OZjNTA39PD4PVohsD21Fois6e21h98o8N3vX8B0YDudkuJrk3nZBqLsphzZnZkPyrV-6Ir0YzrhEvt64ov50ZhplAln8JToA1N__ebA9NnZE-YJPzZeawBI7IMYvX6V_dl2u9cTg65qZMfDvJ9a5IMBqqhrk-9rJXQVuEmR6mVxx3ICPwfTsWkraFCAN_2G_ZWfS1QrET0rwu7L08SL-v_ltnn0HJl6J8KBmIaFuRuFfxONuH4EG1Hfads19aGkfYfm2hiIHvxNunBxwjctHIFwv8meSe86VZVVDvUPcoCvTWkM4Q1UDiZ6n3aWw9xz_KO2df4E_uDQ-z0OBoyvnhS3nkSvmNSZHkcUo8U_9bTeMPxeHwvBpVXxbA8A6_Xru1SfaZbn9SBP-z3WBSwn6IDMSUap3AId8E714mSG4HYaneuSwdv5mi_hQvvB6_61nWNtgUB0FFneSdBMqs2O-ZrTEjLe-66fIeXIcjIToy6eadcmTOekg_hAzFDVR_ErvViN_7bamo-4GdM43Z0W-D1JMgCNLlj7QE6X1QyFnT-U5yqzd4nXAQ3Z9NjC9tDkC6TpAW90u0gx6ggEWQkIEXhSENWADRJcnLLe1eBTVPXgH87Vi21jpXc3lE8q_FIVIXJJR7qU3bXYROU=",
+          "summary": []
+        },
+        {
+          "id": "msg_06d0bc0ef0e42a73006b148b382bc887d297c0b92837f460b9",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 460,
+                  "start_index": 313,
+                  "title": "About Projects - GitHub Docs",
+                  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1103,
+                  "start_index": 1018,
+                  "title": "Concepts – Linear Docs",
+                  "url": "https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "**Probably—start with GitHub Projects unless you can name a specific gap.**\n\nGitHub Projects now covers a lot: table, board, and roadmap views; custom fields; iterations; charts; status updates; and automation. It also stays linked to GitHub issues and pull requests, which helps keep work and code in one place. ([docs.github.com](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects?utm_source=openai))\n\n**It’s likely enough if** your team is mostly engineering, work maps to repos/issues/PRs, and you need a straightforward backlog, board, or roadmap.\n\n**Consider a dedicated tracker if** you need a substantially different workflow—such as product or business teams managing work outside GitHub, richer cross-team planning, or reporting and intake that your GitHub setup can’t handle comfortably. Products such as Linear offer project and initiative layers alongside issues; whether that’s worth adding depends on whether those are real needs for your team. ([linear.app](https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai))\n\n**Practical test:** try GitHub Projects for a few weeks. Add a tracker only if people are maintaining duplicate records, avoiding the workflow, or repeatedly missing a capability you actually need. Keep one system as the source of truth."
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 2
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 20802,
+        "input_tokens_details": {
+          "cache_write_tokens": 18,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 18
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 715,
+        "output_tokens_details": {
+          "reasoning_tokens": 439
+        },
+        "total_tokens": 21517
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

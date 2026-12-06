@@ -1,0 +1,403 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "Is Linear SOC 2 compliant?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Yes. **Linear says it undergoes regular SOC 2 Type II audits.** Its Trust Center lists a SOC 2 Type II report dated November 2025; you can request access to the report there. ([linear.app](https://linear.app/security?utm_source=openai))",
+    "usage": {
+      "inputTokens": 8679,
+      "inputTokenDetails": {
+        "noCacheTokens": 4233,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 11
+      },
+      "outputTokens": 132,
+      "outputTokenDetails": {
+        "textTokens": 70,
+        "reasoningTokens": 62
+      },
+      "totalTokens": 8811,
+      "raw": {
+        "input_tokens": 8679,
+        "input_tokens_details": {
+          "cache_write_tokens": 11,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "reasoning_tokens": 62
+        },
+        "total_tokens": 8811
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "IXq8YU39cu0jK1tK",
+        "url": "https://linear.app/docs/security"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vr5ri2ggTYCNPURB",
+        "url": "https://linear.app/security"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "6d5fZaAaxvUEg8xe",
+        "url": "https://trust.linear.app/?requestAccessOpen=true&requestedResources=6a85ede272ff69585b3fcbad"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "5EpXKw9HaGcjPuKn",
+        "url": "https://linear.app/dpa"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "oi1F9DhXLGSwKfPL",
+        "url": "https://lineal.com/resources/news/lineal-information-security-practices/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "SjuHqsgXNfVN5bWH",
+        "url": "https://linear.app/changelog/page/14"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ZRsGZMHbDFhVj6el",
+        "url": "https://jobs.accel.com/companies/linear/jobs/82584610-compliance-trust-lead"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "8V32LV49GVYZA24T",
+        "url": "https://xorabyte.com/blog/linear-soc2-iso27001-compliance/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "uBExCJz1r8ssZ7mh",
+        "url": "https://certreports.com/vendors/linear/security"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dl9p0hQpC7g4dI4e",
+        "url": "https://app.sitedex.dev/sites/linear.app"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nFAI6CeorN6hbfN2",
+        "url": "https://www.soc2c.com/company/linear/security"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "KlWTnGyE6r9bz6X7",
+        "url": "https://stormap.ai/vendors/linear.app"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mnWyYRZOpL4oIZuE",
+        "url": "https://d2fxhycw9ngmkk.cloudfront.net/documents/SOC_FAQ_for_LC_1Q2025.pdf#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Wxg4jK3c4imUXH4y",
+        "url": "https://www.intelometry.com/wp-content/uploads/2024/09/soc-logo-guidelines-service-organization.pdf#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "eyqZnaVb6Hk65alX",
+        "url": "https://www.logicmonitor.com/wp-content/uploads/2025/07/LM_Data_Handling_Supplement_v2.pdf#page=6"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "QxuI2N4pZALFPaLv",
+        "url": "https://wac-cdn.atlassian.com/misc-assets/pdfs/Atlassian_Loom_SOC_2_Type_2_Final_Report.pdf#page=66"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "402gAADGX3BUQqKe",
+        "url": "https://files.santaclaracounty.gov/exjcpb1511/2024-09/ceo-iad-audit-report_risk-management-lpi-claiming-process_final.pdf?VersionId=K2iYi3Wxwj2AXad_bhynPlhz5Ww26DFj#page=10"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7ErQzvOM4PlD3asz",
+        "url": "https://cdn.deal-engine.com/assets-master-befb9db2f5/images/certifications/DealEngineSOC2Type2Report25.pdf#page=47"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BnbJf3ya7dMCTrPN",
+        "url": "https://en.wikipedia.org/wiki/ISAE_3402"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "rI3bJbxCGVrjY6dH",
+        "url": "https://www.tomsguide.com/computing/online-security/proton-passes-its-first-soc-2-type-ii-audit-verifying-its-business-security-credentials"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "1AoRWXbKsF8XDAru",
+        "url": "https://linear.app/security?utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_060795db6082168d006b148b3b08ac87d28101f52f4dbf6e46",
+      "object": "response",
+      "created_at": 1796508475,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508479,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_060795db6082168d006b148b3b8ab087d28bfabc7a8dca018a",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIs_FUnhafLQgbR71iS_uWp83qg0rk0yKna4Sdy5N4l0lLICwR8T5RimOmu5T4WMYR6YFNEwY1zZgI4gx0YAHD9lkjhqwmnxnHR_F64t3IgEMs1jcpm18awFklgAsFi6RKVXGYqCxU3pJMxtmOwhjbovOMFac6SaAf4dcP59u0O38s1juQHvLQ9sZkwIEHpXBP31Ax9N7MQNdwFd72jjEvB17q8yCX8wJ_5DYIpUI-uDQhM94DKT-AUg2dZoqgR5pXxSjhbmZ57Jf9LovVisLAQp29lcaTQfa3BQQ7LGrsswliVjFuqeYFYD1LUKmONm4V_H6c0-6j3cZga-yDfK4cGAXDeVWfzMRyxEhzY9q1dBWZgg1ZE0dVTJXaYcIQwcfvMpsu43f-AV-KvE6KDi9h8NZGY9RiCFb6fD591AZouah9KKhjrwXnMk2hSHd6c9-ZQxpbsJ96cAxADAfFpxbD0lHOeAmGp5h76X9PcSkGBgqcTdox5MOnxp0P2dNH04zMto6y_Lh3ZGvhsHLYIjuQyd-KJr3Oyrm2KHpKpvDE4brf-5ZFWpuiRc9V29-Vq3Z-A3P4iOIPYVGi2a-oc-_EpH3B_QSaSL8OKrDX-Z7xnSUj9sJchD0x2wkdyNuJyQpDHKOm2eMFga5R4N3oNPMuolqETGS9LMyL1SMyo9KwH19xIdDdOi2impZ7RLi11w953VNn_LmBIaN8Gb1Hen_KwUf3o26gZsQkIMAO-xTGvrm7iECxb_WiJHdUI7zuQ2iC6OQzywRX_JYU6layh5-GihQlPWeEmY4KNHtXIdkeLPnqW0jGppjAIU0iFppyj7reaJXeyZ8i_AZNAOBBvgqkihj3-_sber6ij1Zpx74RSicFBZGCoqYIp4fk0cmLrlVoQbtfLAU1oE55rfpVqkw1H1oatT9RYehNi1aQjRU9t6RYpmj69O2y3ptHsDGxk2yyqRGw1BvIdYrqwhh14feP-jbUaMYgsYBjcNFAfILXl-Tw3TNWJBNpmOffE-_wEw2gXdB35bduiaa1_k-XMhFVi-EQqxW-hGo8YXNuF_SxIGed4trdIbDXi9XA1bi2TsWUUDbjJNFb27d1Vps0zKopoCor_PApTKBoufuWbhPXwaSt3T8WutBiCq07ZDWewvkkXL9x1sIp8zk2Z3uerrksfCybrfdoH0bRuW0HVcxLy-m_jBFNRNoFyhd5j6cxlXCW8CPiwE3wbb8XyZzqzdUdR7hKHIMGeXxqvTbZl8h_ZsggTcaBanfJvteXtnHCEmN8Ugzf1lahk3lBJHh-2cnnJ25PLRyhJtQ31uKYpl6xGBr8Rml2ixOABbvTzCqPxSXm3xTrqfeje1mcaWf8LOglSGg7z6i94UH7U9Ekb_KU9I5Ex2ffm_uzoVKcgJF3PGWOREyeOFdyj9jiSCaimfHm8lfFOrroG27d0njlf2eTkLEnxMhQwSWfrWe7TvqjeDYdan7VlCH0MuvpAh50p2bM5Iakrmdix-3Ilk046bhWXka-tfBS4u3kr9_knDCCIrzDoRkd1exv5qSFSSQC8iEk1HOytcOCAoXdn1QDo9y7EZTjOvylI3Py6bSs70HXNobYyfEw_sRY1sL3R9pl9Ify5sy0fopslbnj4jUSh0yGG0quN6YemdppfR7Dz-V0qErbzdScVdAxFaWuqXCdcuR1gKm7UpDTC05kZDEaGk7XLX2Vv20SJOcIuEfFVYMy-6dkOtwI9IP2fD3HEX6ZTnTE4rB3O1UvOdg9L8oKomGTUk2CPhQYDuEfI04yl1zyTfl364j5Jyjtiqqshdk6sufXijMCXcnay_o0GsFfWtqNRMPDzc8rgllTqZiL6ntfSC7EGgCrjfJ0s5Bhb--pEVEiuZez3N96hZQjAPOgLLUEAsfWkyOGnWZ8-ieGLiwg49eAyhWWaLZUdarXIqgQ1FjmzSixxQbeZhVpT8Qms3lLqD3O3NHQrbKCDrSVj8MQUKvY5z-akKWG0G6JcFN6NTPPJEBvf8tUAIPnCHuGkOBO9VA0EL2UtGfdOntd49I4uqqeW0sqE625Ha7PywM4d3WtpbZed4cRMAiKQaR5SBqUoc50WArnJrvmK5nntl4wew1TijbwTVBmhqC3pfkpvtSbderQfWimJtmvShlKBKMgQcC2DyH_8BSUdZuI8xlNX6fZq8E0GHADE-rjvfFEv0aYxvO__QhsAWdWgJDZHJAQhnnZvSyxD1vkpJ8X-r8W6S8zahWkDHCQPN7GUONhyNHfDDZ-h86s8Er_0hpMDXlQFCjPCXI4xOGbZUYD8QYfj3de47oGn42v9UNzE10NBUSDC3MsuEu4nzqfBFIw5LUeK4ydY3-hlkxT-LNXNwzetJFKVKkgWDvxUw3Fvhu-z8hCFH8zOQL3UrpDSgX0OFOAYX62Pa10RGYAzF2M7Z9rV0SBFCllUZjRL9Q4o6UvxdgQAVSFd_yPk2dWQvTkoQnBRhC-XqPUYRNRTk7mkFIbWZqc3dExT0Qx2HDoESdmv3ww98rnXTWy4MLfcFBlJQD3HRmokXf_WzYmvL-SpNzlJ_hLA-XX_f8h7--X-i9lsntwnkVlkOr1ifq18a-ib6pnheZiCFAGvzOmZgpvG9hLowRaW7G9bEl8-FCNVETk5rCYFFOA==",
+          "summary": []
+        },
+        {
+          "id": "ws_060795db6082168d006b148b3bad6487d2bde6b91339748a24",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:linear.app SOC 2 compliance Linear security",
+              "Linear SOC 2 Type II trust center"
+            ],
+            "query": "site:linear.app SOC 2 compliance Linear security",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/security"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/security"
+              },
+              {
+                "type": "url",
+                "url": "https://trust.linear.app/?requestAccessOpen=true&requestedResources=6a85ede272ff69585b3fcbad"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/dpa"
+              },
+              {
+                "type": "url",
+                "url": "https://lineal.com/resources/news/lineal-information-security-practices/"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/changelog/page/14"
+              },
+              {
+                "type": "url",
+                "url": "https://jobs.accel.com/companies/linear/jobs/82584610-compliance-trust-lead"
+              },
+              {
+                "type": "url",
+                "url": "https://xorabyte.com/blog/linear-soc2-iso27001-compliance/"
+              },
+              {
+                "type": "url",
+                "url": "https://certreports.com/vendors/linear/security"
+              },
+              {
+                "type": "url",
+                "url": "https://app.sitedex.dev/sites/linear.app"
+              },
+              {
+                "type": "url",
+                "url": "https://www.soc2c.com/company/linear/security"
+              },
+              {
+                "type": "url",
+                "url": "https://stormap.ai/vendors/linear.app"
+              },
+              {
+                "type": "url",
+                "url": "https://d2fxhycw9ngmkk.cloudfront.net/documents/SOC_FAQ_for_LC_1Q2025.pdf#page=2"
+              },
+              {
+                "type": "url",
+                "url": "https://www.intelometry.com/wp-content/uploads/2024/09/soc-logo-guidelines-service-organization.pdf#page=2"
+              },
+              {
+                "type": "url",
+                "url": "https://www.logicmonitor.com/wp-content/uploads/2025/07/LM_Data_Handling_Supplement_v2.pdf#page=6"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn.atlassian.com/misc-assets/pdfs/Atlassian_Loom_SOC_2_Type_2_Final_Report.pdf#page=66"
+              },
+              {
+                "type": "url",
+                "url": "https://files.santaclaracounty.gov/exjcpb1511/2024-09/ceo-iad-audit-report_risk-management-lpi-claiming-process_final.pdf?VersionId=K2iYi3Wxwj2AXad_bhynPlhz5Ww26DFj#page=10"
+              },
+              {
+                "type": "url",
+                "url": "https://cdn.deal-engine.com/assets-master-befb9db2f5/images/certifications/DealEngineSOC2Type2Report25.pdf#page=47"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/ISAE_3402"
+              },
+              {
+                "type": "url",
+                "url": "https://www.tomsguide.com/computing/online-security/proton-passes-its-first-soc-2-type-ii-audit-verifying-its-business-security-credentials"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/security?utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_060795db6082168d006b148b3e81e087d29ae9192e28f9f2f3",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 236,
+                  "start_index": 175,
+                  "title": "Security – Linear",
+                  "url": "https://linear.app/security?utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "Yes. **Linear says it undergoes regular SOC 2 Type II audits.** Its Trust Center lists a SOC 2 Type II report dated November 2025; you can request access to the report there. ([linear.app](https://linear.app/security?utm_source=openai))"
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 1
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 8679,
+        "input_tokens_details": {
+          "cache_write_tokens": 11,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "reasoning_tokens": 62
+        },
+        "total_tokens": 8811
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

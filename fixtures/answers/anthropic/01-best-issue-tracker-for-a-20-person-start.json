@@ -1,0 +1,643 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "Best issue tracker for a 20-person startup: Notion or something else?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "**Short answer:** Use a dedicated issue tracker, most likely Linear, and keep Notion for docs. Notion can work as a tracker at very small scale, but a 20-person startup with engineers will probably outgrow it.\n\n**Why not Notion alone**\n- Sources consistently call Notion a documentation tool first. One comparison says its design priorities put knowledge management first and project management second.\n- It lacks engineering basics. One review notes no native sprint management, velocity tracking, burndown charts, and the bidirectional GitHub/GitLab integrations that engineering teams rely on.\n- Small teams can make it work. One source says small early-stage teams (under 10 engineers) sometimes make Notion-only work with custom databases and automations, but it requires ongoing maintenance. At 20 people, you're likely past that point.\n\n**Linear (usually the best fit)**\n- It is purpose-built. One comparison says issues have built-in statuses, priorities, assignees, labels, and relationships.\n- It is fast and opinionated. Reviewers describe it as faster, cleaner, and more developer-friendly than Jira.\n- Pricing is around $8/user/month, per a comparison table, though Linear ~₹670 ($8) is from a secondary source. Check current pricing directly. One source notes that Linear's free plan caps at 250 issues, which fills quickly for an active team.\n\n**Jira**\n- Choose it if you need heavy customization or enterprise controls. Reviews say Jira is often criticized for being slow to configure and overwhelming for small teams, so it's usually overkill at your size.\n\n**Practical setup**\n- Linear (or Jira) for tickets, sprints, and bugs. Notion for specs, meeting notes, and the company wiki.\n- Many product teams use both: Linear for delivery, Notion for planning and shared knowledge.\n- Set a clear rule for what goes where so the two don't drift apart.\n\n**Caveats**\n- Many of the comparisons I found are published by vendors or affiliates, so treat their verdicts with some skepticism. The points that recur across independent-looking sources are the ones I'd trust most.\n- If your team is mostly non-technical (ops, sales, content) with little engineering, Notion alone may be enough. That's the main case where I'd skip a dedicated tracker.",
+    "usage": {
+      "inputTokens": 23087,
+      "inputTokenDetails": {
+        "noCacheTokens": 23087,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 1454,
+      "outputTokenDetails": {
+        "textTokens": 1060,
+        "reasoningTokens": 394
+      },
+      "totalTokens": 24541,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 23087,
+        "output_tokens": 1454,
+        "output_tokens_details": {
+          "thinking_tokens": 394
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 2,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Fn86h0EZMQIgfblB",
+        "url": "https://monday.com/blog/rnd/best-jira-alternative-for-issue-tracking/",
+        "title": "10 Best Jira Alternatives For Issue Tracking (2026 Comparison)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "97 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "peNNjPWzMuXipXYX",
+        "url": "https://www.nuclino.com/solutions/linear-vs-notion",
+        "title": "Linear vs Notion: Which is better for your team? (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "19 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "752wOWkamIS09gxG",
+        "url": "https://guthub.one/compare/notion-vs-linear-vs-jira",
+        "title": "Notion vs Linear vs Jira (2025) — and the One Tool That Replaces All Three",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "3KXIriUZBUoczHJz",
+        "url": "https://stonewall.dev/blog/linear-vs-jira-vs-notion-for-ai-teams/",
+        "title": "Linear vs Jira vs Notion for AI-First Teams",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "244 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "efBLdmwVEFSHMtWw",
+        "url": "https://toolvs.co/compare/linear-vs-notion",
+        "title": "Linear vs Notion (2026): Issue Tracker vs All-in-One Workspace",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "231 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "VwsKz6XL6C0Hh7HM",
+        "url": "https://www.zoye.io/blog/best-linear-alternatives",
+        "title": "Best Linear Alternatives 2026: 7 Tools for Teams That Outgrew Issue Tracking",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "16 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "3BoGBYtgHtBtWR2y",
+        "url": "https://toolvs.co/compare/notion-vs-linear",
+        "title": "Notion vs Linear (2026): All-in-One Workspace vs Engineering Issue Tracker",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "231 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "s5ye6WBiAd0E7zQh",
+        "url": "https://www.ideaplan.io/compare/linear-vs-notion",
+        "title": "Linear vs Notion 2026: Which Tool Wins for PMs?",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "227 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "n6Qz7IBRkAYtAjzq",
+        "url": "https://www.stackfyi.com/guides/notion-vs-linear-2026",
+        "title": "Notion vs Linear 2026: Project Docs, Issues & Team Workflows Compared",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "254 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "a9H3DQOkpsbSSAGJ",
+        "url": "https://resources.rework.com/tools/dev-tools/best-linear-alternatives",
+        "title": "\"Best Linear Alternatives 2026: 10 Issue Trackers Ranked\"",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "262 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "d7komylQZrIFDXFU",
+        "url": "https://yashveerlabs.vercel.app/blog/notion-vs-coda-vs-linear-vs-clickup-for-engineering-teams",
+        "title": "Notion vs Coda vs Linear vs ClickUp for Engineering Teams",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "196 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vJfARrNnL5NefRzC",
+        "url": "https://www.vantageos.tech/vs/notion-vs-confluence-for-engineering",
+        "title": "Notion vs Confluence for Engineering Teams (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "8ZJQ4jgDPo3Hdv0j",
+        "url": "https://www.radial.build/blog/notion-alternative",
+        "title": "Notion is a doc with an AI button. A tracker should stay a tracker.",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "160 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "l6PRYVNQT6V0X04T",
+        "url": "https://unloc.tools/resource/notion-vs-linear",
+        "title": "Notion vs Linear: workspace or issue tracker? · Unloc",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "49 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7C86itK8zWjJN2vy",
+        "url": "https://www.stackfyi.com/guides/notion-vs-linear-2026",
+        "title": "Notion vs Linear 2026: Project Docs, Issues & Team Workflows Compared",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "254 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "n4e5UcskY3jWDpnD",
+        "url": "https://ones.com/blog/software-issue-tracking-tools-9-alternatives-your-team-should-try/",
+        "title": "Software Issue Tracking Tools: 9 Alternatives for Teams",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "98 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "14KYDtI7duaWQ0yn",
+        "url": "https://ones.com/blog/designing-a-bug-tracker-template-in-notion-databases-views-explained/",
+        "title": "Bug Tracker Template in Notion: Databases & Views",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "96 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "rhhj8VzrsNX5Z3JP",
+        "url": "https://www.ideaplan.io/compare/notion-vs-jira-product-managers",
+        "title": "Notion vs Jira for PMs: 8 Key Diffs (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "258 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "w3LwTU3GTpYCHgSP",
+        "url": "https://productgrowth.in/tools/compare/linear-vs-jira-vs-notion/",
+        "title": "Linear vs Jira vs Notion: Issue Tracking for Indian Teams",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "182 days ago"
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLfmtjPZH7nVP9CoM75",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSoAcKEAgUGAI4AUIIdGhpbmtpbmcSDFbZ9c0ie0YTIpGlThoM1jR1whOfmQ9tEIlTIjCsAHRxcqZjTNBMOeGTVnAF+eYFc6dZHzJLo3hPo5uL8nQ81G9rn3kSFwxkLHH9wWsqvQZR0LhJcNbl3nsfKEajdDRTDpkCMJpLtWrz47eUshi8PcFrC/njFvzr/UKUESLIMoua0Dh6yZ2rXqkvn7IaHt6Iy08TO3PZ8CNDPq/p/fc52GiqcwijIo63MGn7Solzk6cwATbwO7Rgk5qfENEScmoMXJNsVgKKdZUeRVPXHjel3hGYAHk/QLqd4dRyjOCcb+2lIXg1x/HZKETsR+E+RbcdUuQAs3n2IE2pmTn8jRtfv7ZvYPGcco+v28yNFnxNiJ1/i9a40ZPjBaRdHoAm8d5ug8ZyMCnglfRYRIB431K7SF0Lwok18dSw/7LVG03MOzCcFrpeQzjQckV0iU+jI34ZrtXxYPJOTApAflBrSVsdkEtv/MjDC+6htndTRnLgqetejWbDUkaB3HsHW2jpwJ9sBB3asklT4X+dggvX72apI66TwoaoV3QhfniEQvWMygC9ePnll6m6KVoA5G0VdkJnZMFEH+qRrUwxNMsORC8AfgpEwHIIqVwnEgd1soTnz9IkrxPtA/dZi9Gj1aA7TlLd45Cc8qcaHosEkM1aQuqEjWwQMgjORSvwbF/hwHTyu7muvmekIG4ryTKQw99r/g2CdbYZDghU+qwgDshupdB8DsA1fBXEtfw0Rr04NfT+rVXWkBbuJZNe/ut0MrfxFZY12fziADWc72J8WcUKm2kB8gJqQnGb/5f8gHLX1pMmteFHlyvW1gCBTFc6GJMtP3nJg503iZAyNFm5SgDXntbz7EKI7sssiNSM3mbcVGWVUfnFEWOlnL8OL8Ik8Vd6rThJpSWRP8CaNEgfby5QFI7fspasAsxfHJizZkH/D+1tqKHnrSndEg8I6Kksxlcl3KyrRp6m0vaUYwHZE9Pp3g24Qs94PVyV1GYSeQKC37AOP84fgTJy48HyudnlIU5X7k1SEuTj8tD6WOv4A6Hc+usUbvoHCHGZ4GzXfR7YCHl/ZPuDlM4eb23smd8o6zKqd4bxV7P0pK52gvR2f9mjBHcv+Abz4IkmOElBQddrxeYwzZbWWagftUglYQWoPuwQJ+YIExIvsJ/ojfHYS8/BJVwTbygjb0Yu9744t9CzhtU7QbHcep0cxm1XLLCZUdNrGAE="
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_01Wj5vjaYQWkYdpDFNSCqRtL",
+          "name": "web_search",
+          "input": {
+            "query": "Notion vs Linear vs Jira issue tracking comparison"
+          }
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_01KDpyiQWk5wiW8hJH8KtH98",
+          "name": "web_search",
+          "input": {
+            "query": "Notion issue tracker limitations for engineering teams"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_01Wj5vjaYQWkYdpDFNSCqRtL",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "10 Best Jira Alternatives For Issue Tracking (2026 Comparison)",
+              "url": "https://monday.com/blog/rnd/best-jira-alternative-for-issue-tracking/",
+              "encrypted_content": "EsUNCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDCXqWXEYTGuEtE5tJBoMzc5nup5lA6IU889JIjAepAmVYlECzaQrpJ+nCiXDk7rWoDSpHZa+ORInrqOpoxfhBJ1ETzMPTciBztyrBr4qyAz37+g9rLQ9Sag0w3jXLFDfS3UnKDsqK95oFkr3Bev3TInt3+OwokYZthcqeXKRdkc8oJwD2wOM70Rpof5t7kRnMa2H/YZkETxRzB0CP3NRjcMXsIdN1hl9slcsXAxn+gK/9mmiwTvMpPO5KQNPyUc4NmxLe3HqG7jdxo+WY/BsnJ3J8SXq/liS5LlPDoZ/t5kuf1ws4radeM3WaPcpyVn7Y0equFZ86goEHdUoSBi75zJoNiXoTskUtoydpRSMQXqKG5SPX19J7SW80NZGHGTflDZ5lyhl8T425PkSn8NogGs6ErP1ttPk8jb7L486dEIjLx/5er3rcwh95cUaopfq0DjY4nYX5Qu/tsfdhSTMc1H0pLdbQNFpLiYXH8+hHNTbA8xahKBQzK5iqAl8bEj4dHfOMjFXlpi1vDR0D3jb7Vk9GZ5dxdcJul18Ilpo+Oz2fl2et4VrT8JYpww1TTIKP38s2fNd8ySPHT4VXOaJpph9CnQBXR3vRq+k1214Z1JZ6XWJt87ojnf154+NFsGpRYDQLY02q75TdddJwY/3uxhZYgL1szVu+l5uhCR0o0dS+MQPKHOmcGeU+Qh15EvfaB1a1NSLlMHiq7BSDceChGPkrIKYOYRs7EUoyE/J9oQ55gI9iwMOUoH7XuodgisLmjAgBlv+3V6QLeCd6jNCXe3fb2fS2RDdPDZWxNdTig3tIfsr3MplSM02s4wsNO/Rgc3dSPRY+0VYNneY4FFkvdcLyi/lNlR2bd1RHW6vNEp8bmbcPPEA5bCgNtYeCsqo2IL/k+XKn8aD9wdhVQ+od56aiVZmPU/Pco344LoLA24moh0fz8W3HuH0NOJB06yikVPu6i0ErFq8d3q6mRwy+eK/F/Mx9VeDLlVjXnPhQwPTYibpK/WdZMnndLAYihDQsQFacJ7U7vMi6rxiKBXntqpapu7qWgcQOSQu5VWDPPzfBkZspmnGeRghXfiE22infsFHGqGrXpNihEkQjI3b21DM705VAgKg7yDNb2sP8mrAa7DJU9UpT1mZHhzs5JBLzhVg+1rPTvMGl0Wy6PwyJwZoKhLBIUe9rkcUHeEWMFWfk4FZwF7HQt3FDk57wh0jb0W4pGuEILxpuQvF7ghN0W1CaDC5CLjzgXwPOSBIre/pORY+1m02F+CiE/ULihvRwcbLSXJieYXtqxsy1/KWRaxtYdFKKYAigIG3S6YYXXwnAA/2AqiJIzTY76vo+YkQSNjG3KgfrX8kFI8qbPyHfxiDrcKuCTlqLTHjKJM55ETmeeM2DJqvT8DDvtUx9Y5cED+lrfgQJrD5SGzIWF36obtCFJMr0UR9rPfhe09KQfqaebN2W90kPAmo6YO7C+8Bo45r133I8I7sVYzjnvzjdonYSQAA6WkIk0aORPROZuHPNOimQ1jtTIE5gltBXstrrb0uNmrKopkQxp217eY3Yg1NZlgP857K8FqfNTFrIkSeddGVooMcIs09/1URECE/pKZBh50U7fZwOTPgSGRbhvg4qy8iWF0R8/xciMZyVKZ9kKTLtdrgBXmeLsC8NRUXiDS9CySNYaYb8FcFp8qZ8ohLx9ia/Yu3wm/Br1cJ42Z7KLTk8t6aZ9NC+c9SApAjracLFb2/O+780xqkJ6hLqAEE3zQtkrYoRpql5tPe9zbV0qR1SfC8vIppGiy2hK0MnppyqFabKhitYlW8PblbB16mJE9M6uKVK8O6l5u+0J5Bs5/tbGzHFxrKpHP4PvzMoqrVZWVmGS4hdKzNdKU5NY1YZYuXKLUE9WSZ2jJCKr+vnfgyLzYVqkIq6rq89v5bRs8XupdynvYQKhkqbm6UigUTiQbTxfpn3ondJvImygdC5M4Z/kFCylDCvVchEPvSO0YTUo0mEkqOaXYo4FjGasjuQl10a7J14yYZqZtwsjktXESQ2f61SJnmSv6+/+4Li4NBJjcuuT0lechpBDjlkVvkJilL6eKF/LpLcIkLFmy7nsDJ1ipqCGfetACRzwrG79beexCU73QVk4tStTzX8vTQok4P26UXvmLn77kytt/DhWmu/IoIG9ZWSCmGIBhP6EGYOmFvP/mNyCnR8umlpLgJfKpAHAjqQsuizj5ivIWEpHPmKv+gNOLOH5EfgkDWempN3wSqgZIYAw==",
+              "page_age": "97 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Notion: Which is better for your team? (2026)",
+              "url": "https://www.nuclino.com/solutions/linear-vs-notion",
+              "encrypted_content": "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",
+              "page_age": "19 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Linear vs Jira (2025) — and the One Tool That Replaces All Three",
+              "url": "https://guthub.one/compare/notion-vs-linear-vs-jira",
+              "encrypted_content": "EpgJCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDIyYbId30Lf6mfmRnRoMeKtRawsA8Flk25IEIjB6hlx8zpSXgET/YC7pTCOXoamV6hmeqM4Wcn638Ix4UzQct+Jr8ydZ6zG/U9rhf10qmwjq6APwcGx10vOdB1b75chYuj40Co58wvHcVpehQ2H4tswKA8pyLbJYElazq7eU1aZ1b1ip0/ZJLUokYPajePaDkYRjtbPc9mkFPRf0jLhpfc9XbQ8XlxS9X24SdIZWORRM4dD7eFTu2vLdC/T3nwiAgZQWcDoOEbeadopGniSqH5PmiV8I27YYFK8dlN5wJgMHlI3dSv40i0PUprr5o2WxqmdVU5qZLz7Y5Zlw1Q1ZoXDCwuR2GbPblV35/c/bx8lnDN51WWueIuBSymOASeoRd2ScAcE1W3NyDnU1IyH+PWY4gGrkqtskSbJzuyjAEhEv5PTx+k2n3InvnlMBVN1oVoUwX1/9RWj4kceSV4EGiNeCRrCHh8l1AvSWNZ8o2PBrOlBLW9emvvw4ZBnShSPD+zHZKgAYXGOwAu37MKBwf334j0T/HVCo/S6Q+ZzFjZq9JL55+cfvMbjfhmNwa9rFly4JJnjBJ0S8uKO5SvgpFALFESD4ofbSCk1SNoiXcMp0kRuV4HjDvvhFsSauU7D8KWUAz+xc1mG+TmKjHkyTSngsMjQzCiQPQRI5T3vDbSeXGmbRQorfj5pbsdveKmCf7GDbbNI8IPUi/aHFyY3+5Rvc5oATaVbHVqWJkY8qttrPf4mMRbmFxg5xMt31xaeB1XkuD25A/3yxXsFra+HsThNottsxILq7mZUUIdVIAUTcbg4bOvnAsgzGaXXxv2WCnOIjEXP/lG1XPWm9j0prLlb9eok9cuqJHaEJN9nJTcg7AH9taEvMCQ5cEyT83J+qRMrDooz3f92EKXfvNv3wSSZbr9IN5ahl0/ajoYe7uIWcI9vw3mDSKGG3GTRmbEtF9uVzYY5hbXgTtBu2NcIch+Vo7KnOuddbTBUZ662vxy40JSVXS9zRhltcWsKs7orfxe1zweMZqrLQ6WDKVUh5EmtTzX+4HjQxRjIKNyHhSd3xlzG2pxv2/U1VPlcvavRASoq2F5qVI2GKJdOVb/CpN1Sm50fVW6t3tFuPDrUqEcy+ycHINtD7cFnxEw+n8a0OaXS2GlbiIn0b0DR9D6Dd0k94WjfYmoQRxxB0v1DmDE0aW+LFUknIwh8UzQdDRcGTutqHCjizQUTEDXO+kQYhT4aa0xITyI2HRjT4GNq5/1zqmgWcRqMQKoTA2PpHFlIAXl+pGEVaMSR/O8fzvFDNpZ3cBWvq9CDOmeYEDLNuuRVv0UuRAj45fjY1smOGxUEg2w9QRS5/lOJ8/UEXcDO8qJ6QMLuRTZGyfCxCJiPw+Y9VQJRO1BYqRji7Eczm8RUgjGxjqJ3t6fipAdGMV6dTrerVsiskjcFN9UV0EQ7UeG4K0WkC1rDDwYFtc/Kus2tck8k1tHEziGQq7pzJ/riyvzKLiSui+SP8Ue04GAM=",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira vs Notion for AI-First Teams",
+              "url": "https://stonewall.dev/blog/linear-vs-jira-vs-notion-for-ai-teams/",
+              "encrypted_content": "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",
+              "page_age": "244 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Notion (2026): Issue Tracker vs All-in-One Workspace",
+              "url": "https://toolvs.co/compare/linear-vs-notion",
+              "encrypted_content": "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",
+              "page_age": "231 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Best Linear Alternatives 2026: 7 Tools for Teams That Outgrew Issue Tracking",
+              "url": "https://www.zoye.io/blog/best-linear-alternatives",
+              "encrypted_content": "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",
+              "page_age": "16 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Linear (2026): All-in-One Workspace vs Engineering Issue Tracker",
+              "url": "https://toolvs.co/compare/notion-vs-linear",
+              "encrypted_content": "EssNCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDMIIWKepbkGR+Tqh1xoMOIr134PCsRjFNplXIjCCPNCi3in88iVIvu/3cMTturR0j4c/ykq9VPHJ9KGTH3XEIF1V8qYcB9QaZZJEH8kqzgzE+c5YGv8CgghE2HIUbg/GJaOcbs+znGnYykVC1kyBQCDuK06WPCSjKAWp6jthnk5vQHhsdaVXetLxXulNMUbab2mkUNOMLxJ6oMBd5AaBXfG4aK5TXMGQAxa4gJgbLp3U1qbDYV0pDQKyuhRjwdBjsaZNvcy7bpT1lRRxh/JD6xWp8kmfmC4WFlrG3YXYmd8Cq7mnmEhFSCHMZ+4svXqcHS9ZGOOBNae9QFZcBZqCLsAhReES/mzz8nWF56Vd4ewod8kI6S1ir5gkHbc7samQKsIBZ/RSSAGJd/jWTAh6XkCQFDjxQNMXrFBORNdtFm/peUHkYwvzM9LYStzH0O6JeMY9/I2TewtrGEL6Oa1i210J9hpHc8vm5npbwLstlLiGwkppkTz/BGMIVUr9rpFD/Mc9w7dhP6fFBMkcSyPGSnDXnLF7k4qcSZHQmFBf8d4GurVI1M7K2cWOY5K5Gc3sLD0XWP7lfHigm95VNZW66zEL8ugf/i7BeNoPX0qfpNdyq60guSn8YJFNxYE+eHaYMQBGb1sHl5jGKt4bHUoY8KS68Bi29JTGYG99uiIOjek6SZZBFLpS/WYew0MV5vDFs38rD8dkG2uz9b2CIv7r3nFaaf2bpL9TtF11oWM1Y3Fxby01PceQdpMrl+UsujtiNiw5KnI+RXFoqKjqXYGWxr0ih99hzEUYrl3hBOY1OZykkePSyj47CUAWHW2gAJC/4W1ubvkyhIPPUFL1miMBqFPc7M/DLKjMgtHhUwmqi3QAEIov0FV+ZjRvNvIWXaP8jzxDZK8iBOEGFe3V2/q+fTcU4+VVx9BR+gdQOmKiPR8H+DcVsPvzMQBtrlYmZS7tNcXCz7DPMH0UqQIwaC4AI7Kc9FbdDl1cthFcOvgTXNEzLLTdr87Z0K3PZTkxqiDIckl3cZV2fUTYy3pIQHAYKiFi7+LJCAREWk5RVDfjQO6GQmzGRY+LzO8PjSI4Tl6n80n6cXs7mpmXIx3XcR//SfTCQTrJSYnHt3HK0qD/4+RRvMTina9dvZlMtWxzTXJqERLlJ5XsIQ5eg/Zad4eFG/D/mWfp2AgSWVSanBMiqHG+oOujFUlxpD6q6gdtsE4HcZoswMW80syeMJi5KJ+4v+1myC9yaiWhwZSgTR3S1/6SuSjvmijQVWTYirt5iJUxySQmPElvK+L1Ick1W7PTRUehhscBvAqtnjK0c9QfLPoazBDigwVCSrf9lann2TFgvCdRpATYSNCFxmfZZ853G6lqoySjnoCFLh/3WnU83kIsu80utn6QlbtuCazwAwLoEcGvElB452pw96JClCm5HmBcfo7NuFCcNvqFGjEzBmBZjJZan4NSgiRiYt7Lp1akZhhE6gWHb2YTc24Qo+JwCO3fKITEc4zWc0LOa3tnH/hOM6VLP974LvLcHAKOE1D3aiqyMqBO0l1zg2a8F6V3P1XuurYiJl4MntHQGaRGfYgvnoRgn+jtJJ2zJlpGrIlqdY+JP5uG7BTr4rZ4cJOdQHssBZki6JqqJVx+nPN20yKy8BRH9vQNNuAvNwL8eN1xv0vY0oEUTq5uoaPfmKxNwj9Wcn/H51qAAZ8vGwx1t/uO7SbCKKpJ+SkHAdm0SxupSMeqtYPSPuBEd7HpBBoGqNDrGp/aRzLtCF9ni7ho6DVOfGimZI38Gt2GrNWlFzVaovGvv+VeEPlh2k2WYqc1qZdnjkgqW2T7sbDf3QRozp7rKnYzzSnH0Vw0oYP+wZ0F6JuFW6x0dYa2KNVTm65qiCkX61qrPP4LIUiZmol8LP+WtSK4YPUn+JrBTiSEuF4ff0Rth2jtfKqaL8qOFtFay8iLmRti8off0M91Iw85AXY9A3DDUYqx/BVcVUGRYW8cq46QHbf6GhORSc4CZghwAZF8pe94Fae70sRrDTu+GfW8kXFh4j2FNB3/p4qYjrbnyAWwCHi5qub8qtNKXxBC7MseIxwUcIHLUCnze5dOd0R+dgK/cjJZ/yM9Osn6MeKXgrHRODaQahoCVZ4AyGTreaHAxyw6cIhm4ilbqq9QmJ86L22KVfYZ7qp7MhxRh9EnH87zOIjqrASc9s4rgOgPedTNu6gY2U/bpLAVTZZ7eIvkk2bZIPR6BtJP5qKitJKbe++gOs64V3Cm0EuI5XoYAw==",
+              "page_age": "231 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Notion 2026: Which Tool Wins for PMs?",
+              "url": "https://www.ideaplan.io/compare/linear-vs-notion",
+              "encrypted_content": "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",
+              "page_age": "227 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Linear 2026: Project Docs, Issues & Team Workflows Compared",
+              "url": "https://www.stackfyi.com/guides/notion-vs-linear-2026",
+              "encrypted_content": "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",
+              "page_age": "254 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_01KDpyiQWk5wiW8hJH8KtH98",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "\"Best Linear Alternatives 2026: 10 Issue Trackers Ranked\"",
+              "url": "https://resources.rework.com/tools/dev-tools/best-linear-alternatives",
+              "encrypted_content": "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",
+              "page_age": "262 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Coda vs Linear vs ClickUp for Engineering Teams",
+              "url": "https://yashveerlabs.vercel.app/blog/notion-vs-coda-vs-linear-vs-clickup-for-engineering-teams",
+              "encrypted_content": "EtoNCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDALE+xnibsDnBVjYXhoMYVWBCvCurflXrS+gIjCQwePAFCkZ7+lohIU3tld7e62d9ThQ6KGWTtQU+R4mTtsPRhFpk6tyXpahsEHnjvUq3Qy5U/paOOyYgm1FfuOPaIiiNSqGPDTIcvztOg8XgcY2siIS7FaCJXnumv2Fkm/Dcf600Ek5k8QKpn8QOiyxN/beeQFWX9J8MjcRKSC3O02rqJHYn5H8q61v7sEvYXrTQogWISZxHdVRdnCJmIvW+5a1yKJdMs6/zWnI8tV20KDv1BrNYtdVTLsz4YoFt9pVrL/Ml3PDUk4uKTxVQj9xITTnKEfu7LeGfcczXR+NKF92x/HACGk/zFLUw+gjm+MsQp163LOeiJmicK68CWqSCrrwgFj7Z9X0+Yjj4hVt3c8ZsIZ2WYC7xzapLXnrBFoah2gS/ieT7Gp+xEksn2q/n/ukW56V1f/uB38MDUZzSqq2TbuAoCHhUJnRaCV4bL7AMXr5ZIXWVQj+nfb+vGaen3ZcBsk5tP6IFci+nebU+x0SztbnM/Ma1LFunPfZkPJRziwrVSsmF4QiFzRAqMI6FVBdI0IADnj/QC31bW++RPtTEbVzA8naQMcN+kHs2z8RmlLW1eyUTA4Rqo+gA3tLSW+79ACWDo6xYI10XsRwjDZIn989Y8ofnEWIFgx2CVe2MfDU0jdbfFXtWIsH8m3w/H/6Pir3t3vE564ndgLM2eCfNmm6OJChfgdkP+KoWrCRU0daf0aTG4nL+6kjwdnFY0DHOZrXdmciM1j+I+Z+ktpmyog1fCCqLIxPQcPfZ6c4FI7L7mDb/w95OEVgugCoFNtqsOjE/OmMohIuNFaX/dLnQA8afKFdcK6+heRsbUWvdFab9jEzb7fhGbTdC5RCfh9KxQs4IRN2WdAMXVuhK8+boWWmLN5OXiWfZ+UQQGLnl0ZjiKGUewknc/t0D8+KVDeVBZzZ8VJBkUrR/4ELL/CIa5CKTRJd4V3bhZw2jQR0NcfGWypCFHxi7/u2aoDVyghQV/wdGbfwBGZQfNp3EmAfjsZ+Fxm2JK4/RdNq5n6leHwC0OM9KTJ2wnEoKiNmPmTAhTqNsdIVXJKto5xabKW0MqBi4LUokQbUCBmEPiSYaAhFl4QFZ+7PM4fcxG3tY00Ck8Ci8FpWnnQGZ726SLVQTqsQiSlUmxKeBFs/medsrMEYXV/6alBpuUAMW3uV14Q82/+KflkcIPpasM/7Oa6hlXt+FUOwCHQ5O6edWhTVHDTkg56OHY64OjQ1T8hfykb2muE0focfTeA0J9RA01hBJcqvdnV03BKmnPIl4z6UHQpOg3+v+HqJRvhRD+CuvAOoBZ73uPipZ/UlGvuPhUnCamm54bBek4JKA9Q5/VbtnKu3UoaFEhV/bqePiDv/4Dr2d/DQ1TqoAhZ5oUBWc2B2Ozlp7mc6oOwQ6n1D/PpQQ/6plRplg3juhGD+dA/fzzb7i87eoZfKsQrR6tW/fb92i4UqsTEfvC8BFwJi127TRUzuyWI9FQSZ7+KwjmccPwZxbmgi7sZKZ47f2/surBZlHDVPOOQolbvHZaIVH5sRCMZalZeSCCv1zx0J9RiRAna2nSjG0H7ZKSmZB2FysYAuFeNgGUEXWb8BNliBdBY4uifWa/C8oo0lsEd2fYRtgDGE1/yt1a0goVQdeKacsTgOHT2pD6rpW62mMmMOx6lGzpxVRcYH5t3iDg+CDYc0E4p/MKRIeDXhLe88fJ9rtU/htRGm3sLnxs7ChY7ld9k2wD1Liyqq29Zi8OlUq4aVhgjqDN+QRVZlF4XF92N4hlfm8hiFPSb0BtqajeZTKjMPsKX8VH9wS/HaCXx6Mlqm6Qh3Vo++3IVNNIxjKDCTXIFggOVC4zD6sw0vKkwQIrFxVzo6PzJOlTPjfG7TlfuhGOJ2Z5G4A+3CeFFQEBkt/l7IXUNQ4OFve7TbMRhC81finr6tEyMCO0O6OTS8+DHoaiGnuzSkQ6tZniDzj3d9vf5bifq0NV+zbjhlxCMTr+ZpzfOTzHEdcTopexhiEmwts+WlzHhgVuGlpgY+VbFBXjhgomsDddQ+6sxUEsks5mFg9mz2WCf+ti/2DJ/9K1iVM3mngFLMOHHemHBthxi8R0c/EmVLaksCL4SNc+YdnYI8auB42wBoMblwP0f2n+052eWPrOvrMkdkHEVtSbLQ7vgSwmMpEQ20qte8KJ4gpiHElKL5VjI5/gHJPKMiqj1Bb7zeEI6Cd07A5WT1hdzmoXSCJir7kLg4d9O9t8CkHVgYAw==",
+              "page_age": "196 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Confluence for Engineering Teams (2026)",
+              "url": "https://www.vantageos.tech/vs/notion-vs-confluence-for-engineering",
+              "encrypted_content": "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",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion is a doc with an AI button. A tracker should stay a tracker.",
+              "url": "https://www.radial.build/blog/notion-alternative",
+              "encrypted_content": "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",
+              "page_age": "160 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Linear: workspace or issue tracker? · Unloc",
+              "url": "https://unloc.tools/resource/notion-vs-linear",
+              "encrypted_content": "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",
+              "page_age": "49 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Linear 2026: Project Docs, Issues & Team Workflows Compared",
+              "url": "https://www.stackfyi.com/guides/notion-vs-linear-2026",
+              "encrypted_content": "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",
+              "page_age": "254 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Software Issue Tracking Tools: 9 Alternatives for Teams",
+              "url": "https://ones.com/blog/software-issue-tracking-tools-9-alternatives-your-team-should-try/",
+              "encrypted_content": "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",
+              "page_age": "98 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Bug Tracker Template in Notion: Databases & Views",
+              "url": "https://ones.com/blog/designing-a-bug-tracker-template-in-notion-databases-views-explained/",
+              "encrypted_content": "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",
+              "page_age": "96 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Notion vs Jira for PMs: 8 Key Diffs (2026)",
+              "url": "https://www.ideaplan.io/compare/notion-vs-jira-product-managers",
+              "encrypted_content": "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",
+              "page_age": "258 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira vs Notion: Issue Tracking for Indian Teams",
+              "url": "https://productgrowth.in/tools/compare/linear-vs-jira-vs-notion/",
+              "encrypted_content": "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",
+              "page_age": "182 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "**Short answer:** Use a dedicated issue tracker, most likely Linear, and keep Notion for docs. Notion can work as a tracker at very small scale, but a 20-person startup with engineers will probably outgrow it.\n\n**Why not Notion alone**\n- Sources consistently call Notion a documentation tool first. One comparison says its "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "The constraint is that Notion was designed for knowledge management first, and project management second (or third).\n\n",
+              "url": "https://resources.rework.com/tools/dev-tools/best-linear-alternatives",
+              "title": "\"Best Linear Alternatives 2026: 10 Issue Trackers Ranked\"",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDNTlEYJaFOsolV74HRoM4fvArhVp6guBlM66IjD6QtbJTvb55E+bNEavcObnhSCbRP6fCwLU73RYA++K/S/mk9tfPOul+QkyM2Z/b6YqFCUaiEQdYFRpNaELsrbRGokAuRirGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "design priorities put knowledge management first and project management second"
+        },
+        {
+          "type": "text",
+          "text": ".\n- It lacks engineering basics. One review notes "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Notion lacks native sprint management, velocity tracking, burndown charts, and the bidirectional GitHub/GitLab integrations that engineering teams dep...",
+              "url": "https://www.ideaplan.io/compare/notion-vs-jira-product-managers",
+              "title": "Notion vs Jira for PMs: 8 Key Diffs (2026)",
+              "encrypted_index": "EpEBCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDOwSDJp3ksrRpzAYahoMuagjpTj+mAuI28VaIjB8V5tPEmSeIRb3F3rKcZWlMwSM6DHyJ65VNQxIX0mgIgYb1wb2Lt7J/b6SVHof+tEqFSqcBEDY9fao1JEEdaujtyks9as3/xgE"
+            }
+          ],
+          "type": "text",
+          "text": "no native sprint management, velocity tracking, burndown charts, and the bidirectional GitHub/GitLab integrations"
+        },
+        {
+          "type": "text",
+          "text": " that engineering teams rely on.\n- Small teams can make it work. One source says "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Small early-stage teams (under 10 engineers) sometimes make Notion-only work with custom databases and automations, but it requires ongoing maintenanc...",
+              "url": "https://www.ideaplan.io/compare/notion-vs-jira-product-managers",
+              "title": "Notion vs Jira for PMs: 8 Key Diffs (2026)",
+              "encrypted_index": "EpEBCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDKPCb9wLFkT2viPc3hoM7DXsmYLz8iTrnQ61IjA9Se1Pg7vlGDOcFGpxgXhVrZdmaFaJETZZF7ymEozUdl8mxqLvnywwwmQeCGOENjUqFYTDNvnhTAEujWGrQeSSF5Kbwa9ktRgE"
+            }
+          ],
+          "type": "text",
+          "text": "small early-stage teams (under 10 engineers) sometimes make Notion-only work with custom databases and automations, but it requires ongoing maintenance."
+        },
+        {
+          "type": "text",
+          "text": " At 20 people, you're likely past that point.\n\n**Linear (usually the best fit)**\n- It is purpose-built. One comparison says "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "** Issues have built-in statuses, priorities, assignees, labels, and relationships.\n\n",
+              "url": "https://www.nuclino.com/solutions/linear-vs-notion",
+              "title": "Linear vs Notion: Which is better for your team? (2026)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDKttdM8lgpFUq03AEBoMeZHK+mfO2pXq6+p4IjCzI8J3vQqXSYR0G+wTBMrWM0K9Y4l2qOIX6BmC3poWQ5edcSxWeWn3rnwdlZEbahoqE9bv2CSg7b4gIkKAwYnDZPnTpFQYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "issues have built-in statuses, priorities, assignees, labels, and relationships."
+        },
+        {
+          "type": "text",
+          "text": "\n- It is fast and opinionated. Reviewers describe it as "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear is faster, cleaner, and more developer-friendly than Jira. ",
+              "url": "https://toolvs.co/compare/linear-vs-notion",
+              "title": "Linear vs Notion (2026): Issue Tracker vs All-in-One Workspace",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBHX++ZYla7qxxS52xoMmS2Q+2dfEHjTSLMHIjDsDpYl7L8jaLEtvYaKmJ/Vn7mEWs8peCBVp0BdnvDx5P0pJNKBC8xlTUstrJx+l+AqExaCH5eMksWLGhjsHKtcwPa3qCUYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "faster, cleaner, and more developer-friendly than Jira."
+        },
+        {
+          "type": "text",
+          "text": "\n- Pricing is around $8/user/month, per a comparison table, though "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Feature & Pricing Matrix (INR Estimates)\n| Feature | Linear | Jira (Standard) | Notion (Plus) |\n| --- | --- | --- | --- |\n| Monthly Cost / User | \\~₹6...",
+              "url": "https://productgrowth.in/tools/compare/linear-vs-jira-vs-notion/",
+              "title": "Linear vs Jira vs Notion: Issue Tracking for Indian Teams",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDLqFPZeppAiAlMt8IhoMHEsmAg1cRAuQnBw6IjClBYTyMI88n0lV8VUgzR9hRV6QPUM1g4CVEQe/6UFYqfzUT6x3D2cnbbrSwEgGmSgqFMzt53dFPCPSTGlppQqYZbp0EsEZGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Linear ~₹670 ($8)"
+        },
+        {
+          "type": "text",
+          "text": " is from a secondary source. Check current pricing directly. One source notes that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear's free plan caps at 250 issues, which is limiting for active teams (an engineering team running weekly sprints will hit 250 issues within a few...",
+              "url": "https://www.stackfyi.com/guides/notion-vs-linear-2026",
+              "title": "Notion vs Linear 2026: Project Docs, Issues & Team Workflows Compared",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDNk389CNUGTXdDShmRoMlLqQR5XXi39OHHrJIjDmKp894CwqIcOeeWal9VjY+hk6+Qon9FlH2fpieSvS/DySf3mnduVeof9jrZDtHfoqFG8g0VNWpWH/Tgn9zhcvPLNR4jqCGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Linear's free plan caps at 250 issues"
+        },
+        {
+          "type": "text",
+          "text": ", which fills quickly for an active team.\n\n**Jira**\n- Choose it if you need heavy customization or enterprise controls. Reviews say "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Where Linear is loved for its speed and simplicity, Jira is often criticized for being slow to configure and overwhelming for small teams, and like Li...",
+              "url": "https://www.zoye.io/blog/best-linear-alternatives",
+              "title": "Best Linear Alternatives 2026: 7 Tools for Teams That Outgrew Issue Tracking",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDOJIm2MqqMImcBNZPBoM9P6lsbBz6aLXJX/SIjAFOCgYwHkrDaNDc1ngSigb2t7zX8kqLIuVJ/KQ6DgPr1mvJebZe3B5eyajRhckF8cqE4yjns8JRbisGd73ss6eoFKGEakYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Jira is often criticized for being slow to configure and overwhelming for small teams"
+        },
+        {
+          "type": "text",
+          "text": ", so it's usually overkill at your size.\n\n**Practical setup**\n- Linear (or Jira) for tickets, sprints, and bugs. Notion for specs, meeting notes, and the company wiki.\n- "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Many product teams use both: Linear for delivery, Notion for planning and shared knowledge.",
+              "url": "https://www.nuclino.com/solutions/linear-vs-notion",
+              "title": "Linear vs Notion: Which is better for your team? (2026)",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDKwFHquyJ1BAhTfomBoMGI9pybgFsL4pUj9ZIjA5V9ejmLgmy1GTyKa+uuXXWAuZ6hOFyXvCMEi4pCBhmF1izpwzrcfwioLl1/zdfr4qFAGhfwhrEHxlzNTvRCQaGvRinwNaGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Many product teams use both: Linear for delivery, Notion for planning and shared knowledge."
+        },
+        {
+          "type": "text",
+          "text": "\n- Set a clear rule for what goes where so the two don't drift apart.\n\n**Caveats**\n- Many of the comparisons I found are published by vendors or affiliates, so treat their verdicts with some skepticism. The points that recur across independent-looking sources are the ones I'd trust most.\n- If your team is mostly non-technical (ops, sales, content) with little engineering, Notion alone may be enough. That's the main case where I'd skip a dedicated tracker."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 23087,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1454,
+        "output_tokens_details": {
+          "thinking_tokens": 394
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 2,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

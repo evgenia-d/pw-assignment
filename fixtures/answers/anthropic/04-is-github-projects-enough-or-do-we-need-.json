@@ -1,0 +1,487 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "Is GitHub Projects enough, or do we need a dedicated tracker?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "**Short answer:** GitHub Projects is enough for many small, code-focused teams. You probably need a dedicated tracker once you have multiple teams, non-engineer stakeholders, or serious reporting needs. I don't know your team size or workflow, so here's how to decide.\n\n**Where GitHub Projects holds up**\n- It costs nothing extra if you already pay for GitHub. One source puts it at $0 for teams already on GitHub, or $4/user on GitHub Team.\n- Linking work to code is its main advantage. Native PR-to-issue linking and automatic linking of a ticket to its PR need no extra integration.\n- It works well for simple Kanban. It is the right choice if your team lives in GitHub and needs free, zero-friction Kanban.\n\n**Where it falls short**\n- Reporting is thin. It has no burndown charts, velocity reports, or cycle time analytics.\n- Roadmaps are basic, and non-engineers (sales, support, leadership) may find it less approachable.\n- Workflows are simpler. GitHub Projects offers simple customization, limited to what GitHub offers.\n- GitHub Projects has no native AI; you'd pair it with Copilot for that.\n\n**When a dedicated tracker makes sense**\n- **Jira** fits multiple teams with different processes, approval flows, or compliance needs. One source says it wins for orgs above 100 with compliance, multi-team workflows, or a deep Atlassian footprint. Its free tier covers up to 10 users.\n- **Linear** fits product-led teams that want speed and accept its opinionated structure. One source says it wins for product-engineering teams of 5 to 75 that want speed and AI-assisted triage. Its free plan is limited, with a free plan capped at 250 issues.\n\n**Rough rule of thumb (from the sources)**\n- Small team, all engineers on GitHub: start with GitHub Projects.\n- Product-led startup, roughly 10 to 50 people: Linear, if its way of working suits you.\n- Several teams with different workflows, or heavy Confluence use: Jira.\n\nPricing and plan limits change often, and these comparisons come from third-party blogs, so verify current numbers before deciding.\n\n**Questions that settle it:** How many teams share the backlog? Do non-engineers need to file or track work? Do you need sprint metrics or stakeholder roadmaps? Do you have compliance or approval requirements? If the answers are mostly no, stay with GitHub Projects and revisit when the pain shows up.",
+    "usage": {
+      "inputTokens": 14492,
+      "inputTokenDetails": {
+        "noCacheTokens": 14492,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 1633,
+      "outputTokenDetails": {
+        "textTokens": 1126,
+        "reasoningTokens": 507
+      },
+      "totalTokens": 16125,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 14492,
+        "output_tokens": 1633,
+        "output_tokens_details": {
+          "thinking_tokens": 507
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Z4F6yrjQan6H5zVq",
+        "url": "https://codegen.com/alternatives/linear/",
+        "title": "7 Best Linear Alternatives in 2026 (We Tested Them All)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "166 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "z2GK3Exzt2ltyCPK",
+        "url": "https://nexasphere.io/blog/best-project-management-tools-developers-2026",
+        "title": "Best Project Management Tools for Developers in 2026: Linear vs Jira vs GitHub Projects",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "312 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "isplhxVRUBPtPD6f",
+        "url": "https://knowwhyy.com/blog/jira-vs-linear-vs-github-projects",
+        "title": "Jira vs Linear vs GitHub Projects for small teams · KnowWhyy",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "31 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "U9V5yW9rDVWr03L4",
+        "url": "https://ones.com/blog/github-projects-vs-jira-which-dev-pm-tool-fits-your-team/",
+        "title": "GitHub Projects vs Jira: Which Dev PM Tool Fits Your Team?",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "59 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NCLhRyBA1pMPfUAT",
+        "url": "https://tutorsbot.com/blog/jira-vs-linear-vs-github-projects-2026",
+        "title": "Jira vs Linear vs GitHub Projects 2026 Compared",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "57 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "rc5bZbj01dsKbqNn",
+        "url": "https://www.adeptdev.io/blogs/hit-linears-limit-the-best-alternatives-in-2026",
+        "title": "Hit Linear's Limit? The Best Alternatives in 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "161 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mWSlBtdmwA4P7eZD",
+        "url": "https://cadence.withremote.ai/blog/linear-vs-jira-vs-github-projects",
+        "title": "Linear vs Jira vs GitHub Projects in 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "81 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "6qxGedQSqmUDpVni",
+        "url": "https://www.getpricepulse.com/blog/linear-vs-jira-vs-github-projects-pricing-2026.html",
+        "title": "Linear vs Jira vs GitHub Projects Pricing 2026: Issue Tracking Comparison",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "107 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mhoKUMjbvqc9w7XD",
+        "url": "https://ossalt.com/guides/plane-vs-linear-vs-github-projects-vs-jira-2026",
+        "title": "Plane vs Linear vs GitHub Projects vs Jira 2026 — OSSAlt Guides",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "246 days ago"
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLhYzPrGZz3ac2n5bDj",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+QcKEAgUGAI4AUIIdGhpbmtpbmcSDCU9xRUmD/MeutPcZhoMQajDKR/4T9iz1yNeIjDOxUm8oIEel5moZTlUGkWO+qOYELXcSqlALQ3CxPFSHbpmEsImO5ZkpacPJcN3GFUqlgcYTtsoWNi+R5unHR/He087CFoHUPcFumHBdmFVTuomsRqMl24Mxr1p9Kqa8muK+6pguv39nxZBHcFA3VYLf41IYej6zsk+M8ONTgaTS9TV2g5Q5i+4vEU0IUJVA5oirGfS2s28/QFv8xdTNWMgr/+D3J7usoHZVSkfGr1sdMT/RG4UxhDXTrT84CdvvdTs26yEuUqVGBKj0SkygDT3A3gFQ/c79FZdVVy8VtdVHZnKRwihdD7/NCUoWVRQGTCn9Hace1aXUC3HVS76MEWsCZwjQBF1azQtyLfbU5/a//PS65oYrzNkG7e72sumUmJwK/t1aG1kNu3vCUzLaPLJKSqoZf6I2GQg7tVP1bq2zObgarxfmNjg9m5JD5gnvzD0IQAVN/vXFdHDPYf90TAj3MjZJ2ybjX4Tmow95Gp39DOd5+CcdXt85nJeRzZCV7yBBhFU0jeOz9l+gbgEOPpGXqfPiRvjMsyDlD5WtpwgoQG49jXo0VTkiwwh8VHpDs8WTTgQd+dGnQZ2P7AubuGQtBUEPpT+YytR7p08KzwkPLBoifkCCrt4eo0V1Kxunpf4/Zj6UzTnNLAaOMMwwdNybgT4EvLxJmOl4tb/Nv8WdgU4FYRBdQm7WNXBl/VCJjTrF0kzOekhF9NOQYDHRlz3juVTvvrzXQdAsexaI7EIPXu4iqpWXThDAeLm6V0sBEvRTDw9gM9lQ+i8Kdlw8GGhXSnknSkCKiB9NPO/1juQ7TNay7L2UIZJSC35/3+CmOUT61bXXgFS8EP0QVG1DI23F1Ckb2duWcVvaxFLNYLgHb4m+014ue/OctTDeADMeSzoIsxlmwer6wGvPoqBcDVIO6wuYv4Ex/4vQh29lfpDiiAJq9/eKDdOEZAwUMZqa5fFA8X97fh+mLk0m96MqKBW0Gd47cothLq4Wz7GtMjaGKHC04mmSpK/1QgaoyMhxmuzWwjS9wG/Y3XR5N6L8UXmRg1Ovzmw73GwjyqI0IgITP+5IhYPB0bNf88Yx3oZFGa79QVMahE+g9doZwSJJzEJgC2pJlqQyY4hXjdb91E+j5payXf1n4tOZ0IN9e/7FNNDIMCPM2MlUFApp7g1INhPkunGl4u45gFUmAq7j4j+1tmsAgvWwYztaaFtmz2b1XcnVEVxLSptA7IMl/SYh9xplJLzLa6B7RKtesXwjJkc6u80gBmSq4UP7ScN2Z8XE32CjBMRrXYb3DYYAQ=="
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_01ULqh3zgFN8CMrgwUkXMZ35",
+          "name": "web_search",
+          "input": {
+            "query": "GitHub Projects vs Jira vs Linear comparison"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_01ULqh3zgFN8CMrgwUkXMZ35",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "7 Best Linear Alternatives in 2026 (We Tested Them All)",
+              "url": "https://codegen.com/alternatives/linear/",
+              "encrypted_content": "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",
+              "page_age": "166 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Best Project Management Tools for Developers in 2026: Linear vs Jira vs GitHub Projects",
+              "url": "https://nexasphere.io/blog/best-project-management-tools-developers-2026",
+              "encrypted_content": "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",
+              "page_age": "312 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Jira vs Linear vs GitHub Projects for small teams · KnowWhyy",
+              "url": "https://knowwhyy.com/blog/jira-vs-linear-vs-github-projects",
+              "encrypted_content": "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",
+              "page_age": "31 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "GitHub Projects vs Jira: Which Dev PM Tool Fits Your Team?",
+              "url": "https://ones.com/blog/github-projects-vs-jira-which-dev-pm-tool-fits-your-team/",
+              "encrypted_content": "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",
+              "page_age": "59 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Jira vs Linear vs GitHub Projects 2026 Compared",
+              "url": "https://tutorsbot.com/blog/jira-vs-linear-vs-github-projects-2026",
+              "encrypted_content": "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",
+              "page_age": "57 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Hit Linear's Limit? The Best Alternatives in 2026",
+              "url": "https://www.adeptdev.io/blogs/hit-linears-limit-the-best-alternatives-in-2026",
+              "encrypted_content": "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",
+              "page_age": "161 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira vs GitHub Projects in 2026",
+              "url": "https://cadence.withremote.ai/blog/linear-vs-jira-vs-github-projects",
+              "encrypted_content": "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",
+              "page_age": "81 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira vs GitHub Projects Pricing 2026: Issue Tracking Comparison",
+              "url": "https://www.getpricepulse.com/blog/linear-vs-jira-vs-github-projects-pricing-2026.html",
+              "encrypted_content": "EtYNCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDFyc1xxLx6CoTGD4qxoMxPwOcXpKwbc2bo3JIjA06Q4SGogLu9u0KYFM43lTubQUCa1FBkN/89q6cGnwjOChksbpKG+tL61RWESU//gq2Qxeui+jTLZMECyA1je0SyOyOlLxyxL+lNKPR53ZBjONX5ZuoKa2D8hd2wh3Klhbdd6q/y22RkuBj1/hJ+iHIq7wJt0k33EmDLLgJEoqy3gtCEmUbH1cvUMLR5V4PmVkQwk+EpYoiOyA/Fu8sYwqgdacc2Z0hwLEtMnMX/U7Fn2qfWAHLkC2gtWTSLOsvm2tEDV7aXQc8QmpXLRsBcDhiCH1A9PTmalvWVIFJWiFzbwIdy/KxKo7ydHPDd/thtoCnaf0wbOew/KcvxvPU5k5nQpXJ+y2HeVnuJdAl5S6sIXntaDu0wfMgtojspD1Nu8CacJVDhKNfn0jhbHJ/JKFKCo+ZZ1PYeJX0iQiywxsEAB0sZy7ccguKNzUTf7vOCFBkvEXdM1gbxVPGBD1wzTpPLwP2u3T1XgpJqRArevO2uWU0SBjvj7eSKp4WHdnFDBWyQiio80uXsGEOugjPjr+fJFcM7tv+H2RpKdpmnR9bwKdJRgJFf3LgG4qMQ+Q89XodyDWxrShkkIGbZQMW0SuKH/U0kW+giLZDFPJENINJFrq7HHWnE4BzN6jpXbAHVd2ksQPvfjdZpIqAT6TewYPbrjJB3o7QLjP68c31PYQnu4BHoeBcYs+aK55FjNR5eRCveWFRo975ny1Bcty8IUDddZwoFAVNYp5Aj4N81sBMRIoHAzUz4oD6P6ety/1qDbQGz8Pi3XmsnasytYESvpsK4fCaIvlYfIff3wWvhBnES2K5zy+wMq7rf3IrWrGkxYbu/sMCD2ba1ogC2nBVK4LxBEgEJJE85CHmqPIZlwo8i12sDYgihhOsKITfMT+rhbZWz35eVTDgAkhyl+3jDqwjI0HXP3Ry/Kh6+UrtBUFoVLNandZWXFSUSpCwwbqzfnucOAokYyiSAmWPOObjJ3DmOSubH1vhOiCcT+zDwzuvMCsPmEgcOi+2sysaW3KsKKwbj/At5jtAAJvIXAil6uKoxRy8ktvdmcJwbiaH5HQKX5FwzjJqxEpjB7uIPDCsgYjZmTP1jRzSvzoNP4fAfEGzaUvJxn188/+Xb5WqkcvfOjJ/StR5rt/wu2l9Em4DHDXkhOhHvnbA4WEnPtLwJ92CPjywCVpRd0TpwxZcS4+Oi8eHpM9LIYun6pYgm7Qw+TJMBCXaZNc2IHHGFB+6r2ZJdht44jwnQCUDudq0wc21HFZvM2kXcnKMjEclIeFL3R6lCOxdCmEYpf2hK3CyDlGL7TnCJQcZzLJJUOL2I80Xotv833EpZxwubGevcNF05Qov4XeIiABEF04J/Dy8uGn2nKTV7zK60HZ0rB2SDCgagDF6DZTIytAMWo4iIN5sznOO4OdSHPVIIY2HAqTR2OcTTa/i/ECa0XQNVs6ARtJEku1u09C6ob8G5FgFOGfgSj0jtxTkXaQ2KsIn5EXUROz6QWHn5X+MfDFT8ySDEIBmJbnuw3rMAPGX8yvCZepotIRHM17cvQ/bPK3ep2C3IJEczBQSYt32xu4BzwarZX1XbRB3q021eyt135vNWsmXvz2GGef7Fh//MCVkVT7/+4EoYYFY5E/mdCZRErQw/QlIuSQpPOYesuXMbnPHU2BWRNKMT5W82/Msiplsh2o0xNouUKdgY5O6bLFshDZByto78ZnB75f/XuV1AdoUltMcAqQ4NZA6yfqVY9bqpaknMDnPeR2WsKBcsV3QyIH342OEWT2PueV11VntpGfZKxEOxO4Ey57HaDGG0a+hexoVp0k81qihcBescHzYqnfWvebyn17HdV6boQ8ahFLy/UJ+AasDrbFgl1ldnxBhAMwg0ijwWla/jTxefFEaGDSPq4jXgzJrKIVeU+A+r17mbvTpTfifDW6HtVpkAmiyrFh1SECA3et26g3zpbvKtXA42IOvnZAkHLNRlbBo6KucQ4foMvQjz3OArdbNZV8nGaVGGZO6EI0Hwdz8LngaTP8UdJgJDQsaGuIOouszx2sTQEC4H9YPhwh4VRXOyLucXdQQBrpjtkGnBlqMHXZXS9GcwyQhYRaYDqOsCcO/DDYNuphkFJAKPQECxJN4Ex6l1dDXhIuGTxms+ONctuDSGKVK4XnpjZ6BXzFWADSKKNuXpWGUS6CrSeeFUqRddNYWpBXlz7RIG8HsTymNFtzfIHiSJQIZipQlK7B8nsJYhR8eBgD",
+              "page_age": "107 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Plane vs Linear vs GitHub Projects vs Jira 2026 — OSSAlt Guides",
+              "url": "https://ossalt.com/guides/plane-vs-linear-vs-github-projects-vs-jira-2026",
+              "encrypted_content": "EsENCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDPdBw4wKyExoohnqVxoMOb/93UPFu7kJRgMgIjB7omxi9eK/FUyDVuNOVd4lc4X+JFScJRTXdDZtm5BTkkw4ux+4aXy0ceE55MThc8oqxAxKlDLaO2UxABrUAYPVp+UfgGwtgLupOboFnskV9NVAPQMDRsyHoO/EbLHA2zJem5m1SqFJbcq2MynZ+CKfa8q7bMRXAtu6xw2b+wwfymP6Sm7fbJSwWZb9pE3cxgocKX3Asws8+hGGwOZc+vPcc97CRhMa9JBD3l9AR19/jBdtdEXFeLLdTiNRS1IcPA2lor/A/8/B5hTi3buUYNRz5NekRSqaOZC3fy9WWwjQ+KrRxZWG9In3mTcy3gu9ZMyM2yMivI9l/1GZBpOWhkpm6L+54wpltovKhX1y9aa8h2bTwHA77vBpTwyFTtOm/+0MDmaz6k3gJeDCR72yzf19LRpSQ2c6iJV8UXAfkVFoRcXh+CJH53mSDg7N7NnEwuVUSm4ixR1iv23ZrZaZ3lJP2jvDIJNRhjzJQahasozhvkouws2qZlKJwWJwvu9aql1MXLqbnmYhpwPV5T5P+PQ/Fk4Sb4kVRh0e+WOMMCpfEuR7UBvQeQJkO4t4ccAjYiMbmtCYzYUsokA4jHu50Py9tCd76XXAabCEhXlbrhOddawlD9GKK5ENSq2WEOdbeULBNH6Fv887iuJao51S5Y+vT3sZFTPQ7bo3BoTyup/E1DX8fp+c5uEPTjspRSWopsHjFbSKSKYU50TsAIHHwhanc+DYO9ZSjnrsp+HxV+EX+2jV0eERSNWQbh281CIO3uWZyA8V3DAN/DeCC2A5vW08VYZZZfLht8m1xwp0zfl+cNF/Ji6vCBlqtRONdRkJGSqvK4KDE5bs9bSSpw40EJQIMdvhcvSX+FUx4uNmF1GzaXfGI6q0URpNsSmFkKBb6uxeCHl3Tqe44a40Pn4rXhoK/nS3WpQcPcI97eJkKvPrKmTPmoJac5vgk/se9q7ANFAgPGeAuDjs5XLm4o1hVz8G9ERVk2zEE3kPXt8SepgWfoLFFfmqGTek4wMpVk2Gaev6CgexK7iyW8sn1bSmVWR4kUcCPNB0E/gUkk7tRlN9OaArmYVz3l6FcdATb2nNl9AQe6TDFTgPEp3suM1N19askcdDlg8hIibmr5jsbuN7G9S+EGPlXnIAbYmMeDUksYjAMtLmvEV/Y7/D7pYb5YwGdcVetIbdUxrCeK3Tfygy2wocHiCH430QI1rQd00SiAMfhVn6le/XSXkv1Pr12Qf6L9qVBhZD2SKev2nzYix9nIKWUL1MoJvIBOP2aRU/274Be0hXDJGNgkeUefx0f2DKmeEN8jgVQ34eQBuO2JhP8t8zJ39K0vJwmYpkmUpef4qTwFUpQsknAXwuWlYSe1R/3bTiNFZvq9IRPzCKCqtrq1yZM1tqn+81Z1xqdjIn4SE8h5DfEgIbtfg6n0vHeOQqsCrBLGrQ+P/cGerpgzAF4fkDkW4EjHxO7wyp531LvzdCynHQE7VadvFl1e3E/CypacaYxBl3J2pS5MiNDFjGLUUlBt3fHgzZmrJXwPV8HR2qihvy3M68BVmOqC0y3NSkvcSC09lVbrwGgRtQpFhcxG2i37C7sZN3PqdrAzX+jUvz8aXd/R2/8bzNJbTfdJdQ/ka/BbkjxnwKhMUfNUoomd0fHs6KeGVrWij3uTQjU+f4cUXzItkzaB4toJr4GDtYvdmMEYanrRbUgDNNQV+B7orx1vA/qhZMFbptT0IpwwOtRuADp1ITB+9CQ3f4z2Tg5oe5nF+ctPt1RJkE2ga9hUdoyMPDH1K339PmLDS0RlMMvOHsHPGIILZYkHkj4ap09rC7+9/Jy0WdxSPmEZ94hLEGhfhnwrm/Nd8m31IZoXpIwt5ZWw7oBWbglNojBzppZlKlfL4zP2X8E9Ia3Fbsb7134M+gPm2vlEUqJ+Q8jzkwNiQxgHqJqnaIkzR+eYt34RAKagjiDR6mPRJsX/It5TmjR8gFvmV4rTthVr9a7u8KChFal3Fp0FftiEgo7Me+M0JWSTBexqT5zPVWGmkgEp+doKt7vOsQoSUq7YyhvOBiSL7wEbCOAZU41mzO38s4tzjANvDvkwBllFDfsf3xd44CLH1/IFXKbQLIr2IIqekj1+fwPD4LlUYmx2nnyQHMjYqS4phbVpNLTDLfqcB9a+l38KxfvI8g1W2A84hfW+JsO3/wGZY6VJz1SZSiGtSzmRm1w3vMjRgD",
+              "page_age": "246 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "**Short answer:** GitHub Projects is enough for many small, code-focused teams. You probably need a dedicated tracker once you have multiple teams, non-engineer stakeholders, or serious reporting needs. I don't know your team size or workflow, so here's how to decide.\n\n**Where GitHub Projects holds up**\n- It costs nothing extra if you already pay for GitHub. One source puts it at "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "### GitHub Projects\n**At $0 for teams already on GitHub, or $4/user on GitHub Team, this is the cheapest path off Linear by a wide margin.",
+              "url": "https://codegen.com/alternatives/linear/",
+              "title": "7 Best Linear Alternatives in 2026 (We Tested Them All)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDGo0hdIIUwzUq/5YQxoMZDGvc/O2sXmIev9+IjA721GCn/Ro0tr9yDTAV1rY/7K/guZVbNdIEGxkI/thxYbABuy1C9My0GccBzEVKBQqExsH0GJiqPQSmVXFa908p0suRVsYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "$0 for teams already on GitHub, or $4/user on GitHub Team"
+        },
+        {
+          "type": "text",
+          "text": ".\n- Linking work to code is its main advantage. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "- **GitHub Projects:** included with GitHub; native PR-to-issue linking; simplest reporting.\n\n",
+              "url": "https://knowwhyy.com/blog/jira-vs-linear-vs-github-projects",
+              "title": "Jira vs Linear vs GitHub Projects for small teams · KnowWhyy",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDHpPtvepC9xsAHdaLBoMsTIEWYd3GU8voigZIjAQjQOrpBFTTDZepNNGuudedTOvMfwm6sS/ESjkWixnmfdBv4A7vwXIt9UwngScbY8qFIc0jp83jAfhEvmLKu0RJObzbddrGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Native PR-to-issue linking"
+        },
+        {
+          "type": "text",
+          "text": " and "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linking a ticket to its PR happens automatically without the integration layer Linear requires.\n\n",
+              "url": "https://codegen.com/alternatives/linear/",
+              "title": "7 Best Linear Alternatives in 2026 (We Tested Them All)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDCHS1WPcLdxQlBW+HRoMUeFt8CDKI6QWmT7KIjCPxsFWppLqtutELB1CZ9I6mh2wOfHHwKsb1A7DKK+blK9DEZpJvhN6DOYsBhINUu8qE1ajz/Gb/utvNZwFaX7vb8nccLIYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "automatic linking of a ticket to its PR"
+        },
+        {
+          "type": "text",
+          "text": " need no extra integration.\n- It works well for simple Kanban. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "**GitHub Projects** is the right choice if your team lives in GitHub and needs free, zero-friction Kanban. ",
+              "url": "https://ossalt.com/guides/plane-vs-linear-vs-github-projects-vs-jira-2026",
+              "title": "Plane vs Linear vs GitHub Projects vs Jira 2026 — OSSAlt Guides",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDO97yf76LHdr6picRBoMflzGmeeG2wuqHwRyIjCsbHbceHfElgoJkB2qpd0/Qjfjfyu4Y9vszYiTJPy4Js5xHwpINsKSdom+emJIIcwqE/rxIx4zeQ1Sqr7nftAdMQBcNDsYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "It is the right choice if your team lives in GitHub and needs free, zero-friction Kanban."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Where it falls short**\n- Reporting is thin. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "- **No analytics/reporting:** GitHub Projects doesn't have burndown charts, velocity reports, or cycle time analytics. ",
+              "url": "https://www.getpricepulse.com/blog/linear-vs-jira-vs-github-projects-pricing-2026.html",
+              "title": "Linear vs Jira vs GitHub Projects Pricing 2026: Issue Tracking Comparison",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDK37px5bSYWzpJrejhoMtdvqF6wvkrIYXexmIjDdctZ+TOLww4mKqA4ffMm0LW4WU9pgtZzzfY+q4v4Zk37UNbmymWvcf8zr9puHDZgqFJ1AqIY5UxHi/x2sOEJ8UjKP/98XGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "It has no burndown charts, velocity reports, or cycle time analytics."
+        },
+        {
+          "type": "text",
+          "text": "\n- Roadmaps are basic, and "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "## GitHub Projects: already in your repo\n**Weaknesses:** reporting is limited to Projects' Insights charts, workflows are simpler than Jira's, and non...",
+              "url": "https://knowwhyy.com/blog/jira-vs-linear-vs-github-projects",
+              "title": "Jira vs Linear vs GitHub Projects for small teams · KnowWhyy",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDN7l+loW2O2i8KC0URoMUoXmqRmBL1VPuk5xIjCclCZLd5jRH6ozYVxoDsCvD4SKqfFcLE/zA019aeYdmBEuWLZeqUtpygqzeZ7iaWIqE/SLvdm4/H+ES+Gp+pzwIGuqwrgYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "non-engineers (sales, support, leadership) may find it less approachable."
+        },
+        {
+          "type": "text",
+          "text": "\n- Workflows are simpler. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "**Linear: Opinionated structure, limited customization Jira: Infinitely customizable, model any workflow GitHub Projects: Simple customization, limite...",
+              "url": "https://nexasphere.io/blog/best-project-management-tools-developers-2026",
+              "title": "Best Project Management Tools for Developers in 2026: Linear vs Jira vs GitHub Projects",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDFFNBlOOrV+AdvWVGxoMxUSiKTOH91JsuNQsIjDnUGtbt4iiiV7M5htVhYAvbvCSD7f+Ph7tt05Sc/Fr6F3FsyBzKIsWSXZuydPAYy4qExiZ84RkQYvgREXGwpdT60Dq2dEYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "GitHub Projects offers simple customization, limited to what GitHub offers."
+        },
+        {
+          "type": "text",
+          "text": "\n- "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "GitHub Projects has no native AI; you pair it with Copilot ($10 to $19/user/month) for in-IDE intelligence.\n\n",
+              "url": "https://cadence.withremote.ai/blog/linear-vs-jira-vs-github-projects",
+              "title": "Linear vs Jira vs GitHub Projects in 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDGNmOVhFilaGGA/V/RoM5Lebkn+M3jx2Gi9PIjAXErIGIGucKqQDPOPayDg74swb2XB20P3tPzaBuQvlTQ4ym56eXYs56flxaGUpn1AqE/qiszqsz/djYvaopPDCTrQGId0YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "GitHub Projects has no native AI"
+        },
+        {
+          "type": "text",
+          "text": "; you'd pair it with Copilot for that.\n\n**When a dedicated tracker makes sense**\n- **Jira** fits multiple teams with different processes, approval flows, or compliance needs. One source says it "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Jira wins for orgs above 100 with compliance, multi-team workflows, or a deep Atlassian footprint.\n\n",
+              "url": "https://cadence.withremote.ai/blog/linear-vs-jira-vs-github-projects",
+              "title": "Linear vs Jira vs GitHub Projects in 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBDTyUJYgIvFTEBhTRoMfY2QhIFybko5sAz8IjDQz56GWY/gGZCr8SKCmCt0iNElsbmrfurtvQ1tUpi7E8yIrrDZSgUlESGKupNoAbQqExHp3f1mqCaTudVrHgezWpNUg38YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "wins for orgs above 100 with compliance, multi-team workflows, or a deep Atlassian footprint."
+        },
+        {
+          "type": "text",
+          "text": " Its free tier covers "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "- **Jira:** most configurable; free up to 10 users; Standard now $9.70/user/month billed monthly for small teams; AI and automation overage billing st...",
+              "url": "https://knowwhyy.com/blog/jira-vs-linear-vs-github-projects",
+              "title": "Jira vs Linear vs GitHub Projects for small teams · KnowWhyy",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDDKKMqT5BzZmabOe+xoMIbcPFzgsKAaXmyWlIjAYDyHqEktecq6ub6pCX3DxK+ZohMo9v632nrDNy50XQ43fG7OYAMPRh/ha2BmYwBQqFHOhZBfDG6A2VOBGAESbiPH4jr6lGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "up to 10 users"
+        },
+        {
+          "type": "text",
+          "text": ".\n- **Linear** fits product-led teams that want speed and accept its opinionated structure. One source says it "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear wins for product-engineering teams of 5 to 75 that want speed and AI-assisted triage. ",
+              "url": "https://cadence.withremote.ai/blog/linear-vs-jira-vs-github-projects",
+              "title": "Linear vs Jira vs GitHub Projects in 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDCIIesfOmkSyd5FYAhoMmHvuz1WA+hags1UvIjCg+8O1aiSb2UM4f42ZeJ/QP+uyL7Ml0pNZH6rEPaX0gQYVxAUCgSkcU34lwwdIyTIqE70lc9feVSTuKVZlPz0TjaFW0w8YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "wins for product-engineering teams of 5 to 75 that want speed and AI-assisted triage."
+        },
+        {
+          "type": "text",
+          "text": " Its free plan is limited, with "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "- **Linear:** fastest and most opinionated; free plan capped at 250 issues; Basic $10 and Business $16 per user per month billed yearly.\n",
+              "url": "https://knowwhyy.com/blog/jira-vs-linear-vs-github-projects",
+              "title": "Jira vs Linear vs GitHub Projects for small teams · KnowWhyy",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDLMIacxYfZxJihxpkBoM3B4Rcdj7wHjAYE78IjDUWunctCDl0WIJd3oczYKX0FDZoOfwiDUEGahxNvCofLwBPMSc+0VQbQCdpt6/7CUqFEx2tXZsM/ci6xOwMLf76JTVaCOjGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "a free plan capped at 250 issues"
+        },
+        {
+          "type": "text",
+          "text": ".\n\n**Rough rule of thumb (from the sources)**\n- Small team, all engineers on GitHub: start with GitHub Projects.\n- Product-led startup, roughly 10 to 50 people: Linear, if its way of working suits you.\n- Several teams with different workflows, or heavy Confluence use: Jira.\n\nPricing and plan limits change often, and these comparisons come from third-party blogs, so verify current numbers before deciding.\n\n**Questions that settle it:** How many teams share the backlog? Do non-engineers need to file or track work? Do you need sprint metrics or stakeholder roadmaps? Do you have compliance or approval requirements? If the answers are mostly no, stay with GitHub Projects and revisit when the pain shows up."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 14492,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1633,
+        "output_tokens_details": {
+          "thinking_tokens": 507
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

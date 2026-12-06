@@ -1,0 +1,866 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "Linear vs Jira for engineering teams",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "## Linear vs. Jira for engineering teams\n\n**Short version:** Choose **Linear** if you want a fast, opinionated tool for product and engineering work. Choose **Jira** if you need highly configurable workflows, detailed governance, or broad coordination across a large organization.\n\n| | **Linear** | **Jira** |\n|---|---|---|\n| **Best fit** | Product-focused engineering teams that value speed and a streamlined day-to-day workflow | Teams with complex processes, dependencies, or organization-wide reporting needs |\n| **Setup and upkeep** | Usually simpler to get started and keep tidy | More flexible, but configuration and administration can take more effort |\n| **Planning** | Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. ([linear.app](https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai)) | Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. ([support.atlassian.com](https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/?utm_source=openai)) |\n| **Process flexibility** | Team-specific workflows and useful customization, within a more prescribed model. ([linear.app](https://linear.app/docs/teams?utm_source=openai)) | Greater ability to shape workflows and work types for different teams and processes. ([support.atlassian.com](https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/?utm_source=openai)) |\n| **Integrations** | Covers many common engineering tools; check that your required systems and workflows are supported. ([linear.app](https://linear.app/integrations/engineering?utm_source=openai)) | Extensive Atlassian ecosystem and Marketplace; often a strong choice when an organization already depends on Atlassian tools. ([marketplace.atlassian.com](https://marketplace.atlassian.com/categories/software-development?utm_source=openai)) |\n| **Pricing** | Current listed annual-billing prices include **$10/user/month for Basic** and **$16/user/month for Business**. ([linear.app](https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai)) | Current listed prices include **$7.91/user/month for Standard** and **$14.54/user/month for Premium**; actual totals depend on plan and user count. ([atlassian.com](https://www.atlassian.com/en/software/jira/pricing?utm_source=openai)) |\n\n### My rule of thumb\n\n- **Pick Linear** for a small or midsize product engineering team that mainly needs issue tracking, planning, and project visibility without lots of process overhead.\n- **Pick Jira** when teams need different workflows, stricter approvals or permissions, deeper cross-team planning, or integrations and processes already built around Atlassian.\n- **Don’t switch just because Linear feels cleaner in a demo.** If Jira is working, first check whether your pain is the tool—or an overcomplicated setup. If you’re considering a migration, pilot the real workflows and integrations; Linear supports Jira sync for gradual transitions, but its docs note that some Jira and Linear concepts don’t map one-to-one. ([linear.app](https://linear.app/docs/jira?utm_source=openai))\n\n**Bottom line:** Linear is often the better *daily driver* for engineering; Jira is often the better *configurable system of record* for complex organizations. Prices and plan features can change, so verify them before making a purchasing decision.",
+    "usage": {
+      "inputTokens": 25092,
+      "inputTokenDetails": {
+        "noCacheTokens": 20647,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 10
+      },
+      "outputTokens": 1034,
+      "outputTokenDetails": {
+        "textTokens": 684,
+        "reasoningTokens": 350
+      },
+      "totalTokens": 26126,
+      "raw": {
+        "input_tokens": 25092,
+        "input_tokens_details": {
+          "cache_write_tokens": 10,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 10
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 1034,
+        "output_tokens_details": {
+          "reasoning_tokens": 350
+        },
+        "total_tokens": 26126
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "b9ThZsPYLPjC1mCD",
+        "url": "https://linear.app/docs/jira"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "oDOTFT4pmlxk7Sw1",
+        "url": "https://linear.app/docs/use-cycles?collapsible=ef774fa2b31f"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BHeRLYsPsULIVyzV",
+        "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "xv7avpIBV3Q1sgXs",
+        "url": "https://linear.app/docs/teams"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "UbWFrM6RwEK7Q8uE",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "GDJTeoAORgZRAx36",
+        "url": "https://linear.app/integrations/engineering"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "emLoLA2854SnfnWr",
+        "url": "https://linear.app/docs/linear-agent"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "kFohleRL74CgB2r1",
+        "url": "https://linear.app/docs/projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ATlk80aoqJHf3xJn",
+        "url": "https://linear.app/docs/default-team-pages"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "TJ45ZWbL6d5XrCNa",
+        "url": "https://linear.app/learn/intro-to-linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "3NaPtS6gEJG3fjGk",
+        "url": "https://linear.app/features"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "MqQIE4lm32h1MuVj",
+        "url": "https://linear.app/docs/automations"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "FsqfdzfTZKFC4Yv9",
+        "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER073-130117-0334-660.pdf#page=8"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "2eFyVFzYu8gQ7quR",
+        "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER070-131015.pdf#page=4"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "o6RDHFc3H483vT8u",
+        "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/AdminJIRAServer072-170816.pdf#page=7"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EoMwQzIfXTDDZyYG",
+        "url": "https://wac-cdn.atlassian.com/dam/jcr%3Aa8444f9f-fb21-4737-ba71-7d2c8c14d57a/Differentiator-ebook#page=9"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "GvQGYhn4Ml9oYG8b",
+        "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER071-290216.pdf#page=51"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vwZZQgNk2kzaPyrA",
+        "url": "https://investors.atlassian.com/files/doc_downloads/agm/2024/Oct/TEAM-2024-Annual-Report.pdf#page=10"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "XlbHhLqDKbgjmwoT",
+        "url": "https://www.atlassian.com/en/software/jira/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ndouCLaZNmWbKFuV",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/enable-the-backlog/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dd72ytPdhavsdzF9",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7C5A2dc0KwoyeaZa",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/what-are-the-project-templates"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "eS3jEOqjbe3Zmybh",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/start-a-new-software-project-for-your-team/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "3k8QJ0XvDmL5H5VI",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/create-and-plan-work-with-scrum-and-kanban/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "TQwdyxnqslQ6SyPK",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "erAxMMAc4vyQwPKJ",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/use-the-simplified-workflow/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dMstrPFYiyRdFfwi",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/configure-columns/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "KAqGU0QpUMGhfzAK",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/set-up-a-workflow-in-a-team-managed-software-project/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "YyUIIhGox4MzMGzw",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/create-a-board/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LXxJVbW3XtYqdyhO",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/use-your-kanban-backlog"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "SAQYdOBlrnq1xX3N",
+        "url": "https://investors.atlassian.com/files/doc_downloads/2025/03/FY25-pricing-and-packaging-changes.pdf#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "m90OPXTkjX81aick",
+        "url": "https://www.atlassian.com/dam/jcr%3A4ec50253-90f1-4d6c-98e2-2ff994cf94db/Jira-Service-Management-Overview-Datasheet.pdf#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "773kPXXN731aPwUd",
+        "url": "https://www.atlassian.com/dam/jcr%3Ad493cbe0-67e8-4aa5-8972-b41046099254/Lean%20ITSM%20Whitepaper.pdf?cdnVersion=690#page=8"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "wz3Cc7DK4d1kwCqE",
+        "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER072-170816.pdf#page=52"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nX3PcAR6BOADmq86",
+        "url": "https://www.atlassian.com/blog/wp-content/uploads/assetebook.pdf#page=8"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "W1hY9KQIzg1d1bEt",
+        "url": "https://wac-cdn.atlassian.com/dam/jcr%3Ac998e90b-68e2-42de-9374-14ee91e0866c/Atlassian%20Service%20Level%20Agreement%20%28Final%29%20%2810.07.24%29.pdf?cdnVersion=2599#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "YydCYlrXmoBwyYRO",
+        "url": "https://linear.app/docs/custom-views"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "5nXR6r8u0Re1FZh5",
+        "url": "https://linear.app/learn/managing-unplanned-work"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "bhs9SaftUzEkWeOi",
+        "url": "https://marketplace.atlassian.com/categories/software-development"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "YruzvsLwELi8QGUa",
+        "url": "https://linear.app/integrations/engineering"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "OHVcPStHVadkUcIL",
+        "url": "https://linear.app/docs/linear-agent"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "cNPzDX3kGag8I3v1",
+        "url": "https://linear.app/docs/insights"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7Hz0yL0aT531Jtmf",
+        "url": "https://linear.app/docs/filters"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "u5hXBHswJnTY8kvg",
+        "url": "https://linear.app/docs/triage"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "hAN3UXgkOwTm6Ggs",
+        "url": "https://linear.app/docs/default-team-pages"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BKMGfeHTjexyHNol",
+        "url": "https://linear.app/docs/teams"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "pgTh0Aqw5BUBZAG3",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "D8Oiv5RGcjR65A7f",
+        "url": "https://linear.app/docs/integration-directory"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "jMYWafYvAg8xgjSl",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "yPIb2A09PBj3RvxD",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "1bNzyjNCUgsJ8WkM",
+        "url": "https://linear.app/docs/teams?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "b6gCRhatafvHWY6Y",
+        "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "uNB65hqXhjgmAOWj",
+        "url": "https://linear.app/integrations/engineering?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "D1eMSAECZ53nL2qR",
+        "url": "https://marketplace.atlassian.com/categories/software-development?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "XsC3B0cHjwn6OpJ1",
+        "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "5rOQrpHBZZuUpRse",
+        "url": "https://www.atlassian.com/en/software/jira/pricing?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "stWKrHa450xeadfv",
+        "url": "https://linear.app/docs/jira?utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_0865966ce0d4e6d1006b148b1fd53887d2b10f65464a65281d",
+      "object": "response",
+      "created_at": 1796508447,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508459,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_0865966ce0d4e6d1006b148b20b29887d2bdeaccf74c8bfb53",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIssizpbJf6QXNS_SDOJpu6fKkX3sMqXM-76OmQERCqgv5KHUkhNcit9qUfTXHkxuPJrFQH7g9lJdR0g9rGZdqvA6giLlH2QDVrPcTC9eOjGkEtJBaRqvEzSYUxe9eNaboXXdY88wSIGlEyLkgXd8Py-PP2dspREJJapWUlpE66v26aFJg4r_o_p6xooERoMysn4KM_IxKV1su0oseZdPT97xc9kVTsYOjJ2ExbouHNzBbBHBxlk8UGmKnH61WJm1h23o8GgQKgc4NESLU3VNgQHyvA5F9L9J0uWzMw08KR6zcySLRumESnrCeletxR62fqtpqus18R7ieUErsxeTqdfjitiXkhS_FbCNTT_aGUsEcRR4KdX9spnItsRvRuJ8gOj2tuYxhe7BQ_h6G2wmZjpd_Tm_IosSMPcxZr3DKdDCoGSAWB07HwjxMhgcOfKRELgoYxWgPITpNJhdXquSyxpDyn73-N7oqFAydNBr2iNpjsAF8jmHMejWIyx2tVCJwQ7dFSbTF4SXykrQxpQe_cF0K2P2Qmbixv44VB-c2_t3J4Xx0s7jBTAdCnZGrf1SqbdCzfo4BbpgtlSd9Fjkf5Q1dtSXUVNxhraGcIyJB-nsmLM3ZBW9nanEq5dbIF0d-R-K6muh2GZ818f5fHhUMsCLeye_ZbhxZimbmg2kX1gZb8eCT-qlF78gzcyi3nWHm2S2mk5V1mAR3oiK9XIGxp-RgSkz2b78GuaN6srxVHYsjrZ4FtmEuhZhqcGko7iX_GISyiN_G94oshisyxhjKS9sAqlwF_w1tYG-2euzzckJNu0CHuYS4Wp2WeUE-GA2v4l6lBUfURLp18yzFkj36MaopT_6Ml5_M8350hAUKVjzsxUjXaLMXmHX2bpqOUxL7akZej5VgNQJYUl5R2dro1XtncL2buConT8JJWMYPhs23Xi2xwQbP3G1K-qfbMDTpGVp7aE2O2pwCt8ZaPOtJxfB3YxUWJtlOhrat6ws4vzqhxZR_IOt5BKict_z3aT5Uh1cTuJ3fuoi8tvQo16oaNofyhG7tZwlG_hWX335URJjmaDzxA5tuQ7rRXHPy2NXoqQj9qHoNN8HzPPI__a81T5qPvJy1MscZFbzcJ5fP9lAbMK3PYlE8X-p9cGNzLcWU_7sIhTxV5Knhy_Zd_cnnnsLw5u6vOaoOhA8d3dRie-Tw3-SeonbKY9Cjk3EJmIPlC2ByN2m_k_u4LROq3kyA7GNp1CXqZ_Z-haCCuri8Uy6WtL-96vkSPEhog07nKuDpPRlwXIJkSHGRYe2snbOfTPGcCnqqHCkAhIME_jT9SPvIQ10sRPr5JnFbLd1UKOQotw1ThKvV0HG_1b4HkLIDvRve6zKL4QScXPMByYJk7K9OHFnIlkGetZHs7ulo6LGDRi7Lh7zWMIN8dVAq4ClMuu5ObpLIjvHzdU_SNTt8_elV4GG9GuO4p_Z-RbiIzaumAvgrir7MARUQ0_v28nj2TsHa-qVCO3PQOuluM19sOWBr156dQq_UDy4L-orbfOylhQGEyZvSEfrO5feU3INNUYezVTddo54VN8E9w5ftNn6aXj17L1ag_dcSVh-MRqQp6Pn1e83LzjjyrWMxuAaYCoFY9P_98HZ4_cOwTvBI3ZPhrvU6NSRENVf0VHeYf64exUMtOyUbIOsZHgNe2LE9jsT6jKJOGmbpaT4_STPRdC1wQw2POZAOvvvY2XTVVx4fBxJU-hW-1iV8sq7COsixZO0m2CrN8IXOy8xaPW0jr7b1M54BreQsQ0hgbf5aosqVfTYBc1iKQCjwyYFNM1ftmF8eVEvhv0A2wOs0I6JUAk1huWqNJOLxPnl8ic9MC5lUMMIDobG_s0uhuGwAeBGpvBzkrq6e70VaGnJ-PPNIKjpScNsZBO7SQrvw9ugEIAkzpZw9N87P9KxxRSn40VaCcwAd8hvz4bpQ0diLQAvYMXqwPV8ebEyhGGhAfBhYY_vv8WXO7iN76uOq0WbAK9WTHX44glaYPBm9Cv9IsVPSSDIae5Ax4YcEm9wiOHDYeEJ9ZC943YeCfU03_K5eifsnHHWxohD_ntBft4Oe_c7893wHWRtjrH_mLJX19jvKEqaMLcARVfPf3PA9Po9hiJmodVnl_M04MqO5jwNr_5CPVG4fZkoX2K4E39Xg7C9sb4TJBpyPdA_KDE82EQJcqX9ZtFRyYFsEpoQxANd-Ktn2ZETtxYwlZ1KRqBL64jAz0CqRhmYfFXGIrwt7gJLX2RTMA6J8-O6Ys_TyXCrUnXaSSkwbeGQVEsSRmH9Gv_BkwvibfTFGWVpGZyJWjEWcpzbHk9nWHe7f00r9c3w52-3d_DKAOnvF3kpHIYtuvunvwf7v44wjvxXoEoUvr8sCQfmgOgSQyoQroo9-D5Y1pd-81OiZbprlkG9jStwzL70qWxpAQ-zkA2M7VvNMzA_4gIrWyY7aykwb0YozfZz6csdKhbD-6WCdRv-pVUhiDsggnMUO1gech8i7ZfSWIzprDIX1bzwRfGPtnnVFUkqB0knjMMv9YECpJ32iqA32RQYvic8rR7Ty8IquMjoJdRMi--VfawMn_Jo5KELnRaa6Fi6YPtQjWoB08CoRHVa3cmqqgA-c_vz5Tvz6ATZdoIAH-O5Ma2WmOvSW0eeoD8qCgUADHy3ErNaeq9uL63oAfrEUNPf2AUFmvgdr7e7dEcJcEROfBlJoYF-buOhYlWMGUsCL1njOk=",
+          "summary": []
+        },
+        {
+          "id": "ws_0865966ce0d4e6d1006b148b20e0a487d2bcedb37834b8d0cd",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:linear.app/docs issue tracking cycles projects integrations pricing Linear official",
+              "site:support.atlassian.com Jira software plans pricing features workflows automation official",
+              "site:atlassian.com/software/jira/features Jira Software features official",
+              "site:linear.app/pricing Linear pricing official"
+            ],
+            "query": "site:linear.app/docs issue tracking cycles projects integrations pricing Linear official",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/jira"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/use-cycles?collapsible=ef774fa2b31f"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/teams"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/integrations/engineering"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/linear-agent"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/projects"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/default-team-pages"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/intro-to-linear"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/features"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/automations"
+              },
+              {
+                "type": "url",
+                "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER073-130117-0334-660.pdf#page=8"
+              },
+              {
+                "type": "url",
+                "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER070-131015.pdf#page=4"
+              },
+              {
+                "type": "url",
+                "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/AdminJIRAServer072-170816.pdf#page=7"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn.atlassian.com/dam/jcr%3Aa8444f9f-fb21-4737-ba71-7d2c8c14d57a/Differentiator-ebook#page=9"
+              },
+              {
+                "type": "url",
+                "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER071-290216.pdf#page=51"
+              },
+              {
+                "type": "url",
+                "url": "https://investors.atlassian.com/files/doc_downloads/agm/2024/Oct/TEAM-2024-Annual-Report.pdf#page=10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_0865966ce0d4e6d1006b148b22a32887d2aabae59d9ff765ea",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIssNayZLuf5LkkFkE7JV1ZAdfLhgod5YzOXJrX6RJHyP2z_zbm6c7r2qWLU3aP5xA_TXc6d-PGAG5nTiNDCnBTM-J1pmJp5Y_BZrRtV1xhEqA0926DVKAn0z2Ja40-A8KVGR3niN2gyqzTTWjyqEy2QZ6h0IJ3Ly1VcIvyflxFR5RbfhDCvp28qUiQGeCdpjvmFSWKh9L0c9obyVtRbeJxaX7HwWjYFbPMV4twYpmPugQ9GP1yQhYaJPvs17oW5xGwyll-ysicGXrUTzokIeBoH4Tf0w351a860LlJI3XIFlx_ayi4fokk69p9lIsfvYq2FJW7wvgzuk9FTlz1nQmFIvwwJdiAE9EKG1gS-4ihhnOodZG_KhMHPBe7Bw7N61K4INFVNcM5Fz4Kd-e7hSRuy31o2AzMxXI045GSDop3IejjETcTdVSJ75FXde8R_rreyP5k0zdJ0RxWShfVx6fd49SusVmVPhw36l-01ZZVxb-p0IgIDf4vw1SQS9WYzI4xXBs97kEOiXMcICh5dUK2UDYGy-jyngv6SVMeFRkz6MUCZtwW6q8pHydza63AJN7KStrQAVrBwVCSLM5qvkBRoXhV2gw7Q9N-lIku1AqODcF5cv5bHtNsU6UIzBPiL-9si63UkBS7IyVJdUbpQWjTnvwZzSi3uESbyKHu75Zn2U11FW-Twgymj7ZA0iVbtemvoJArVm2wFhUT6JFR-nMW02BLMvAJ8dwuTsDhroACPcsXdHWHhsXaYTuiG7_AO6qJ4g2ceqSOze5THcUET8cF1g3QnbQwyd6wmxS8GTsqO-mc93eXxPktgijpJZcMJi8jXUBmv15ThkmnTRjt2dqyFZ-xKGKc3FILhMhB9Bq6Dzu9164PimyQCMpPFoBYMhXkPA8ZskZwTrX41MV0PB6ejnWXe3AEdGoFgPtb_M05GETsxJ8CFCDzYh8llXtdGy39BDP26QZElxww9MHYavhVabTOQV-VhEiP80jmlMAckBvbdWCeRDWatw-txR5IFPz4Omd2XXkM0BZflADJYpBxU0zi8gQ8srSfpOqkggxKonuFneKu4683ltoLii5Gy40r-1wEwC14bMNF8-2peXIcvg_PfmhFUF1zU1Rzb-IGdwl7xEQtvqBWy5rkMf6jPG4CaBK9K6wqWPZ-b7sAMXo-Cl3HF9THfu6HhwHt6cBN6o7DNP5xLpayfxovWl_Fy_HN79quzgHPMKz2Y2DfZriI5_vxjUSugWrFhiNgvtlnPiqHcWKUMccwatAMKL_okc_q8Wtldssp7Ncmt44KVviKJvug8L81wTcxd0MZMPX0K-lMFd1ZtvCIbCJZDoizq0Xyf7jtjQI9dbqvYfUjk_VyN_yLe6OKdEkq2rz1mFqWKyaArV4M4oH4sODjfCrTSJOpKgeffXV8ayKu5gb3PUVoR3JuQgN2OQvwPHNbhreghfZ4bpexd-BaL8hz_CM4SAknh8DpMH2HKM3-zYwXhk32iVeWGDda4-30Yckaazu0wEzE9PxLLGSiOho9fhkgkIesOkmiGRymB60ux3F9dmnHNy2zPBZ5JUfz4xtw4pgREx3z4uNQcNrX_hk2IiY2z3aw443deYNQTib-AmCMIgVMWOEwJdxNQxcPgfJA9rGL85Y9TAMiwwLdL1gUbMtxgjd1nPJJps4t-kFkGB04KF9ZJu0UOlekip_ZB_HzDG_3K37u0M84zsqv1vGnofLuNnjQT-auQ7o70vYN1aBk-SvdveM-Ar_p-YWe0lpU2k_dWubQVDPNRxPQXxQ0G9Xu3epKFL41_BPfzI39-RavKh-yMFa1P2Sa8E85TSYLH-oEMw_kdDLrVgQcX_oh7_cA1Mu6PKVJq_qU6lv700pgSno2nXzWKLUZcZBnI3AHJytrPP7lPP9i0hGX0bOsuyR0Hb8JDpY_tXX8iF95Q_cnfDFs-DA66JWHwQ-5c5bzylaEbpBSDN-mdaGG4GbeWMEVnYzX8QAnaBWJ__toi-vxyvESsD1gJH0vN_paBfqXOAg90nz77HW8o3c4oAgD6ulZiqUby999lUdy55jqwdwjVvcv3gJhNw7BJ1EX1fHQ9yLoROFll26x5vA4igmA9VbJpO08SXvwmFSY7dun-7yUXb4uA0xrctZBCJdwjpsg6YMtfHBJL2go_leIXGHVR6RnNZSgDY5jj_UlxkqXe_e62x95db967cBviAOhwzNMeyLCdSnXxcA6qMR-xZpLN7Det5MQsDFCxyGKKbiwpjyT8rQnixEGL5YGMGFxpGksfLmqZze7gb4gWUnzDAMh5Tb7TsvbznuD6Ab8MRWi2Rh5mNZIm8l2hKkt2lgPU1SSa1pFQIN5xTxKghnKnaaCGlziYJIm9xAQ1lWUUVxaJ_zuXhPsPh0mv0fQXZuvB2kGDLmOaVxkfeLWRwQ-JkLX7bYsFVWnzpyUg_tTWNje5Ue2KQI0Vsr5ezp9h0m1XiGdRVq5NzuoEjn7GbfywcJyGLL243hxKF56pAh_X0oqFGtQbb4Dnlqt_ZoPI6VHCdf7P0YVk3pwaUdUvcXyoUV00aCnYsxnXUnMYQv14HwUPZqYg7fp2dZQ9sMUABUIR6JoIORZyBure_XqUGIIoyjDZ3j3x3ps08GBAbze4lh_ZXmoqVv663La3jhiYd0KyhRZk_D3ED8MrG07YpEafFGt_jNiJrtt6jCX4NMBAzEwsJPwDmUQ-9c2qksTEwJjw07rLaNH0-PvTQVC4L7s-z8VNGuMfG0ZCkXmx0J5gFLkWnPNqFsSm7WbuMjBT6QnZHEXC99iOgrdooUKl7doqgoEYnKRE_qzDDHd8GwSuHSoKxVuCv0p63XiLBVNRi9Ka5ieEmdY7-LASls7ljQwjleW7z3t5mPC73UzG1KW6XEtbJx77G_C2b_3NG6PziIITFWuYe2yaufGHJQMaXOKAZsZEg_NDxMg9Uf81x2yv1XdE3oiqyqlKxm0GPgU2LYBca1Boo88hGaNj2T33ZHxZpN7U5rBgCgB5z2FS0DrgeuTQGfawudFO8ByLcZ5901PJEqNMM0wHQHiCoCu7oKtUfGAsck09TMkoN99rv6izT3whyM5YGTJ9bH1GRGSEYYwqlCdGWmvMhrqGNLpAZBh2GwMGeCP1oZD_dAcYtLxIPnDGfQqS-1FBFPxlt1e_bXhzxAPdNCPWU4RM9wLj6HwEW4fP9dMr7DjlfLq2J94kxj6yG8zT_m59AxgHpg2bXzw1wNw59JcBNwNuo77cT6Wa3GVzxAnwCntr1Rovsj1c1pQfO15HSbI9rewe90iEnNbBSBZfyjVwWNPktGMnfELE5rif6S62Nj4a9UqEAJ8ufu_WVtd_QvjnzmoWGlOK3DEtyjk89YzP9GyVbJi1hdaBhJAuOn_xWQS8UIzURGv_SxqfMEvJKUHdbXiIczDEir6gjtnjx3jSFZhs-kUPjYoAbSyJGHQNL9bn3IViijBaXO4AKZr1SQxWkJoMUIbxwlvDCEsnfNG5g7U9DlIhS3TAq1UhygEiJFe5ghz80e6IcyhQlJY1875cDMBdJsIb4GJIpFTPPWJGhzGsaM2kL_TLUQOGHfaWhizqR7xQu1r2X8DezuEOUXQY3D6Ej9HNoV3jW81Qfg5pof68Nb2fzHJdKoIxZu2e-0pZq6D40VMi6zHA8mEVEfoSzk3oy35Ha-jru7vNvp1r7DJpsmmBQRRpmbYVVO6ARhka4QkjRV1YXoHk47UyUmhR9F9j2ymETefn4yQiBDDdetlKA97hqGxcOu6692THRvFAJquQg8gh-t7-Nw-CZO8Vygm1VBDFCSu0NZ9nr70egJDcRS6zV7YQVdBltksiiiJ3uQmnKI5EnO-fhfHmeP50ZJF2H3m96jmNn7TYcpFNtV3fJJ24awfu0Am0yqnWBlcHQwJ4XFE6S6pTJqmZ5sQrOIwGc2-hRGgYEgf1vxdmfGK0ZNBG9CpwRIiOzr7iI_lI1om3wqEkIc1iVRyo12suqlaWG1kDito2RiCdtjP4hFcDbcbm2OFYPWT5iJiGwsnxsxc5NyXj9589Lht0wgAMIfSI6yuLKWpBL5fF_NK_g4v-YIIIUSO7YtDWNhzhsvLkVEtlsoxPd4CZEat6oprqhqaAdqPhcNOMTCKemck2P9zZEn8yj3bxUGeHaCY-ypw8DrQFkzeNugJTkVpRVcV6rrm4O8JPJoO5Eai_17dQVldPYofyuihElxv3xmGjKe_gWQLU8zyCzqM3HBApgo1yUkO6m4rJMW8OZj9uVF4zko0wl8HsII9_m_Cifq7OoQaf7QgAUSb0MUluYs1C3ECLoUT0kZ711nubxqbKADy7LXaxyHRr2ECeBPwjY3tRZ_q7UcYZttgqWBJpSDe3iuKCWTR0qUcFNvXcfWbPn8k6egs1q-84Tbz2hzphQXWmnrejzprfEYCMs3YAQWKo2xMkDcFHSH3uEqpQE-iQ0OCAdDni63N65wwRelOjlwXQXKfm3oczNWdsKPp0D3rx4twjHYolMrigT8nzR1rWSslwn4k5jBjhUMcwsuLhzt73ZSoDJOHfIQZcad01mhM2l9Rbk4HKyu-kbem8LQxNWEPmf5sxAnhbIRryUo012Yrvqqndz1qI55fGhSFSBUeQ_qS8THymHsk-pS-gkREjg7FsKZ5lUAfJOQAAH2TOY4yZYmnapMbi5KrRP-5cBih7oDhHcrQtF2OwEONP4AsAyFdTTPWcIZQclxnhO7IAyuXCajI5HY2ol25q6mN5LEgm26joRm3k4MsVRokUEkWyZTxzO4oPNgPCr4scn-Z3MyNcTswznNjrwCQu6PTXVS40gWIPXpCkmu_40NeOs4VbjfG_f8_msD11mvWYsyjpt89xTYhaSad3Q9n0sBGEiEPdSRBlrnO2qxmDHY2-omEL_NsSZedkbFXbYlS2tU5irKazYGPKxm54JH8BL52drfaTpTKTw_uUOmiMOs7PleiEhNw9C-8gdEsUNW-7_yJ8iSjVpXhGiSWAtGsEEbwhtI0Vivl0J9zc3zZ1mVZWRRONHn53ym-PdiSclJxtJqY5CjqfO7ACoi0V7ZBmCvNi-FpzWUHDtNQGbxtc2YisdePDl3I2Hb7HCSsWKhA6UIMPuEoEGgFejSExCN3chetOOmYyG1tkvxuDy0umsquOzmDcdzivR0le8YzEso755VU2C-06FUIUkpfmWFZYJ-luMGU38F2CI8rfqwlL402Gd5knX3DcX9k4Enqme1ZHhl_oMbQWtuv679VcAHpihLfuKhNAwsxhQpWuk148OaUgPo9sQUWhoficRJkD0TJRuEOWL-OD6en6e9jua5PLg3grllBIOViTxxAqVlB2bAEE-TRSORFprZpmJMYYSxPKIBntxVmLSNqPRFsREInZKrJxfi8I1Sw5bu3dXPSYb25I3C7hCoeyJucW-Hag0u2IeIo9ZmhjRELR2KxN2eKeRnomREkLFFzmvCh2maPpaqBYU6FKc2hfeWzLCnjg_Di9X_-ElAhiiumjybWZMYqeGAmyroMUtEK2SB1NdzFV6zIcZyrpMNCB1roBQrOMvxDuiq5kFnentKw8WlPaMKNCpLJmwxshTNzfng==",
+          "summary": []
+        },
+        {
+          "id": "ws_0865966ce0d4e6d1006b148b23052887d2b5ba652c7432ced3",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:atlassian.com/software/jira/pricing Jira pricing Standard Premium per user 2026",
+              "site:support.atlassian.com/jira-software-cloud/docs configure workflows automation boards scrum backlog official Jira Cloud",
+              "site:atlassian.com/software/jira/features Jira issue tracking workflows reports integrations official"
+            ],
+            "query": "site:atlassian.com/software/jira/pricing Jira pricing Standard Premium per user 2026",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/en/software/jira/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/enable-the-backlog/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/what-are-the-project-templates"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/start-a-new-software-project-for-your-team/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/create-and-plan-work-with-scrum-and-kanban/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/use-the-simplified-workflow/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/configure-columns/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/set-up-a-workflow-in-a-team-managed-software-project/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/create-a-board/"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/use-your-kanban-backlog"
+              },
+              {
+                "type": "url",
+                "url": "https://investors.atlassian.com/files/doc_downloads/2025/03/FY25-pricing-and-packaging-changes.pdf#page=2"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/dam/jcr%3A4ec50253-90f1-4d6c-98e2-2ff994cf94db/Jira-Service-Management-Overview-Datasheet.pdf#page=2"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/dam/jcr%3Ad493cbe0-67e8-4aa5-8972-b41046099254/Lean%20ITSM%20Whitepaper.pdf?cdnVersion=690#page=8"
+              },
+              {
+                "type": "url",
+                "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRASOFTWARESERVER072-170816.pdf#page=52"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/blog/wp-content/uploads/assetebook.pdf#page=8"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn.atlassian.com/dam/jcr%3Ac998e90b-68e2-42de-9374-14ee91e0866c/Atlassian%20Service%20Level%20Agreement%20%28Final%29%20%2810.07.24%29.pdf?cdnVersion=2599#page=2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_0865966ce0d4e6d1006b148b252c9887d2bcb4e57c059b922c",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIssg4_40n1NM4amCrZRonBkaE8Prg0i19M0J_1WsZZbeE5dNBhpU26BSgvaKEvJL8dXzfRmM54kUldJV2ACxlhuX8-0ZDLq1YAbbFXlkFjkrxyHcdlcjDGuaoEL5fCpQX1GNqslOhnkbLwXS0YB8Rm9ff_9XFMvhiD_dIRCyWb8OMC3Mvo27KgtnpaVlcQJSbbcn5nFefg64nMN4E1rF7xC91XTuC7ArA4uGy-UjzYuHANtpO-fQ7jpcSJHZdFRWCaEeVyUDnqxMpQJ0UjHmz9UTiSVXVTJXAbNQtGJMo15dcxFpCJKbE_CaOqE8H4FEgJGy0wSnVniwiaESAaCNbt8TRXP9-GFe7M4t5DDrqFtfqLsrF_WfwjZCprBmh4GarJ_9JE6x3f0JypxkdaNZVcmwcrgdrrwxX3CQy3bywDXaeTA9X_a9pXRE3bPoqM0PV5wk5iZq2riZR_LGM6XDgPhvcckjasZyPmpA0w00wi7S-oWqDz2OfCBCvH8lsV6AeIDjv6dNVjcquIqW3T2i_eobmkB5-YOxh_BcuajUVPMRA_74uC4y7lI4Ri8lpWtGQhHmk_-O_fZ_yA3WCwIC94S1MqMcAMOwuvR0WWBkPhKSkdxSRtk_4ooY66N731X8Q5eOaEN2WKyXtrBKoAY8OQimx2mjDNfOGtwBEkEcBOArR3YCws718EYY4XJqaUaoEfGghYRJdRek5VGyJBQUXXxfXsppo5FpIJNhDlPm4fsy1HyAmpNDeynfwQRzEnopQ4rMcTVIyr-IW8JWC0cM3Vf_5TlZFFIhyCKFwsNQtZcWB28z6zCJNBUwbxRSNmD1z_NTdvspbeD85HXZ-TEnj7pevjT_l_gfBs5KEJriBqDCdg_rB4DJ_k-lJOWCyubypYvgl1_Gg-Dgq3Dl1AcbBFG51UXZkZmATmBT4z5eWxuIfNElj7M9Pbspb72kF4vi1t7XGuZB_2NVht8pu_C6dvcOUvyQ4RFx-5wosDlsMeb_rxF3qIbtBQYT41P9Xutmz9PQzzfhQyHPAbYf1473N5UZOqFSzNxRvcrqWGcrXVrPuntze6C88m9G0kgfoiocnYDBtxVR1KyR5TS-34kzX7Dfd5xYIYSQEqOIMUBAq9HjAztpOjztTB3bOtzIgwIK2lj5cvGlKy_QEEGagw003XEIYStxYd7_09c7S0yE_fPFo3FXqCD_WWQC1gMM0SlmD3fjbHCPjl7GrpumR2WGnj5WGJZ_LNlj85wRHwLilTIXoysWNVLsNr20OQ5CZl9rteMDdtzJ6yGM3DVB6erPLHEQHVJu7VbmCnGbAAlu2DrPFpdQemalagRQY2H9YBjr6UElbF8PbJy8WiRMiXxBUvqZsf5kPhYif7OKz5SBo8BiCCnr6dq5BqZfoC0ab78B9qGs300BdobYvoik_TPosdirsNvRLMPAfqxTcLe4kh0UJwCOVSEN1CfFxyIp3Mu8kakYKazXDfiFiTD6nZSheny0lfcp8KJCDhoUbDaI_FVynhiZA2SCDQyZcq45h3ij5V0pAMpc3kqs9GUJ2qGIztquy_uqdj8fRj0JQ0wSxE1qt5A7HaW9fzGw7Peoq1sv6KOSXFYId4EmFIetL9SixjVjdWHjiQ5kh-9VX3EWj-shrFNWqWNPahejsBhbaXAfG8qyNXYVHMwsdSwDgKTJXr0BcZxYY7wXQrd6JAdDrMS20s7LFN9ycbadMbeZ3Z4DwIO2M0RKgvr_GjU3Rw8Gy05D5xbfT1xL01ozwN6ICJXDx0mt4fR1vAAOX5ks7MlsS7xa_EbDjch1bbOx3IgLc_fx53H0nqadTpFgUqbHt0aHZo-TYfCuUd0zn9uizUTpaRH64TQGqmrk097M-3FncOyTn_PkEQ2bPaOhuJgbedUSAA0FlXWb-4fAbo6HwYTlwc_D1hrLXzrKq2h3ZTyoBnnZ0JwEvFEcgI9s-bHFmU67yltMzeUTXTsfB-3mQg-tDDjgvCFZrcLrn2REjvF2cLYADWFjFd_3pK8t67pKAx-zvWRggJ6MQrJ-GUD0tc9KRmhLP4mwuSw1dK8cG4fEDPerEUgnJR9dKhp78iFLvrsiYIwr0EqoaB5Fw6PaqxGRDVbeR8CUC7xc3s3gMtp24fq65iDZtmUC5ET1lsAx2i80AV3FQ788Ial4GROTYKJMGKb4xPlO4rc6kXd9maFWuQcqzL82XrwiPhmn6N8uXt_rdKdEInVf0RYUl05rdcKDLLDnXyyN6p9cDfSLXpSut362X455qgxMfanKo1cliQH1iMhLQhiaPu6WYXXI37GaQSuSmJ7LTm3FmBCQ0UbOfpkNWbEfYAdTeRqRqHhvrwjD2jqXASw5Fjr4EGObTm_v4CLd9LAyPDldFR-Vc_ycaWZr9NtmlSyCPHT5StadMctpgFdj10VY9jZBurDSY99305VLvKinrIpRdJR7nKi1NsXdP11w7BzaizvZfmxY1NoKx4xle7bXBvHCKx7t_6WcYnlu94D4gFEK0S7xJRgFdjZSfhkbaQVzAS4NIrqy7ipkArKB0wpMIZfA_zCW_OHdyQmW676otxwznrxJhxXKIA9OwJ3bK5R6jGkXp-M-H12thPQyL0DuboUFN75vcxrXTdkSqTXnchjm7M_yxmja2w_dedw8JXVsgCyn3DhnmW9A6IbavSrb42kEjrQdI_Qqp2TcK4TcmnFLE5VD13p4dl6azj__ykcoX9UiNCQtgw3cQD6jep43t9dftBiTKD1rMqlyCA-SgplxOk2o2Xc8Fpn0JFtXWWNNyAr-UpybIHGhMNL9-bAGbQmI9Z7UUx56tb7KW2JXyKJZZzDH7lPJxAKMWvKet45Ui3VBuZQsSLuxItx83P_lTo0FP04feXolWwKZKFUkzpLvksOF7gqNSiFdUyniddH79LWT_dncyt1GMMmg4XvHzT54gOFNygAT5ASEfhZfipoJiKAVWX96M8JuxLjfbv8a4LkH8PBWEmphEP4Yu5iHyytzbD3nAEhwMaZwFPe9VNG2tg35RUG8aKY53f3gyNjGCHcifdPRseiSUCY9FNqZcnTCjbMhVh59URuX0sAJw33t0kSp4_yJcDKVRCvgIF-qL9qKd6kqVnvdY-jb_A_ADnq0SDx3c3h9OvB25I_mnpBhU5zNZpDjXWbKj8pewUZtTKYSjwBG9_muuB1VSq3Tz0ROnv_YoBR6F-m49FRVx0KeiG9XxKCqTTTDtRzh-Y8Fr3Z-Z5OZGtKs3HKaLeVXI8JoQwCUknt0aH_U3Y8Ux5RaJNCF7eD4Hrto2VDhrQaM6PFRLasmfENR6iuT169fJV718neOFQ_jQPaWAlhzzHUEgVHkI2RknynnB0z45_2M0qa0bCpRBKfKC2rz8LCSDNv-C0wxO_vt1MimyaDzhJa5eYlCwaxNA7vnHissjHPbKjDKVx9SzfqA-1-29jn19sjRuv5UpBj5UUIHhrf2q42CgNyF-UEjdzLNyV2rXAxNqnXadQyDhdcp18IH6rpkFEWpOF_X1Oc7Lpy6nLPQLkMQ2SdKOVOeHUhcYs3m69qlcRpH_st0oNKxkTto93dTdde9I5r7Up4OMaWM5YGCFkUzB8Xl2joCx48722sg31-_M-4VTfxUHFh9ju9IwMkUuSWpaWFGqM2AFn5IurzwvE4G6Rr_wve1JT568ysrtDcmFY3g4wX5qVyeI2MRWmLqWlbxjZ24E2uUuZnsxZ8eBvtzU7sc8gcinmOzOHhLLbWobXylpk9Wcg2ws8Wg7wjiN4buIDur-JFLDa_pt-BJRRo1Jqy0rPge3158eQoNAJGlxPfBMct2f7_c7zLSrERNp6vpuu40mtNLpiW8b4tuGlY6QInAwSeo7MN_aoeCtvJYcniqTEYjDJm2r8G0L0dc4vaLMJXcaxEUK6FJCsTOb3IDxFl5bsKvEdHq81c6KQ8h3lp4-lN0NWWa2GUad_7SqW1WLGRN3bE3EiDMKkrhmVgznH_3Exwnl34t41z1rFFlnLLVFfCdlqO4d2uxWgFQQB93FEriU7OY8RTvbIZYgorsqawHlXpSnaNlpDEYGc7DlKKVyXMxcNe8smN88_FnL-L8BPV60_fXn0bXnMPTvZOKknT4sOE9ECLez93_2nUtBZT8Rs91LdslT8ZCUjvxVByvO0AaDLujAwIxA5nG31zvYIexGyr_3h3vadkSKG2PdOhAmqcYvygxK308sVPAtQ3AJHaJbZ_B5u6ME4xyQ-nU0zZ3xam52P9mPpiEHjosBKmpbVM04opi3GCLFoN-cHydsHND21QRRTusjkUa33QwcZRjNsFUFiyKkmN68uTC_AOGnL1smpSSW-7DWnSMiI5KZz3cw-leqo7W869nwCpqkoWmgQUBcDU8veP7kHxueFNUIN7JHZrA6ndFZAzBqcRBP-2f-NRI_98sLwuin6Ap6Ttwi0kViNUqatRXfD-Xc9mjqVajKrLhQwWkvG5jMC6ZsekLCOqizq_SAFMC1SXsYHwuY3kqcBUOWKyZxePgtqzS6SYApFEW-tqLxn19EtnCP3uGGz3fGL1PKzM_90hKC_Gg3PdzQMGEdmomPPwE1Mxryv3cOt_i0eCtl2fihTkwZaf1xaPW8gfXm7T7t8XT3bMznfv6WJPn3U6-LuhkyO8nBO5Wws0vm4n_C0eIbS-HO3UFd5pk0FuTAt5OuTGb2iWztutZd_q5voL3OkLFZOi3C0VhudECgwSbc6WAWaVgg8cETUEZchVO88CS5q8XtQvLJ__i7dQx4CvFqhwTzWY5e1FhiGyHp_Q34xaV5TL42GfWAXcLMWOmn1ls0cYdOOS7bTwKFBie0iV_aGSOukrl3V-sxvii3haEca3PXDuA0QmpPrzjvabZf8pTtVqShL7TsQL3-3J9svZeESv89NQ25krbvokZn4bbZ2X2mVa5ic2AaI86h-yTaN-fAw5l__nDeVkdfHqcEz5Wfq4S3FQjxn2eRJXzb1P44EQLjKEo-JG6awH0BOrlLuLdsUfoocxwcGsT1emiF4s_Oq-ac6j0hQal6HfrfgzGkdvPBrakSmf8v2SbYvyXLLfmUr1GJCBwgx7-jfa-CGKT9VrD72gh4RzlEONKfmFrG0FkzVJWycOIqfAO57jeC-ZosEsMBpWQZRQwZClxIuYLfJtbHiR1Ig-8g7LZZHFl40jLNKWGPlpSNAX0tqhMB8veobv_sP5wToWsc7xECyNvv1h86vhn5V_rkQ6iY_DKHsaLriysF5qahqjLsFuxjcYbpSCrpE2sqBCslFRhL9p7BYKpS5mU5BIaO7vleSBpN3tb4N70LowFw46kO1xydnnDiE-Ec5KcLkUyk4yQeTr3sZtB-htW9ULlXSgkxy87muLJUdmOJeNwp5Wj9zyDoR79174TG1VhwpBRURxrntl5l4up3KgPg4rl-QI55DAK4z00sf5wZ3CPwgeCagoCcqrWmnaIwOnXY9rRe8aA9wRVSKMfQ1cgQXPIbQfJd5eJtr-f_bKk0RQebx939fxPGQt-eY8o8gDu4N4a4Fao_BJkpqBdFMlM5290OkoMk0A7EeJaenBN7kQ-eol652yWSsmggc_hCSA4hhEP7Vk_FfDyFN3g0aXrRF8M3CzcMfLGAk5kXXOLSVSe229MHkM_AkiAok9Q_nbXzGp6Fhg-P6U_cM1nqx_MUXIVuph_v1vf5Odc0ksGPTwSDEx-4TICzHE1a48aX9P-0ZKkC82Gfyk6CE-f9SE5GRGu8GRRZsRpZDaztbgi0fyK6DoTXzVfDdBEIcCW0_VCqhgfqPj6HDn5Tc0YPDN6O5wGIcBRx00oiZJYjc4BkT9FRBH7Dcb1LGfknRQnbj3WBxPh9NUrExdIQOf-XVzcgzODiLueO6giGJkxsq40NW3iS0w7eMiJRPPlGc-vmkaFVObI4Fdz65GryJaDmtridIbpSYZFWHjnzcHejFE64KFNzY-0dIHnh3DfayME5ZO8MXL1TVA98f_MADHoqNCfiP8tadlFEFqTb9v5VHnUNKgmDgoTevAZFGKuuPpK4CXLEvzfzEiIO0569hmZUoU4-vXOJ0vvW5Z5EJ2-P0x9LD789_5k_QNYbK2sUxMm9bKGWlTt_a0fEiBrbOIuxxRLa8J_58P-kPbLx9ROH-UT7nZJZ4eWtZKm8y4EZTDFzRSknyceZYtqx5DvSiV50IkIhP0qa80tVYApJxrkKWjXUt7rw6lvkGSxTZwNxB6K-9oytT2j0bH-UZLMvDV74jqy3zN5pS5yMf8h80RtMLPlOz5wF0gQpD4Q2WTqX2hfnGxjVGsCrz-k1yynAwYABQEiKmz1fhvhP-7jIO1lwKqV2vzMeZcGz4c9G4NfCJZqOx_wjo0JuGyNZSIXqWw0mAImZTiysnP7MfwqaRc7SSO6bpMJ1-9CVZycWimNDc8K_LolwOkLBJ2xfnycvKoFhHP41MQHKon4pNK4Z0fzyu6gywAyJEr4CCy2xcOFiG4RBeSFJtP3MrWXV6b-ZfuIUEQfhNtUFRu21R8udeEPqTlHh76iDZF-wb0c7H3lT1B7pI6Q5mZ4NkMORk6kH48YR4PLQWolmFv3-67_fmKz0nOfnebFP1b90gJPzG3zZKGTUPiGLtHt4Y-Evh_OI6-sja20pwmVvr-VLn9xXDXb5E0G2-Z1p_p6DNrjQ7Et3-8YT-NuooZvQbpSIchcM3JDARXe_URZUj8lgUKpao8m2didQzIDdcl18sE-BmpmbJ0e5wMJd7cKaXCguXK-2K0EnIVABdoz-g4IZ9t2YGlaBuH-jrn2FBIKQPrMLUE7RsslMh7alZ3En_tkWn5yD4RE3_xRcXJzWBi7FaRuiYop_Tdsf5ko6jZKGLZ0cXxLH_iFCqfwhWBuKhon5J8NMTpMpu4j22bNe7a19KLPOCEMPy2c1vWXgk0vUc8IHAXP6E2I3Hxk1YuFRlFh7Z4ylMQ-kQ15XZl7ZQ54aaLFR7Uad5YDGJA3veMFxq1Jb2PFCuvr0eBFlZzHa113SBNwDG8B_q-OEWEZp0Qjz3LFjDHPPpxA6J0yNscTEhfhHN8vGDNhgp1Fb2J0ageeIzuss3ASG-tW9PxQdL61Y64pTBE37TPf6nkhRLmkZ1wTXvFwnGhPOP7I3fd4_9t5b6ExjdINdqEM2ITvADdNPJgFhwj2e8-iWckMrx9OpHRvy-cJzUTqAlLpBtkWBNgbG1IHx8KY5l9qzLiJVcfJxPc9gF1dYuQnH52V2V3oXRvBF9BeZW2QP2qJX7BirtzgsQE4yhPMHiy-eaebR0m1xDGO5uSv6u_zUEQ4w4IZFoo",
+          "summary": []
+        },
+        {
+          "id": "ws_0865966ce0d4e6d1006b148b25fbc887d2b0cacc7a608c9fe2",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:marketplace.atlassian.com Jira apps marketplace official thousands apps",
+              "site:linear.app/docs custom views issue workflows integrations Linear official docs"
+            ],
+            "query": "site:marketplace.atlassian.com Jira apps marketplace official thousands apps",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/custom-views"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/managing-unplanned-work"
+              },
+              {
+                "type": "url",
+                "url": "https://marketplace.atlassian.com/categories/software-development"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/integrations/engineering"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/linear-agent"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/insights"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/filters"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/triage"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/default-team-pages"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/teams"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/integration-directory"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/teams?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/integrations/engineering?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://marketplace.atlassian.com/categories/software-development?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/en/software/jira/pricing?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/jira?utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_0865966ce0d4e6d1006b148b277da087d28295855cd4d6171b",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 854,
+                  "start_index": 769,
+                  "title": "Concepts – Linear Docs",
+                  "url": "https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1072,
+                  "start_index": 931,
+                  "title": "Coordinate and monitor work with sprints | Jira Cloud | Atlassian Support",
+                  "url": "https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1248,
+                  "start_index": 1185,
+                  "title": "Teams – Linear Docs",
+                  "url": "https://linear.app/docs/teams?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1471,
+                  "start_index": 1336,
+                  "title": "What is a simplified Jira workflow? | Jira Cloud | Atlassian Support",
+                  "url": "https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1672,
+                  "start_index": 1595,
+                  "title": "Engineering Integrations – Linear",
+                  "url": "https://linear.app/integrations/engineering?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1915,
+                  "start_index": 1801,
+                  "title": "Apps for Software development | Atlassian Marketplace",
+                  "url": "https://marketplace.atlassian.com/categories/software-development?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 2146,
+                  "start_index": 2045,
+                  "title": "Pricing – Linear",
+                  "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 2384,
+                  "start_index": 2297,
+                  "title": "Jira pricing: Free, Standard, Premium, Enterprise | Atlassian",
+                  "url": "https://www.atlassian.com/en/software/jira/pricing?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 3176,
+                  "start_index": 3114,
+                  "title": "Jira – Linear Docs",
+                  "url": "https://linear.app/docs/jira?utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "## Linear vs. Jira for engineering teams\n\n**Short version:** Choose **Linear** if you want a fast, opinionated tool for product and engineering work. Choose **Jira** if you need highly configurable workflows, detailed governance, or broad coordination across a large organization.\n\n| | **Linear** | **Jira** |\n|---|---|---|\n| **Best fit** | Product-focused engineering teams that value speed and a streamlined day-to-day workflow | Teams with complex processes, dependencies, or organization-wide reporting needs |\n| **Setup and upkeep** | Usually simpler to get started and keep tidy | More flexible, but configuration and administration can take more effort |\n| **Planning** | Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. ([linear.app](https://linear.app/docs/conceptual-model?_rsc=1bead&utm_source=openai)) | Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. ([support.atlassian.com](https://support.atlassian.com/jira-software-cloud/docs/coordinate-and-monitor-work-with-sprints/?utm_source=openai)) |\n| **Process flexibility** | Team-specific workflows and useful customization, within a more prescribed model. ([linear.app](https://linear.app/docs/teams?utm_source=openai)) | Greater ability to shape workflows and work types for different teams and processes. ([support.atlassian.com](https://support.atlassian.com/jira-software-cloud/docs/what-is-a-simplified-jira-workflow/?utm_source=openai)) |\n| **Integrations** | Covers many common engineering tools; check that your required systems and workflows are supported. ([linear.app](https://linear.app/integrations/engineering?utm_source=openai)) | Extensive Atlassian ecosystem and Marketplace; often a strong choice when an organization already depends on Atlassian tools. ([marketplace.atlassian.com](https://marketplace.atlassian.com/categories/software-development?utm_source=openai)) |\n| **Pricing** | Current listed annual-billing prices include **$10/user/month for Basic** and **$16/user/month for Business**. ([linear.app](https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai)) | Current listed prices include **$7.91/user/month for Standard** and **$14.54/user/month for Premium**; actual totals depend on plan and user count. ([atlassian.com](https://www.atlassian.com/en/software/jira/pricing?utm_source=openai)) |\n\n### My rule of thumb\n\n- **Pick Linear** for a small or midsize product engineering team that mainly needs issue tracking, planning, and project visibility without lots of process overhead.\n- **Pick Jira** when teams need different workflows, stricter approvals or permissions, deeper cross-team planning, or integrations and processes already built around Atlassian.\n- **Don’t switch just because Linear feels cleaner in a demo.** If Jira is working, first check whether your pain is the tool—or an overcomplicated setup. If you’re considering a migration, pilot the real workflows and integrations; Linear supports Jira sync for gradual transitions, but its docs note that some Jira and Linear concepts don’t map one-to-one. ([linear.app](https://linear.app/docs/jira?utm_source=openai))\n\n**Bottom line:** Linear is often the better *daily driver* for engineering; Jira is often the better *configurable system of record* for complex organizations. Prices and plan features can change, so verify them before making a purchasing decision."
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 3
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 25092,
+        "input_tokens_details": {
+          "cache_write_tokens": 10,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 10
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 1034,
+        "output_tokens_details": {
+          "reasoning_tokens": 350
+        },
+        "total_tokens": 26126
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

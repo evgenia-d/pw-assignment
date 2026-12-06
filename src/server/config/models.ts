@@ -3,10 +3,12 @@
  * Money is integer micro-dollars: $1 = 1,000,000; "$4 per million tokens" = 4_000_000 per MTok.
  * Prices checked 2026-12-04 (SPEC "Open questions → Assumptions") and the Anthropic model table (cached 2026-11-03).
  */
-import type { PROVIDERS } from "../db/schema";
+import type { TokenPrice } from "@/domain/cost";
+import type { Provider } from "@/domain/runs";
 
-type Provider = (typeof PROVIDERS)[number];
-export type ModelTier = "dev" | "demo";
+/** dev: cheap answer models for building; demo: the models of the recorded run. */
+export const MODEL_TIERS = ["dev", "demo"] as const;
+export type ModelTier = (typeof MODEL_TIERS)[number];
 export type Effort = "low" | "medium" | "high";
 
 export interface CheckModel {
@@ -20,14 +22,6 @@ export interface ModelConfig {
   extract: CheckModel;
   group: CheckModel;
   judge: CheckModel;
-}
-
-/** Per million tokens, in micro-dollars. `null` = not known yet (cost shown as unknown, never guessed). */
-export interface ModelPrice {
-  inputPerMTok: number | null;
-  outputPerMTok: number | null;
-  cacheReadPerMTok: number | null;
-  cacheWritePerMTok: number | null;
 }
 
 // Fact-check models don't change with the tier: the judge is the reviewed step.
@@ -57,7 +51,8 @@ export function modelsFor(tier: ModelTier): ModelConfig {
 const M = 1_000_000;
 
 export const priceTable: {
-  models: Record<string, ModelPrice>;
+  /** Per million tokens, in micro-dollars. `null` = not known yet (cost shown as unknown, never guessed). */
+  models: Record<string, TokenPrice>;
   /** Per web-search call, in micro-dollars ($10 per 1,000 searches = 10,000). */
   searchPerCall: Record<Provider, number>;
 } = {

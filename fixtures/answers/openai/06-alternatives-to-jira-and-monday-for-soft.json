@@ -1,0 +1,1077 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "Alternatives to Jira and Monday for software teams",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "For software teams, I’d shortlist these:\n\n| Tool | Best fit | Why consider it |\n|---|---|---|\n| **Linear** | Teams that want a fast, focused engineering workflow | Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. ([linear.app](https://linear.app/learn/intro-to-linear?utm_source=openai)) |\n| **Shortcut** | Teams that want software-specific planning without Jira’s weight | Combines stories, iterations/sprints, roadmaps, objectives, reporting, and docs. ([shortcut.com](https://www.shortcut.com/?utm_source=openai)) |\n| **YouTrack** | Teams that want a more configurable, Jira-like tracker | Supports Scrum and Kanban boards, custom workflows, reporting, and cloud or on-premises hosting; it’s free for up to 10 users. ([jetbrains.com](https://www.jetbrains.com/youtrack/features/?utm_source=openai)) |\n| **GitHub Projects** | Teams already working primarily in GitHub | Tracks issues and pull requests in table, board, or roadmap views, with custom fields and charts. A good lightweight choice if you don’t need a separate planning system. ([docs.github.com](https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools&utm_source=openai)) |\n| **Azure Boards** | Microsoft/Azure-heavy organizations | Offers backlogs, Scrum and Kanban boards, dashboards, customizable workflows, and links between work items and code changes. ([azure.microsoft.com](https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3&utm_source=openai)) |\n| **Plane** | Teams interested in open-source or self-hosted options | Offers work tracking, cycles, and project planning, with a self-hosted Community Edition. Check whether its integrations and governance features meet your team’s needs before migrating. ([plane.so](https://plane.so/open-source?utm_source=openai)) |\n\n**Quick picks:** Try **Linear** for a streamlined product-engineering workflow, **YouTrack** for Jira-like flexibility, and **GitHub Projects** if you want work tracking close to your code. If you share your team size, GitHub/GitLab/Azure stack, and whether you need self-hosting, I can narrow this to two or three options.",
+    "usage": {
+      "inputTokens": 27568,
+      "inputTokenDetails": {
+        "noCacheTokens": 23120,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 13
+      },
+      "outputTokens": 1182,
+      "outputTokenDetails": {
+        "textTokens": 513,
+        "reasoningTokens": 669
+      },
+      "totalTokens": 28750,
+      "raw": {
+        "input_tokens": 27568,
+        "input_tokens_details": {
+          "cache_write_tokens": 13,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 13
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 1182,
+        "output_tokens_details": {
+          "reasoning_tokens": 669
+        },
+        "total_tokens": 28750
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "GgVTaiIoK66vZoTF",
+        "url": "https://www.shortcut.com/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "o6xZe6NfKswX4MmP",
+        "url": "https://www.jetbrains.com/youtrack/features/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "k1DOel5hYv4e8EAn",
+        "url": "https://www.jetbrains.com/youtrack/features/agile_project_management.html"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NnjPSEoso01Etokn",
+        "url": "https://www.projectmanagement.center/reviews/linear-review"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EqGOoGqm6dhbDMCD",
+        "url": "https://software-lifecycle.com/sites/linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "5ApjRjsIjccKDD98",
+        "url": "https://thedigitalprojectmanager.com/tools/shortcut-project-review/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "hNGFfOfNYFcKl4eX",
+        "url": "https://linear.app/docs/use-cycles?collapsible=ef774fa2b31f"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "91nWBUs5mRjrmK2h",
+        "url": "https://github.com/features"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "YkFbvBF4pyWPHFN9",
+        "url": "https://resources.jetbrains.com.cn/storage/products/youtrack/docs/Comparisons_YouTrack.pdf#page=8"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mhI9P5Sj1vV9vPXP",
+        "url": "https://stack.liuhuo.org/en/discover/linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "HMGqbPq1zozqrFis",
+        "url": "https://www.jetbrains.com/youtrack/teams/management.html"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Yzyx0OuPBOcO0GCO",
+        "url": "https://www.jetbrains.com/help/youtrack/cloud/introduction-to-youtrack-cloud.html"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "RjtYtwG8z91USfOj",
+        "url": "https://ones.com/blog/what-can-product-teams-use-instead-of-jira-to-connect-customer-requests-requirements-and-release-decisions-in-2026/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "D6PBceNYBRbGBZVO",
+        "url": "https://resources.jetbrains.com/storage/products/youtrack/docs/Teamware_Leaflet.pdf#page=1"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "xFqQKUIgZbbSNOpF",
+        "url": "https://www.perforce.com/system/files/2025-02/vcs_helix_core_report_2024_state_of_game_technology_report.pdf#page=19"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "yvXKU5y00Y5AM49A",
+        "url": "https://resources.jetbrains.com/storage/products/jetbrains/docs/corporate-overview/en-us/jetbrains_corporate_overview.pdf#page=88"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Lg6oNGak1oF3eUcr",
+        "url": "https://assets.ctfassets.net/wfutmusr1t3h/1uXup5mE9ImWc5j8lB4Ddn/5f2b3b3d65e26b18f8ed3713d57a6714/GitHub_vs._Competitors.pdf#page=3"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EVWkCzGyQmEbKLC6",
+        "url": "https://iopscience.iop.org/article/10.1088/1742-6596/973/1/012030/pdf#page=4"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dALGYUEwCwxzVNCM",
+        "url": "https://www.reddit.com/r/github/comments/1uswalu/has_anyone_replaced_atlassian_with_github_for/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "tOE5P2kkvmVz7Vv8",
+        "url": "https://www.youtube.com/watch?v=c67GaAkf1BE"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "U37Ws6zmNhKE80Y6",
+        "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NFkzPq9jaWOZjuA5",
+        "url": "https://en.wikipedia.org/wiki/Shortcut_Software"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "FG1zi5t3GPdHtAAQ",
+        "url": "https://www.reddit.com/r/shortcut/comments/1l4vb5n"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mLinFHbQHlPzQsBB",
+        "url": "https://www.reddit.com/r/SideProject/comments/1x6r7vd/i_built_a_fast_keyboardfirst_macwebapp_for_issue/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "0cXEynvZR9ZU8boD",
+        "url": "https://www.reddit.com/r/softwaresworthpaying/comments/1xahy8w/is_linear_worth_paying_for_on_a_small_software/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "fAhSHC7ChgrHLera",
+        "url": "https://www.reddit.com/r/cscareerquestions/comments/1xfbw03/anyone_had_success_using_github_projects_feature/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NteoYYQUyZVt4dmc",
+        "url": "https://www.reddit.com/r/vibecoding/comments/1u7lngx/is_anyone_using_linear_or_a_similar_system/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7U9mssYyyRV5fmiy",
+        "url": "https://www.reddit.com/r/Linear/comments/1n4u6uq"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LWU1hB3WrmLdLBon",
+        "url": "https://www.reddit.com/r/Linear/comments/1h7avc0"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "VS45D4iYKAF60nEJ",
+        "url": "https://www.reddit.com/r/ProductManagement/comments/wgbtao"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "2SCtKwr8eKqOBvPA",
+        "url": "https://www.reddit.com/r/github/comments/1t9zjun/how_often_do_people_use_github_issues_when/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Tr167lKhprmJ6OFS",
+        "url": "https://en.wikipedia.org/wiki/Linear_%28company%29"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NbEfhN1AIa67vral",
+        "url": "https://www.reddit.com/r/ProductManagement/comments/1b5mku3/for_those_using_linear_what_are_you_guys_using/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nBUZVOLdHXPtrpXg",
+        "url": "https://en.wikipedia.org/wiki/FastTrack_Schedule"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "eMMVM19cSs9aQ4iT",
+        "url": "https://www.reddit.com/r/gamedev/comments/1blnpa9/is_jira_really_still_the_expensive_option/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dDESeeisoLK9MkbL",
+        "url": "https://en.wikipedia.org/wiki/YouTrack"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "iR2CxfG4EmG7V51P",
+        "url": "https://www.techradar.com/best/best-task-management-apps-of-year"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "6BcQH6cI98zzhEYu",
+        "url": "https://www.techradar.com/best/best-itsm-tools"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "g3wqLD8M9yf1f2zz",
+        "url": "https://www.techradar.com/best/best-small-business-software"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ybS8dCmoln5OTjSA",
+        "url": "https://en.wikipedia.org/wiki/Shortcut"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "8SpOb3p3UKq4hHmJ",
+        "url": "https://www.itpro.com/software/development/vibe-coding-startup-cursor-just-launched-a-github-alternative-heres-what-users-can-expect"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "676Vg4Sdnz1mqeIy",
+        "url": "https://en.wikipedia.org/wiki/Comparison_of_issue-tracking_systems"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "lvWYYad1DHmj6m90",
+        "url": "https://www.itpro.com/software/development/former-github-ceo-thomas-dohmkes-startup-just-unveiled-a-github-alternative-and-ai-agents-are-front-and-center"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Mbn79Nq3zhChBsnL",
+        "url": "https://www.techradar.com/reviews/mondaycom"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "iSKDEB5ZdFXUZ8hw",
+        "url": "https://plane.so/blog/best-project-management-tools-for-enterprise-it-teams"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "YeA9igfeo4okJu4P",
+        "url": "https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "9mpTE7oyG07JnYXq",
+        "url": "https://linear.app/learn/managing-unplanned-work"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "wCGB6E9e9VhlF4k3",
+        "url": "https://plane.so/open-source"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vHNOpKeIHJsvyAay",
+        "url": "https://docs.gitlab.com/user/group/roadmap/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "RTGih159aLoopJw7",
+        "url": "https://linear.app/learn/intro-to-linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "poXab539W4xHPW9f",
+        "url": "https://linear.app/docs/use-cycles"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "4SXADedKfbM4oIie",
+        "url": "https://linear.app/docs/default-team-pages"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "VYl0OW9hgZ9fuo7r",
+        "url": "https://linear.app/changelog/2026-09-14-loops-for-product-management"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "QfH2u5he3GcImTcT",
+        "url": "https://linear.app/docs/timeline"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "D21y1qjefNEfUBdn",
+        "url": "https://plane.so/?trk=public_post_comment-text"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "PhAkSOsm3pVsNdAs",
+        "url": "https://linear.app/build?_rsc=l1c53"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LyAiff69qlMAebA4",
+        "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/azure-database-for-mysql-developer-guide/mysql-developer-guide-final_v1.1.pdf#page=61"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "6t2QDl5UwfQdsRll",
+        "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack_For_Azure_Service_Level_Description_EN_US%20%282%29.pdf#page=6"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "N3zg9U5aJaHJtQ7D",
+        "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack_For_Azure_Service_Level_Description_EN_US%282%29.pdf?msockid=398f94a54d8d6471196d82e24c756578#page=6"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "D5Tbk5Y3YgBkci1j",
+        "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/finops-with-azure-bringing-finops-to-life-through-organizational-and-cultural-alignment/bringing-finops-to-life-through-organizational-and-cultural-alignment.pdf#page=6"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nDrhbcvDXHSsFtmC",
+        "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack%20for%20Azure%20service%20level%20description.pdf?country=ru&culture=ru-ru#page=4"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "4WbIVVMbMewfhkcP",
+        "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack_For_Azure_Service_Level_Description_EN_US%282%29.pdf?msockid=398f94a54d8d6471196d82e24c756578#page=20"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "yjl7BrS4AvkWDj02",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ssDoTOXl1slWq0bP",
+        "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "C792lsotSjSfGr0H",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "s2mNp4H3vWfihpjc",
+        "url": "https://docs.github.com/en/get-started/start-your-journey/planning-your-work"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "xcBUaiBKlwK5l0rc",
+        "url": "https://www.shortcut.com/blog/8-best-jira-alternatives-for-engineering-teams-in-2026/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LfEGe2KqHTaU7keI",
+        "url": "https://www.shortcut.com/pricing/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ljbVZWi1LwTTCOsv",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "T2DzofR4XVNxh3GW",
+        "url": "https://linear.app/docs/billing-and-plans?noRedirect=1"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "oWIuZSYhJ1Gk9ifC",
+        "url": "https://www.shortcut.com/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "VdSbOdgTZBMAJbqg",
+        "url": "https://docs.github.com/en/issues?ref=insiderly.ai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nzdh7mqBHKp6tmaD",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "HLwqIkvPpktcthAX",
+        "url": "https://www.shortcut.com/blog/choosing-the-right-pricing-plan/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "OPPsnW5BKrIkxr14",
+        "url": "https://linear.app/learn/intro-to-linear?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "UExu6mecziZ0GWdQ",
+        "url": "https://www.shortcut.com/?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "oaQONTYeNWofqqMv",
+        "url": "https://www.jetbrains.com/youtrack/features/?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "AMNSU3TJ1xmhmRIP",
+        "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools&utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "GHyj81RFn1gK41uy",
+        "url": "https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3&utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "jijkHLL66YdbNhAg",
+        "url": "https://plane.so/open-source?utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_08177c7957809f2f006b148b40035087d2bb516e36b44a1020",
+      "object": "response",
+      "created_at": 1796508480,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508496,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_08177c7957809f2f006b148b408b4c87d2b15911c33d0204e8",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItRjOUYuXGBMAkCHkifdgPTNrF6kd48OyL_Cb2qUqOjmnbCjhZcAEzFMYZ8KhyniUszehIFiGCPz_0EEcrApXK31yYp1R-GcewjR9Ntz35GwMRA6oGbLyVug0KnHSm50yR3e6J2BZpuTyKvITcaLivzBKoJMvsTlFFCCndfSkDqpDF7ET3IwgKeRxuJa9ZKXEA1gBQ1oMAF-u21pz0zI9qMnRTYUzHLNLjc-YI0xlcs0ox8xx_zgm-11tvmS-Onl2cFfzM1YXS3gJOoJzG8k5B4jSc9w8BZmdrmlprDuaAMLr0MfXJNS0XjREE9WzCT5MEX4bADL7rxeOtfyid9_4YfeNn5jNO6UWT0HRYwzK0wbIA09pdvg7zfmRz-2Xwugsh2mQ5fxtuDCg00kOKwQ_NRwfLHBHGsjysYdHR2pZlhx0vHOluEmogGzEoYdGIRSnmI-VQIaie23moswG7gOOTkJ7kIjGdHTR3WdftxyDZ8zERDdKyLapsO_YVarKh_43Or0ty3Aee9nVVNL_yiujS8o_4tEZMOhguGIaGmsIsO3d6uYY7f_x4Gi6Ock96pGD6DzfUHQaKe9H4tNazy0XBLUopBweB2b7aBHhyUHOfFy4cAXeKjS9X1F59lojva34gYrzhq1EnZBNXOghgSUmZcrIJ7kTEnyeNIjqwGrVGpqLmG9tiFxR-C2q6EP576auFi7z_UrBkLbJcIxRyO8dLal8BFUFEtBzCRj_kAqNapi_hMFxZpi6uKXKz_hWxkt_-gl0w8VtQkmUiiEyiX9NBH57QqCojXhfxdzOvQuVn2ZknVxnx4cOVCBChE9RgFO7awT6y5eN3D8etWSHIMgf58l5xdEd1YHxEFQvUaPYh4YURa-2bGGJJSkIclbdZuJKIxhNIMVgdorZ9YNNLkbvYKTc2NJApY0HYdtVa3fa2A7DljFcob-H5xUfiEj4eVAWErY6BilmWJOOQNZMAlxnEdrlQVR_t8TNop_3_uS5PIEt--G79YGHIkEC4EOG-fnBjAoZN9O03Pdj3qVrG6Miys2lQU1cs4xOfRpq5DMrt_VzQofQpftfyD_3wZWACXMwB07WbguqsIYkfGbgxO9FSuEA4wTXaBayf_YHRqL4v4CV3Gh7_jsTf4-6W6MJILikTJsNUs_IkMis3uzE8JF_sbDqiWcVSb9TCNxvGmUyIsPsYftFIQjV8mB1Gqp0_cOKaIKCdIKCT7T4fsrCwsVNBkawq9GTmFShc7HQ3rhnmfaoSdT8_9JcNozSnK1nqP0n9J0mV2VETAuUWLgHtwK0bqNQIzwxbYoHteKcOQoFqyr49WoD9F4JF_U_YcGCfsPruZktE28VbJvMMs9LeDOoVCp1sOQu4CFYiefRosXx7wUG-dqvK10jkaR75bvE_NyZyBghPBzJw89o2fKADQEsyYEtrvCVYNsoAamYvRv0h1NNPFvkO2Z9PxNYFVxo4Qvf2Itc3ujQbswnl4U07RBp91LllJtzd2JJSrvgtvd3ctY2TXGc3s01CPAPgzj3GKwRePF1ZweBfwscsw-rQmJ4cRPFVojdW6SDNpgCapgdD-sONLNrYtORtegz-Hh8t6JktkibgGRol9iM_Mb2dICAmHm9e6qXzYmmQBSt7eiJSY2F8r4HQI5dpaaRk2TftKwgpT3-3yspI2aaBJTV6Y7jX4m1VLrhvUyIwlumUAaniUs8HkolasQnxY1Shn3ze5R6A-7GUsAbBrvJ5lJTX0Ztx4gmB4AEFAYMw0Is2V-GiN-2dzluBxjYDsaxk2Hn5N0zXbKEgTtzyPP6Ka87EnJCO4yTTgQZqZQj1sO8qVpMupofqCgW3STsqCtTn79RLCX7JL1t7YeuVnv4kHH7qwOJpN2QEARgRSHGxolQEj9TWXfxmms4iiGhbtH-648u386vXCvESlhbAlHOZRuVbDLxZYWQyWVZMnhlnCcyv60G9bjhSltmFECUod_F5NBRxhQ5DigLUgo2oXofBFtk11sU96jH6jyS0bRV-j2B9uiQVZ9Hisr8Ho8pV76HaZNEaYDKUlZRXocU1FKawwSVvp0LmQXRY8tbr0hSwFMuIDPjrfXzyvKRMfmhPHU4x_geaNpsCDhss2mHzXyMFDlSR7NBGuEp_W76OyYi11C8Y6cDz3eEKgg0yuEmw_mfvZ5KvYeF1ZZ-Vpf3ZDgbSEu1F5yg8-fb5-cldr6e__LlZ4lxpoIMW8EMkeu-6oIIjUSf5QyWeoy3JlnDF51usG_T2uVazbb3GbE6Ph6PYONX4_LlDYapuHb9aqt8Uj0YQd5ds0a2YL4Tu0ue0JykScCkxgrrDC_YP2gVU1wpEgr10izb2dJkSI9cZS-AUaqWRd8LxuU3rwt6Rp02hRSAFGeB6-9GRgzgjnBAOYDnDRQU7rFLS07LOP2eHT2R9Hb3JYzVvRNYwqzwSXYrTJs4HT6QCcggALK2tWxI9W3yf54tnLGnaenaAUGgMDKuUWRfyXbPxr2rU-bB36EB6qQ-eFhtlanpfkJ2k25ImW4HgeB53TofvfWYFPKbZlo04sB52wmqxsWdKPsHrJCfxArPSwSlBbBp62jacxDJuy3WuBOHgvT7cRzhXBGzrfsx__nQzy8sLjetZ2pNaW1vJG1NmK9apJbv1dOEpxWE3Bu3NS53ugHzi_1Al33B50h7N2xrp6YGxdPIzyXeMjHSU_0mvogUpEo-gOtKhuwbHkjwcwBucJo7XVhb9_ySPU8xSO3ZyvH7CGZKsBNNWwRMPWp-vYLLQRvwR_2gtKOuDK3fohEIDLQrgt7xYzpWy1Y5KnDBz3Ozk9Z0fKCvKSBx2xJaY2LJSGvdZh7it9DYCqKpnXLdnmgFNFC2_PTU6pZYrTLUFxh0X1l0Nl8bykPieGNeRGdcNtJCYCBNVDQUVYmAqrY9IxsLt2VNUId4YpxJXdy6v24vcUqF_DlQD4sp6N4Lq9L10Rc8gvx-qEnvXv89zKYgY224VGG8Sv-WSwBRqPfRGrONc4VS34yYyPZCC4v8mNelUubpj9s8d16vBlYgdsSpqTEHfcIdmjgHKNZiczbjyAUExadnDTz9GYpgf-fKn9EcJzC8nQuXf101xTlXe7kH9P93pDs6CNkB7N58hZa2laYIbdnUPnsR5Kfh5yuXmnDkMA3mtm0Uy8y295Qw5heLdd7ToWLJ8EprSK4NAY78CiPpiqJgoaQ8FRw_zJRcsQ1IQ7zWapCEHzzQn0hSGJxkmVGGOtyAqn3vCoeWxIcDoPiGjyjmWu8kFAJe2L04hFdeg7BThv99BOyAcSra-ABflReRGJgMmVV6NQUvTlSXbs-ZEfMiHCdJ1iQQ0uC0MSoZP4G9vFx4wGWl1lFIwmLl2fMjnUfCyltJz2wii6KGK-IkcgMhn0",
+          "summary": []
+        },
+        {
+          "id": "ws_08177c7957809f2f006b148b40f2c087d2815511bde41fb500",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "official Linear issue tracking product cycles roadmap software teams",
+              "official YouTrack agile project management software teams features",
+              "official Shortcut software project management teams features",
+              "official GitHub Projects issues workflows product"
+            ],
+            "query": "official Linear issue tracking product cycles roadmap software teams",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.jetbrains.com/youtrack/features/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.jetbrains.com/youtrack/features/agile_project_management.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.projectmanagement.center/reviews/linear-review"
+              },
+              {
+                "type": "url",
+                "url": "https://software-lifecycle.com/sites/linear"
+              },
+              {
+                "type": "url",
+                "url": "https://thedigitalprojectmanager.com/tools/shortcut-project-review/"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/use-cycles?collapsible=ef774fa2b31f"
+              },
+              {
+                "type": "url",
+                "url": "https://github.com/features"
+              },
+              {
+                "type": "url",
+                "url": "https://resources.jetbrains.com.cn/storage/products/youtrack/docs/Comparisons_YouTrack.pdf#page=8"
+              },
+              {
+                "type": "url",
+                "url": "https://stack.liuhuo.org/en/discover/linear"
+              },
+              {
+                "type": "url",
+                "url": "https://www.jetbrains.com/youtrack/teams/management.html"
+              },
+              {
+                "type": "url",
+                "url": "https://www.jetbrains.com/help/youtrack/cloud/introduction-to-youtrack-cloud.html"
+              },
+              {
+                "type": "url",
+                "url": "https://ones.com/blog/what-can-product-teams-use-instead-of-jira-to-connect-customer-requests-requirements-and-release-decisions-in-2026/"
+              },
+              {
+                "type": "url",
+                "url": "https://resources.jetbrains.com/storage/products/youtrack/docs/Teamware_Leaflet.pdf#page=1"
+              },
+              {
+                "type": "url",
+                "url": "https://www.perforce.com/system/files/2025-02/vcs_helix_core_report_2024_state_of_game_technology_report.pdf#page=19"
+              },
+              {
+                "type": "url",
+                "url": "https://resources.jetbrains.com/storage/products/jetbrains/docs/corporate-overview/en-us/jetbrains_corporate_overview.pdf#page=88"
+              },
+              {
+                "type": "url",
+                "url": "https://assets.ctfassets.net/wfutmusr1t3h/1uXup5mE9ImWc5j8lB4Ddn/5f2b3b3d65e26b18f8ed3713d57a6714/GitHub_vs._Competitors.pdf#page=3"
+              },
+              {
+                "type": "url",
+                "url": "https://iopscience.iop.org/article/10.1088/1742-6596/973/1/012030/pdf#page=4"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/github/comments/1uswalu/has_anyone_replaced_atlassian_with_github_for/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.youtube.com/watch?v=c67GaAkf1BE"
+              },
+              {
+                "type": "url",
+                "url": "https://www.youtube.com/watch?v=6dIwFoQ0eVg"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/Shortcut_Software"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/shortcut/comments/1l4vb5n"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/SideProject/comments/1x6r7vd/i_built_a_fast_keyboardfirst_macwebapp_for_issue/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/softwaresworthpaying/comments/1xahy8w/is_linear_worth_paying_for_on_a_small_software/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/cscareerquestions/comments/1xfbw03/anyone_had_success_using_github_projects_feature/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/vibecoding/comments/1u7lngx/is_anyone_using_linear_or_a_similar_system/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/Linear/comments/1n4u6uq"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/Linear/comments/1h7avc0"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/ProductManagement/comments/wgbtao"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/github/comments/1t9zjun/how_often_do_people_use_github_issues_when/"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/Linear_%28company%29"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/ProductManagement/comments/1b5mku3/for_those_using_linear_what_are_you_guys_using/"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/FastTrack_Schedule"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/gamedev/comments/1blnpa9/is_jira_really_still_the_expensive_option/"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/YouTrack"
+              },
+              {
+                "type": "url",
+                "url": "https://www.techradar.com/best/best-task-management-apps-of-year"
+              },
+              {
+                "type": "url",
+                "url": "https://www.techradar.com/best/best-itsm-tools"
+              },
+              {
+                "type": "url",
+                "url": "https://www.techradar.com/best/best-small-business-software"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/Shortcut"
+              },
+              {
+                "type": "url",
+                "url": "https://www.itpro.com/software/development/vibe-coding-startup-cursor-just-launched-a-github-alternative-heres-what-users-can-expect"
+              },
+              {
+                "type": "url",
+                "url": "https://en.wikipedia.org/wiki/Comparison_of_issue-tracking_systems"
+              },
+              {
+                "type": "url",
+                "url": "https://www.itpro.com/software/development/former-github-ceo-thomas-dohmkes-startup-just-unveiled-a-github-alternative-and-ai-agents-are-front-and-center"
+              },
+              {
+                "type": "url",
+                "url": "https://www.techradar.com/reviews/mondaycom"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_08177c7957809f2f006b148b44447087d2ba8ce9d94a20d0f1",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItRZZ2awDG_XrC41TLRFxqxHdnrr4hmRzeiuyQ4en4_Fe692JXRueU7BUq1c3gRY_XjwvyOQbSK547gZ4v4L5qsZ46YioJa7Y-MN5jP-r7UbB1lC155F7u8oSbOnGm527NmG-uef9bTjCfJQ4TuHEHWXlYkt0kpKx4HERcYwzRB0duZYyk7wGG_M9G0bneVpn8IukRgfsgVw6OxuVfO_FQQ_ml4UWBfyjBkv16xPT1osoAsI9Mgy8oOywO1WkxK6tIC1CuXbqlK5duINFGei4RMgzEv8xLaxkDKRF_GcB2N84KmrNXSS3NYXyZaBe6sOjXQtje12MEuV-pVpF7mXEbskRsOLDKJ5B3iFXeCsaa0toHVX95Ygt5of4Y5thBe66lqlOc1nQAN2pDNVQIO4sKMlwfhdyVrbQDQpc6DdGIw-pT2brasVmUQ7mNMfwuhR5SfDaMwLQLm34np3JN00EReiCIehioMfxF3l1_tMTtIJMm9JRK02o9VTVZHm5wKWcPEuoxWPl0ZPS0ni9ZW8hmhreLVVQzVguFM_RbY5liHOVdTn6HceqE3c3o1S1Wm2lZQ0XBshRSWuikdoW5mP7J3qcKdOC_iIhIiToiYjgNgJnSp4p4xhWpE503Fn5RtBL83U8sF7uyG_F2XC2xwnv4jffSfX5NYWcxvJvW1UCSYDUzv1vd7Md1UOA4GPxrGjB9lK0meWUq6vIj5KZmIEf7CBSOvXDFFBrDE6-DvU-79TotrqZof4dYqfEIbG4R2dyh6M19DHwX4Mu_1Y264B7Ap90fzTUFYg0qqgMwEvwFXAwKnntFXmTLYEr2KcujQcZqRrBUKVPEZ2v0JHoBCYDJSpRjYGAXCGPIr-G4otuEevG7mJycEx8tow9z8MFyuuU18KwhfXuBbzqCIhakdhS4ZxYYnhFBsrIiSt9zRughp62xs1TG1jIQpKVr-A0_7jNImNdbW5xaOgung7uhrKQdOQa3LZxMUz-HifEjsK1KwNPCitj_4mKcG-MHw5vQ82ebLeSKD-jjomiyAEHAHi2n-shGes-FJdhLLa02B1wDfxkDBSfHWU7AQfcnkt_hVcaZflebG03KUnkxYowxQsApiV2C-lrnO-8IAEiW9yByI2Vdfb-snL5hnGvYP_K4aICmXVblydoegD-rKt9ztALL7RB1kWeGsaWJv43lwROYWBTo94tJHavbAFyJ8_OM933N-UeBgo_nJYnfa6fSrhNB1sVPmvtQ1D0RHnOsSQ5CjxQLE0FGVfTVyg2b0zyD27Vt3c79vKm5seL_b1DF5OObKoCUgftCTDglP3iAGT3OvCWy1Q_zjxBOQBTLtxSveZcZNKPt632W2UXjyC_rU4KkXAVf1ut6PRUKb_4UNHCXtQGKJFnJqSX_1DvggSEZSkZdO8GLR-LovbZ6I2wU9McsbJYPO3FyfoinDTxKg-Id7BGNGWxxdlHuKRJgXeeAWPlZJiTYk6HhbYhok7eI5v_60fTQsoqwzbN1XBIqyTz-GBr5WkUb88910aPzr6HW84RhtOxIjmdJGFcv7j1F_Pbmzs2a3XEkgfETkqcnT5nrJdIFrKDIzA7__RDQtN_zLGX_IiFAlJ3FrkXMvKcfb--CdBDWWfBMZvCzgDQHGj-9zdpadnyAqVvFkABFhce6zJ2Pq_BeBrsJiLBw_9bQdZGALRdWV0cLHcrq-10-qE2A-G8aLmk95ZBgulU3OMgxNC9zsUtl1juaqv8vjmlSpMzyUgoF7-UMesKn9S1NrKsMjXV4SI5QVFIWplgLZnX90JkVCA3RbfEtMdvJg9nBy-PTrNwPJUnh29goRKzZP5SclXe5Gj9EXaCHhlrRTvVYDmk3vb9o4_SRNQ3ipunU2JD8iY47GTMSa_yLrzQCNK4nqhJ7Fpc6R1_JR6F6g_uTPQnxVP_YqrrhIKv7vehPJvlqrLOyKJqY8yW7eMrclHDKdMapFORIH1B026Hyz6Cl73jogqm9QGN404JGDhR6V4hG37RbdTOYDLbavc5hjQN47LHSXxkR5af88l3uXRVhfFIM-QkHhrt-IiYRbE4uqyD2CsrN_7r67zpUKrRLXJ1eTFPGmfkhQhBEZhgI2Wc55KFsMHFdVLRkriFyUBFBiosWCHmlfv1XN7gcR_6uIFK6YQknYV4VsyJFweRQ9cP6dlCNutYblOjO_6B3S0nfq0ephYZH-dy_PiAuXxUWRhZWdHYgxXqw5nRpgmIpCI-AQ0iIkkhcGj_bQTp_kG7caUWndgxQpYPVjviG-jHuTKvXoAuy2JtnPg25xLkPU0tNCkYoTnaWPwp75-nkp2c5rj4fVEhlxRPwi0VJw5s4kmR3jYu5Kafb0tkyBxHhkeuXMruVxWtYZ8N00wFtS4k3Lcw8GPZq9L6N6fIpO1dCGzzoe3FFPmJBsG7aCzPO9u_NX-2csWqn8YU46UOfD3MAhlS3nE0_kii4i2ARUkpN1xkejf5qv62lReLBaskUQLf6yry5Evo4TjgGu_fJU_j1y9H9vg1QF6YA-Q_BQOt36kHRz4L61rB2cj9fRFWWl8m7JPz4_EKM8jRmo1hqtHqBAv4xatCH3J3yR18OD-dVnkLR-XDfjoSc1Z7ezJlqKFYeslfpOp4U9iWp45ilSN_-rr-klMBoIAyy_WBtopZNj0gEqL9bzV-kCIKC6D91DXHVcutwZh5O-yQehsaby5GzGd0aByzWR1Be9S7Ixj1cGoZvgMpxUl9DraDHx74c3eCMOju-4aRWIcOrp5eGNA6udhSRasS9S7JFYGQRNjm5u-UBU5wTGRKGkT3W76kQeWYWhjTaphnVO69K2OVXzpuaqVYHW-lNfEQykmhM1txzUow9C_oOfFh1XX92pU3mkZH_82jzOToPFd-nvHqsoU9YRPpv7RztRO8Vqdhn24fqTQEK-aFxTNsr_e4ktadJV9Yllc_RrvPn0D4i2ripA5-lSj1ONqomlGIK3ZJT_pSQHSJaMmOPudIPcedQlfSxKNs4XVMN7rC5AWsHT7Y3NpoCoLUC-v2XL496KSGP_Z3WIvD2PgPbC5IeHa1SHvPt7F_PnNx8uhz9LiKR0jQYk8wwIiWCgYSgpnWLLALoe2AHrWrKB--S-mnUmYNDzj4Qi9LDGYVtafEcZkhfHTbtyHZ_HJ20aYM9djnHhADR3eQGl0wUG3Z-310CEi45bp3l7GlygPpHFGhR8cy7FgSRXuNJa3rvTpM1RZV5p4ytVuFYOCVsppwHgLvJyRmrZickwq2fUFYOFGRasW-4nIBDGi16yYS8JxI1dHDGMXSQUOcKA8fJeBxmLEU36AxNMqIsMGK2zOqCUsILfkVYM7dqVyvKukh6GY_52dj-JCHGomed7HHGvOq1EM1WYF1rabl42wn1KXFmPdqihVjDoP9alYImVMdo8RxJoGudblIlZuodyQk2qiB3OjVpCMe7z5dqo9l1Mo2D2_5pDWdYBPOcMgaMu-A0X4HWLFWlpvmbh7x7lG09PxxDnPUlPj2mfr95IsU6e8VQgTydLDzRqaipBg--rbyHqs0X4SnhDxgxADPUD8V2Dl2Tcp1mBE5fdc1Dk1r8_s2OMDCJbchFBGNoBAofC9cyRUnuBn40KNxSja25E3t7FiGLUGDyQ1HFg_hIfEpMBz4lhEEOxSrcyeG2gLqld5qfPTS1CTV576hLgXuC5xT4c-6OT5EIaTW7QUn1Q5KsDDTL3gvyfHwYL4hj_nvMviDPEmGxR5vMZGULaoowxSxEqhGtP6YQ2Uu9-2Z-Y7WGJglBJCqQLXK1T7i8QM1uerScGHbM0kazem1yNSg22c6lwz2CI7zvsahC2S8rP6WrfWcNDSuyA6LlPSAXnA9RhDKDsy64k6lmmM9f38bAH7slCe0P9YgCwaiLxc7r5gvFtA3_WuoK1GUmW4mthSHL4ut1a41HBplZo3f8YM6oVApJHKWDrvxhbszt5mpnew1enAd-7V0CYH6xI4pw9XGrHjp9XZHJfhm82AIuX8-6JqGtOHFJeKFh9UkPy9rX80CCJbia9oLjXMscybhI9wzs-4T02VmZ_Z6lJ3BYWYbz-4MGyIpimMfdg6z5O4WCLuVZBae88On4s1XzVqkh3iT5SGYmoU3FXDmFgO14UXm-r0FlZXYFLox1_6yRhnfwXgsuNPg8S83gRMX0yPaon9Bwo0BSqN9eyIRUCQJvGEAFnrBbgaJQ1g2YO0GsTfa3I6LIDIZGtBPuGGwDWURgqvWBtNcmdEN9SeG_yUesJJD3fCFtpBxhc4MHvFS19SuUbAID3useXohzKiEJh6JUIXv4tn1BDqV8uWt1WJIeA34u8rJoMWTxbd_KuQj8NFopgIzo-yyvogYLCr9tV0I09uqE2qh7lhG7KoR9_WEXzPr5gbWVP6OTFCb0WKeUVt8Anbm6YAHXrP30Z2veuhVsm_DyJPk9H10sA9HA4PT35KvjhuEp952ArujuhDyRElNhNg2XrrYWzubVZea478bzR-wSv04QeJlvmXB8oig06f5w6o0mm6eyk3F40R3_PpC_zOfDRI521DRw7_bx5CKH1aRk-HHx76V1Ba8FZR6HqN76tkl9yxnl2TYdAWGIpzL0GUDooSx1aJFqUaTMXapQh5ML1ZiVPk5wtoOApoFaKSdBXXfuBbB2hHZAKCCdC-8GmtBwD0c1pmwhkH5mOb7-CTGebVxDOjwixd--v_keUSHFF8ubZG1FvlpFWUm_bxNMKlgeHDBR3D4eugvY3Twz-RLbIkRXRWINqBeWIqJVW18M_QlELyx3Fvt_B45EHKMwuDLBdfiCWvdZ1AUfNdm6wprvV37FMlF1gV1q2cupsL_J0dY3V3iK8vMdCpO2SgnwJ0-t3Z23uOywACl5Bgo6qGpWJTKn9GUsye1m2trJRvwXz5_nqbio6Khm_HPyALyIoRGVF3mS5QogB3LG5JMjstVj5r6pMwBgTO_iKKWduDNqo6rMGvXH22jCB90nCO6m9Y26v1fqvKaUnaVNbRwpRY0lgXVT6JvcHuC3Tk5QEgybu46mxPgiEyhVlCpzg8EoyfaAjD7m8pUVdU5TtFqnyDGYI-R4ldjujD022kJgvKEtYkxqjSabRIVtKNo9cVohmCnEoqy9yWn1EC-CKEC0ompgoWQITa4vYaTfvMBEk5ZRww46cjfZbX4j7OiAkmoc_7jT4YKmsmmybkfG0VjlLKBPeoIvY-XP7VR9np90g6IPP68-zsAs4U4Ief1O0RyP1DbV-k_-GTJnyddhPJ8Yt2OYkAkQV6565mtZQFl5G2pH_x8iMqXP63EdoNa0bDqFX4JKM49OQO5Pqhe3gG_8djT1XLA_86xRMAQMh3b6RtBdEDg9A1VG7jvKWyik70wHBL76JBH4JrDtuHM0vImstO7kqlJtA-gujKbQykpDGZ9CYqzqt_oxi8tMabnUhu-yhcesk2SHmsjBQKrgAwemV4DrbNPJDbNyITdVOyqqUq3r9Iu1xtUqxtxujEEdZiCTQRiUBMUkeYmfdKMUUHg4ttNFTYIbP13X7GRuE7HHSeklKgX-SzuvbtRqNayQV6tOmFp8HnEFF-qNb1JbxenAVJO_J3ShlBaP9dLp6xwH2uPPq0cu7W55q9PGZzpeJtwHxpXg7i-4Q6X_30sY8Nh3EZAW9hn9VCi0wfg-779tRI87qfO8_uzaMfAdasbgmS3xTU8FXMU3jsgnf9bntT6S-whndAvHFybAOwefLDcJvuxRoEnIVyDHW6_Ws22IuQWXs4SEC9LLR_eyCgGw_7TUwHnwqz1XNSHG6nRSWMLqqtHTxviTQcncykkmTjVUF4xhbRw-4sXm0KKno4JyofaAm-1usJtyowiG6zsJVXlspuu5nEVnz3ubnbvl6Jo7WMs6soM3ej-zP8w68iunC7hLSCrugRTfS3MzaySBeBZgklxp2QjBvkQMXVWY0IK4XPXDyoAFQ0lWxGqkHn-_g5BioOYU3AXlaNMfOPxcNaxWDRuZXb7fwaWFOAnhs9JZg_lno5b7zLemC56LKr6OsyrrcHtMwKhBa3r2zLCQgJwdUrY6rXE7-LNl-nVxBQN79uDjUjePoLAUBcYNHHtfmoCsEwEbpVMeBMFopTYaiVoLhB9X4F0iDNSLGiO8RK9KQxt3Q-_z2eDO4K5ZyJOUfIS7bWjEzNIgrxQdEcC-bXyPwBEAENFoq1qalNzn3o-KI1YifsLA0y4OxfklsSyatIYaxHp1neE7uJn_cuUe5hk4q41y6IS2HzDfhGQJVDGuw0ZfL9SatWQGTZjzWnZvdTfBBywGP70AFnBs6pn3HSkwm4HWav6cA1of57tK10Cv0EFbogcTK6xDJkbx3-O7KInv76sKQdMSFoOfqevpuR6L2V80JzIFi1fyyGhtaHOXgEmWHSR58d2JYQ6Achb-Z704WhOz_s_AdAeD9gai2jaIQwNlUNHhsl_vnIuob8JiH_ERGGEFGCEML5sRR0zuYMXFTb9B1DWqPyqaqGE18MkGERogGhdZo7nOvv0YSjzcKJQATgwfYzGpTPYIMgx8-1N3Oehkep9-5wxha4tX1X7T4a9WQt9uLsFiLC2c5ZF_GR7_DWRetPt5xTBZPmfpNPvxsGfBIjz5wsdzCJVXxuYGYAXg4ytZyoHVkTyUHpcfEe8hvVwGjCIhifNYA74fEHBksbWn48tI128o34kWkOzAalEkRIihhB4-RvwrJVm5zTMMAkTomIFPdnby5Jnd3os9Aq-qva1Gem5ke5eZkqWPtcyTC84H76ZbNxUmiVyM6qF7un4azNzqQSRTbJirPjRg4R5J6YW1scOHZLxssx2wVw5F5pmYX45uS5rmj6g5-J-ZPHfl6q37xaQSGO2PokU9FHntuPBpLoiWAyHrwkiCNMAMwMmVpsG42oy5sFtZjJiPv7rKQ3h99AMkYXRPC27SjpIBcUm9sBehe-bMDSPPTvRGATBQq_fgd6S0iDlcQOoXLN1PyQyYZpphw04_fQE_otI6ynfNQHacwFL9M8gQd-P-s1z68FR3UGUTmcduSELpLUff4LtLWBjRDVkQZnvV9qux03fVRlb6QRO7_c_cuyqOB5L2jLxGWUFPW0FSLMBUl3wJNak9OtXhCB5FC2T8gdnoxVHQ5CQ_ePW2Tc3F8OstgfEewSTzmFH8BZ2cy9DJd5KaIMMSeskgL0DgoTSiE0vStsOog-2194Yip8UxYtLBwgQXWY691KlnU3t-KHymx7lmLHXiOY_eUE75Vs8motrMo-OkPkMqrSBiM48uTesvxjYkiad9bu0IoK-2UeD5zM1nbmKWl69VGpK0ESqU8mS3bco8HoKJIg80s4dMgG_pCXaMuI5bnlJYLqqBpIdhWuuBYItibxfaYEw4GZKG7ToroU5x1vXg7R_Q8KQRb0Eow8ZA3r4lVOveWGtQlyv4SM__g_WMi8zq_LaBpyyDcSnw-Mnz1wJrUws3cPRGuEcnCWLnBQJUKRTuzsFWlmFbuBYb4ewnh4KMtFE8emb3z3qreUqsv1-Z71i5crsdX2t2zOU-IaUzXmtcw6vjzn1ydOJtA3jUWWRBBX_BU0mBzNLfjeXgAZXqRWp3tCNE8Hsg2MWAxVA_kGMZPx93UfY577YpIWLmwl2HLzx-TKKzh7x-3u7BkMEvJ9Gx0mNMu0fipHwubZCUNPHm7I0PBwJJMl8GmPFKqyq8TkgwdXbPlRYPzVnY7_cbicV0wT_pj8uowsTESAttSs-AgEGx-lbyFbA5VK2aZfdcnoxp2OvCJwChss6ov6rzIh8ZneZn_X0kOrjNyUtv9KN7DbEjuX5-VlKGMv5Cnj5UrYtZlO-hTOJxxQjDH3P9Joy97pBwJDCgClwb5tLUOoW1mQTxppiTQoQo1YDoTlpzAvdV_Y7M5EqewDFPudenXcMiW7sKtF0QAKBjratRdc52RkHekkDZ0FHa9KojP6ouZY6wAGNmvcMHM6My8gLWN3TlLcFF0vZr6oGLspv3O0YZm9_HlQwez65txk1___oh9MUNEnKEGBDP-4YSlZp4A55acQs_VChwZvMlBIQim4MZcjV6xUasxVa7vFoOpyZWQCjtqVkKTo8OCnAhLW67da2R11Y_DgHE_vR-Uh2EAZB8CM-gkMIrw3F1LNufoww3lgzglTjnb_uUTM5DRL5CdZCTYc6HNdTXnZh31L1klg2fhdj99-vUqLENYEJghFMzxVgoNbjocz9MxugXnFdQKIgeiQzmtbh3NU_Wy_A7C1k3CWHrhC7AYu8R7vKLUQHfMhpQkGsgm7l3p3fhXxHHFgAO3oIwUvaYhfRXdAfCElHPkMU-b3Ibw5g3BQvJpYmwj_GafFQACp7O-m6TLBNJnRdayAjw0899BNhqOgYRS4O2pW-fgTO_XoCA5DzVG6VMWSMw5Y-_itxoGi2zYyNVxxWJxFqu0AXNPehG1sjTpi-4U15SJPUDF6TBmgOEfsjSKHWPO2sbN6kzUT4LprfA-RkjlcAXquyUHycpKv-ltSB5vbT7y8xXW7_vwb1MlRHJEM9-JkBJ1BlbKDyQeeSQMPOcpRbZftl1_8-TanETZeJTQbKbE_0bSlgNzfnyJVfWZxuweB3NBL7Bjb9QIkGcxF1bObLOSqFsT-cXW4hfOPqYA5r-0yahr6rHN0s-Jm6AAbSNpe5X3uywZs4qOON5dehKy6qSnj_wITITiGRBNelTRQiVtDQLvxs6bfuZ_H_thZ3uoeTn_D6oOo6GGrCpiaM6wpdL83Tk_601HOVth6PAH5Pc3-XXiR1tmhIL7_bPKoRtIh389n80HMwi0ql3lGuno17IbFHxWe0HckOFsQPwwcwXT_aVaFyyJDWPJtwZ-9YIAUk7qK11L1DLH5O0Jpr9G4zkmVs6p8_Pe55CxkzHnp1tMf0_ZlxLcpuxnqVQcCbGxzf9jA0zNiwXwz2dvJHRJVs99SqILJzTzy-xn0NUJVD3nlwRY17G27MifUcDIc1k0BVQbZEpc21mrHG88SQi9JQ838EAnfC-7SlEVvR0VGinqOx5usSEMFSDQS6xqh4Iv1S52VVJZNwkzJ1B2SHhAtaMr_ZICKf4LSHk=",
+          "summary": []
+        },
+        {
+          "id": "ws_08177c7957809f2f006b148b4672b487d2a628f946f072da93",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:linear.app product issue tracking projects cycles official",
+              "site:azure.microsoft.com Azure Boards planning tracking work official",
+              "site:docs.gitlab.com issue boards epics roadmaps official",
+              "site:plane.so product issue tracking project management software official"
+            ],
+            "query": "site:linear.app product issue tracking projects cycles official",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://plane.so/blog/best-project-management-tools-for-enterprise-it-teams"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/managing-unplanned-work"
+              },
+              {
+                "type": "url",
+                "url": "https://plane.so/open-source"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.gitlab.com/user/group/roadmap/"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/intro-to-linear"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/use-cycles"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/default-team-pages"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/changelog/2026-09-14-loops-for-product-management"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/timeline"
+              },
+              {
+                "type": "url",
+                "url": "https://plane.so/?trk=public_post_comment-text"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/build?_rsc=l1c53"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/azure-database-for-mysql-developer-guide/mysql-developer-guide-final_v1.1.pdf#page=61"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack_For_Azure_Service_Level_Description_EN_US%20%282%29.pdf#page=6"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack_For_Azure_Service_Level_Description_EN_US%282%29.pdf?msockid=398f94a54d8d6471196d82e24c756578#page=6"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/finops-with-azure-bringing-finops-to-life-through-organizational-and-cultural-alignment/bringing-finops-to-life-through-organizational-and-cultural-alignment.pdf#page=6"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack%20for%20Azure%20service%20level%20description.pdf?country=ru&culture=ru-ru#page=4"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/mediahandler/files/resourcefiles/fasttrack-for-azure-service-level-description/FastTrack_For_Azure_Service_Level_Description_EN_US%282%29.pdf?msockid=398f94a54d8d6471196d82e24c756578#page=20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_08177c7957809f2f006b148b49405487d2a305ed0cd6d8f8f2",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItR1uGUQPjOp_7_5juSVxVevxeV0lVUiO3djhPruYeP4atTpAm1F4ih47emreFhxKsBihkjw7wLa9rUBGs7sm1XlqtYM-nZCmiC0ZHu0Ee5FRsmr-PQKYm5UafyL__RBnz_0RH3l3cUqN9rcVPx7_CGk9QXWBKhukoXPtr1Ch6bxxUeJ2_pTdqxZMv6g7fP81FJgn9WN1qhjTLcHoRGlnlYN4IdN4QYVK0CU9yyvbuWcMe3TTtkACI0wFbV2U4e6dcqYjRPxgfNHXcqrypdSRVMh7mnfel1l8Ccot1XzBsY3uTYDvCymy2UeRHlmQugZezkrrhSX1fWRmiYwcDRZpQIANJL0fimd53ATJ2x4I-wSdybFs_s4Tabjlg0kv1H832N2Xa0YfjNHQ4XTtAmppm8iROvAsJIU3Szy0G8XjR_DK9tHItFEBUZrBY8WYOtziel6dLkiuM8bwKR9qHbbP4a8FtG6XtTKXCsOFubyFzdjr1j71xvvSYCx7gAaMPpJE206Zxmd-7NIbP6K3LQg-mZYyvv5otPrWzFEp0ypf3Z7EM5H3R6cOCJyR7j_WmtcZHKBlSZ2Wk-bk85rccdIebEsf5Bae8c-Wm60t4MkcQ8I76aAFiu1cFoI2egKCGWXTmIVdnhgU9usWiViSn6SmVSeIXpCD7OsW5mbv5vNHMEdIcoct2MSa0qv3RFt7v1JkNEPq37jfuWB6x8PHIqqCV_6GJtCnRkI4OW0d_EdeAlZeQAwiy7NP9gzq1vod4ZbyxANW_7C9Lh_14K-wpKqhrHYdTov0dNXOxP77ECIV7ceQ86jhhrQsp2P_gkNpKGnnkqkl_JYq0c-8CYZto71oINp74fCr_z9r67fh8iAZeS3SXKH4zp_PDLmO0fST0hyzYR-0r5H1B-xQiROPqvHJoLMiWJrBMwj-912TnI2GL68PRSgVkaxP1MFtei6RkhgfiMdvxQYvsqY1-IOd-9K_x0YM8PqtRgm5XRHLJjU-UyGqdM_VNi7RjPq99y3SQr_fV1Rn5Af0ZpxCmY0qRulpc7_FmZgiNP4dwrPY0mHhfY-mx6BXxWuvpvQ7svo2qCjDufQYY9DwIUmLZ_zrs-kJkRUAYY5gan5VBWZkGMKUe9DZ-lcopfCgB3QPX4ASrGGvIFWxbCbHw9KHtMd6ZCp8vVV_C27FMqnD1p8LJyUadc4aTk5rhY5rLuQhTuZ4G0RNhhpxUovOX9Ry5HdCrhbB7LxTaqEqV9aezm6AHMgbo3ID6KRRLV8Z4oTJi-o38US0FADrd8GUkmwdnxPkhEH-FWyA-xaFJIB2NoC3wgl4bPEe3JC7VYLa_x18_uA3x-nBISpEpx1DmvbakdjwCcU0Ehx8pmA3dUyXo3z7GBRoJ6cgKnFHL9tpNnzl0s6PkyKKE83rObDhFSeh3hs2NPUjTO5R2d7un_t6ogY6vOaFiDmnXzNShloR-4p__5KrG4YoYQg5uB1mJR5s4NKGNxIKHNVkYcf6TmBxuBdTjhFHaSKj1_eb1hRfsxENx2TIxSEFIp3FZZNi7rbhpFhC-KLO-Qe1ddEINFEe8m_v81yZ7DSzwftOZi8rR9EiH8h_bCScQM0i4LlsmcWaQlF3x1M88SYQ5WG1rkltszy-jNWhUwwLVkUJgdwxconvlkZnqRhLs7GZDHyJX5C1Z1OmswGJiBrqMt9cFxx7url79CNfvBsM21kHRM0PWeNFbFxL1nLJvduZBgi2g7W58oGu7lS04BaZl9RIHVm2zAbaeW7xkRzEA5tZgbbEVxS1U5Yyv728GjCVAc2Jg3f4n7vbg94gRgs75F5yn4ik_MYdIMcBRa9b7ou7TJRFzkWHfKvTuJIqLFE2-5hQVtL5PEXDbdyZCLkJeT9VAjRgnBwqzhOpfvz5R37Cnse1Be4_qHdo8A_z67M4SWFuL_qs6jNJgdOJGgGBOO_xMotK2pDXlwurLulsIFcheltaxzHIfNWCm0P_g0_-4RDWfE1254v55bpssSSyEt35Yiha1Rf5vXvQO3qg439MjFldGMI6bGPyqu-41lQGwRc7_1aZIe4mHVgb2e9bBMEjHSQNlKtjKi1mqzeiuJMp8fQDMssH5BMz6mf4FStB2fOKrFnBCoF083nqhT9sT07rLOgjBYcjndAHlaIL7Vcl_XEjfJDu7nkhMvWpAwoUN81NIkl_Yt3aoIRFeecfxUJQp55c-4doBtZzEF6won-oWV-t_GixIow_G4_E4VNbOiI5A1BrHH_L-nWn2LvsaIGft483XmR0qz-rZtTs1ZDHpThUiKZ7Qen8rkopOnau8f2yQ2un9-v9XRcf6hfyflk3nBVH8d11eth1LSZOBKFojFYOY3Y2p9lLOxJRQ3ng5ua6CTfd1mnZgWN9UGV9FN8GSkR19yCwAXzRaNwNBxNy_gGj860lrwnBK8WIQLEQDOpqJ4TiBjd0fiE7uOvFQ2Pas2RZZ-Uk0WO-mYr4BEHUS1Wm0LYwgq5e0d9VCuOKUW1rt4r2HjPnlGtrekZ1864fKGggWhBqAehI6tofy5PHVhCZREUDySpTv5ZWCrHn_DA6lDHA-YfQQLD_w6OHOXu1utbtltbMRjC403iaaqKpw6ypyUO0H_MU1F4BHD9yjLiii6yMWiXuMgFFhk5llidFNXZZ1b7cpTqcdbI2AEibnRGFZAR82_lamAVJ92xX8B2Ol6JeXDntUzpzb8QHLVJTrOUVVBxyjlJsLKxQFlBHSlwbcDl7TCLECkavqO58d_bnNxAINo_UMvMeme3HcWtEjgMhM4OS_J2_12Au0RZGs92cqub_5BD39dbQdQVLUMmOYOq8fN3z-BPV_bmYWbzzggcVtYUge_ErMi46IfXsNC-uFIQtdvM-cd4p1V4IdqmGYQ0ZWPEkj-SHFNnksBiiSIDbtspAb2joqbtxHXyKFThxrvUbd10U1CBvQt5KEJAyAB1NTZEFczAROgcUty4ACzcO_DnhNXvb27j-OxdNAeKiujD4CzFQt7N0DXTRaI44A36WTt9juVgJm9lkxkY1Tsc9mlx15wiQlL5tRN3RNs3tEdE6k3-29hm2t2tpWvtafZ8bqEWwEm59YUR_SYRKWr7AlbtVooV8T6ilLi0ibiN7tl0neWTI9ykf0UzVj3sBiNSb7FtDPXIRdDP35dDD4fnBP1dqcdJ0Pr0PZ-jrN5sK8fstVux4ToT0UXtZxhIj30kewRj6AVmjIlnT-Cl7dPsuG5FAat6NzPtnf5y4zZOC3fc_rcEuNdgyOA73IoCJcBwHJGztBRR0KKZ5LMU0NgX5SmWUj6ZCnzrtJOunbALD_3mmJu8ltGZuO5cz4fRnvw-SY7sFUdza5cFZB_P-j4qUtnbyq6A3HjIpkdh1vHuVxWNefOmh4wJOHXxxbbbDBHkp4QlXuOr-qZSK_557SUyKV983Lpum8660CAkT1utzqFQgoBlzdAe1TkUpzTnoWU-VwcRriJQBtn2d1HxMS4T9BR9hs7BKTZKPvtYSv-h3Lip0rlmJ1OlosFkpDNq5L10orC4KXcDJyQ0eKby920Qyd8vZHt4fpATnVEdxI9FAhAcevYCkXkt03_OjWW-Xcagaf52EZZYTj7N4LYuH8J_xVo0wqDxyeGNtkgJ_-nfwTHA9qn59hYgpBg55hNnBOTz0BZUJtZDX0drM1EaCEJCeYRpusZagWrFvNx8jP6afgGx37WuTlxxz9L6cFg_WRGY4YYHUdW0D2VeeZE5kmhgaafw-8Q0zqeWq-g4_Ny1-1cUijL9_Yne2SsZ3NajPWryw_OIdz-h3upoXZ90GPsoi48I8ukQmIHRVpmHNq1rXHvZkGLla7o7N80ht1nbZtnI7hhmkoQV8m9O5gr5lBR0F155s4dUFI8VtB59dL-RqTG-CvJHTjbR-sm45O4XlIVWl0XdmQfbYGNES-ft7DIPRXXEh-C7op5MxFyNj4cMIbS43GgGq-lbHDEHjP4CwM0j1gfLIOP0tMbstpcHoERjj4T1ia2hlHNWcmhmZUV35mZHvp8FagvNhTaXUS-9ObPkj-Bzs8O8DiODuFc3nYywsYvxxAUd6no-zg3sVqMF7nNfgBiXezmu1ZkZckqBgHCJOPq65TFoFcLSLr8kvMSHfJJDRcPdRakz8rS3bkW7-chkpp7fSdzVFZI7ivlAthwyylRGL7BjOY4qs_ki7Xho9LOQ7Lu2kysUQgwjXx4eFXf9RN_BMuNQePRLHk1-2_nnzml4B4srqn6DA3HJkWvoayoYeHtDw0izAj7RqTG1BVwyn0SbeOgir7jmXD0eBBmSGSFdMb75qLfFXs2_tm0JzFii5B3GxvFfDbxqI7MOvpEnGadlDf867MQIWlyRPM-gTXSaF0dsJUAzB--_waBMuQJz9FKAq-bu9T8cuhpKLABHqrqEqJu0GWj_v1XgNFROnylYt6gPt93I1G8qFH4RTnRWaVTU_sqw4HHRZ-__Xq6bai0DMI5gy1CVY5Zj0VjLU5f65C2IvT3GfdmvOWaMj_nqb7WyqA0b8g2c5ttwAVKzXL1yJoyn21bIKyo4SwCREeP-1G3ofF_QFMxmKiO9WL73w58wUbq2asdQxjLQkf2zTlKhinfMvc75K6LoDBbEtc5RGRSFiPk4-0fRJksoPbhLKOZ-vW4EP72yGM9fwT4KEKk-a6UqtdJi5eaiVkPpcigUcDNv3Ju2zq7pIPEGf6Cc6351JtiCFHu10pLDHz5vm20l9Absliitfi8QaSqJ-Jle1uEocG35R87TgIGIR9ojCRjHPr4fZHB4eEOVG1kIQYDcerpqWDLRgt6cRUt7DHDE2fQItgULNRq5NBtm5_K-NF7bjvCG64cKiN68hmD6lCQNHs-WrK_wBNHnGmoLUAAyaOZqeGgHDqVLxET5C-THAnUfL1NtZMm0mF8dlIIX5mQWzUQcJyH1mfaJ1OZxiAquRdcwha5W30JsCUwUAp4pSi7xEwUKpfwRvW2xyD19eYYG0pbT706M4TCCRfYpMyESuIvzGzo5pF8g39ok7IH8OMgKbYu7iORBRAbOVUx3svqIqjyjzM2qSs0OSK42y2SoWggOu3f52pQdLvx0kw5FfzKyrRr3XdVwia4M0s-ngZiCocZeoIFdapM80z4lKg3ayv5B-ZEouCRIksS6C0qKClda8JeXvZLTytodFHS8uvoWF7PkyvLF_mO9X-VyxTUdruBFy3XmwC2eyX3gSvE9JaunRaQ8BozJT6UdVJ4tnFUJrflzh16vV9VeaCEpeU36wY_Cvl24UEhDMhLFAsGtovk8fBWXDySxfpah_Sm7rI-5B_kIEsi8ALa-r3C9Yab7NwkfpyjFsDSHxMr9NawJZmBrH4VGVayqgFqTHzZPcZ7oiEfL71VaqYaSg5la9XZH9kaCiiev5Kad-2wEHYUmleTl2KtrpTDzaMMaADRLBDZWKPHSIdI3QZLuK7BH8rY1OoNntdgKvWqTE0hsFkhBqwuYWirfxdiTAPmtA9EwY2aE-NhNuomZycXgxv6ixOcjPPYZeFc7-keMsUsrfj5m82hR1PTzkDag_YOxnp8PV0IbP_-RpLZG3W5AyfD9euzbgGGTN0UNQB019spsEL7UNKXffX7rCa0vJkk4C6QO8tVQ0O5-vxb99AOx52SzMmf5rTc3P6PTXo0v8fJJVLiBF3JeKhRc8fGYi4CXBWAHbk0rnRrSrkeS8vVmojBf3hG-QrlHTxnQeN2LtqU-NeDf-GnLdwxveoZQErBORGlsPx9rCTWs-JJX4EWH34K3gLvnpM8jqAyss8ENOEtNXjn1DDg3w-r7810zE-ed-dCpsHL-HxAYBFWvDdc6nL2sTVlP0IP7tpTW8anluOLyk5W3Lha1OuuEqHoOvRnXMW1KeEGwhyppPtoZitE4ScqefuvLBUe4kxsNGKiy1gwwkGHJUVxDEPyCQ0m246-53nfkyZNlkhLRJ4UdH_HzL6DWNeoSn51CLo25Xn_RTzOgv0UKYRKJtkZKZWrLI3ZkatnTUT0Tgnc8I_qbo8yE2oKF5AO-6KpGqGYAwYGz5vEKi4Wjgzq_JtXPRd1O6UG3M1vlOGlrWwv6W3hPNdTe8TpIiW92y4ZC0gfgPUGlvyn399NZYNVOG3gZDWottWAFVXyTSh70y8XPCABao5D5o5xM0aNYOZqDB9cUqupkQOHSf1bt6sx2LrUlnvfxju4aTFjdwMDV4ozSYoVwUOo2ai-t4U2FaFps9KHqf5_xl1Qc5nUB0H91WEyRlCSUtXMjq_X0m1aAxfMv8TgPPO3ityywupawaOH64T-fjYc6mixfO4fmh3xumjp28THRL5QvJFGDDoDr7aM9jfvofOzpt9QSWWNQlin7IdJQUWUKv1gYSkctwdDcqw1oodWQYmYUQG3cIsjWsVbEjsdhu9wgjqOGee4orTiGMv7yJcHDl3I0H3P0G0gnO6AGsaG1V8qr2A7MwPqtf8-OQJjgiu1_EyhCGNs6NQSYmRbxHw85Akd6Bs0NPSQHeMsCA1j9euyAA23DfkMhNfZK1xl67eGFRIBeC6Vr4G8qctm13DW4Oiw7f43dIDIReEwa8iamk3fDwNqfGIDvkYrClMb8STwciJ247m47Y2qXLJIWr06fUPu1y2B7Ztmj5O1bmxc-jQTvOtqoYZv2c5FU9QQ01WpMqhGtbHu6VIXo4gf9FBiZNggUoi3hhqGDHO-8iSah_C9rwfhWtteBF6DxicLUYd_MugOLLKKgBk_5Jx85Wk2uR9-53YpE0FB-VWQOqa386-mEylfUTg_gFijj9J4g0ZzasWEAtnK9DpMj1J3AH0cOMb15N7xDzeZhAiJGI9eye3YMYvP9hDvo-P8Ackn_ICRNSKNEwDDU1uLjlzWNbpMA_xI8KAFtyx0h-lULSH3nw0A6W5hHcbwF9Jaxxl2Z-QjeUQdh5vnIm_sZpPs0Rploqm6ZUcYxaWGb55Wtu6uH66VIkbIXvcT_wMg3k1pNxU0IIIEirKniL_wGdrY68d5kSYCQqFKV0Z_QnyO2XPoBb0BYzMK8s2D01Bl-U-GpJPQTu6RUpa1HUvW1A_grtrj9Pd3b7rJh0JoZbUk_CKDJwy2L-t_ZimdeL6nI8EVx0lFGidKNlE0eQO2pHSUiH2DkVlaDOqFpsnW3oSGMGyNJDeTMdhuuqfKpw1Uuwu-NUtnChspkgiK-HzEaemCuBe-IOiR-5kXv_zkh82kaX1GzuGC5ptuPRiNx0LYBWqU94XV6NKq6FTaNc63uQYI_uR8oBXyYGKKFr4P03OaAwbtRkRGNah4KcBbqVM-zvAXeYXKW7FzVvrYqWnw8Xkk0dTSqjuLc0n7gBv96NtuKRXQDlLQCE_YFOKlPL22vKYu9AVCCOktgEEqXrAIVihZPczqF1i43UaMnIzbtSUjfU3HBosZtmn6IpjuTAfzh9UVlUHxQDQy2Vgxk5nMmwvHTr9KFInF3xLKHFKXV6xHzPgghd8BjYblSmle4-LABSGAcOUkHufx8P64IpFS13qnMVb9bfu6XcSv5qkeKsDR2lA4bNqtO2sMOMDvk78r_crOO8vmnDR8hbxvhpnLUNAZcAWMREvrpS-vXfbhaHeFt-kJgqNhNtxkzm814WE_eFKsFukQ0wbSP7IdP2PzhI0APWVavDx5ijlDp8T91HqFX3QMfrc1aJGT1kD_Hn4LHiw_YKtSC5vmMxIRtE6g_0Nr2v-s2YK6IYxQbLUAeKXeLoAHIzuEE7P2784KAh9cLRyO_9RmceXDlfAqfHMpuDA18f4CT3yLMolGRzHRYi5uihaN4s_97rYhxyUZKGnbKmfrDz2trrOcMgyiLDof4_yS3hveugZ8sPm3rJi7W51tyej03otg_XAYCrVFW7dxq4U1B8DYcEi2310N05GyiXfF6RZiJATzmoUMwHb1mlxr6VUKuFthJBTAhJseHY8JYDh0836uh_JY0CFATBccGdwoJSV2HoYGdfRvhpoDKX-fstIpwOZ8vYv0_fBVd2LNLHs4YQazeYsfVJJ_umD2pAO3zYw2DR8b_NkCGtvzT8684-PpwoWu9pYKr2FWGfbMe0hsny1TP1x6VYFdDGhTk18T1e01mMIneLQm83I_RuvPqBKTK9dVpx1xhzbeqAtmsy34to2IQTjxj0x4FJHAMiKLp0grRY2w45qf4ItUn_IDcmKt5WuxR91oMVwB9tVvd_0DqikTcQsjd0DWABZpfZuEO9strmOg6rAdp9g52Y49kDCxEpxIowsPtGET_7hKAHYeNC2b1HOWWpQi0lyZ-loJQWkgBCJeIJnU6BNED9Xe2xmi-W7rpc3NkjiSEOhZ3XCbecXLVyRcEpWW6xV67CdoDD0cU-_svHAoUM2jbU-m2L6qV3mArdAs7ASiNBwZFY8NuvvRpR6OVL9pbBD_WC-M3xPKGFGEbbMpsCokkKk7P-vNsO0nDGJlLvk6Rd347dt8eB87YxF1LoF1oS5n69J11GDW8kxCRju0VKvHwgrKQ018BOMHwIjKc8XiMfzmhIRAu0V5yzh6kUBt6fii9w-5BvYAnz8gKDn5pQ8r-dk8GQr9tCOKhhfpMHIaLZbOHsP-LAmAWs4fy35da9kBpo1FNpfh2qG0gX2mD_SJZvSMupffRjpoMKQcBwehW8IslnzHXHSwXLy2j8vRwFtUM3UCKXa3d_4viwQyxQj5Qj5OvV34GXJwx2MrsYH6TnGjW4DlhUqMo3Pf94q4hYgYHaskdKl3fzpbIZWk638JDuF7TiLQiPr598ye5wmN3Fgm3W4xIil1GCNW8sxub1GZBXxwaztPTrRxF_E7hh-FV1UjVDI02V_vxozCF4kpj9w-xw0ay-iNU6hKoNjW6Id7xJ9Dnz8bwqPb3xfX2GywRP98ODI2wlRgvsEi-Rt91Gp6CvcX-h0-YURCmSK7jf_5n2fQI59E4vkqXCJIldIJBgtNcsEOYiEHGsjA04QDbyeibck5sVv0Gr5wKhy77of-X1SSDmxAWP0AC3nmJdA7BsF9K3GCI2Mlieerj30eKf3WllHs7oGmnyj6OvcAZc0gNyAMN0sPzqgPdfU0fSQqeP9q-aTb2p_7A9kUKj1zLmTeSXA75rT2ia-JFRByMraySEJm-jWN-lJ8Eiq_PbyJHAjztklh5q9vw8Ep7VbUywezjNZgJuSMrTNf1A-HAfYOV3Jj6FsQrSiWHYct2GWsD_AtN_NQ9pJmoJqE6F7TOOyy3guUOUVMgJOC3yY2lhBVRdfKajzQpNzqMpv1D4XANVlOiDRprRP3pml7SLrEn7rHNilGFTV1x6yWuo-vcaUW9WbzZtL4L8usaPmL6NueiCxOvAKvRra-tHnl0IJn0opGNSoyucqaWjKJyBViibzdEqAN4sgJFqkvJP9MTRPAyvjqHUcK5lXJk_EHFGQJt8YM0U29hvXhYa16AXC4SwobIhnJ8iUViSjR_ePzEv5KI17MelpwSSUjh-vbOeV3dY8W4Yw8D5_ZtdW4B_Qbba572Q8TZy1vYp5wQB65cPwnSb1MR8Kar1ozZusNTu0WLiR5oHKMpZIVYpgVeY73T1Du1Kd-rgQ4hdaHmVDvoJBegEsi6vhBjsGSfvWlLYHiquWv_0nb2Y3EFBXCwnL_pRew7LbEKiX1cE2i11XrFcmQckys6-1vGqqFaoT6EZGqsUoB9kuWeSYhLa5iLQtN5c8GM_S9vLIfrFHl9tyr5Bbw4pA-p6wqdT0UidKseL1k3CkhnS_fIzgyqsg7ZcY4hCYfHWb6583gReHDKNmMGmsZjDeIA2DOBgmoj_qimDoRUYEH4vfYkaqCKFPdZIrhD1KrcBzLwcQwYWW2UGFSt5obacdonnv4BcpbcsGkwwxHZNwQZUixSSMcew5r1zwF2qSRBR6CW108OhY7VVQW6uIJY4VxObVg2MmIhV5TpVf61EFMzMTdwBbZqtAV30nlkUUgmDoB1YgYaWEcODiCAqMa6IAhkXxyikjl5e5ax3_wpokO5j_islLlRj7Hnlo2jtrWgW6W9h5l4VGKQTtzCOOA2Pdvq9WGycFZ2f7kp4MP6Ryz77I31bNjdUPDjWX8mCh9ULPZd4l0y6Wj8fKzfx8J4_Edxt_4QQajmhqP7-vIjbH0zwUFW228OKAGcIEHCzdVE3CXTE0joOUe82IVfl6yX8fAdXq76m3C-ev2XcRKEgzEOsisJDJ9vTef7n_pGzLe9lIt-5tGVBd3w-WSIFx6tiZnZKEfDa3IQOA3DTx4ezTJo1gWOY6pWWNk6laakKa_ct0TNUvPwNG9pmyVW0X5N_3x0dV2-NgSoO0U3MSw5z62CjCzu3aC8x7MqXGJlWGI39FDZAsh1v3VuaSgkRf8zFKRnMwOGQ8gAyEGQNJun66W8-QP5lJAuAsoHpn7TiYBnsrcLQsczcvMCXbh3PCljd44oplB0lLYDFP1EHZOAV4M7alpFsqaol1LKqxT5GKuWV1tUDZjWVh2G4jbP5A3Ku8mPT7Q6O742qi3DOfeY6EYjRTQQv45wDOYr2auCy1Ty2jYT5-wiv7IBtQZ8ZPV28hNafdarube9r611otQNHV1v-etZeIPEu9bJUUGB7Ni8CqzQBxM07gKNE8_ii8KnVZXPsLK91_bkeNU-fclGhlhpvPlBVanpFLcjYClLygAJugFl6PhbIpW46i5kRPdsQ3dEWMG7w1EZ2QOP4rZn_eXK1c7ZFhbT3OOaogDrbiDjqyxIJPIZ2FlCaqXtP1NKqllebuFTkVdUs3JF_Go5HroaQEWOQ5gIXHsySjq4S1ocFb2gy5TDt0gXhR6Fw0F7_rgEt_iMAnMQFvBxT8mf9elCR8TaeDSK4JnB0ykyjfwHHbcNBXAV4p6w3kGS0X7Pf5gHM0pThOlOUrCyGP5_ohkPZHGiKYWiui0ZLTHKF-51nuYOeQR-UeKrOn_8FCgtVzyPaK0xX86Ecd_z_al92d0d83Bs2BSMctWKkgdarRR-l2AbtdbLWxEbZM6rIqO3FAgWZU=",
+          "summary": []
+        },
+        {
+          "id": "ws_08177c7957809f2f006b148b4b474887d2ad66a4d620b6fcc9",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:docs.github.com projects planning tracking issues pull requests GitHub Projects official docs",
+              "site:linear.app/pricing Linear plans pricing official",
+              "site:shortcut.com pricing iterations roadmap software team official"
+            ],
+            "query": "site:docs.github.com projects planning tracking issues pull requests GitHub Projects official docs",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/get-started/start-your-journey/planning-your-work"
+              },
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/blog/8-best-jira-alternatives-for-engineering-teams-in-2026/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/pricing/"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/billing-and-plans?noRedirect=1"
+              },
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues?ref=insiderly.ai"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/managing-items-in-your-project/adding-items-to-your-project"
+              },
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/blog/choosing-the-right-pricing-plan/"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/intro-to-linear?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://www.jetbrains.com/youtrack/features/?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools&utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3&utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://plane.so/open-source?utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_08177c7957809f2f006b148b4e11d087d2a7dadb1eb85d21d7",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 397,
+                  "start_index": 323,
+                  "title": "Intro to Linear – Linear Learn",
+                  "url": "https://linear.app/learn/intro-to-linear?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 626,
+                  "start_index": 565,
+                  "title": "Shortcut – Fast project management for software teams and agents",
+                  "url": "https://www.shortcut.com/?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 911,
+                  "start_index": 830,
+                  "title": "Features | YouTrack",
+                  "url": "https://www.jetbrains.com/youtrack/features/?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1276,
+                  "start_index": 1152,
+                  "title": "Planning and tracking with Projects - GitHub Docs",
+                  "url": "https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools&utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1604,
+                  "start_index": 1463,
+                  "title": "Azure Boards | Microsoft Azure",
+                  "url": "https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3&utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1924,
+                  "start_index": 1864,
+                  "title": "Open Source Project Management Software | Plane",
+                  "url": "https://plane.so/open-source?utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "For software teams, I’d shortlist these:\n\n| Tool | Best fit | Why consider it |\n|---|---|---|\n| **Linear** | Teams that want a fast, focused engineering workflow | Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. ([linear.app](https://linear.app/learn/intro-to-linear?utm_source=openai)) |\n| **Shortcut** | Teams that want software-specific planning without Jira’s weight | Combines stories, iterations/sprints, roadmaps, objectives, reporting, and docs. ([shortcut.com](https://www.shortcut.com/?utm_source=openai)) |\n| **YouTrack** | Teams that want a more configurable, Jira-like tracker | Supports Scrum and Kanban boards, custom workflows, reporting, and cloud or on-premises hosting; it’s free for up to 10 users. ([jetbrains.com](https://www.jetbrains.com/youtrack/features/?utm_source=openai)) |\n| **GitHub Projects** | Teams already working primarily in GitHub | Tracks issues and pull requests in table, board, or roadmap views, with custom fields and charts. A good lightweight choice if you don’t need a separate planning system. ([docs.github.com](https://docs.github.com/en/issues/planning-and-tracking-with-projects?ref=RemoteTools&utm_source=openai)) |\n| **Azure Boards** | Microsoft/Azure-heavy organizations | Offers backlogs, Scrum and Kanban boards, dashboards, customizable workflows, and links between work items and code changes. ([azure.microsoft.com](https://azure.microsoft.com/en-us/products/devops/boards/?msockid=3d90d0ffbc75624e0315c60fbdd063a3&utm_source=openai)) |\n| **Plane** | Teams interested in open-source or self-hosted options | Offers work tracking, cycles, and project planning, with a self-hosted Community Edition. Check whether its integrations and governance features meet your team’s needs before migrating. ([plane.so](https://plane.so/open-source?utm_source=openai)) |\n\n**Quick picks:** Try **Linear** for a streamlined product-engineering workflow, **YouTrack** for Jira-like flexibility, and **GitHub Projects** if you want work tracking close to your code. If you share your team size, GitHub/GitLab/Azure stack, and whether you need self-hosting, I can narrow this to two or three options."
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 3
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 27568,
+        "input_tokens_details": {
+          "cache_write_tokens": 13,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 13
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 1182,
+        "output_tokens_details": {
+          "reasoning_tokens": 669
+        },
+        "total_tokens": 28750
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

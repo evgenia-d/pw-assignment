@@ -1,0 +1,330 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "What does Linear's free plan include?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Linear’s **Free plan is $0** and includes:\n\n- **Unlimited members**\n- **Up to 2 teams**\n- **250 issues** (archived issues don’t count toward the limit)\n- Core features such as issues, projects, cycles, and initiatives\n- API and webhook access, plus import/export\n- **10 MB file uploads**\n- Linear Agent and the agent platform; some AI usage may require credits\n\nIt’s a solid option for a small team, but the issue and team limits are the main constraints. ([linear.app](https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f&utm_source=openai))",
+    "usage": {
+      "inputTokens": 8587,
+      "inputTokenDetails": {
+        "noCacheTokens": 4140,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 12
+      },
+      "outputTokens": 348,
+      "outputTokenDetails": {
+        "textTokens": 145,
+        "reasoningTokens": 203
+      },
+      "totalTokens": 8935,
+      "raw": {
+        "input_tokens": 8587,
+        "input_tokens_details": {
+          "cache_write_tokens": 12,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 348,
+        "output_tokens_details": {
+          "reasoning_tokens": 203
+        },
+        "total_tokens": 8935
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "RpI9CbnQHQoVzCRx",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "fcxXc8ODf77YIAaz",
+        "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "HvQDKAptRdwhIgDw",
+        "url": "https://linear.app/docs/billing-and-plans?noRedirect=1"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "HLEJ4mz4OxngctKl",
+        "url": "https://linear.app//pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "hzsjVFGuEcorOA92",
+        "url": "https://linear.app/docs/ai-credits"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "iqULyBZzfA4SilTm",
+        "url": "https://linear.app/developers/rate-limiting"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BeHH1p93z8KB5hox",
+        "url": "https://linear.app/docs/linear-cloud-coding-agent"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "C2S9GwMAbaBIj4am",
+        "url": "https://linear.app/startups"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "SslmcGgipIhCMZqU",
+        "url": "https://linear.app/docs/billing-and-plans"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "gnNXum476toVDkFn",
+        "url": "https://linear.app/terms"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "OfFakW2BfTErZPrn",
+        "url": "https://linear.app/docs/members-roles"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "wqrnA50U7gbcoGIE",
+        "url": "https://linear.app/docs/teams"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Z2bo9hEBuVt8A1vV",
+        "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f&utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_0603c38561690d72006b148b52600487d2aa5f551bf76478be",
+      "object": "response",
+      "created_at": 1796508498,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508502,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_0603c38561690d72006b148b53a46887d288f765f0d80e7188",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItXzrsIT0Nc7qMin17egmg692-nMuaVq7JpPfCj46vZoMVkOW57dB47lIpuXwyHD4PoLOZkpB0gMj3faGRf6po8TwA1_RJ0dscl3UttP0fQqkxtV9mmxk4EFf7gGzr2L4GEeqUs9MJZZIOa7a-6h_q60b9nNRR4EJD-1RHi2fLVZ4cnoG5yfsCoDYEiglwUaK4X54x8rON3baDdZ8Cjq2yfEOop8cjRC4gfIP8o1Eijg3YMBh2CWQOeEIbc7PLLF6IJdhzx9sWxHW1Ubl6wCTiJbjv2xK-mNyHuD4hQDdoOT9u3Wi4RM03PLscqEb7dPwopMCDIstbeOtAK8TsyY7ObmVJ3JSWW-Kc6JLlNhBSmeAwve-gozfD_0dn_MMaCLXwYu2g90WTOvmlGgkpfQtxqO4dSfgbjZLzhFfxLcvEdsI1OoutZ8z5mHc_k2uz2t7dRtzA_LA0bB3fK6c4ERT-XM59_OLCvTyZ0Elyt5prAck8mBAQe_4HV_jyXdkRrz7M6oet-m-lbH6GrAxRO-_OepGuQgRvb5cTeti26VtgyKn4T3i2prFplpo3UcE75UsNyDpjiOQX5rj8N9XkoCss7v1ezJdhmstCzAaXS7Y36P2gqX9gPfo_iWs84hzek1i0OfZzY8_lPGFeHP4QhWU43MXc1cTOQcAfBVWfHTPcfY16SgdevJL7w1L_htdsns-shJtm5s0kWOS1CvRn6exVbERcHUSnZA8aLvQ9eBt3y985Tnxm39P5yVGbJ5b5B-nYsBGD43uSin9Cy8-4H-p46rFeo9zGBPrOGBG5BiuHRs9a1ysJr5OTXSDV5xDWG4BcXCk0IOaz8lD_Bbnvin0Ug3oDGejWbccLQGADOXtIT6XYBT9u0JOu8dqNFnGSEfl8WdUz4VHY5ZOH1YT6RnKImLYwzy4gxvOzPd1-N6Xi4-xTvGfJiA_Xqh2jxF7wQrMirlPZhxc5VaiCim4NIuEcO21p6GnKOAXtf2au3pCf3S36INLUpmkFNZl5TmFk4ZYfoVMOrvfR02uFVPtCl5sOm7J6bMkmmfhTZ3KlLgnNOj65D2OIcQ_erndSl7o_rKyCxXpmD6S2EL140NRmW90cUd_yJoVXbDw5Cugr6hGsD3tKzzhKNiG2KeoiVcInqyZpl5tMZkwQddKcTaLqQES8ccTiQu8na0vYv37yXVS_ZVhaNLXVL-CElL4ADFp110Y7YhenpmVOpHwwudXTvuxMuutUukQrwp50YqQV6e7EOr440UAVGsBN2qPi3FZOWbIsRVUMs3UQ28aygUGRqw5ZYVOABCVnfdKY1l5Y0sBbxMwQbdmazgChIz0qZGVBpjoqSV5PRpAPriqAhjyVXYs33UcezUaRhQCWy0klLnMwwze-zkQ-GaHhz2vqQD96tTCx3LTlsbPEBxoqTe76Gjj_PEfZU6VUYlaIyJiwT96GDQD33IfCx-nWT4JK644DNqnVe5QUTYtBU8qCzk9EyDMcDM02VEPA71dKc9746aGpmxMBzlznVRb-ZYvNn9BFpOQS2Lu0sOitMHxKuDNS8cCtDphxgj21gj6FSAmZJHwwCc9R6ZzhO35otIMu08Nz1ZErmUzhtOFsRCjDdovTAgbLF1MdFRZAbXD7LDcBlroGxQA88NzVivVzYl8_Bjy-2btcmJjDo04Pxkxftyrv_iFfNWZTBqVUfhmVJvxg6L-g0Ic-PR45IoqwZH8m_wWrsmT5QztzlWDGuKVmguIiqcj2OACV4Cy60fgJfs0mI9ALzEqyCS-BpDqIE5F9ypt11oK_ye3UFoJ8xAzSHZTzOXy55rrMB2qCaa1WP55Iq1vGYNEJdlteWO-xNQeozvuRGF-KEMQ8Ldb6jC77U70LGB8lZfdOclc-c6tZLFnGvHbZLZ9jcA0mtUN48ndNbOqR_dNqeWew2zS_atvfjMc2NZ6BIAhdPKBfW5bc1p6bBfs9Y877n-DtD6gErdbobV549Xuk5PWG0qa8kmyeSK5MBh-G9nsGFuXG1NlDSMMuHKlGkZpAtMpU4ZKQVqqEvA3KmiVeKIoWGHXgNmt1_fZ3WxM2eBlNPpyM6WVrP_wDwHOc6Pj06ywc_Gm2NbocqY27RR2mHnHRrV7tPrW4jwR7sS-PUXb5v6-uVjD944Ya5CrcZfqr03ts28MBgAHlu00YEWPDS6_3TG5en1LbHKw9Y3JsqwIQ-z6ZE_KEOFGepqgUUNlMwfx0bedyQ-aa6KGRjSsLEk8n7qMfhRGkDKUb4_4UyOGaAXm4OV_yUjGomMgvw-VA_9cjNE64EBrVx2yRVeVmSycDJsBWm2c9yVOhU2pYQfirA2B7dkQ9sPBhga0TLfYd-dl2eio9jpbEnNL999Wb_2Xeti9LY5AsS2FJpWfJc4fu2JN4jnYSGWZdcmNYEVq-ziylA7NBCXlY5lDk4MqYUmxur-NXgmcZC38h-rFW3MvLJCVzG0Ebgk2_QoNMPCr4LUhzqzvsYyufrCPkdUOZ8NwP_NEwRfjGggpnt7l_PnR4Yyp4juhgNPazQpd_5dtsT2uvL0nQmX8sHL_LbtVS_TvtUioR0lZo263gpbDvPRZP0brC6czMCMXLrqwOUqt9NNbw6IgxjkN2dx3dkKa4kX84E72Ppz8dYB6Sly07nVuk2G-yJm3OOp_yArswgAdJgI3ycSNdHU6b7xn0UTb9S",
+          "summary": []
+        },
+        {
+          "id": "ws_0603c38561690d72006b148b53c72c87d2906d8201c1ac38b8",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:linear.app/pricing Linear free plan includes",
+              "site:linear.app/docs free plan Linear limits"
+            ],
+            "query": "site:linear.app/pricing Linear free plan includes",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/billing-and-plans?noRedirect=1"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app//pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/ai-credits"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/developers/rate-limiting"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/linear-cloud-coding-agent"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/startups"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/billing-and-plans"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/terms"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/members-roles"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/teams"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f&utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_0603c38561690d72006b148b55115887d2b31eef202e138822",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItXm3rnH8M5p4m-judq_KmTSXQbrKV6244E4IGR1E2a2CKmimHxJxneV1C2lmN-W16FObURWuTFcPOznqUludNSMoOJKrVsmav4vu6tCF3hcx2AhwhnPbSjmlqInw_UxoSNwWVRsRxQ-pLA-ZB0SLlJJ6rYktFaI99XCKK4TMQqycHWEmdbuQ9k1JwdUsfoWeDtKZwa0J-ppM5fD3djCWNnJBhsQTWQrKHcMILPckHsIndELpDHKOlenPlL0EeivPXRazQ7TMILOM2uT_HVa5FJ3GoNsnfxLRU20sbKhWDChSf9DtjbqHr172tk74Z2tlYq9UNyD2sCRQJd9ZFTzGXqHRrAcCtG4AclnvE46gv0IfYNC3xk14r19VNKCfq-95G4R_mdkohyimupWN2RDEDZyzPYAa5LZ5uiMN81NKrMUJh4821dLFQ7EegIA4WwvEsXC_VtdrAJqaXPV0Cu_-UDtkvYSnekfZsOBqBp8uxGeiIiMX6IgeYT7deJBZd3gO1mLgBPQnMqzxEXxpiCrlj3fP30wwjwQu4yDornvq7N5zdgWq7A4wt_88CXzSBsDE1BdJGic8jLkJXGnqeBMXYqu3F63x0ClhQdUtkwDU0XhoyD22QnkG2XoRqPd0EPE7g8aaAEwDHvPrETem9zGESYoub4n9yq2G0LBSMA1j4u5AU1_GbzjHzSbdDraExoibh5tZI2ZAVSAh408oH8jL0VusoZtbS6WawfXj7-Uf3ekRqfGEg2i7glVYBmTwtSV1XvPYdrP86qXRAo0R69M-pmHLTEKiDX5-xVADdkuvMyTDP608Dz5hJY3SmnNXFtyl0GwtAV_PZ8RFw6RlCz314PASbc5R307NHSa7FnZ9j9gM3B3SEY-lJf0UVCR3WGKcqqW8uzAOk23KllHAG1CO1F_aeUq2-ZYnOa48Rv7CMjK8lw3FAn99KBtDswYpyMm9mYQZRiDkmP74yWj9Qv5tStoE8Rlo9V1udOKVUO9aAZv8dYU3ULdXdH0uAKbvEB93KeHFjlEzG2r5bRxPBoc_ytxO9po4i2SVE7JgeT8yOPcEwlpeew5psgjZwoiVII_tSseca6ioov9c0PvKH_mYLV4poiC3BUQIRK1vHBh8aZnTU2onj_Smt58FX8WDOhLQ8fgZR_B7kAHp8rc9mSgkblbgCS8PETPzKIFHxBRZ9YKD815F_Ea7bbdEF1dW5IFjowweRqYRpKR179Czj0jlVbV3HTGGNdWQR4wKWFotGPzd5XsdCUxiphJ7dq8m2U4uyYg_gBuQ8MSRGDBa1iJ2Pimr5OZMhbTwbAB8VL7S5w8mEERgRbVbig55gHQlcdvbsbyWHw7VzAO1jJQ6evhITSqveHkZXiqQrNTk4kl-R1Oq1odpKi78dNwyrYNjhTICUEm2NRrpSZeM9Y5bS2OosfkEjYvwgs5llPaJFO8vQugJ7QCEi1LpoWNH8bKFbAaC0dGEpaGvSj2wdPa20OXmbc5YZ9tNEmbO1IziimQMML_XZBmBOCriyHxWdDH18nr_s7bFbSxbdu_KX2sb5lScjZz_HHDvYb_54csxGunPtNeRZHj6ZYfimBB7O_CIqgl0T6H7VBDMtCob-huT3133KDrW7glUBoT47fCG8lgkshrCJemtUP_-oNrH8gRpwLeoxF8MBJ3uTgnu9duDtSWt7Gd0PEm0YxKfOCqVeWRXdfLcIn0zFC22hIiCq_SzyIzD8dOUoeKu7qb-Gusbjv3AQIg-QOOEmSqrHA44BCwJ3wK8RaFXmgM-KYWvPYaTLDw8GPb5NgFzVZakp1EwsqCJtYHU2VKJCYGvWnF62nQhL7FY0RjVsNSJBEXcM_6HWr9EyXUU_CanwJuL1Fb8RIrBIIVfnbYn9rdBn68yEODWPnDq-3E62xY4RGbLtFRTz03w6MDpnFv61m2NiJOjFGrTqXQV-XYts5zrq1TtzRX8dcVZmioJuXiHCN3GHC-L2Qd3aj5yGxb5f7wL9exoIN8smgvRn-uKsQpw4KZ1IGasuPIvtUddLSkjmHIuxvkoax8qZmPGMBBbPWJMBUc3PSNwYriuENarmfDCGA8XomA2wtXKMeB5XZVUbPF23n5s-nhw7yM1g7xy8Pso-uScEXIkYFopSv0YZYjgeehwse_zGQWJ1Kl3XRdGtoqUJWfo3VJ1hOY7E6tvR6aj0FHIrmXiCj0WT4ooLtKU6s-LajPj5gAJ56Ne4Fl50WaP-gRI0mo2mbqjLXFmhnh1s1aVOj3kUyRILb48VQlza3eYpvOZIeLMv_Rtl4626rwqRzMJyX4_xYq87kLIe-nn-FqandyO-zV2kG3pwm-KW8zYOYYIJKYbcWF9om3yKzF_BxVqrWt7cjuxrpxSxZovpaRbp60HEDKpzFSdKcGm26yG6UUzOoR6NnVqPQrFfLnzttKH27j99JlXvHChjDH1JXZlTUCCPRSKiJN2a_DtZEAs2GsnC9U883d9hrSzum5jKNvHYKoyjHrRJTipqPi55gAx90EN4GYNhE4Y48zmcrt6PXyYOkc-ToPefTgOBB31H_RxlcoSISuUw4dcyzreeB9iplt5UqWLKzPiB4dynxkYShUTkkr_qXMQCfEpM4lPYRWPonSmceCHHIijRWykT1w4oD3yUj-FqsL7J_n-ivIp_5Eh9uKuDVQpi2OK3kg2YBUOjbrXkTQew2zP9fUiaktd0qmbXPBLBZK2KOfM-IDoAm-siLxbUcvO865zzCQBsh9OHEY6VfM_UAn-PtAdwWpPbFeM1VwLmo2XLHMo4koayYf_bVvI7GVvrWOpvSWmQqGgjyIlRkolgQl7eXjl-vah07EMv80TV7ChixW_PxV9EoPuu7vSioDz7fArEVUkuRtSao4Xh2sse1JWhJdhtzu0v9ELS0FJ4Kc5fJGoqVK7x1LfMvkduKxcY5Q_0Yv2OP6h7TXGIi1P6__JCM-X5rjhBbAl_p3K_FILHBC-_WL6p4vuQMfTLRaMGb40zwoo9p61WsXaX8JMLsnPqIvK0EkI9L45q-8wecVERtLkbn9IgSOB8vC3ngxFdvJy2j0GyzlLJ_wCz5_A4WmDpf_yD-pVNWsDDNOVncHTTonUlx0a1FH2uxwD_ItkPJkA4hZV1QpSnaEXgDbVgMI4QuaLIVnGGdJTITtORx8XZVnifK9oMT_xcMVmzK_H5ADnZVn_Xn-JO2RYa1AEvqXtctOKeVNTLbtCmb0S5jNPpFn66RD1HuueOWeyw0ewNHgCvhwvnqfzvyDD_S_TqIYfXu4Kdh3OysJdddy-dyBBPoWWSrqqph_O4jx-ZcBpb0Oc06lH3xQHreSFq9Fvah5ftVBF-1hPqbzxjv_TCm3AHr5yObM8UUDBNgYL7afGoXsKnx7ESb3hYQc29ljiA5BtH9FAEkxsYfjiO8AHAeTB8iZPkR2fBCz8yT_Z71VnGpz8G-4-6pIBlUz8L1yMN91HB5cafCZaY0GRTGlGWC6N4kptmqqkn_5jeXiUidWFxzRpy1lmoUIWeubNmXJPoGDBaWr-2HOiXuyjz9ZbACIwRD_CD6lzd04cTI3JkHbhhj13DYGSbjadyEYBUbbSTlLu0SaCiUxrmipDuMMFWj1ke9Adg57uT9lAcLlR1g9f661aYj2xOlMCFcApbwSlGY7_FYJYBEXbWUcLaeKHBCpXu_h1G9lEF2JeipmGuji-f_RV0jTNA03JhZAnzT_bh3samw-UqXDy6BuuO1AQ9YYN6z3D-8gzJlAKJiVLXdp-ftEs_qr1wtlMpp30fQYpSF3Win676K7wwcGFIpil9cERMiVQAYYwj2ayzzaU9moqfKarobmZyB_GJy60mcAITDoTzPAQvZCQfADSH-ZyZBwqXM-3jfH8XzGu7yeu6GOsE0Fk7LUoHZZWB_5Y2gyWMeo3Q3gZpdXL-a7YcFkBf8qIodPxG_Q5vqqgmnsLqx1egQSpEbTK8gO4OM806w1bMZjG-R053rzhJseUV4gVDV27C7P4Bq1XTSgRoYgkK0wwP1YEJ8fOa2NIBjpWSKYUcDc9tiiRc-Dcze7tc8FpfdSm0PW1mmi4yrb-1PeAn1G2IkyVTHokKJBy3IZAxeG5xhnhFpJIJim_qUCf4ZWo5NXagEnb6NDX6qAocP7t5pPNqDB9YMrNXcrTmRJSHFyP_TzP7oHTR-fjNEprTi0A3nkmdO8UxTajupzU25EJgKaA048LBhi0GH-2zDOLlKNAD_iDMDT-8Dqf4QXBatF6OiDozAKy5MUTYnXJ2EMFWd7LQ0-bx0tzCE3ZXDOqlp7iVxnpYbtKyqzH8d9fcrQDOnXWD-9Jx2FCluhhKm3BWAE7vtqSQzK5n0E-GzUbJ4_XO6oPrf8maRIATbWF6KI0gXO5owoyMLFn92atCAKaDhjyb4mYw5XYjUplv9U_WJCONXOI_nRvj4E-Lubkyl1nsC98zmwRCQkgUZATHIP7LPepo9kBADUEfFKx3HFA6b9Gq9WwX2TkBt5F_syqSsNBUMTH1XOTCfF9DxHQkI8hxHfQAnhptKOgrrJnJxwYyYghqDy1AZY18_pCJpWWGCdIipIOmgU_YpwFFj1iv8946iC7cnDmMqj06z0GF0ocUSR3B2UVukC7nDsxI-YORB2DjB02jHPlCSkXgsTv8IwmwycFeuDqqjcZlD-YYAvOxUnvEX7G9g3oPBqJ01Zy-YEabZkMZE-K1OFU8-qHqKJrJJmq4U3WRQmqrLTwYFzOcIGgGrmvIzsSY2pu9HhdV6hPvwDKkWDkBZShgp91lbcxxLjd6veGulxC9-4GFlmbfyuqzd9YAzefZustj7GjJxqrMIOg_wWzJHOCkqxyS-NGO_rgkr-2l6hyEMj-dCxeVXaw3P61UkL93axayq4Xf7n92HrssirZ7h9O8GM0KxhzwVHqvYpc2LWAS3V_FVYwRNYyBfs4nAxajVhf87lbDPbU-A-b_WdR8e4fPD4LaKzgR03FRSdut5P0w41Ffsr0gB8F874fR_m4o7SmcyQDT9Ksw9K1yctiJlUFCc_ymWSmHk2G-nZWHlKSgqe6w1BmEufujRR_F7igupdFpRec1bQLeW6zhsbTRMVr9bxpxo6mxhR9SvvlDsnpA6z6oBHAp9mVq0nBjure5spL1ZTeiTt3wINYNa-BrfYdN3zjluRNhhWsks5G42O_oLp-pHFL3GcWQ5arxokXbiRu56nFEdfz-d0x7Bf_apUU6L_oY_rN80kWZi3n6AOjnGTNQwmGTbwquiKm3dCAKH37wu5bnnEQcAZXMze_GWKTdILA0yOL5Y2mda5LwnnaB5I8JJRp1fDnSxcCx681FW9FPQLF7YOLCwVf6_RpN6zmXDZ2d9-p8JUfGP7httcmfapqlJfOwjqWyhZsE9kkz8-trfKoqjH2c2M36HD8_v23q3IV5lyLLo1YLza1IzKKHwOUfAUnPotHLjU6Yn5egtoAjI_u4ka9Y_fciN-nd_yoTK4n8Uvg6mGGV8X5GHtkUW74V3MZYHGWsCTTBLw1R9Qs5VQwTGXG0fg_YaXo_H45rLT9HMmP4nwXhaowp0je6G8tAioX_tYMM2TAsflGyQC7-b7cbGW6CDkIQeOgfZ8rHqBNp63kuyvTzmPB5UIjhGarEpUys7_QitCAn-iRruZEOssieVBxUJm7uHnnZHLhC6RME2M09qzj2nh-dv4nNGl20x9y0mwHk35_SZF86jlQp9hh1Kwvct3mEu2na9uqwnW4GWF62LT9-gPQo9Z0d3-oP4uuZGwEATQG3YeCprTfdIk-Gd9gqU-ie2tYlTUllt3apZ88qZNJvEWCQN2iTjuJ6lgDhxlal7zfKwI1hMffCvaraZEmPwm5w-eJkj9XBMwjZPumZe_taWnIhHjBV3hwbEYiD3x3UhDXsggAPmwnmhcMxt9RMjvH1v9k9v-twHSi3YcLNBfrLejB1fBC71kzRlGD4-uAW2CrylaCH-2RdYT1UO3nZZXzThWjCx0m8AoIN2pQRq2fDTvdG1fzM70aGOB1LNnCcFH0nBXtg1caAcQN3iqwnrURqaZr0cNJEqTf2x_Gh7gfi9sawYSb4oXDTzspBZPLZ9PMV61XlFdeeF_ROkdpyy_9uUWBTPKPlXn7ajW6Ve9WKUXfoIFq7EMhTaKUjjonQJN1xP1GQMmcrvVDElkaRhougPvd8uvTOxKuDbeHW5N8h2A97SPgO0l1CEVUGQ4qm9jljAtemVlor_K36Gwq8D8oLx0NqS3d5N3_IqCd3UIC-lP8Uu4zhyl4frGlMzMmfpzBN61fOvbg6NPJ8_eDcro4vupcq4MNUau75RlyAqc-PQX1jmaoNIM-raAdoRiBKoMQy37oMX_CeMLBAAN0XipKcBzqXu9hFDoNr0XoPLa0o9Joq9ieqDxk9tMuklAhhCPUG9XI86CeukEAr_TbWswiDKxF5bmlnfGjc2OLipEZl2Zrk7r0E4d5ohiBsR1q-duEwlzHe5ihnJzh5V5Q==",
+          "summary": []
+        },
+        {
+          "id": "msg_0603c38561690d72006b148b55ce4887d2bbb2a974d3970c8a",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 557,
+                  "start_index": 456,
+                  "title": "Pricing – Linear",
+                  "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f&utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "Linear’s **Free plan is $0** and includes:\n\n- **Unlimited members**\n- **Up to 2 teams**\n- **250 issues** (archived issues don’t count toward the limit)\n- Core features such as issues, projects, cycles, and initiatives\n- API and webhook access, plus import/export\n- **10 MB file uploads**\n- Linear Agent and the agent platform; some AI usage may require credits\n\nIt’s a solid option for a small team, but the issue and team limits are the main constraints. ([linear.app](https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f&utm_source=openai))"
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 1
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 8587,
+        "input_tokens_details": {
+          "cache_write_tokens": 12,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 348,
+        "output_tokens_details": {
+          "reasoning_tokens": 203
+        },
+        "total_tokens": 8935
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

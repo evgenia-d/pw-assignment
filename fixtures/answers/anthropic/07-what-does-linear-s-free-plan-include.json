@@ -1,0 +1,419 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "What does Linear's free plan include?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Linear's free plan costs nothing and allows unlimited members. The main limits are on teams and issues:\n\n- **Members:** The Free plan includes unlimited members, up to 250 issues and 2 teams.\n- **Issues:** The cap applies to non-archived issues, and it's the constraint most teams hit first. Most active teams hit it within weeks.\n- **Teams:** Two.\n- **Files:** Uploads are capped at 10 MB per file.\n- **Integrations and AI:** Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change.\n- **Core features:** One source says the free tier includes issues, projects, cycles, initiatives, triage, customer requests, imports and integrations. It also lists API and webhooks and MCP access.\n\nKeep in mind that if you downgrade from a paid plan while holding more than 250 issues, you can't create new ones.\n\nThe paid Basic ($10/user/month) and Business ($16/user/month) plans, billed annually, remove the team and issue caps. These details come from third-party review sites, not Linear's own pricing page, so check linear.app/pricing before you rely on them.",
+    "usage": {
+      "inputTokens": 13820,
+      "inputTokenDetails": {
+        "noCacheTokens": 13820,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 1205,
+      "outputTokenDetails": {
+        "textTokens": 651,
+        "reasoningTokens": 554
+      },
+      "totalTokens": 15025,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 13820,
+        "output_tokens": 1205,
+        "output_tokens_details": {
+          "thinking_tokens": 554
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LFgqqTK1cBXqi1N1",
+        "url": "https://www.siit.io/tools/trending/linear-app-review",
+        "title": "Linear Review (2026): Pricing, Pros & Cons, Verdict",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "105 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EUStIT69yd2VPRTJ",
+        "url": "https://quackback.io/blog/linear-pricing",
+        "title": "Linear Pricing in 2026: Plans, Per-User Costs, and Feature Limits",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "23 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "RhC6ApStaGFWjxKW",
+        "url": "https://costbench.com/software/developer-tools/linear/",
+        "title": "Linear Pricing 2026: 4 Plans, Free–$16/user/mo",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "16 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "77o7KoUXrDPmwd03",
+        "url": "https://feedvote.app/blog/linear-app",
+        "title": "What Is Linear App? Pricing, Free Plan, Limits",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "28 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "02myb5DrdTAqfL01",
+        "url": "https://aitoolpick.org/pricing/linear-app/",
+        "title": "Linear Pricing 2026 — Plans, Costs & Free Trial",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "YP4rdQVT9IDaOogY",
+        "url": "https://tools8020.com/tools/linear/pricing/",
+        "title": "Linear Pricing (2026): Free Plan, $10/mo Plans & Hidden Costs",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "63 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LTx80tG6xcRH6nuY",
+        "url": "https://coline.app/compare/linear-pricing",
+        "title": "Linear pricing explained",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "5 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "T7Vq0uiP6o7VfB9b",
+        "url": "https://www.issuelinker.com/blog/linear-pricing",
+        "title": "Linear Pricing (2026): What Each Plan Costs, AI Credits and the Seat Math",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "1 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "JHOErr7b2jEc26fl",
+        "url": "https://en.wikipedia.org/wiki/AnyMeeting",
+        "title": "AnyMeeting",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLjN9LQcazy9gH6u8sE",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS8QUKEAgUGAI4AUIIdGhpbmtpbmcSDDHbz6hNV0D7AP+KEBoMsYj7HE+dmHuMhlGFIjAB5XQ/pFXKcfUWyVM1PdDSdInFLltfkzHgk5zBs7Kd/YXOvxhtj/IiqCzZm1GDoSkqjgWXxIapqNGiCIszBU69pdt974w97u0ZljgIp43uj5No7tf9dm5vLDOD3dvyS6IGJ90+SXtvpyWojrMcgKNiUFrT/KdAcmOYaAwJHJGPjfU/zi7Ct6/UIsnABILnddud4P5tYelYF2xTjOQuAlCVXMrm6FCRCVCISLYWjM84Eytz8+ZfLHM+RzASjK+W4Rid6fURB2wk4Q6aSC64BkefII48rOvbE4beKlOc0jq43LSuKHzeilODCIFzYd65lrlaBiAB5JSDVBYs+P4arxEZaJkdz/l2gsa9vFDv4Spj1UiHTDnod7p3lnf9eTtUYhtI3pUWCTaPmg6+e0I3VftkMnVy3LmD47LgYIajRFUa+4cZiCHYeyjpcOpiY/0GjNbADlwTStr9ymYfEeFUffchTpHUSSFfqM/rrr7UhTa+cuLxgyKMoFx0NVdkzOGVO13Pvqgr+DgMbp5kYke2qpFVtwtOXfwrpj5PSOuocHkyPUOUK80Qm7BXjZaqOgsT2mSCCDJzgl5uyff6BrrNQ9bz+vlQUOv/b9F5y2rfhFqhSaBoLOZjYBjOX7PlGaRhNXFXzQG4bTTO2vObnyunRXpmx/PyzNFo/Vo4lCDU1k4Lsxzu+SyNnUz6slGG0ZR9C4ovjaOgIXdvUX0Uf+wDd+nIAl378PY7sfXXruTtkgOsJD+JG1Pddcm1XVKWdDowfTbRkV6DWoouWKOoMtQ+lW5O5CGoeLRIm/3uljWzGdVNJ0f/V3/at5kY14MGYnNNYu7tFCbKxZ3TfDDt1YJEFtJxmJhGraaCog3JWU9zl2rYHtMOtYH5A9cb/l7RtDaNwVEm/r+p4oIffMRiy9P8r9D/fqyjLVmrRymj+VxaFFn9oJAYAQ=="
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_012MUxSQ8QYkWwPfcej82Tkc",
+          "name": "web_search",
+          "input": {
+            "query": "Linear app free plan features pricing"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_012MUxSQ8QYkWwPfcej82Tkc",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "Linear Review (2026): Pricing, Pros & Cons, Verdict",
+              "url": "https://www.siit.io/tools/trending/linear-app-review",
+              "encrypted_content": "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",
+              "page_age": "105 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Pricing in 2026: Plans, Per-User Costs, and Feature Limits",
+              "url": "https://quackback.io/blog/linear-pricing",
+              "encrypted_content": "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",
+              "page_age": "23 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Pricing 2026: 4 Plans, Free–$16/user/mo",
+              "url": "https://costbench.com/software/developer-tools/linear/",
+              "encrypted_content": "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",
+              "page_age": "16 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "What Is Linear App? Pricing, Free Plan, Limits",
+              "url": "https://feedvote.app/blog/linear-app",
+              "encrypted_content": "EqAHCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDGR1JQlHvnGJDtzmuhoM3wszut976MO3gUdpIjDUfpGF2fokJEFqhq3O/B3mYE5udI9BPnMG4cm8XkA1R0vHnXoct1b5Sj3AHDqS898qowaaY2Hz6CAQvAKX9hEkp0EmjdMCQJQ8rwEfs760CjOEYvZJaPr5Yi8he+dW5WOpMnt686sKMOZDnAcEHArOv0TN/P+gdPLZDBNRJgI1+oeUmB1QO5qPe7G5tggWVFM9eBnLjzl1HjIsrvWCyr5JxGzdVBSiD8Izkf3hMWJ/IA1uUNTuMxieFYaeUSbmbxBW37ofwg9FoDF9SpE+38TpdNR9dgUAZh4q2/buXkVYp+EjJkll1c7ew6p3GejUmmLSAiCApror+Ci0UWSyW1gOum/Mw9gemdbg13ZDfQGIhwYSEykpxiiyPFymv9RAxhRuMUKtO7FNGyKW/59S59K/icwhj8R7Z+8bJe5SZl83t0h7PrgnDOxo9nfFkPE6Ds6r7zw+aDCPQK4J85mfPGJfA7Uk8pGzJvS0tNr1o1gwDVwZeFH6P5GMpZ89lsqKuuvm99B+mH01NK9WcSzz2vEyQLH742UFy7mir7qxe3i8D1I0oObG80qBiZDJWrEh10dVeawwBe8Ab6ws8onEv4AT71RsqSCe7wOGyxXDTEF1fvWYfUhk5UHgCVhm35hub7U34R8HtzdWul3E2eW3PVUBg0CQc0VQMQUTV0w9Lecc8Ug1bmBP3El7i67a3ebVIvK5rjdtCRFYP//KVX8TbUKGdlZJuPtpJGskCqD8O+XCacV0kOPadpT30vBNL/4kqkRSf7lICljVEnV8LRKNONzOnhTUd+awlJrfPVfmFC6FTIQfQ3o19XboGOKan3948VXX2jflAa9Tf1+PzefQYwf2raoQPvkr/ErvMQXrHk2uY76cvySBLCV5nh29iRUFvC5KoWxVYwEwWjvM1MHqIr2IGwqCMqAJht3VeGFSWlq5DmBj9o3rdzFDsya7gMrWZ8cQI297o3rmZuvisz/LY6/7JMWi8F0nuo0oI/KFql7lwLp8rc7/vIkSLmu1QQHzuJ8u6YlzBRWEr/KlPtQpPLh559l7+PCFfpkCrxKy3BscGZEMRSu4bOZg+ThLCB4yFVOspKyUM6tDyq2k6Y0EyuT6sGjz4jV+gAN+ssBtfI3UjPHcNHsBtRgD",
+              "page_age": "28 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Pricing 2026 — Plans, Costs & Free Trial",
+              "url": "https://aitoolpick.org/pricing/linear-app/",
+              "encrypted_content": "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",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Pricing (2026): Free Plan, $10/mo Plans & Hidden Costs",
+              "url": "https://tools8020.com/tools/linear/pricing/",
+              "encrypted_content": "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",
+              "page_age": "63 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear pricing explained",
+              "url": "https://coline.app/compare/linear-pricing",
+              "encrypted_content": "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",
+              "page_age": "5 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Pricing (2026): What Each Plan Costs, AI Credits and the Seat Math",
+              "url": "https://www.issuelinker.com/blog/linear-pricing",
+              "encrypted_content": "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",
+              "page_age": "1 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "AnyMeeting",
+              "url": "https://en.wikipedia.org/wiki/AnyMeeting",
+              "encrypted_content": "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",
+              "page_age": null
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "Linear's free plan costs nothing and allows unlimited members. The main limits are on teams and issues:\n\n- **Members:** "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "The Free plan includes unlimited members, up to 250 issues and 2 teams. ",
+              "url": "https://feedvote.app/blog/linear-app",
+              "title": "What Is Linear App? Pricing, Free Plan, Limits",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDMjAWTQJSFu0N2FJ/hoMd2id+KKr79iDFk/ZIjA3lcvlI7ftycG3l4i15WBFd5IVrOTkPSJiYeY/mc+WTxsi1lKTv0P4tBBMJL5b6qAqFMrhETcq1cLyz6ol/45XpgyKj7rKGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "The Free plan includes unlimited members, up to 250 issues and 2 teams."
+        },
+        {
+          "type": "text",
+          "text": "\n- **Issues:** The cap applies to non-archived issues, and it's the constraint most teams hit first. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "> Linear's free plan gives you unlimited members but caps you at 250 non-archived issues and 2 teams, which most active teams hit within weeks. ",
+              "url": "https://quackback.io/blog/linear-pricing",
+              "title": "Linear Pricing in 2026: Plans, Per-User Costs, and Feature Limits",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDJa6d1AvXpHBC0AR+xoMfv/Vkd9LynNX5Yb2IjAmcvUfvGRBt0ol3TBFQilc6h31xDTZj+FoPR23AD7XQsLl2H6oZtXGIC+hc/khoYMqE5KwwvQY+d1znDaqqXqhFQ9KzuYYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Most active teams hit it within weeks."
+        },
+        {
+          "type": "text",
+          "text": "\n- **Teams:** Two.\n- **Files:** Uploads are capped at 10 MB per file.\n- **Integrations and AI:** Free users get "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "You get Slack and GitHub integrations and access to Linear's AI agents.\n\n",
+              "url": "https://quackback.io/blog/linear-pricing",
+              "title": "Linear Pricing in 2026: Plans, Per-User Costs, and Feature Limits",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDNJVGVCeJyDA9lSlhxoMSPeFCUqi9CMgHa0nIjBctIOu3wn+D4RnF0lbgeFuAkfEZpL9lKYtzsNYUmG1fev1T2bJ0CTyXwDu4xqYCP8qFD/hVJpZC+Zvlr0x6sodSDkSBsGqGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Slack and GitHub integrations and access to Linear's AI agents."
+        },
+        {
+          "type": "text",
+          "text": " Per one source, "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "The free plan has unlimited members but stops at 2 teams and 250 issues; Linear Agent is on every plan, while coding sessions and Loops draw from a pr...",
+              "url": "https://coline.app/compare/linear-pricing",
+              "title": "Linear pricing explained",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDA5YQGyEV9Gkz89/IxoM29PCh3sXFwAr57e2IjB8MYWEtjrOakZ0XennuAPuXBX3yg+ckRFbmWTOi6bUMFcfI90kVmcTtJT5c+r8VNwqE1O668N882+NERoEZ4PK01pViNIYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Linear Agent is on every plan"
+        },
+        {
+          "type": "text",
+          "text": ", while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear Agent: Launched in public beta on March 24, 2026 and **free on all plans during beta**, agents are full workspace members that can be assigned ...",
+              "url": "https://www.siit.io/tools/trending/linear-app-review",
+              "title": "Linear Review (2026): Pricing, Pros & Cons, Verdict",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDLLdY2hpr8m2bOsT4hoMlHVGByLRTpXAxKAkIjD5RIyHNOoQSZMCqYmh8EWMEtSzdJ+o6eSIm0sWS9EWiFHIXPtcyAUNPrwiUNivxF0qE9qhwyNTWg6ZuYglv6NgYqcj2vUYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "free on all plans during beta"
+        },
+        {
+          "type": "text",
+          "text": ", so that may change.\n- **Core features:** One source says the free tier includes "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Free: **everything a small team needs to try Linear, including issues, projects, cycles, initiatives, triage, customer requests, imports and integrati...",
+              "url": "https://coline.app/compare/linear-pricing",
+              "title": "Linear pricing explained",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDOxkj45qTgwZzRvlCxoMDQzboCwXC4yCUcdfIjCgnbCeE00mOK0xD9Ym9eYRFCdQvGl5KJ+/QCEtwjRqsFtuAedR2znJmXyFk8lD34YqEymOQ5UWvbqeOYfNuHkfY72HdFwYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "issues, projects, cycles, initiatives, triage, customer requests, imports and integrations."
+        },
+        {
+          "type": "text",
+          "text": " It also lists "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "| Plan | Price per person a month | Teams | Issues | What it adds |\n| --- | --- | --- | --- | --- |\n| Free | $0 | 2 | 250 | Unlimited members, 10 MB u...",
+              "url": "https://coline.app/compare/linear-pricing",
+              "title": "Linear pricing explained",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDDG9obGzDeqegeAgCxoMoi3FDWqgfSi/opEvIjCHYMszBLllAn77lc/wSdNzBsUS6/PIGMozu0fk2D6MaoNXqQqlHQgvoe4yqENT1W0qE7b1VbI9Y5wqg1sjf6GOZXxP6M4YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "API and webhooks"
+        },
+        {
+          "type": "text",
+          "text": " and MCP access.\n\nKeep in mind that if you downgrade from a paid plan while holding more than 250 issues, "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "** If a paid plan is cancelled and you have more than 250 issues, you can't create new ones.\n\n",
+              "url": "https://coline.app/compare/linear-pricing",
+              "title": "Linear pricing explained",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDHm0UYgnSqH3VK15uBoM1qaT+rp/kjTrcriJIjBaLyhJIVev32er+vYJIA+v/dP2/n42BZFrmDMoLJB9a2yJzW8ho7J2OiN+00puLvUqEyKvOSfNHwMPp+fEQoLwuR5InrUYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "you can't create new ones."
+        },
+        {
+          "type": "text",
+          "text": "\n\nThe paid Basic ($10/user/month) and Business ($16/user/month) plans, billed annually, remove the team and issue caps. These details come from third-party review sites, not Linear's own pricing page, so check linear.app/pricing before you rely on them."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 13820,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1205,
+        "output_tokens_details": {
+          "thinking_tokens": 554
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

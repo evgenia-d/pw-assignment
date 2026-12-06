@@ -1,0 +1,470 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "Is Linear good for product roadmaps?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Linear's roadmap works well for a single product team that already runs its delivery in Linear. It gets weaker as the roadmap grows across teams, quarters, and non-engineering stakeholders.\n\n**Where it works**\n- Reviewers say it is easy to use for keeping product roadmap and backlog information in one place, and that it gives the whole team visibility into work status. It handles a single product team or 5–10 teams well, according to one review.\n- Setup is quick. One reviewer says that projects with target dates produce a clean timeline in about ten minutes.\n- Roadmap views update automatically as project data changes. The roadmap updates automatically as underlying project data changes.\n- It's cheap for small teams. One comparison notes that Linear is the only product they looked at that offers a free plan.\n\n**Where it falls short**\n- It is project-centric rather than outcome-centric. There is no native way to track business outcomes or KPIs alongside project delivery.\n- Cross-team planning is thin. Linear shows project relationships but does not have critical-path analysis or resource leveling. One review adds that cross-team dependencies and resource allocation across quarters are things Linear doesn't try to do.\n- Hierarchy is awkward. One guide notes that a roadmap item may span several projects and teams, and there is no clean way to represent that hierarchy in Linear's roadmap view without creating artificial parent projects.\n- Stakeholder access is limited. Linear does not offer a \"public viewer\" role. Sharing with non-engineers can mean paid seats or guest access.\n- Sources disagree on milestones. One review says Linear does not have a native milestone entity, while another describes using milestones to group projects into quarterly goals. Check the current docs before relying on either.\n\n**Practical take**\n- Good fit: an engineering-led or single product team, a roadmap covering one or two quarters, and stakeholders who mostly need delivery status.\n- Poor fit: multi-team dependencies, outcome or KPI tracking, portfolio-level prioritization, or a public or executive-facing roadmap.\n- A common setup is to keep the strategic roadmap in a dedicated tool or spreadsheet and use Linear for execution. One guide recommends keeping bugs in Linear's triage workflow and reserving the roadmap for items that require deliberate prioritization and cross-functional awareness.\n\nSome of the sources here are vendor-affiliated or low-rigor blogs, and one cites a \"40% fewer status meetings\" statistic that I could not verify. Weigh the feature claims accordingly. If you tell me your team size, how many teams are involved, and who the roadmap is for, I can give a more specific recommendation.",
+    "usage": {
+      "inputTokens": 13373,
+      "inputTokenDetails": {
+        "noCacheTokens": 13373,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 1598,
+      "outputTokenDetails": {
+        "textTokens": 1140,
+        "reasoningTokens": 458
+      },
+      "totalTokens": 14971,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 13373,
+        "output_tokens": 1598,
+        "output_tokens_details": {
+          "thinking_tokens": 458
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "I7a1UkdD0slgyt3Z",
+        "url": "https://www.softwareadvice.com/product/524860-Linear/",
+        "title": "Linear Software Reviews, Demo & Pricing - 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "VcOFiv6YQT48NxF6",
+        "url": "https://www.capterra.com/p/10026109/Linear/",
+        "title": "Linear Software Pricing, Alternatives & More 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "15 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "gTQG8fPDLc5M0zxK",
+        "url": "https://www.capterra.co.uk/software/1072683/Linear",
+        "title": "Linear Pricing, Cost & Reviews - Capterra UK 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EASfE9Z7SjE5YFr8",
+        "url": "https://ventureharbour.com/product-management-software/",
+        "title": "5 Best Product Management & Roadmap Tools for 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "238 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "TF69hbDxJ9iTJxjo",
+        "url": "https://www.productowl.io/project-management-software/linear",
+        "title": "Linear Review 2026: Features, Pricing & Analysis (1.6/4 Score)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "329 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "U4daoMDeLWpDhFHd",
+        "url": "https://blog.feedvote.app/linear-roadmap/",
+        "title": "Linear Roadmap: The Complete Guide for 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "172 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "e2EkxmIEsWudORU0",
+        "url": "https://showmeyoursaas.com/articles/linear-roadmaps-projects-initiatives-cycles/",
+        "title": "Linear Roadmap: Projects, Initiatives and Cycles Explained",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "4 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "hQ2cAgTcQ9dPPWSQ",
+        "url": "https://www.ideaplan.io/blog/roadmap-templates-for-linear-teams",
+        "title": "Roadmap Templates for Linear Teams (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "269 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "L5q1z8i97XXZc0V2",
+        "url": "https://www.ideaplan.io/blog/linear-for-product-teams",
+        "title": "Linear for Product Teams: Why PMs Are (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "296 days ago"
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLjtfP2qq2CAKWP67LK",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSxAcKEAgUGAI4AUIIdGhpbmtpbmcSDCL6MHKED1stVv1yDBoML+b2GYP5KAZT74vjIjBrdZyeohJwNHoZwMSTH+ikO6Lu/BWbjcXknkhgLOQBH+DiApd1EHQxmQpjydELWOMq4QaAWOEoYs7K4oCWO5TPAarC10ZsjGCCDdDRSA61vQrVePAHxWmhaq4262dgaLIADTHgB0WZRy2nc+bHHjpsbh5prVKVKGRO3vP9RKWb6TUDSHaZlE0fHzvGEpdYxDZFkZ1whp7cq/wtTTnYdrYHN/ACxy5NiiK1BDIiek/SR32tg88HzRGPu6KSXGMAay5VNVQUlOypfn6s6F/PjpDJLAjsAa/mMRzgyfirl5L2eyTl/RTL6NfPWXeKijMrHfzmV60mMPnq4Jg/Ulp7y5TWe6roX/KzN5Hrx16NI8l7WrpzAq6Yb+s2WEZ+YYfLraPO/VD4+xqvjiczlWwsKIFTe1SHFok74yuLi4IBC5fuzbd9opc9VxZx1X2idtNEZm2dc0klpoYGeaDXpaabkgAJqD3VGcKG4weu2qh4R6lq09Ta9Q+wt2VpY30c3rwAdjlDKaHQaQNLoBZifrFz7uKlmhpWiWDkwdCkYWmhwVUVJxv6k/c9y299E/nVJXFCuIq4oqhEBaDU+sm1nfhd55RuXTmwnC2jvfUVbw8/+YHKwuXgeAqCJP44GW+ZzuvyZhV/ifHZ6Wz92Qdij6yH1oD/Ob3MEynNR+jPNcV84yj0SNYfiMn/xqR9yyFRky2oc+Ys2s26RYexMmyYKHI1n4dox55urAHYT1QknfkT/yUXlfZLOrEexwmqfeQUVGWFbrlcyduxR/BbSRvTz7BIYIb8VcvWhJvSIBBi3ltbJYDSBE46RFFkJZPCvPEnR8BGV/PRxTYOKOLQ9f5a8et8mJAf4rIlWWQvDg+fOdViwAUxTDFh7tYmu2hGn3ZUj0jZH1za9viaMl1J4Uf2ycg04v9YWvXJDqo5BiZtBVLe2f/YoRrfF8MQzcqr1lfWkhFZi6wA2Se4lap4kCNRRqLqpv0dZrC4CGrcncHvx+cOUO3wOtogsLSuCCQSBb/nvTDPoABMNVnmd+ylOitAzwznN/4tG8FkkZvW3PpaHXhNUrb/cctV+M3SsXVY4QaCpx5qNeSb4reMHZTtjQ5oyxWoEQWCzHe35+2D0XFrVHEGSgNmc2nLJjgOpNwSPTTnaFdcvIsoEO0UvrUQCMdoiCaRr0M7vI7LGk1ygcJp2ViiGRz4h0W9dkniYN9pB83VFzjDFcPqE6nJGAE="
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_014qcHFXybAYZRmRacWk6WkF",
+          "name": "web_search",
+          "input": {
+            "query": "Linear product roadmap review"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_014qcHFXybAYZRmRacWk6WkF",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "Linear Software Reviews, Demo & Pricing - 2026",
+              "url": "https://www.softwareadvice.com/product/524860-Linear/",
+              "encrypted_content": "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",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Software Pricing, Alternatives & More 2026",
+              "url": "https://www.capterra.com/p/10026109/Linear/",
+              "encrypted_content": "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",
+              "page_age": "15 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Pricing, Cost & Reviews - Capterra UK 2026",
+              "url": "https://www.capterra.co.uk/software/1072683/Linear",
+              "encrypted_content": "Ep8JCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDM/kw4iUGxR74ckmzxoMv5tgS4rYnHMBXQmlIjAUsm8HSX2Hn4qTDIs+LmCOKlfX8R6We+EGjpeBQa/K61w0QGVwZJWK/6wrWuZAJnwqoghU4qjVjX5OXPXgD+sPqslxivMnH6MCQgqwTh1htipyobY06+aogtcT0J0KS814oG7B4Q25WDh9QP0j1WZb7KPIZTSqBNDAoEsPnxzuxOWlnf7rjiqGg+gKQ1n7cKx2m65G5/gy9qKZduJWunZIRvAMwcjLewUqTtU0upzAIYuQOjzrb4iqQFe+AT5SHYdnrG3jFIYmuFPWf8WkSkBYHTC5l+Bg8UR6kg5P14Dg6r+usLw5RW5wWW2ZV06MX/Pyw365Or0EHBaBqYVLVsYV9z9FQJVSIZNIJ1vt5I/4gcYKy9yt8s6WGkr4EIR1o7biYOMIFbO1Yg6Ct6qXmoj3xyPw3esarG6MF7+hqmcWmJHChE9xip7gPO31bQ5MsIvN0nA6jRXXjvL1r6qrX41G9HEQk5bMCK2/k/F07Yr3vBmyKmzxzINsLyb7Nm8tDPCtqGHT9uQV25DsgMBLAx3e6d7WqiInvJaqjJkB/PAVPfuaYChh0uLsb+4Vd0ZFlQOJQR35+rAabSNTFErDOIcEMay28y5eqLZjosbY9a3EzJKOCSUw9C+Ig7sOYV9NyFS7xhCcILsGxmpuIWEOOpTtjXy9YHDMoakHDvtA7BWmkvJ/XgcuPhXKx8w03vztRTzixJNoVsRm0L29HqUU9vHlG0dPlZvI2JW+49/mpwc2d7fZJQ4uhko2NX8tAccjzocn3AyLGdZ4wT8mKzIGf0XqYgWRD34XtSjPRPhZ2f7Tjjv1+3vJKiLV7Y9fwmcPGU8yv6GvlWxV1f2ISs4462vWhBsX+iUg8poEmUtbh+KPE+3MChSjR4q7tFnIQZ+oSz0S8bhQDcZM520S3k18LrFKLNqoPOs0Qd4QeCCvjKllCyBtu2Z4YruqoiHhreximRfv8P+mXAf6kGDhn9DXu63X5Mw7zRPABc73Wt9aKqqAuWFwvLkllUI8OojIIM9yipaoDpeALM0tjWCVj1MDjTzIkvv+6eBsG4wNc60U/AMbncb3Q0z5BtyznnBEfGguBUxHv+B/Y9LFAiYNYIYeDwYFiZdGPrSIYonyC6gfXS0MPOfGq21HanwFCaIo6YW2MZuRWbvqegxoc2hix6pWRYxOiyssmffGo/WuZzqT8/4D5TzTL+bp02QfRLXUG1hSQmbCKE5hiNQzUXuyE6xn7WH031tKRVamlii96iHIsrNA/2jequEToL66qYgueegtAVaSY+3kCLJArICHtkEhuFfiBckvSlmbeRayL5bh+jn69tpL6fdNvNFXmKO2Rv2DDYNUdRICIMD2qWU1pGPoCW5+PpB6s+e8G5/I91n0zs075iGF3PJyKTId1dRApNx4pJUDfvbe47S2SiTSSQ1WhvDE3x39MZ/RXfKIwOv5hXPn00yLypWMQvmIQM1XEjKYMQR3iNO3ARgD",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "5 Best Product Management & Roadmap Tools for 2026",
+              "url": "https://ventureharbour.com/product-management-software/",
+              "encrypted_content": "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",
+              "page_age": "238 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Review 2026: Features, Pricing & Analysis (1.6/4 Score)",
+              "url": "https://www.productowl.io/project-management-software/linear",
+              "encrypted_content": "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",
+              "page_age": "329 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Roadmap: The Complete Guide for 2026",
+              "url": "https://blog.feedvote.app/linear-roadmap/",
+              "encrypted_content": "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",
+              "page_age": "172 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Roadmap: Projects, Initiatives and Cycles Explained",
+              "url": "https://showmeyoursaas.com/articles/linear-roadmaps-projects-initiatives-cycles/",
+              "encrypted_content": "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",
+              "page_age": "4 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Roadmap Templates for Linear Teams (2026)",
+              "url": "https://www.ideaplan.io/blog/roadmap-templates-for-linear-teams",
+              "encrypted_content": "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",
+              "page_age": "269 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear for Product Teams: Why PMs Are (2026)",
+              "url": "https://www.ideaplan.io/blog/linear-for-product-teams",
+              "encrypted_content": "ErIMCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDIZebL13YoHGlSDK5RoMJV5zs880enyfbMJhIjCFoOVxp12XWWOLzh4fD0tM4QcZoJlzjQyVqemGzxp87QSh0tAlWjz5rIckpO6Qw+IqtQsm0Fzh+aqJi9GnSvvtAqkJRWZW0NNFaUqHItwrFE6iG2BGDCKlPXoMhqBaq0XKVW3K5OfvFewlDNwfUePkQMVmEA8DJON9ssOuKAuN8dgArUI/XSoKMu5iQn7sko36BDmHmgu1ykW1L3nrCtQffIJygwwsxmboxdbPujTydPdx2wjR9/hTvh/U3MvVygPrUYB1UhKcNf2nt2HG764x8BNAGD/f1qqOPzfmG97mLxmQtaxM3FUxgHRl1+ka6upAZNRKrW1XGUbHXtM0Q8LQcqyzK2mLSnBzPvNESSXp4J4AOYKCtAh5IN8h1GvKria24DaziSsAUm9cXpcD7fr33OPjIN5d6bGWPU3Z8tFctC8c4tK88VWq25syIkmCDWyXEdxY1g2naFOBMXPB80qjkSQQFo3T1oc5f85X8WDA0c2mrwFGL5U6ErupKwdYPgYB1JjO5Z5cY8dJFTXHRfBvZECE3mrc1Xp4oeLCiDdGUZPPkahfmB9b9qlMWv7/VEzjUwpvnzrACtWt12ZOBqNpqOcJikd4YJbzyyvq4NRb1RSaJ7BdPjxTde0XkNxNcTrUqlXimMiZfmukhE+5j+Vst76mzdOz283R/We36eSwgHVxwEArxZ3V1Gj8wQAAE/LQoZywZV6C9wU+QT551JZ/34Z2nLQDKVwA+nH99bhtB6XwdYM5hpWkE+1mfPzAbLErW3s/3cqOQhzl3+dRF3WHXcsUjVdjVy6rf+ZAucMGdGUKkpLZJRaB/lJjuyXIeTEuNnNz3J8UAp/ro6CIOX7J73ZuU4FcdAb7hmpYlcps3ZlBrmPOQXtIRBjvSIRqmLuxPNwroIBeY/J/QJgVbs9+VVXP3nseAZrXNgDLplbt9wcPu572J0aU0yK8/XbvcQpvc7AZfQ5jCvTlmd/zJ2kixbFUa44fOhQNqTwM+gFpWu2OJ16IQRgzGqvz11f/Pb2zy8lZHBbsO9NOZUDL62PeHkdrpuevIjAEcQUDc9JSfSpoSRoGdLiCn0NqO6tfQ0QVR72xkLMXtw0JT/JMhxlKFIa5diWFwI4akEuvpzzjwQFLn1nlADBrZMtZhufNGmegpJbmYEU2HXhwLUTM+u4zp5i4yX1VKp47DVV0skGJ3R9EvVUPbBCtPW/jIhF/ic/78KsNPmvWR//sGA0u8boPP/fAM991moMu1kazSJ9NCeFnSygNcmSg567yLpl7hO8ZXqDeSDyz3AaYq8Msza4i8W2+1Zu8yfFEoqxUE3an4Mg5Ei52QVRjPVKWqNgZtMj1fYgfPygA8qKXxEOw3gRE/PH1s5gW40KTjVSfV4Ec01BOTrTVDC+Wcnk88LG6PYxH/Qaqza+UQ1ArRbfpjlHD4xqtWSiDX85QB9VO3YKia3vWLDkdgSRtEs2iS/3OSgIRhMC/dgMf36SJ5OUjchjvDezys4YxZU2AAie8q15oGMCk2jb/uHPP8BXKAXc1VNGgmeOdCJU+/MwwE5GaH7Q1UriAdlUTScNU/wp8aqa+8PyL8ZHpZDUJakY1wChoyfQWtfxRFRr0ru0YCN6EnOxRF8ODA8lssGLXS1oTdN2v2up76h0QWfJt4ijDbPxudC9ThVFExXcfnrLWg2+dUmMl5BpDty69v0AdO/w2V00uhw+qzinpLKXj43RuByIrYv81/VhFFFo+t0LOspPbmXZce+QLYfb29MgBvSFniIHeMJmyE8fX+FatiUG7y5pcLMWqWjTi5vwyveE+O4dTnAxu2aYnpfkCbIhxQrcZ6zIINsgBqFfnPAdyoFa7vNpfAk1+by5k7qsgjRvz53d/g8d5w08YDh3sQPWk4US8mlb8v7MjhHpUTgHE2cU/t90LtqeY97dDdWWwy+iP7haajVrYS8cIIx292quBWZfTbxs1TWSe8xLHmDSdQZvKt9P2KffaMZmsdrRZkP0uESGbN4ZP22ohzNV0kvYYAw==",
+              "page_age": "296 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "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"
+        },
+        {
+          "type": "text",
+          "text": "Linear's roadmap works well for a single product team that already runs its delivery in Linear. It gets weaker as the roadmap grows across teams, quarters, and non-engineering stakeholders.\n\n**Where it works**\n- Reviewers say it is easy to use for keeping product roadmap and backlog information in one place, and that it gives the whole team visibility into work status. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "It handles a single product team or 5–10 teams well, but cross-team dependencies and resource allocation across quarters are things Linear doesn't try...",
+              "url": "https://www.capterra.com/p/10026109/Linear/",
+              "title": "Linear Software Pricing, Alternatives & More 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDN5oEV98rrBWBpRl1xoM3T6xm0IP5MslLNXDIjC8A+c/mCfp7OL2Mr3z+84e9PomZIZj32kxKEi6cnMV4PYpHd7xZJXYzjaLZDMcafoqE6BJoaF5ez9RrnVqle1igwtLQVIYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "It handles a single product team or 5–10 teams well"
+        },
+        {
+          "type": "text",
+          "text": ", according to one review.\n- Setup is quick. One reviewer says that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "### \"Left Jira for Linear - Faster, Sharper, With One Real Tradeoff\"\n\n* Roadmap view: Create projects, set target dates, and you get a clean timeline ...",
+              "url": "https://www.capterra.com/p/10026109/Linear/",
+              "title": "Linear Software Pricing, Alternatives & More 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDId8LEkI24EJQp8gxhoMBMkwHMaNhYpySDReIjB+mANVTfbjS6/nLpToMwO8X6+Dp4cBPUFdXYQ6Ibd61xEpsibYEvhCZIJrBxGIO9IqE3fDvsIT+lz1wGCLeoLuyWQn3dcYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "projects with target dates produce a clean timeline in about ten minutes"
+        },
+        {
+          "type": "text",
+          "text": ".\n- Roadmap views update automatically as project data changes. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "The roadmap updates automatically as underlying project data changes. ",
+              "url": "https://blog.feedvote.app/linear-roadmap/",
+              "title": "Linear Roadmap: The Complete Guide for 2026",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDFqnnMxv4qAvcZdnpBoMo0WB/IUiQsP0bpbRIjAkqDX3Ieol9bZAZeL2mg0/7Hd4QW20nA45rdrHbgRVM28c38Z71GF/wx1SY5l6KyUqFEzc0qXK/FMSka34doN7nt8WS1jvGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "The roadmap updates automatically as underlying project data changes."
+        },
+        {
+          "type": "text",
+          "text": "\n- It's cheap for small teams. One comparison notes that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "As you can see, Linear is the only product we’ve looked at today that offers a free plan so this instantly stands out if you’re on a shoestring budget...",
+              "url": "https://ventureharbour.com/product-management-software/",
+              "title": "5 Best Product Management & Roadmap Tools for 2026",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBf72cnA1FE7gyMsPBoMwTGCkOgR8djkSiN2IjCEJuRJ7QLnQCn9VTIgLaMiWh04NKch4Y61EQV9L8mOTZF8ze8nITVOjtkPlOf5NrkqFO/Z1Us+KRQ43AKN8OefcvlVTjKHGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Linear is the only product they looked at that offers a free plan."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Where it falls short**\n- It is project-centric rather than outcome-centric. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "There is no native way to track business outcomes or KPIs alongside project delivery. ",
+              "url": "https://www.ideaplan.io/blog/linear-for-product-teams",
+              "title": "Linear for Product Teams: Why PMs Are (2026)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDLlSVv7WOM7S3vlS0hoM0ZaJt91a1/TE/vVrIjDFkpaxtmI31Gey+1qzoCw+TTr4jQbtq5Avl8v51+jfkVwrNex8g32CyHX+y3W4wswqE/NfXOxq6SdVw2YczQF84rlV68AYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "There is no native way to track business outcomes or KPIs alongside project delivery."
+        },
+        {
+          "type": "text",
+          "text": "\n- Cross-team planning is thin. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear shows project relationships but does not have critical-path analysis or resource leveling. ",
+              "url": "https://www.ideaplan.io/blog/linear-for-product-teams",
+              "title": "Linear for Product Teams: Why PMs Are (2026)",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDE0aHHHUSIX+I4J0khoMGYmopiNJjpDarBKVIjB9y/OP8bbvkZBLsQAOuFjAUL6dLnjiu+2GUEVhSZnF3IvU79twBy8SKwnxFV2L+J8qFE2fRZh+omD5FrzhKOZOVAiKvcBKGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Linear shows project relationships but does not have critical-path analysis or resource leveling."
+        },
+        {
+          "type": "text",
+          "text": " One review adds that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "It handles a single product team or 5–10 teams well, but cross-team dependencies and resource allocation across quarters are things Linear doesn't try...",
+              "url": "https://www.softwareadvice.com/product/524860-Linear/",
+              "title": "Linear Software Reviews, Demo & Pricing - 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDJB7HBaxC9mFcWU44xoMOmQIxDCVkDOeGWEPIjCxeDcs6UECmonz6INCSTWMkAo0sQDiGwUVF0mpcm1FIyh0dnNU2spUgfHLRpeUfBkqE4aB7XtOtORKf5Z4JGjHz2npEbsYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "cross-team dependencies and resource allocation across quarters are things Linear doesn't try to do."
+        },
+        {
+          "type": "text",
+          "text": "\n- Hierarchy is awkward. One guide notes that a roadmap item may span several projects and teams, and "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "There is no clean way to represent that hierarchy in Linear's roadmap view without creating artificial parent projects.\n\n",
+              "url": "https://www.ideaplan.io/blog/roadmap-templates-for-linear-teams",
+              "title": "Roadmap Templates for Linear Teams (2026)",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDI+6x70+u1W1UP5mnRoMtq+Tg00/tMG2iT9kIjD8So6BbULmPM27ikj3QwACSM4QMpExNekjwWey7B5sTUNsoGTRiK5bPD3wjbcx/FYqFNng28lKu/MNXexdp/15Hyzt+/tSGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "there is no clean way to represent that hierarchy in Linear's roadmap view without creating artificial parent projects."
+        },
+        {
+          "type": "text",
+          "text": "\n- Stakeholder access is limited. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "… Linear does not offer a \"public viewer\" role.\n\n",
+              "url": "https://blog.feedvote.app/linear-roadmap/",
+              "title": "Linear Roadmap: The Complete Guide for 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBWjYnGe+Hx4/vRkbxoMza7tKr3c5tjoTqGfIjBKDPUpIdLl6lqyBZJXwAk+QpNLn/ZAVvvQYeV28bCGYc6rivC35qEC1rprVMj5pNMqEw7Io93aVC36lWbxWpDJ5ka2qMoYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Linear does not offer a \"public viewer\" role."
+        },
+        {
+          "type": "text",
+          "text": " Sharing with non-engineers can mean paid seats or guest access.\n- Sources disagree on milestones. One review says "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear does not have a native milestone entity; users typically simulate milestone tracking using custom labels or by leveraging roadmap features and ...",
+              "url": "https://www.productowl.io/project-management-software/linear",
+              "title": "Linear Review 2026: Features, Pricing & Analysis (1.6/4 Score)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDA9b+g9EhlY16WWxIxoMeBy8yKX6nPAXseSvIjC+UJTNySp6YfOX0Xu/uY2AlT6WY5gYn5OD594w0NXIY1DLvczm6oQBBijaorvWYD4qE4+74KGNSOqipKTsW3JPS1aA2vIYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Linear does not have a native milestone entity"
+        },
+        {
+          "type": "text",
+          "text": ", while another describes using milestones to group projects into quarterly goals. Check the current docs before relying on either.\n\n**Practical take**\n- Good fit: an engineering-led or single product team, a roadmap covering one or two quarters, and stakeholders who mostly need delivery status.\n- Poor fit: multi-team dependencies, outcome or KPI tracking, portfolio-level prioritization, or a public or executive-facing roadmap.\n- A common setup is to keep the strategic roadmap in a dedicated tool or spreadsheet and use Linear for execution. One guide recommends "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Keep bugs in Linear's triage workflow and reserve the roadmap for items that require deliberate prioritization and cross-functional awareness.",
+              "url": "https://www.ideaplan.io/blog/roadmap-templates-for-linear-teams",
+              "title": "Roadmap Templates for Linear Teams (2026)",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDN2V67KNL36C+FhyOBoMVTBto82CZ9pZjDH+IjCXWh4CuLMuo7SrTD978WIwR6jBNTtwqSmKgbbeMaWdDYkaqUPNjqxg8N7TaTMuzv8qFE3ZFfkree1fm2TaNwGPoaOQotmCGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "keeping bugs in Linear's triage workflow and reserving the roadmap for items that require deliberate prioritization and cross-functional awareness."
+        },
+        {
+          "type": "text",
+          "text": "\n\nSome of the sources here are vendor-affiliated or low-rigor blogs, and one cites a \"40% fewer status meetings\" statistic that I could not verify. Weigh the feature claims accordingly. If you tell me your team size, how many teams are involved, and who the roadmap is for, I can give a more specific recommendation."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 13373,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1598,
+        "output_tokens_details": {
+          "thinking_tokens": 458
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

@@ -1,0 +1,409 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "How much does Linear cost per user?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Linear has a **free plan**. Paid plans are **$10 per user/month for Basic** and **$16 per user/month for Business**, billed annually. **Enterprise pricing is custom.** ([linear.app](https://linear.app/pricing?utm_source=openai))",
+    "usage": {
+      "inputTokens": 8447,
+      "inputTokenDetails": {
+        "noCacheTokens": 4000,
+        "cacheReadTokens": 4447,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 158,
+      "outputTokenDetails": {
+        "textTokens": 61,
+        "reasoningTokens": 97
+      },
+      "totalTokens": 8605,
+      "raw": {
+        "input_tokens": 8447,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 4447
+        },
+        "output_tokens": 158,
+        "output_tokens_details": {
+          "reasoning_tokens": 97
+        },
+        "total_tokens": 8605
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "6j9YeQe9YznmwArg",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "IPjhPhkqZkhfKZPu",
+        "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LOCMInrnyxbZqqJJ",
+        "url": "https://linear.app/docs/billing-and-plans"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Ug4wPkbLhoe4gySh",
+        "url": "https://compass.reasonableproduct.com/saas/linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "cejIz5JZpMEhdJcD",
+        "url": "https://renewalmath.com/pricing/linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "8DNPxiIzVhYTVxrK",
+        "url": "https://fewertools.com/tools/linear/pricing-history/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "0JaWA0DAM9NtUOAp",
+        "url": "https://toolgpa.com/tools/linear/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "MQm65PjDAorBX8vB",
+        "url": "https://www.g2.com/products/linear/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "qzARQuOWl1oRgfSN",
+        "url": "https://appbreakup.com/pricing/linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "MSiu6bIqr4W746q1",
+        "url": "https://www.consultantsinabox.com/linear-consulting/linear-pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "A0MszNm5Okjtpp1R",
+        "url": "https://tools8020.com/tools/linear/pricing/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "jLLoMJhxDKA0IOnD",
+        "url": "https://fewertools.com/research/pricing-2026-10-09/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "GfkXyM6nJK68BgNP",
+        "url": "https://www.youtube.com/watch?v=4EUpLTlyLVM"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "X2EWfYnCU1cqOehy",
+        "url": "https://toolgpa.com/tools/plain/guide.pdf#page=7"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "diJMbA6HaJ3LlCLc",
+        "url": "https://cdnc.heyzine.com/files/uploaded/fafb06a73cc02c130d428eee58856013904958c5.pdf#page=49"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ryJiuFDM3U8OSUhS",
+        "url": "https://www.reddit.com/r/softwaresworthpaying/comments/1xahy8w/is_linear_worth_paying_for_on_a_small_software/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "sVpS6tRXtkDS37fQ",
+        "url": "https://cdnc.heyzine.com/files/uploaded/a74a9d874b386dc70a0e576daab89b1bd53592df.pdf#page=49"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "sDBzezwlC5B60GkQ",
+        "url": "https://test.post-gazette.com/data/publication/index.jsp/Linear_Integrated_Circuits_Choudhury_Fourth_Edition.pdf#page=3"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "d6iB6Y09sYfE9dFP",
+        "url": "https://test.post-gazette.com/files/Resources/index.jsp/Linear_Algebra_Its_Applications_Gilbert_Strang_Solutions.pdf#page=3"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "cfN4N2JP0m0yowS2",
+        "url": "https://test.post-gazette.com/files/detail/fetch.php/linear-algebra-with-applications-8th-edition.pdf#page=3"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "0CMhLw0wMEBdnxeP",
+        "url": "https://linear.app/pricing?utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_0dc60c0fd371c4eb006b148b2cb30887d2be2d18e0708b3481",
+      "object": "response",
+      "created_at": 1796508460,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508464,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_0dc60c0fd371c4eb006b148b2d428887d2924ec7d09ff56f1b",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIswAKUHA6GZeOuqjyJr0LkWEsnqqd6OGG8FrZYPncV022xedmgQQ7awKG2EIfBfx-xU1a1J_r5soWM6qWqw0HAHvhm_Gq37kh0e3zvHvKvVs-lWxkoAOFUtUgDhJP19h676941hzbChDoPBb1yPW6ncCAS7M89THwnZu_4fZ6x4oUC_BRcao0jaVW8zdviol766WCSNuV4woUy0ER3C9ZZUaQhT71RMJQtPBD48t5b99-hl5QZP4ZkxU8xM1eCi_4D0TWJtV3gbRcjORYMUCsH9Bp0az4Cyj0_RLQbFHLNSXbjG8E47xPDpx8bv0tPGPu30IjLHGPnW23Mztcg5GO1Qqp6HHDu9fiUmhnL74hqoi6RhsBfc-Ov-RIf5HBG4ACsnY6YGbzKLuXQPz1gwWR3V2zMgwqf8PxQJiOqe24jMJPHAUL8fN02Mm7r6KXkhDMROEI3ETWyqsIJbCJj-KDyGQkx_Le2bFxPVVo0e4XqvdUhz3a-Sh3PFM3H-GDda3ULMujYVmW1rjKcJ5QqCrGKGBsvlF4GbNC3lpC87uCxqte-dB1NoLrDYJJVocl5Ow5lioNkjtXM5o_cS8RWWXPbskcDrRXUcWNpXh35iXl_kAxBObuXrVJ8AvmouB_MY1e18D8TNwl6tXFxY1bCmMVGyLTOrjL-IYhBn8FBd41Y51Magar6imjPX0rHCNX5HoNHHu5lZfwoj4bXMTQUtpEoRqQqTYeU76lQ0wI_73Om9xMVi8CRvd2nGsEsdj_MyAHfnOyYCi3ib7Zm_P5RBzYF2SgBQ6shXIVX2EcFqXgg8UDBHBSNER6TKb0KXk_Jj-7dlbc2j7-7PqjVSn31-1wmSUVyR6vXLbmRmcXlxpr5gOJNDUVgBluR1la5OtJPkCi-wbVRmwKLZzLw1fi8MHKtVBEFXmps206IF71WR2K6nM5c_3KwOnxpA1fnbsfUMk5IlBDGgbdQ3eDc936DMmKHeLYGAnhMtFMr6dWGwN-14LbdxRHxhxP672QoIixV5l93HidxAAoA6PZyVTqL34BTT3sjlsgsFPUckz5GQN5VtS7DvQsloeI8b-YLhG3OmPCBl3kThzGou_MgPPl-I8VGAc222E1FiMJvO0EIojS4b0v0ZKNK4Ffn4bI4Gf_8ws5uEXprBIglLM6DUG0OpZk-js0jFho2aLPuAYjzU1bFBjs_NYRNycw2S8_5gWlMZGozQqbC1oNyv0JnC2QwYDV-J2t80znNiHNuHlKTibdf__PooPTUMUYredE3yPmYg78tZ9eElBMLj4XGRc5dBXW6mPF--392q1HO-FbnDRlNaAJ4CL8IsUBWF-OyOST_HHyw-C-OapxX-ktDSwveXkIYf4s7TFYJyzWLWfDCt3uDhlQcagsboyuD8dEgIX-EAa1oxWRU_wsy0r4lWu6ea0njo-ZrwsCmyMQ7DjgzChlXUHG9mTIyS0Ly_p67dpIADUSYzOM9sxNlBkwBMZlcXNj_O8JEOXHPmPPedtrU4ipWykqNI5BwZQFi67DxldtMyqO5DgZuoHn9XOIhLrwET3u9kTgXUnh-z4z7I2wCz0nRHWPNLFQhP2HNbwpEUzqMNa6v8OoVrh6CpffZPRvciKFunPFEObHgI-zTTLz4eYRUxJHuiIER8Oo6rKHKSfP1i5IXkHHg5jD8i9zXCRx-GE2qC8F2jI1YznhOgB2MhyKJHutjPKkwReeI70ul--ini0VsOUc-BYhvlQvu392Q6yNIv7DWzXmDmKsSfmk518P1li61WSbFG0IylH-lpinqV-ZSRzaA6wZDfXBf4GYUs8UDkG-un8ZFQhT-r4vP9HW1X-ietVtbnEXuGPDzC46zehIv51w_bZA5CtZ-sEzYSDKHppNHAuZPveS1QHAjjI0Uvtp3r7lFhrFDWO_zpOOp61Akrd2g0fUh7BDkIbv41FL34eXETfknRBwL9NvmwPe3NhUwPibS6Eyip4Kzt6JsHrhm3UqKpDcDa614uK-DdJl4DJ5iPb-MAUT97y2GeLt2kHeL75Y5s_kdhgrB4uKB7NhCw0Ak8Z8huEM3CSYSr76abQQFLDsaoK9voj_5tqbHt1T7C3GDJFOnGNE02u288EestWacJzU26dtSrjhmIO0-AfWmSKFodPJSbUz6kOpEw05d7kMqKaElLhOUG4Jbw9u4ILeNBU2CYcbzrPS4mwpWCTofuh2_lmCdeGw-MSiy25Dzr0iwLIWffPdJso4CMPpNqg7LAB6C-HgoFMrFJYNFIcRsZ0tIjBUpBfhs4amILEGbmUtPITXmPm5nECw8Xdyf-NsBlhy7FhTctjyVAEH8YDpB0EOH8qlgbjNPkTN4Z3YWGfRPQaxPfSFI1ei_wdXk4YjBS25jXnCgKbMkc-jSFR_YlJ0eZlvu39uBJVBIraLoeBFTheen6CBARPlZyU8FUYJPPvEugpemu9j9C8UFVOEX3a64AVCssIBHiBzExXgdVU8rHe0Kv4C6z_blhRFd2a1KOHuyAdMiqQRmG4Y43fnXnxPeOGbUSvrIUUZGHSbmfqcLObNpsmvsJEOGOMroFPgwYygaadpWPnlHpIiCaFg==",
+          "summary": []
+        },
+        {
+          "id": "ws_0dc60c0fd371c4eb006b148b2d602c87d283b0ee21da3d324c",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "Linear pricing per user official plans pricing"
+            ],
+            "query": "Linear pricing per user official plans pricing",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=1efb625a-93db-4d70-8c6b-db489c10728f"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/billing-and-plans"
+              },
+              {
+                "type": "url",
+                "url": "https://compass.reasonableproduct.com/saas/linear"
+              },
+              {
+                "type": "url",
+                "url": "https://renewalmath.com/pricing/linear"
+              },
+              {
+                "type": "url",
+                "url": "https://fewertools.com/tools/linear/pricing-history/"
+              },
+              {
+                "type": "url",
+                "url": "https://toolgpa.com/tools/linear/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://www.g2.com/products/linear/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://appbreakup.com/pricing/linear"
+              },
+              {
+                "type": "url",
+                "url": "https://www.consultantsinabox.com/linear-consulting/linear-pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://tools8020.com/tools/linear/pricing/"
+              },
+              {
+                "type": "url",
+                "url": "https://fewertools.com/research/pricing-2026-10-09/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.youtube.com/watch?v=4EUpLTlyLVM"
+              },
+              {
+                "type": "url",
+                "url": "https://toolgpa.com/tools/plain/guide.pdf#page=7"
+              },
+              {
+                "type": "url",
+                "url": "https://cdnc.heyzine.com/files/uploaded/fafb06a73cc02c130d428eee58856013904958c5.pdf#page=49"
+              },
+              {
+                "type": "url",
+                "url": "https://www.reddit.com/r/softwaresworthpaying/comments/1xahy8w/is_linear_worth_paying_for_on_a_small_software/"
+              },
+              {
+                "type": "url",
+                "url": "https://cdnc.heyzine.com/files/uploaded/a74a9d874b386dc70a0e576daab89b1bd53592df.pdf#page=49"
+              },
+              {
+                "type": "url",
+                "url": "https://test.post-gazette.com/data/publication/index.jsp/Linear_Integrated_Circuits_Choudhury_Fourth_Edition.pdf#page=3"
+              },
+              {
+                "type": "url",
+                "url": "https://test.post-gazette.com/files/Resources/index.jsp/Linear_Algebra_Its_Applications_Gilbert_Strang_Solutions.pdf#page=3"
+              },
+              {
+                "type": "url",
+                "url": "https://test.post-gazette.com/files/detail/fetch.php/linear-algebra-with-applications-8th-edition.pdf#page=3"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_0dc60c0fd371c4eb006b148b2f69ac87d29a0814d6c7630a1a",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIswqiaCqn5AzxeGNbJj9zT4pb8faMUJgF6Pu2NnUbfgNga2Zd04KwM1c1oReqbEEjWq4DJMOcO_t1aj-ed_m6cF8VyNLh78q7bfAqnkV9-ZB1TzUdSI6hzEwokVtn6ZjTZyRLQ9TephU1MGpyHRqzwVfW2FYgHVKWm4LTuUX6r0alEKlx3YWBAND1HttvwEIR908LIOX57ahc4frc7FKKM8vdnWkgexXJuc6ezACAJN79wfPPmxdTHsLGIXLzPCEh5OI2A1quRyY-1U4M5hjx9cVmHQYzrx7rFu73CbERWzSJRqfeaigGw4Hd26j7WVn2EVFGoggD7vnCbmxdve5ggCemG2gIIXUzuFdjhdzQcBpo0XW8WdvmIIPxoVPTsD28QM_f9gCc9Q1HYofxys_BG_0puqrqB04CCpJCGLkkqmTuEYtVNZL8k9_FaRrPYCphq_fVdX35hs5LgIcc48Nl2mmST2J_LKosfHFHFpsZXpQ7o4AbpCtsg14RF7ur87ZeQVp-qW2HbodiLtsgIBrKwOHUG2u2OcgUkfhC4Gq8w-HYlg4k2GgjLuYE83vximOii9GNOsmNphzgNz9uY90KKW4fOW6AH85cuQFLct4ioqzJ6Zlcl1AFwvy1J_xrz0UtrrgraZUk0Z0BwQJSzmO9WKeypYCnSXjzHuDreE8eTJxYtDb26hXGAOTAf70kEofuOpPlIHfhpFHEJXwWKk3ql4RAMKRdN3g-wO9OW25nBJC4X1aks8rAWJ53fnKBrxHD5mouYeu_zEMADTFPesD3Hj4hefun92ltm6QeY2nXXE4dCTlv27A9DB9pueOXE-pnXikdgfTWxaMgbFFznSz-EY9-iraCUJGVXHTgiX81_5vDwXYErdQUJ8R4L1Ay3YfDCfMxZT6-55MIdEKGVC6ISztsEpqPSuZCFA3UuCMZbCfT1mRHHMDfMrkIAPzI5DHvojfCynIrLSjed4II-4qY0epkgx82dxq6LXFNba7jw2gG_0Npr2EhSGPXJ3EZyvRwGmNFRdN_DyzWOr0KZSO15yl9-qd2FzFK7F1yeCxoTY41C27NklG-4tXuSFsAG5pwEVjGGDpH6jVsJjQ_JodCCHhfxLToAO8PkuZx7bW9LItcKbKnchGPc2119_pXR-b8wraGwB5OcYazYqlRYQzJwae78j1fIlwTgbXVxVksrsxLqeL2Kwna_lZopdF7ssLBIi9DzutTmKp6NOMlLqc6CCERgIkpW_Xd-PkKXWSFBQnYyM_vhgIeEYaaIIz0Y5TjojnTdtcDPu-o49MAB7B-fBy4oJAVDtOYffX7AbAY0F4QUR19GbO_bhrtEJcpmzoh7YF9O2RqqWOQzVBnbdM0BWgVztlkZs_whbKUl2GtBmwNmIOHbECQtp8W43oVN9WiQEIF-_DDtVvJO9vq0Wgo-xeWunO3ZvvLFJkGG07IJ6xzwYLJwesAT4hsFmNG9GhEJcqe0xiUGnacc-3uCLlzUqHRmsGn4jJgvEzLRkO-0tFwlesl5RJKf04qqhfkbIFkHlpMOVY-BLP4vDnFoOsY9_6N3StRhjUyGtE9fiv0qjINQNU2gagRLm2n2H415p3HB8BaanNM-hXBR4pmid0Aw5svfoEIRC-YMuJDmwXGp0LKsqTR7ug4ycmV6iCP583S0aYtkx45fZBK9yTNACwDVXp4UiLUsGRgMYlBLsDQlXSRJ6pY4WxZj_VYJlvlf44LJMKFEm8sJveP7gjJYwYwgIHlW2hplm9W8WO-IYrsijC-mkFiw-9zACVYyTqb5Z4nT4WLKW3U0P0D7pK3Ue7WcPMy_HA5NukZcwMU0T1S11MeXIf3HQt1RWBP1B6zGaY52s7qZ9g8FkygXa_Ym7A3M7s3bFKhBcvFytmt0uORIpCDKiAf5l44x8nPD8r1-EpZJk0CMk6pakjAXQpZRCxcX111zFz8Ooe0lsWHIS4PbCl74i3kcijITP630j9mgWuhfNP_lxfQG_jsUzfj6NiGGZky-mfLa6_h9-yoHOsAxNK_0e36FuryyAFkijzBZZ6rYyqIEVpD_zIgMHtqa3XOQAhwbZWUULavx6HLtsjamU_LNzao0HbN5KD144H4l4WjPH6abn0ddsNsaO-CFADKkbzNC3ZEonRuN_7H8YkCtTUXiIej1Ub3IeJPMHj-rFG8CUrPaYrQdEl9tDJOygEtuv5i12XWum0fvirKwlOwmsmi-vSwet-Aw95K9DhLZN1RU46mCa78X84GS7_yduVBdHGwlkCc6Cqovfq-SEM2882nHDLr5n4OdaF8YrVZ00XFF6MqYGmfRHMKHkxHOQodX07wvLjxrjgT98HdWDxywBl48J4A4W6GPcIDmiuJhpCo0ng9HqJdYnaNurBJl65OVpHj4JdSvhhJItqtDDhZEOIiABkJarnBcypsaWtH-FnDrW16m5f9gsIQYiFR8gc2zeNhQ8Aypj4gjA61sUadLJPXxRqAPtl3zTc5u4wCxIb52erl6A8Vy4AD40yVQLEcB1XaJzXJoBlXYKPM6y63C8RY34c2_p8b4jmRc6jdH5LDQ0zk7kustBbCYbSpXA3Ap9TCAbi92wo633PRZZgYse1YYbXaWieYpSEHtD8QcCTelUIJiJKdr_a81ZuDD07R6adGJjVnmD-Z1RzpJbI33tck9W_G_7qajqM27gXFgu0HjR-WelxfgHfV_n7RqJP-YytjJfJNu2OmEBjWqs9lYGnTBm5x1mE_xcQ5yJ6ByLkOD0uWVNiDk8sGOUaKKljpUJPg94VE72jTHOZrNAgCICi5qdtH9W43bk7Ds1lmZOc_oCZCy-WZsuHj8R4ApWYcvfT-WCWz05B62oNl1jHAhBzdp3XaMbqbc36l6kNK75aBnOr2rUmZwt8Gg1xFdUJc17LiMRJqJNvN13bJCfrTLYESs2Vx12Y3VvABCCn370EgHcm5TFoHfHR2bRY-2hM0fhUrMHDHyqbeV8Gp-CmtowptuuS8SbAnQM7oiAHpCgJXIwSWSkPc-TaixysXYWrqpBVybUPyS9C_haT4z3ABVYtwpK7aZ9mkzj5t4sIhBUL3e7G9vpiayH6il0ouP67MCrz6TpBS1ddwZRPPaxPTgHai4C7rKk1BtoqVNuffWrIT4qBXxjYfVLYdbJE4-wdXuatNcmdIXgkSlyx9HOtuHjMMm8I0O1_gvtDDEe7JNOTHIRgPEkmiGMedXNTheqLFHK_YCJVst0ivw4mLuCfjvCaGYSq-AX669enbpXuViEX8KjmKfqb7bwMGj4LAOKFJ8DWI5ge4lRuf515IrE-3TKljWuxXOSVgWKCZf-QZb8v-KuoPWud846l6cfzdaWdU8KdLo3SxOK8AKxUfDQHpb5KGNwa5VKDGlb5rk_Y24aDT3UWc-LBtd-aGqcTkuCAQ9djMoOB-Mpc55p9FqTkvxwxPkIkN7eOtm--AsSZIF2A9yBCyekcopFB57caaQblatD1UjMsea6MYsnk2CwNEUb6Z0G6_kr0UzHZ0KdkPPFWAfaHbGIuTeaXmMKpGH9CVJ7W_o7yUsCg6jbOY_xnJ9vNRN6XQ_qylyoiy6H1Sdv4cavlt1z72Y9_Gjmx8UrvM6ZPpZx7s18t7SIe6ZUlEDuzousnnUY_JT1Ce1s36F1aY_ylfGTYMQ49fOrXqBgjLEjJ5hlTILi-6QuJaNx4E4X3sG50grBPQIc-WM6kGbwFA7XfTWkUYKJUHbTKM8shSA1A1aTqRMTM_rAhZTb0TGI3lygjKDe0EB5-dI0-vv9Jb6fw6Lor40UWyPb1oG4-KXXQCNAdXi1vY7cEXv-JDNDkJOPOyp4xXco5WN8r7h-s6LbuGMYyi_phBv_kH1K6YcuA9OwhS_LA9hiKc6V1Uoa6FXzE2PPDaLXeheU-W4xnnpnG-7a9xXMyTG7nbaPTpG-Yanji_mvQGW_eJYh_lu9OTaqX6WRG9SxNR7sgvWGmucvSs2kZUI3UjaI-XRNqzHUNljqt7tl_cicB9vIl_Bf-2eDHph9OcTCmPoTTBjF_McT1nhiRJwNBXkWsqhJdBnEJUa0o7r-rEE8OHjqD6NKxBIVfSdqiA2stQiOXYFIuhauJgkfcga9Xhu2NErfhdZex4-UZUgfM4bqLICmFUFOaxAOsBvxbo2J9ACkfGFt7cguTKyzgKVci-EveDDgDLCIcoyYhD16tj-6z_hDlwLAUlBtmLZIq_5XxTqYBhqqE-aQp5NfyEghsJS_hiQ6eb_OzUvFj7VQIsB8aa0Ck3RBQGs9grYeq09I_JuuA0VsT5-j4Bt1zGD0tE28YzHynsp0AoJaIBWlYq6F4C54mRqMYgoL-V5kpFMA5xPUOBVX9nWSPlREF9DGyN3BjIKwszJhN71jF9dKYWdvNDcXXbCMZkYfXbZ8ebicBa2k-uq7-v6UCHhLut43NrfC9mySK3JVJuUv3YDWKxXpCvyde6LsJ482bsouVm8x_P5zv1vF2nDqEgrXcNcun_8bMl85gx_qdfLCt9bL126zl-2hqKkyHCmCtfP4_LaLJohRCeShPub8l_55eEpr8_AZf8GeI47TEx0s_prCOgwwczNJ4je4ZOTG-9wJRQA0J08PmSRHA0HYXGQIsDKYPH8gzM8RzhGixNp2a40yodCMoLE-noP84Nx-2VM6h1KkxTPhsjqu2YzuDxsPLoecsoTRlnPtOMIIRnc7PN1hEhXjzNNbYLIy0BzpoYFvWM_t4HdfXxQDba7ATo_tn6ZSTyXvRXP6BJCGwUH44H-o1HumC0WN2sSrnH8DzCVkc8IYokzINKsCQctKOoecyOVf6QPHcjX13mF5wWqoOxyLomffbgmxLYmjf88s5IvjFCxKi-3y9pdabDMsTEZXZcFfpOKIDJhfUZcAOt0_Gw7aXCjGcH2H2yVzhc64cmWxgXXSMo025oEFDWJhmRsY3bpUlaGhlznVeCmTm7VSSUym6La0IHOt1Ftzz6W4aIKOWrCDVn27IVD40pIZjA7_MLkymSUHZHORwiZYNCNgocAL8u8OALXv92U5tOCQwZwhHzyRmvuT0CYVgYhjZ_NNcCSZTs9Of20xeJWKFfcptBMlBnEUfa23ZYseYVJgud153kusQguGk-RQcUSkGTSLIA3W_URJWNtORvEZzHk-denAM2wokDNGiNW_Abz0geWtK_ZNSbyxJ88lIUwcuo2IkQ6LbcjoqUzEIouU75DykvKQyPc1ArM1bKMVUAkE1ImY5hnYaNKWRFnHuySvcDD_1TKuchexaj03VlEfpf_cz3e9i201ZXA_rKY3sTDSpv0iQFgIM1uuN_q7s3_1AUAebPKKmAr8bNdd43iYeEDbejq6gLaCV-A3WtCtzlsxmLJ6LQe5RyNWsicfuH-4tVAHUhcg60j21zHnzGs58RJdc8iceWxUyyFQy_myO0E7Jxlp9GmS7cmxTWZt5_vakgQMMKW_wp0pqp6e7L52yFiDanjaaJlB3SabVZDYqrRMutBAMeCV1v4jyIna4Res-DXMZEVd-_NXbmUrfryxe1L8Fm71oEyab1A1SZgC8PMxM6Ofnx4dKn1sQe6IUqNsiE50NGelNZ0vAmTJRBArNIXzUCKFu0u2HPBd653TKVrycyI6jPK38udO3Ud-jod_yFo-ZSuWCgY5wF8AIaC8YvBSWjA6_86-EzTxw5dA_tyTWGQ2csml4Zn5G1hn4S5n1hVtnkqv04S141xG5wBkPzX0v17T0QB_Bct1DoBgAXofnsQtC_LY2YiU5fjgJwbRCLJ4aVidlJC8plaMBRh6XUpjNQG9b6xwN8jErhpOvZfJCMoI5nKotFe7By04JXT-DDxV7GPyZR_YzwnLlnjBz1W0cuSfP-cp_kSpt_oNkofBzbdJRSBFRUbF5PraIsr7gKU6CNgQo8s-UJsDpLCCvxTeYOCdCu9FV4DDgnbnCFRDxYnspFFA3_BGp-urPsbHd44u_cAcpV_ZjSfhDWDfBjwgBhfnTlw0w6X7MpSGpzCbKESN57Iu4uYiAWZl3a2XBlVwslsjL0ZbKMgS0GTaHWHdPrvB0zHBHpsVp6Y0MUt5Qw-KBTupXKAzC9UulpoSXColyzsnQMMwsyslF07Qs8gH4ujEHkiPXtc-Y1_dvdr4Sp6lJ1mH7wLuQgMYgjwTO8Pe4uUsza4OePJTyAkPrUi2GGpu2m_5bAeSOtzUJ0JdT8gdZlPDECuZg-UgaQ4dZ0NNRh0dmVulBn04P1U9IxAF_Amj58_BUHUo63pJcv69PDVqEcj4iB3PO5q6lyp-GyX647GQ5AEcntTMP1u3Y9FdqRw-WTojTbypVEk9iY2ca7XGI2FID3j65d7cn7Kpqt8XyMoAqfRfZ2JhnVXjSlBXdkI0BXinpwCsnhUPlkTi6lVA4liSXqgWqaoj-ODs",
+          "summary": []
+        },
+        {
+          "id": "msg_0dc60c0fd371c4eb006b148b2fd7b887d2bf121314624df456",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 228,
+                  "start_index": 168,
+                  "title": "Pricing – Linear",
+                  "url": "https://linear.app/pricing?utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "Linear has a **free plan**. Paid plans are **$10 per user/month for Basic** and **$16 per user/month for Business**, billed annually. **Enterprise pricing is custom.** ([linear.app](https://linear.app/pricing?utm_source=openai))"
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 1
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 8447,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 4447
+        },
+        "output_tokens": 158,
+        "output_tokens_details": {
+          "reasoning_tokens": 97
+        },
+        "total_tokens": 8605
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

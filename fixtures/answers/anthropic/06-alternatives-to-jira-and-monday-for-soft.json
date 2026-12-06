@@ -1,0 +1,455 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "Alternatives to Jira and Monday for software teams",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Here are the main alternatives, grouped by what kind of team you have. Pricing changes often and the sources below disagree on some numbers, so check vendor pages before deciding.\n\n**Built for engineering teams (closest to Jira's job)**\n- **Linear:** The most common recommendation for fast product and engineering teams. YouTrack is a strong fit for software development teams that want Jira-level issue tracking without Jira's price tag or administrative overhead. Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly. One source lists $8/user, so confirm current pricing.\n- **Shortcut (formerly Clubhouse):** Aimed at agile teams. Its free plan covers up to 10 users, with paid plans from $8.50.\n- **YouTrack (JetBrains):** A good fit if your team already uses JetBrains IDEs.\n- **GitHub Projects:** Worth a look if your code already lives on GitHub. It is included in GitHub Free.\n\n**Self-hosted or open source (if you need to keep data in-house)**\n- **Plane:** Often cited as the strongest free option. It has a Cloud free tier up to 12 seats and a self-hosted Community edition with no user limit.\n- **OpenProject:** Good for regulated teams and Gantt-style planning.\n- **Taiga:** An agile-focused open source option.\n\n**All-in-one or cross-functional (if designers, marketing, or ops also use it)**\n- **ClickUp:** Frequently recommended as the most feature-rich option. Its free plan is the most generous for general teams, with unlimited users and tasks.\n- **Asana:** Works well beyond engineering. It provides a broad approach to work management that extends beyond software development.\n- **Notion:** Best if your team is documentation-heavy.\n\n**Microsoft or GitLab ecosystems**\n- **Azure DevOps:** A natural fit for Microsoft-centric teams.\n- **GitLab:** Suited to DevOps teams that want the tracker tied to CI/CD. One review lists it at $29/user/month with a free plan available.\n\n**Enterprise**\n- **ONES:** Offers several deployment options. For organizations moving away from Jira Data Center, ONES.com offers four deployment options: Cloud (SaaS), Private Cloud, On-Premise, and Air-Gapped.\n\n**Alternatives to Monday.com specifically**\nIf you're leaving Monday, its visual-board style is closest to Asana, ClickUp, or Trello. If you want something more like Jira, Linear or ONES are the usual picks. Open source options such as OpenProject and Taiga are also worth considering if cost or data control is the issue.\n\n**How to choose**\n- Pure software team that wants speed: Linear or Shortcut.\n- Want to self-host or keep costs at zero: Plane or OpenProject.\n- Mixed departments: ClickUp or Asana.\n- Already on GitHub or Azure: GitHub Projects or Azure DevOps.\n\nIf you tell me your team size, budget, and whether you need self-hosting, I can narrow this to two or three options.",
+    "usage": {
+      "inputTokens": 14667,
+      "inputTokenDetails": {
+        "noCacheTokens": 14667,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 1636,
+      "outputTokenDetails": {
+        "textTokens": 1290,
+        "reasoningTokens": 346
+      },
+      "totalTokens": 16303,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 14667,
+        "output_tokens": 1636,
+        "output_tokens_details": {
+          "thinking_tokens": 346
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "OdOOkgCCagjGZYzG",
+        "url": "https://www.toolsforhumans.ai/alternatives/jira-software",
+        "title": "Best Jira Software Alternatives in 2026: For Dev Teams",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "244 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "03mRJrVWCgQHIjRr",
+        "url": "https://thedigitalprojectmanager.com/tools/best-jira-alternatives/",
+        "title": "10 Best Jira Alternatives of 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "17 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "kcGOflGqIvTmMDCM",
+        "url": "https://www.devplan.com/resources/blog/jira-alternatives/",
+        "title": "Jira Alternatives in 2026: 9 Options and When to Switch",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "61 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "sZXKoOgPg6PUgcAZ",
+        "url": "https://saasharvest.com/jira-alternatives/",
+        "title": "Best Jira Alternatives for 2026: 10 Tools Worth Switching To",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "21 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ADOysUCtwnJH3LHl",
+        "url": "https://saasmaste.com/alternatives/jira-alternatives/",
+        "title": "8 Best Jira Alternatives in 2026 (Ranked and Tested)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "201 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "OXIYvQR0xxNEtnNh",
+        "url": "https://ones.com/blog/solution-guide/best-jira-alternatives-2026-92/",
+        "title": "Best Jira Alternatives for Software Teams in 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "141 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "SfHYkDS0Tyn31kNA",
+        "url": "https://ones.com/blog/10-best-monday-open-source-alternatives-for-teams-in-2026/",
+        "title": "10 Best Monday Open Source Alternatives for Teams in 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "74 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "8chzlzhMr6dQn5CN",
+        "url": "https://ones.com/blog/solution-guide/jira-alternatives-2026-23/",
+        "title": "7 Best Jira Alternatives in 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "109 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "D2N0QAs3vbQzvKV1",
+        "url": "https://www.taskrhino.ca/blog/jira-alternatives/",
+        "title": "10 Best Jira Alternatives in 2026 (From Simple to Enterprise)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "260 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NLMMAQj5olv2IFJj",
+        "url": "https://www.datastackhub.com/alternatives-to/jira-alternatives/",
+        "title": "11 Best Jira Alternatives And Competitors In 2026",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "121 days ago"
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLij8sLqq8EeB9BZwQK",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSngcKEAgUGAI4AUIIdGhpbmtpbmcSDDKniW+oJbSG815bvBoMqfBONoIR9SbEUSW2IjBSkh3yC0ddJb6YxdWQW80X/5+iESjDIxckHS3YBuvcdyxkijh7F5Ir/7fAQsU0uRsquwZdBt/8VUrcU8l3g8H5AFJM+wSsE8njQA6EhX9JTruVggWVDMfbz1iU2aITPCiEVxjWXbsSsVc2G0diwxqoE9LnXlTO3L8L2Jkdl2HhgQchSiUhSxDjJZeMdKlDclLs4iTQbGWbqe8KpRuTiyipNF9Ttca9dFx37b0xhp75Bv4rjcqgxLk5Legv6XkmXUj3HwKB0TZtBfbixIVzb3M6D9ouVHLB9kZFdcwsQpPw1Mpju8QsCi6Kjw15S3rvwH7fnWUiLohCZmuuvA6fjs2DV5JZJAe3MZdAQ+dn5bNPhfmOAW25uvqCZWKedw6fzxYFSUy5B2cGCsgle6jzFltXRc8GeZKiJaSQ3ugoqj3mNx8beBS+qNgYfhAPyMVdDsZkwj4GSwHPE4P+0nw6CK5J4w4XIr1DGbk2AhCN1TAp7nRS585yQ4cBWkKqlS2PHACwHzl1zNytYECae9/8kGTKyz26IHOb/shWr2HzZY/L8eROPhTgr/YzlsSjGL+TwLE/wyYll1U9z1KJSWfuaE+jQQrp0NAS2xfq5/lZSXFKnLGeuDuD6Y5KNYHeaxTIW22cpaNH3Q3pZLvyJmSKJgpOYBx2oITrgLuGPsyx/VbyRoHngLE5mC99PMNobWLY0okmF3HhKi4RgtwQ/+bPQtC4NeMRpblkxFJgiwts7GMcWlWBpmucYT3HmW9XykrLJ30X8nJmUoMeNUNCzBmP5TSeq/WABfnqcr/yH5lWOMCkZNfkWDB9+F5KTlyxoj6R/M3C5I0Lv/XR99KlenZMKRZjogNBIBH9KGCn6BxKeNl/qinJWbaSTMiL6SZlloJ+/ycdqAhuFFum3+CW8WivhwyNPkq5fm91QOKywKh+WRtJbB9zQiabmjx9QRHRQapFlXnTDaUT1zUAQLFf7zTvFjkF9zKO99YUXZwiucRohqgIVemLfMmV8f9F8cw2Xy2B+4iP0vWyfXCZKqboJT3Cz7ygi6AutPLeocis0kWDaKwtjY5UOA4Q93LEC13198PRoPF7t4ovHMLUyuW66Y5vGmhVlKKCNgy11wtyAKCTxBGbb07qrYxdBYBcAcLVmLAUb3cFtKrtA47+a6Pjmu+AbRgB"
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_01TxrtNKB3Hfo3bsF4kv1i7B",
+          "name": "web_search",
+          "input": {
+            "query": "best Jira and Monday.com alternatives for software teams 2026"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_01TxrtNKB3Hfo3bsF4kv1i7B",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "Best Jira Software Alternatives in 2026: For Dev Teams",
+              "url": "https://www.toolsforhumans.ai/alternatives/jira-software",
+              "encrypted_content": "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",
+              "page_age": "244 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "10 Best Jira Alternatives of 2026",
+              "url": "https://thedigitalprojectmanager.com/tools/best-jira-alternatives/",
+              "encrypted_content": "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",
+              "page_age": "17 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Jira Alternatives in 2026: 9 Options and When to Switch",
+              "url": "https://www.devplan.com/resources/blog/jira-alternatives/",
+              "encrypted_content": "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",
+              "page_age": "61 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Best Jira Alternatives for 2026: 10 Tools Worth Switching To",
+              "url": "https://saasharvest.com/jira-alternatives/",
+              "encrypted_content": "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",
+              "page_age": "21 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "8 Best Jira Alternatives in 2026 (Ranked and Tested)",
+              "url": "https://saasmaste.com/alternatives/jira-alternatives/",
+              "encrypted_content": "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",
+              "page_age": "201 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Best Jira Alternatives for Software Teams in 2026",
+              "url": "https://ones.com/blog/solution-guide/best-jira-alternatives-2026-92/",
+              "encrypted_content": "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",
+              "page_age": "141 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "10 Best Monday Open Source Alternatives for Teams in 2026",
+              "url": "https://ones.com/blog/10-best-monday-open-source-alternatives-for-teams-in-2026/",
+              "encrypted_content": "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",
+              "page_age": "74 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "7 Best Jira Alternatives in 2026",
+              "url": "https://ones.com/blog/solution-guide/jira-alternatives-2026-23/",
+              "encrypted_content": "EsUNCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDF5j483y2PB1YyrftxoMnw/rz65P+AVuRPZHIjDWsM8TpUtAAzXPMMmD/mzPCWi6Fl0nhGHN8VGg/3mEQ6Ru7iG3CL2l3snbxpD4GRAqyAx37rvGVwmrWfkPhgIe7EndZ2toPGJrn/Rgmd7W9I47/du1pGKhraxApWlZjDoZGEUgg5pl9eFToqZbCJR89II6e/TIzQYgmQymuVvfV+1FM7kOWG0PUJkp4UpmKJ1+Mfy4uX8/cnqNRSPxGmETg57pvtz4Fj9Ksc/iqnDQ27CcuZ1iOVzhtXy4x9A9gNj3+ff77/lHOckonGKjY/xKyX95XR2io/S7jo3oi8qHqT7OfNXtuXhV9CMDbC3ltUhRMPFP9vmXzbbQveCvH4O0xCAJ17hjdu8ql8JYjOpuEq/U4G1QNzxK+S6v1JTjJsN9YUGrR59NBgTmYVQvyytjxs1UtU7hbelirmaAufpTRCmv5xKW5ZIcElowafRaC5w5QU1TFtdV/gEbsVTKyMoqPHnU92QEs5bEZF+2v3zAh86/tlKbDnCCNb29yI9jGHPXJCEEOQLe9Dllz3jdozW0gGBrjVxTgU0fSSTXUXYI1rA/IHRwpaLf2kbe8DjTUlQcpov1qySlUGkzyRIGAJEiGVBvt89+NkHDq3HgpHfI/I9QnjK+UF/BE1ZvPtxnOYmScFlzJ6f+u9Q/PQC0jsNKYJBfT7iYRhpNfbciQzBV3sDTUjto5Vuo8G37SsNJYLiifwg0i0XRYQ+8Hn3SVk/AAskTzxbZUe6sEkG7XwHna0EErKrtMYWmtxJnVN5uehr5+eOgs2q1DyFZLb4bBpgEUfH1oo548uz9WHzKLdbjzyccVRiF2QOECDtkvr61yEsPBfhmHsgO8RE4jMZ1v6hRwOyw2x7uw9dF8UG98CcV4VDuN9xWW3BHpAibWdgha5hNBs06LhRtlkSMsk+MRWq6PVm2VwjggFQYwKTyzFnEsiG15bZTf9gCAv82ifl1O6BLI8r4u4Rv3ZG7GvZEe5aBm/Bxw6xeCAAmySauiH0/BZow0dp9bAfmzPpQGt0y8EKDXtbV14/htTJPL5ZDJ+MvQnorZ8i2+nrKXsoLxZU+Ka++M0Mtcm3thYbchLTRgVTSk7SYuY/PrTVS5sXpdxbKqZLmafd7nz3pZ/uYmGQ5IMsW1xXXRKlPbJhvRSE//H6g289wEnqu5nniTTPDbO4DbGl/R70Rj4U+2AirmU799HiYKt9np+7IcrcbP9rkDrXPtvurECeZ2Rw9toVVy7DSVYdocEteQhgH0QQ7J5ncN0Tu0gHD5c9zNOEW0Oo7hcyUMpyc0TXVubiyMTZMm4Wp79lNL/m65vM9JuMEZtzPL4lqpduN/27SNV1Hy2BUETLS8oYpj+2nqExs+VjQw6NqEx0TH5sPCfKKydWowphdwBAqgP++ct3qacaJPXqiZ3Z/Paqla7hpHfxm1tu4XxFMwynLrIruPnZTzN/JJxiQG3u/j9zOdODEyW7nBNGqXlya3CzBKIVkZh2+ucM0LETAZOxE3vKNyHV9URQo/yrmcoGje9ntjsSbvPq0WvOVFAsFntEmnv4xBlYzk/9W+s9Rf0IDPXZDf+pgy0D5Hwyrep4HaWQNm/u5SSHXI/sWJBh7McaUN4/OZl2RIL609oeDOno3unfv3JHEFgU9g2cNG/ci6uXlKj3uY1iQPJtdhWVQ441jCg9B1PVYqsFZwCmItODtG3Sk+g81iafIXLzEAOOoaejfofdzAMdGxobtlU8KNLy/cauNxT5QBnjoNzgeVAuJSNtjGncQ3p/WGS37W28eS9RwkGGuiWkdCV+cv9EB1xjhEVCVO4C+MO6ROYSxST5LrIFKuf6UU/bFd01jKEqqEJA84G620sgCDExl0ddgCIVLt1cMqPoTJ7gWCVNry/1piEgouhJ1RJE6Lh5w/Vyjgo2BWN8YrziVxvuF6aZS62iJ9gZjv1fsJMiEIoZ03LMEQlhk2Hrb2thwC7dDqd+kQETQb0mG1x6flsyPpJypNLxoZt4HZXhZyUWvmqxIX7xg1zIIN2Av2fUpnsMuLMR6+h77Dzz88X1boiwxnfkFBMJ9Yy6nL6+XkmOo/XKX12mTpOqsoqt3HHTEb8/l3sm/bA4IiTm20mktTx8JCPZzDpf2suxvQInRuildAloob2Ds+cP+2t3p4g0n+p0i1Bd//i1jOP40la4a1KHiNavrrq0b3bo7NNKunv2CvqwQsXVHciXDJVAVpEgYAw==",
+              "page_age": "109 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "10 Best Jira Alternatives in 2026 (From Simple to Enterprise)",
+              "url": "https://www.taskrhino.ca/blog/jira-alternatives/",
+              "encrypted_content": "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",
+              "page_age": "260 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "11 Best Jira Alternatives And Competitors In 2026",
+              "url": "https://www.datastackhub.com/alternatives-to/jira-alternatives/",
+              "encrypted_content": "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",
+              "page_age": "121 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQSiAoKEAgUGAI4AUIIdGhpbmtpbmcSDBvjBow2EQebPGD1xhoMjLSiuq+4uqpoode4IjCXqs1Y8LmnCNtqBL/sH7HOkjV9UtzE0IA/dhwBbmNeQpR20E6BDSocDqh3fy3mwBcqpQlwfnXHZ35CO121OWIzTxKnW2+XGbGKygooOr6rdY19wjSF6Sp7ET5CKYbfmWMGlyUXQU6eITRO78zlLZn2wpaTu5GOIMhK5E07Uj39/brUySUQKYQirt2RhFkrCgO9F1788/19IFWwgPyk5+8R9vJf2n/lQeiMlQnvBq+6z44V96tMIAe7Oqnk1z3nsoaGdA6Kg4QC3Tw2S469V3WKBpHHhH/JckN762lExmaEV+LkGVKZ17jv30g1S8m1cjDh7FKmuyNaC1FqDhPQgRWkU5V0orX0w0gLeNropLDLq51MP+LBJ543imcNiOnvImce5ygaGfPrPzptk9Cukmn9SDB9JThaAgvVFUAI6XYb2uOIUq7Cr2ahodMAz3wCJYX5+s6VdZ7uvRooj96UFwwRJH/DPcEHHJ6znqXbd+dFV1fPB2A67MZY+8aD8GTw/7EeypdC4KSf1afM80zZjVM8XTnknTCqU3/iCLaMdvXG+m3pWDrjjkfx+WI/RASwxkk3vvcKNlfmhce3bH+mUrrsPXQThp7mViu373+bhCItESh7RkHFZauOZC9tsHcRUqqdYAfhyGRJTgQ07W2Kc1BBucR9EPhNW8BJJktBrwEImbwqagChIXam64/17hczVFYTgfXoU1tt1dQtIFM6UWaubafx3QGsKFSx1Om49nKDBq8FDpK8vyZxXFB9fZNbyMA+M6VqdpJQ5xVKVRg5oboGM0SYINXA65+wZTN3FaHN3Efb3OfREd4if65OOfR664Cb4vnQkQhzt+wJ1PYPchTr3C4QgL9h0d0AVcFMcS+/00xRvGu1tdDqbCUBcPVzDVHXXkya2P/HavqhjA8iQqVWdvwddGi7wdmjgqwdwE8wzYShHtb381wSwVDfuOq94+AszG0wVc8gddKbHG3Uet32TGZqBtJCtYT58+zJ90+1qcIVON5zhrIU0AaUmme0SuxnOZIr3qug9HDjPvYxH8MV9J3pHmtx64zVZHAaYsOsebQZT/Nrhpn97u6fAuGR/uC+xUJ9QHNoMtxErdQUEkb0UUpkJfBC3hJAWsaZYCmY0AMXc2+wc86W5ub8/uuQ4gXbmPbLt5s0xD4cW3olmDjcmDf+EzOFLkdfgCm4eQ/CO5djpJpCpOum6u4gGYUzVXYg300WLjvLW9NkBUMcYJP/Sull/yG5YAZERZntmacGuT6UGbl2hctLfZ+17ueP9ePSOZLCVLNvxCPHWTvPBc/C9+XqIppFzRDwbmpKmSyAa4VBL2mQ1tU27ry9gip3rbjgHHpB+WB7L8hMbcO9srOGXa0lg4ggRMcQ8a12vSrZUYPRpA1T8YCjGgD693+B0dubSHwtLq5FYe5XzC8LApmT5NefwQoZUoz3LI5KvAJRGp7pOxlCZ8XxUVAsrr28MZVVpw00JGxLndEVJHsMKz/0euLnfS1/slh3/r0aocuHHwqITmXjfPIVCkI4kHZF7+nrcr3HujTtfx9ul78ngXEgOB1KUm0yDKZ1jetLPqn3+nBgnfl7A+HS5tZ+QlLyFTHMEHobiTsgHzaunnX1xOjMuXLoYhgKEeJKZxjXSSyjgo/01hyWNeh5GAE="
+        },
+        {
+          "type": "text",
+          "text": "Here are the main alternatives, grouped by what kind of team you have. Pricing changes often and the sources below disagree on some numbers, so check vendor pages before deciding.\n\n**Built for engineering teams (closest to Jira's job)**\n- **Linear:** The most common recommendation for fast product and engineering teams. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "**Linear — Best for dev teams switching from Jira** … **YouTrack is a strong fit for software development teams that want Jira-level issue tracking wi...",
+              "url": "https://thedigitalprojectmanager.com/tools/best-jira-alternatives/",
+              "title": "10 Best Jira Alternatives of 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDLHkYrwawIaNnRGEUxoMwcf0hs/9SjK/kEOFIjCsTLWff4CM1HL4FQXRJEPLhsTRNbOwjcAJrnBWsnj/SlvHcdDinNZMyGmHvVrLakIqEzc3WfEAVd09iDsmajIwKSlXgOcYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "YouTrack is a strong fit for software development teams that want Jira-level issue tracking without Jira's price tag or administrative overhead."
+        },
+        {
+          "type": "text",
+          "text": " Linear's free tier is limited, and "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "## Jira alternatives compared\n| Tool | Best for | Free plan | Paid plans from |\n\n| Linear | Fast software teams | 250 issues, 2 teams | $10, billed ye...",
+              "url": "https://www.devplan.com/resources/blog/jira-alternatives/",
+              "title": "Jira Alternatives in 2026: 9 Options and When to Switch",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDMpv7Xtu9xCqmmKHRRoMmmXC6tz73z+shCKYIjALyKdIIhgeQ1eOh/ASVwDwSvd1CMLkDmYAMadn/R0M2ZNqq087qx+ulvvU7f/hQhMqFO+M+vkj9ZUUubx+jTWaaE9B+Q1JGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
+        },
+        {
+          "type": "text",
+          "text": " One source lists $8/user, so confirm current pricing.\n- **Shortcut (formerly Clubhouse):** Aimed at agile teams. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "## Jira alternatives compared\n| Tool | Best for | Free plan | Paid plans from |\n\n| Linear | Fast software teams | 250 issues, 2 teams | $10, billed ye...",
+              "url": "https://www.devplan.com/resources/blog/jira-alternatives/",
+              "title": "Jira Alternatives in 2026: 9 Options and When to Switch",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDKecqrpzoKshxrzKchoMWhNQ1B26tU9mHKsgIjBwUaWGix2IzHq8dxnE/jAZq337uoow/6MPuCS3Pp8e17Q2HRUpxxcRy14U2lSfND4qFG2HEONk2eH1JknpXGXLNsHfLfQ+GAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Its free plan covers up to 10 users, with paid plans from $8.50."
+        },
+        {
+          "type": "text",
+          "text": "\n- **YouTrack (JetBrains):** A good fit if your team already uses JetBrains IDEs.\n- **GitHub Projects:** Worth a look if your code already lives on GitHub. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "For software teams on GitHub, GitHub Projects is included in GitHub Free. ",
+              "url": "https://www.devplan.com/resources/blog/jira-alternatives/",
+              "title": "Jira Alternatives in 2026: 9 Options and When to Switch",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDKB384f1UuiesUrCNhoMwnEbtnUASTnP74buIjAIxfRPoGwB2Rg/KE0kC3nmy9Ss/bbDsNJkS+ZfTD7DRSYTofJbO+qFGye7liIpr/8qFAq0KeO2QaEC5Bzm3AKteQnADTe2GAQ="
+            }
+          ],
+          "type": "text",
+          "text": "It is included in GitHub Free."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Self-hosted or open source (if you need to keep data in-house)**\n- **Plane:** Often cited as the strongest free option. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Plane is the strongest free starting point for software teams, with a Cloud free tier up to 12 seats and a self-hosted Community edition with no user ...",
+              "url": "https://saasharvest.com/jira-alternatives/",
+              "title": "Best Jira Alternatives for 2026: 10 Tools Worth Switching To",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDJ9kIwkvVedIj8n/8hoM4yotYufWSNFBuN0GIjCYiWj2cBPVWG9D1mojjH0HL6FfM8HwcD+706Zyh30khCTfr8YbCcEVqM1dw4j2keMqExhaOcElPjz4BKThJ8CHKQw3vlQYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "It has a Cloud free tier up to 12 seats and a self-hosted Community edition with no user limit."
+        },
+        {
+          "type": "text",
+          "text": "\n- **OpenProject:** Good for regulated teams and Gantt-style planning.\n- **Taiga:** An agile-focused open source option.\n\n**All-in-one or cross-functional (if designers, marketing, or ops also use it)**\n- **ClickUp:** Frequently recommended as the most feature-rich option. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "ClickUp’s free plan is the most generous for general teams, with unlimited users and tasks.\n\n",
+              "url": "https://saasharvest.com/jira-alternatives/",
+              "title": "Best Jira Alternatives for 2026: 10 Tools Worth Switching To",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDCI+RmY4x0E/dTrsuxoM65Bh4rGxTbOWF2wVIjD9U1z25Qf1JBO2D2R6vvtoDXhVzl5FHmPMiMW/eTwHy2a1occVfVx7GdAArhxlcDEqE3hO1TrNGV6ZIE4gtcH2QlceAs4YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Its free plan is the most generous for general teams, with unlimited users and tasks."
+        },
+        {
+          "type": "text",
+          "text": "\n- **Asana:** Works well beyond engineering. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Asana provides a broad approach to work management that extends beyond software development.\n\n",
+              "url": "https://ones.com/blog/solution-guide/best-jira-alternatives-2026-92/",
+              "title": "Best Jira Alternatives for Software Teams in 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDFZ2uJRcgxnb0Hs/jBoM+F4/iCjZzh3aZ4M9IjD6Yl8WCtg9EIexdHvM8Ec0U91fi42cWcXmdUWcBbnhkRymuLTdksB/oCjYx/qbtR4qE2/MWKGeAM6DezeFTtQPtJyPJLMYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "It provides a broad approach to work management that extends beyond software development."
+        },
+        {
+          "type": "text",
+          "text": "\n- **Notion:** Best if your team is documentation-heavy.\n\n**Microsoft or GitLab ecosystems**\n- **Azure DevOps:** A natural fit for Microsoft-centric teams.\n- **GitLab:** Suited to DevOps teams that want the tracker tied to CI/CD. One review lists it at "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "# 10 Best Jira Alternatives of 2026\n## Best Jira Alternatives Shortlist\n\nmonday AI Workspace — Best for workflow customization\n\nZoho Sprints — Best fo...",
+              "url": "https://thedigitalprojectmanager.com/tools/best-jira-alternatives/",
+              "title": "10 Best Jira Alternatives of 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDImpGQZ35SdzZOlYhxoMj2RYkbTHhA4UhMKgIjA6pR9+2froqpmCRZdZPTbMpUTCkw4QwLZfqXGA5/JAc+uSJolKJKU8yeIEG7uzJZsqE/+ht/4N9okpeDPZYT84Hj1mRXMYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "$29/user/month with a free plan available."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Enterprise**\n- **ONES:** Offers several deployment options. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Here are the top five Jira alternatives for software teams in 2026:\n\nONES.com\n\nMonday.com\n\nONES.com: Enterprise-Grade Software Development Platform\nFo...",
+              "url": "https://ones.com/blog/solution-guide/best-jira-alternatives-2026-92/",
+              "title": "Best Jira Alternatives for Software Teams in 2026",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDGLdf/r0CPaZnzXr8BoMSoUmjMstDPgHZiIBIjDh+FdMrH00cuTCPxVI5tpS+CQhw5XlU5j9PdfJWkISicBKolYBDFHr2PRjU8Sc3ikqE2YARBxNpGIwxirlxS6qk6HCf5kYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "For organizations moving away from Jira Data Center, ONES.com offers four deployment options: Cloud (SaaS), Private Cloud, On-Premise, and Air-Gapped."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Alternatives to Monday.com specifically**\nIf you're leaving Monday, its visual-board style is closest to Asana, ClickUp, or Trello. If you want something more like Jira, Linear or ONES are the usual picks. Open source options such as OpenProject and Taiga are also worth considering if cost or data control is the issue.\n\n**How to choose**\n- Pure software team that wants speed: Linear or Shortcut.\n- Want to self-host or keep costs at zero: Plane or OpenProject.\n- Mixed departments: ClickUp or Asana.\n- Already on GitHub or Azure: GitHub Projects or Azure DevOps.\n\nIf you tell me your team size, budget, and whether you need self-hosting, I can narrow this to two or three options."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 14667,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1636,
+        "output_tokens_details": {
+          "thinking_tokens": 346
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

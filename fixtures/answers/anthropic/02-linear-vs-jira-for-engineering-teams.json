@@ -1,0 +1,487 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "Linear vs Jira for engineering teams",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "**Short answer:** Linear is usually the better fit for product-focused engineering teams that want speed and little setup. Jira is usually the better fit when engineering shares a tool with other departments or when audit and reporting requirements are heavy. Most of the sources below are comparison blogs, some with a clear stake in one tool, so treat their verdicts as a starting point.\n\n**Where Linear tends to win**\n- Speed and developer experience. One source describes it as a fast, opinionated tracker with minimal setup.\n- Size range. One guide suggests it is ideal for engineering teams under roughly 50 people and works well up to about 150. Others put the ceiling higher, around 300 engineers for a pure engineering org.\n- Git integration. It is commonly described as signature integration: GitHub.\n- Low configuration cost. Its opinionated defaults are the main reason teams like it, but that same trait is a drawback for teams with unusual processes. One source notes that teams can't restructure workflows or issue types to match idiosyncratic processes.\n\n**Where Jira tends to win**\n- Cross-functional and enterprise use. Jira suits many teams across your organization needing custom workflows, deep reporting, enterprise controls, and the wider Atlassian ecosystem.\n- Portfolio planning. Advanced Roadmaps (Jira Premium) supports portfolio-level planning across teams.\n- Compliance and audit. One source says that when SOC 2 evidence requires a documented approval trail, Jira can produce that evidence without custom tooling. Another notes that Linear does not support on-premise deployment, which rules it out for some regulated environments.\n- Service management. Jira Service Management runs on the same data model, so engineering tickets and customer incidents live in one graph.\n\n**Practical decision guide**\n- Pick Linear if you are a product engineering team of roughly 5 to 150 people, your work is mostly software delivery, and you want the tool to stay out of the way.\n- Pick Jira if engineering, support, IT, or finance need to share one system, if you need formal portfolio planning across many teams, or if compliance requires heavy audit trails.\n- Consider both if you have a split. One source suggests Linear for product engineering, Jira Service Management for support and compliance workflows, with a deliberate sync between them.\n\n**Things to check before deciding**\n- Migration cost. Jira workflows built around specific statuses and fields have to be remapped to Linear's structure, so moving is not free.\n- Pricing. Sources disagree on cost. One describes Linear as carrying a per-seat premium, while another says Jira is cheap per-seat. Check current list prices and your likely seat count, since these change often.\n- AI features. Both vendors have been adding AI capabilities, and the gap is narrowing. Verify what each tool currently offers.\n\nIf you tell me your team size, whether you share the tool with non-engineering departments, and any compliance requirements, I can give you a more specific recommendation.",
+    "usage": {
+      "inputTokens": 13766,
+      "inputTokenDetails": {
+        "noCacheTokens": 13766,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 1615,
+      "outputTokenDetails": {
+        "textTokens": 1264,
+        "reasoningTokens": 351
+      },
+      "totalTokens": 15381,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 13766,
+        "output_tokens": 1615,
+        "output_tokens_details": {
+          "thinking_tokens": 351
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "b0mhZX8gcXsZrzq5",
+        "url": "https://www.siit.io/tools/comparison/linear-vs-jira",
+        "title": "Linear vs Jira (2026): Which Fits Your Team?",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "334 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "yRP4oIihk9i2XuuD",
+        "url": "https://www.getint.io/blog/linear-vs-jira",
+        "title": "Linear vs Jira: What to Choose Depending on Your Teams’ Needs",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "12 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dGafduQnzINn1lgo",
+        "url": "https://www.cledara.com/blog/jira-vs-linear",
+        "title": "Jira vs Linear 2026: Engineering Teams Compared",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "253 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "2sjWeU1o2Bhk4ztP",
+        "url": "https://prompteddev.com/blog/linear-vs-jira/",
+        "title": "Linear vs Jira 2026: Which Issue Tracker Should Engineers Use?",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "183 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "HVXZyVm4EG2YlXMg",
+        "url": "https://tuningdigital.com/blog/linear-vs-jira.html",
+        "title": "Linear vs Jira (2026): Which Wins for Engineering Teams?",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "103 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "yYK7GsjnoS5U85kM",
+        "url": "https://www.misar.blog/compare/linear-vs-jira-issue-tracking",
+        "title": "Linear vs Jira: Which Is Better in 2026?",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "189 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Lg7UNA3IOCe9bo1V",
+        "url": "https://contracollective.com/blog/linear-vs-jira-engineering-project-management-2026",
+        "title": "Linear vs Jira: Engineering Project Management for AI Teams in 2026 — Contra Collective",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "109 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "5VbxDDs7frfRyf04",
+        "url": "https://listicler.com/comparisons/linear-vs-jira-small-dev-teams",
+        "title": "Linear vs Jira: The Honest Comparison for Small Dev Teams (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "107 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "65PHtSbvPjCW9Yiq",
+        "url": "https://cadence.withremote.ai/blog/linear-vs-jira",
+        "title": "Linear vs Jira for engineering teams",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "81 days ago"
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLgUymRCi5q6rBwY6xH",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+QcKEAgUGAI4AUIIdGhpbmtpbmcSDN3alHr2mgCJZsX7fxoMbk6hJsXYSvr1dmhhIjCh1UdPIq2zoml0TrBTwSzdkS5/dtjh9ls7pfysgmPyyQatxSsN1qz4ozudU1112AUqlgdFwi/3+l+ygV1shDWcNfgtT+/lA02IUj6O0eL+INOhmzmawOamevuBfrdOdlWhQEeXEo4K7FL4iOlmx+7ixti47B+cThFNx+g6T2uEpW55dwOLP9axpdfosTmob7SgBGFx5G09G6wdY7gBt9JmQhAJP0+9Hzo4s2ABf6il8pV+HPPqRjeeE83kwEhSEPFhS4eNJnENCz3EkPXH+OwWLqorJPhOfmvY/nykov5DLhXi0WwqK5J+2QRM0q3C5vqw4WYyPnuXgFM6sX3wseeEHsStoi+Plq9BeA9d0uX3+iuD3UjYZcbjyBVwSOppQVbXwJWhnOslaPIxFikRwpY9xcY+ZdzZzCWUPizbCruvIRMc2n5eTBDRwhsCenO/1RhVY8W4TwC9rbjMNggRK+LgGVKEOauP1hks9KLImprizdlk2+YsSZWFUxCE7OGSovHFgrH9VjR21cN6TIrwTvMKu4LtUnGJhwj695jFtYLGc5FuwibkcOgKxL+iV+I/9NvzzkEb49BkGO6W8czStyB0PLzCq4PJVsIiygrqYUbSsKa+45CHbtKA6ZqKxdT5WKLUQ2lW9u2FKZA0VIJibPgjKZqHJTSIPAxDJlna6jE8IfyGg+S841lA+UJP7uY9N3XK2U9mF3y6fdCjVY/Fw0BsJYcVAI/jtab2kCBcsiyq1fBZVORR6oBSn9FHmyFj8Fi6Oh95WLGpvT7hOhRLbeboCpvIrNiBSg/+JnmM1ILA5PYjUod0DQTAu0BOARpkxlkiwBTqZ1d9fMYtMqImwi8s99+G3W7aziBXusVZtw1PTBDTmINFWs6ejlcPYlf1q2MpP4oLXynAs/7BeCWDFKXF4R40LqLcYCFc5WCxv/1V8Om0kGChj2k75JbzgnXMadqG1oHRYeU541qOyVS0bLk/RF4EH8m9dN4WIlgxf+Qq85YgBhrOnyMg7cA5Yj72kGQ9F1s8pQM0+vpXfzRa4o4slDA82XDD2dw8QJU9f6TQQdAd9+E7BzYNRT+L1TKX9sn0c1sB9pelxBq87z1W8j8vobiMn5U1yugfF2kGBTGOlCCy15+YQ0lk/VEdHTFgCw7F4av/S8HUm6ojV7f5fn0H/NYy6RQgJ6QjfPf9o01LZn/D5YVATfos7H233Kb8ny6NdtwEqplU6DUI+6uYIcEVwHFhq2yzMvVrD1X5s6N8oZz9DIz5Nx73PE35LnPuFSEzg91ZrC9m1oQYAQ=="
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_01862c11cvKSszzP4uCJtR4T",
+          "name": "web_search",
+          "input": {
+            "query": "Linear vs Jira engineering teams comparison 2026"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_01862c11cvKSszzP4uCJtR4T",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira (2026): Which Fits Your Team?",
+              "url": "https://www.siit.io/tools/comparison/linear-vs-jira",
+              "encrypted_content": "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",
+              "page_age": "334 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira: What to Choose Depending on Your Teams’ Needs",
+              "url": "https://www.getint.io/blog/linear-vs-jira",
+              "encrypted_content": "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",
+              "page_age": "12 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Jira vs Linear 2026: Engineering Teams Compared",
+              "url": "https://www.cledara.com/blog/jira-vs-linear",
+              "encrypted_content": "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",
+              "page_age": "253 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira 2026: Which Issue Tracker Should Engineers Use?",
+              "url": "https://prompteddev.com/blog/linear-vs-jira/",
+              "encrypted_content": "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",
+              "page_age": "183 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira (2026): Which Wins for Engineering Teams?",
+              "url": "https://tuningdigital.com/blog/linear-vs-jira.html",
+              "encrypted_content": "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",
+              "page_age": "103 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira: Which Is Better in 2026?",
+              "url": "https://www.misar.blog/compare/linear-vs-jira-issue-tracking",
+              "encrypted_content": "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",
+              "page_age": "189 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira: Engineering Project Management for AI Teams in 2026 — Contra Collective",
+              "url": "https://contracollective.com/blog/linear-vs-jira-engineering-project-management-2026",
+              "encrypted_content": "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",
+              "page_age": "109 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira: The Honest Comparison for Small Dev Teams (2026)",
+              "url": "https://listicler.com/comparisons/linear-vs-jira-small-dev-teams",
+              "encrypted_content": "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",
+              "page_age": "107 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear vs Jira for engineering teams",
+              "url": "https://cadence.withremote.ai/blog/linear-vs-jira",
+              "encrypted_content": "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",
+              "page_age": "81 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS+wkKEAgUGAI4AUIIdGhpbmtpbmcSDKsZKihMs7joC2KHCBoM97JOPiQxvibPm/s7IjD04pr9+6ciDzqGZInJAv3QBuiwyxM3xJGfZxItH+OQNHxrdKlwiIduurtxO3BwZxQqmAlp0jc8SoYmdIzm4SO4nx48TqTleMGQF4EIQyDsD+zRFsY688S8CBiurWjeMKFAlyndfj85jtuUEtFNHE2djBwxqi8Fni32JsbT6M3x+Zxa/eZZPgpNr4/msbx5q/Zuc1ipoIIAuEFM/iHIy1AXlOFuaS4aGHM5nRs+gOY2PI5OhcwSCqN6QB3U87cRTb00IfHp461TgNjoy1HDBya6j2EjozuTs9XbyLT0uwYkvHHRghzfF9sWS5XDRhGJrbT+OsUL66NEeHcH4tanG5L5Svk4wUO7ys33Duf8HW/qB9Vyakza1ACblFamWanYoJ5HLeJr8X0XpbdMc8ORGKQjjhU5VjMnDT5SGHsAk4OW0wSDoO2+zjHBA8uOdpVBQEEX8AAXmQ4pGS3HMnkeKmqG/tZDrxB233iAxjA7BU4KO/vN5x6KJv5/eQf+q/ZoIe9l4P0lBhqxP/C/wKf9iRLx56hRWCZAZJd8Pb/lLkFzEdGRLs3C9mYCFbnEu1hBhvCTNZCxttooCrBWLV6b8RTL4qjdGGe9Wq2dhLM00bORnS9rGvBMWJvK76yKzbbuAwwfU0beE2/EUx4wU7UQ54Fk5F35RzT2FtbO7RsfUGHkyxI+1dqcH6eIV2hp2ltQ22Nt5gzcfj6pevcR1o9wj+1r4c4O8ug0rXNEqR3f7ZU4Hc3Nsn42noaphRhVMjN8Cx8m0HPA+5HM7MgHcwNocLdqvYkT2pFJOzHY3nISlP005MTges5t3soYxC+6HywXFQHmiuM1eYB/gRtGVyK3kW1DbBLzP8oT5bjzNo5N/MQJTi3quipJLeDx+depuDPFBWDNtWveJvJdsnDvEuTWfy5zHShwxfB1+adqwe2Y+zlW6V+VN7nOTsoRYBcXgA5KbvqBhlcTktBMnDJvNFxi7ksjegECunP6qso+RddfhPjUOSvQQDUUYx2Awv7zgsngETsWmk4OQdtGJz5eoF9JTZiB29vLSXG5qesruDfC13/eIPRFPdUPlpUHU2FHXkaZfPMgSj+fhbsnm0wxZ99KGvs0Bdw/gYdkSezpNRANUBjA+ct8Jx67pkbX7T2Z6YebXMex8Snya08b+qEEuMAZUDGLshnGm8Cgi4/33JqqF+DTGFc/fXAQPEJ/nTZmRJsknuUx8DQXJYo1555JMorb1XJoHPi/ocn63VK+4yXDtcbcX0Ar70/OtoBQyNO+7VFvFuJjlUSzc7g9kq9DK0xtuOvaTC9ukRq0uHWvLepjVEtQ3TLpxTN11IflQSjAqoSDeobT5CxI2Jf86p1b3CBnUf8fF1r4hcG1qOOCiudUwnbIT55vB+H0H/KwOilyWdAt7EwYj8x8kZWEcd/iIxVQRjN73q3OT7cuJLhXh9V46kGRuB9GjDVH/F6zpbQjUhkjwa8MNswNJ6/vLpm+i5JRKcKD7saItnU/lRG6hbFM/PAsjBsgSCJpbxVSZVnuHWgBgIhOwFn08P0EPVbTvcaDyPalLsJ2KMmMBQ0dysGaoeZ+d6IA/BAi7YW/4I3mtzz2AJKSWM29rKYk1oTDGeBsGkT32fq9Y4lJj1loDLwYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "**Short answer:** Linear is usually the better fit for product-focused engineering teams that want speed and little setup. Jira is usually the better fit when engineering shares a tool with other departments or when audit and reporting requirements are heavy. Most of the sources below are comparison blogs, some with a clear stake in one tool, so treat their verdicts as a starting point.\n\n**Where Linear tends to win**\n- Speed and developer experience. One source describes it as "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "TL;DR: **Linear is the pick for engineering and product teams at small and mid-size companies that want a fast, opinionated tracker with minimal setup...",
+              "url": "https://www.siit.io/tools/comparison/linear-vs-jira",
+              "title": "Linear vs Jira (2026): Which Fits Your Team?",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDF1RePCaNERH6pR6ABoMXfd2YJ/GY4CXb5rBIjD0R59I0tEze//DRt7SDuxWgRq2jKPEAxXqSoFomc4OuW4c9/aAsYWK5nudusJnUCsqExUPkDXSrOunu97UnU9UCf2CDpcYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "a fast, opinionated tracker with minimal setup"
+        },
+        {
+          "type": "text",
+          "text": ".\n- Size range. One guide suggests it "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "… **Linear is ideal for engineering teams under roughly 50 people and works well up to about 150; Jira suits large enterprises with complex workflows*...",
+              "url": "https://www.getint.io/blog/linear-vs-jira",
+              "title": "Linear vs Jira: What to Choose Depending on Your Teams’ Needs",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDPIFpk7jusRqfkN56RoMkT4VVoqxsAKaZh66IjBa/bCADMY2xdFljlXNJuHvUVScB4rBHc1r5p4tanggTV94W/Hr8NsQ7in2oUuDHsEqEzJlvLoEGjY5hEBaiXioe3M04S0YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "is ideal for engineering teams under roughly 50 people and works well up to about 150"
+        },
+        {
+          "type": "text",
+          "text": ". Others put the ceiling higher, around 300 engineers for a pure engineering org.\n- Git integration. It is commonly described as "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "## Linear vs Jira at a Glance\n| Dimension | Linear | Jira |\n| --- | --- | --- |\n| Purpose | Product development system for software teams | Work track...",
+              "url": "https://www.siit.io/tools/comparison/linear-vs-jira",
+              "title": "Linear vs Jira (2026): Which Fits Your Team?",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBr+d6OFxs2loL+MrBoMynvukAVdGoE77Hf/IjDp1eS4VThcGtBuh22oubQPcDsYhbst4wzv7lDptPFlQkCSeW2f2q2eWLN1dM4LHEkqE+wsOboN7gaImhDRoD/hUbWmLFEYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "signature integration: GitHub"
+        },
+        {
+          "type": "text",
+          "text": ".\n- Low configuration cost. Its opinionated defaults are the main reason teams like it, but that same trait is a drawback for teams with unusual processes. One source notes that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "| Feature | Jira | Linear |\n\n| Best For | Large organizations, complex governance, multi-team coordination | Engineering teams, startups, teams valuin...",
+              "url": "https://www.cledara.com/blog/jira-vs-linear",
+              "title": "Jira vs Linear 2026: Engineering Teams Compared",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDLGOTluHwog71qd05xoMnWp+adDP496rUcJPIjAIf7K27slS/sWT9f/b4hXaaygxgaCZpUBYGXhDfDD2GA3UM76rD/qVTDNpoPu4WacqEwomdoXgE5scifK9LTVMPw0HVQkYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "teams can't restructure workflows or issue types to match idiosyncratic processes."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Where Jira tends to win**\n- Cross-functional and enterprise use. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Choose Jira if many teams across your organization need custom workflows, deep reporting, enterprise controls, and the wider Atlassian ecosystem. ",
+              "url": "https://www.getint.io/blog/linear-vs-jira",
+              "title": "Linear vs Jira: What to Choose Depending on Your Teams’ Needs",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBS875j5rEKmZEleaBoMveRIAJfV8hPgPpmdIjDP6I5RMz31778jF5ZxpwZzKiFSKQMBPs9V1GrxI4ecs4hxTPeJr0kqFJkD9vooP7EqE/AWSrfGb9J1TEYEFedBuO+JSFsYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Jira suits many teams across your organization needing custom workflows, deep reporting, enterprise controls, and the wider Atlassian ecosystem."
+        },
+        {
+          "type": "text",
+          "text": "\n- Portfolio planning. "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Advanced Roadmaps (Jira Premium) supports portfolio-level planning across teams.\n\n",
+              "url": "https://prompteddev.com/blog/linear-vs-jira/",
+              "title": "Linear vs Jira 2026: Which Issue Tracker Should Engineers Use?",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDCP1Ytu0CVYXNC+LghoM/yFmwhDZ2ZbzySVFIjDGH6lK5u/qlbWo4Yt1gW4qOveGzhCQWXs7kHYwQACCEvxXxct7rUqkQCq4OW2XKycqE2cRMGUfTRBJrGQv74LtqdTNPksYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Advanced Roadmaps (Jira Premium) supports portfolio-level planning across teams."
+        },
+        {
+          "type": "text",
+          "text": "\n- Compliance and audit. One source says that when "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "When finance needs engineering time attributed to capitalizable projects, when SOC 2 evidence requires a documented approval trail, or when a customer...",
+              "url": "https://contracollective.com/blog/linear-vs-jira-engineering-project-management-2026",
+              "title": "Linear vs Jira: Engineering Project Management for AI Teams in 2026 — Contra Collective",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDKXQTT5sv72T7X4AThoMcDBBozA/hJekESqoIjBx5UiUoJTAiyiSRPD1kkdaKwHA2143AXf6VAdK0MHjpQ1OHH7qvsadgpmL+CSIV0EqE5TijZfPbw7uZS1wTiQQPSI2BCMYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "SOC 2 evidence requires a documented approval trail"
+        },
+        {
+          "type": "text",
+          "text": ", Jira can produce that evidence without custom tooling. Another notes that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear does not support on-premise deployment, which eliminates it from FedRAMP or HIPAA environments where data residency is mandated.\n\n",
+              "url": "https://www.misar.blog/compare/linear-vs-jira-issue-tracking",
+              "title": "Linear vs Jira: Which Is Better in 2026?",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDAZnRVvpYc3dXpgcHxoM7YRpI0hLyTmiDod2IjBLCGblfOq2X7cC0ldMxvKNQWoQlQrYC9Wt3svvrQEYiDVTP/bC8jVXsNX4vjg2WI4qE+fQAnw9zGK+Htg9MHRoi61ddCAYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Linear does not support on-premise deployment"
+        },
+        {
+          "type": "text",
+          "text": ", which rules it out for some regulated environments.\n- Service management. Jira Service Management "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "** Jira Service Management runs on the same data model, so engineering tickets and customer incidents live in one graph. ",
+              "url": "https://cadence.withremote.ai/blog/linear-vs-jira",
+              "title": "Linear vs Jira for engineering teams",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDDVkySxhv9ETZHPEQBoMu5FQRjAiWObTt/oJIjBuMhC8Z1swRM5nVkmaHiSLmZi5gOggNSex/i72U81TzNNACLxJ7FqWFKuixAfGEE4qE0UiJqMh/AZMIDJgxjB6h6p7Kt0YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "runs on the same data model, so engineering tickets and customer incidents live in one graph."
+        },
+        {
+          "type": "text",
+          "text": "\n\n**Practical decision guide**\n- Pick Linear if you are a product engineering team of roughly 5 to 150 people, your work is mostly software delivery, and you want the tool to stay out of the way.\n- Pick Jira if engineering, support, IT, or finance need to share one system, if you need formal portfolio planning across many teams, or if compliance requires heavy audit trails.\n- Consider both if you have a split. One source suggests "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear for product engineering, Jira Service Management for support and compliance workflows, with a defined sync boundary rather than an accidental o...",
+              "url": "https://contracollective.com/blog/linear-vs-jira-engineering-project-management-2026",
+              "title": "Linear vs Jira: Engineering Project Management for AI Teams in 2026 — Contra Collective",
+              "encrypted_index": "EpABCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDOFdgGGYMF32lzt10BoMbL3BtfSmLgJlPpEuIjCgYV1gKogQkfstoTCaxVfqqCpfzz3BP/rxfwLG1S78133t2YmPDYHsSiyULST8iCQqFKUzEK/fbOHu7Aaq8PTGSk90bxAmGAQ="
+            }
+          ],
+          "type": "text",
+          "text": "Linear for product engineering, Jira Service Management for support and compliance workflows"
+        },
+        {
+          "type": "text",
+          "text": ", with a deliberate sync between them.\n\n**Things to check before deciding**\n- Migration cost. Jira workflows built around specific statuses and fields have to be remapped to Linear's structure, so moving is not free.\n- Pricing. Sources disagree on cost. One describes Linear as carrying "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Choose Linear if... **Best for 5–50 person engineering teams who value product quality, speed, and a tight GitHub integration — and are willing to pay...",
+              "url": "https://listicler.com/comparisons/linear-vs-jira-small-dev-teams",
+              "title": "Linear vs Jira: The Honest Comparison for Small Dev Teams (2026)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDHq9uV89GMN7U6CsDxoM8cBWP3QmXHw5Cdt6IjBTkpM6g4Yb8+q/EgR/YxIT2U9P26y/oCyzhoIL/F6WStHv8whvR3zJbwjTzoF3888qEwLJuzE+MgMwdC24W/x93oEYCK8YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "a per-seat premium"
+        },
+        {
+          "type": "text",
+          "text": ", while another says Jira is "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "If you're a 5–30 person dev team and you're reading this, you probably already know the short answer: Linear is great, Jira is painful, but Jira is ev...",
+              "url": "https://listicler.com/comparisons/linear-vs-jira-small-dev-teams",
+              "title": "Linear vs Jira: The Honest Comparison for Small Dev Teams (2026)",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDFLi6eejwZrUbT9KVRoM24Ee0sV8eNnJo3qDIjAk/gaDmtqZBaDzAbjaEfZ4ejS0qLXMexFH4j0oKLLU8+nmB9OHEjgdpYOttkVPx3sqE9TIl+t2l7nt6JprjuvSTbEpkJkYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "cheap per-seat"
+        },
+        {
+          "type": "text",
+          "text": ". Check current list prices and your likely seat count, since these change often.\n- AI features. Both vendors have been adding AI capabilities, and the gap is narrowing. Verify what each tool currently offers.\n\nIf you tell me your team size, whether you share the tool with non-engineering departments, and any compliance requirements, I can give you a more specific recommendation."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 13766,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 1615,
+        "output_tokens_details": {
+          "thinking_tokens": 351
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

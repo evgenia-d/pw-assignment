@@ -1,0 +1,364 @@
+{
+  "recorded": {
+    "provider": "anthropic",
+    "modelId": "claude-haiku-5-5",
+    "recordedAt": "2026-12-05T22:07:13.318Z",
+    "prompt": "Is Linear SOC 2 compliant?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "Yes. Linear says it holds a SOC 2 Type II report, though you'd need to request the report itself to verify the audit's scope.\n\n- **Linear's own claim:** Its security page says Linear's high bar for security standards and policies has been independently verified in a SOC 2 Type II audit.\n- **Trust center:** Linear's security page also describes SOC 2 as something it undergoes regularly, and points to a trust center where you can request the report.\n- **Third-party listings:** Several review and vendor-tracking sites repeat the claim, such as Linear is SOC 2 Type II certified and GDPR compliant. These sites mostly rely on Linear's own statements, so they don't count as independent confirmation.\n\nThe report is confidential. One vendor-assessment site notes that there is no public registry for SOC 2, so the report itself has to come from Linear. If you need proof for a vendor review, request the report and bridge letter through Linear's trust center and check the audit period and scope. The Enterprise plan also includes features that support compliance, such as audit logs, which are retained for 90 days.",
+    "usage": {
+      "inputTokens": 13619,
+      "inputTokenDetails": {
+        "noCacheTokens": 13619,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0
+      },
+      "outputTokens": 748,
+      "outputTokenDetails": {
+        "textTokens": 508,
+        "reasoningTokens": 240
+      },
+      "totalTokens": 14367,
+      "raw": {
+        "service_tier": "standard",
+        "input_tokens": 13619,
+        "output_tokens": 748,
+        "output_tokens_details": {
+          "thinking_tokens": 240
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "NrnJ0jLPjz6lqoLd",
+        "url": "https://linear.app/features/secure",
+        "title": "Secure",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vSV1SWLNSbjpXNXH",
+        "url": "https://linear.app/security",
+        "title": "Security",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "u50ksNpX5sZO03Bs",
+        "url": "https://aifoxx.com/trust/linear",
+        "title": "Linear Security & Compliance (SOC 2, ISO 27001)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Ys6xQdo8oEDMgz6z",
+        "url": "https://soc2c.com/company/linear",
+        "title": "Linear SOC 2 Type II compliance · SOC2C",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": null
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "znC94UK1tD5HuTVS",
+        "url": "https://thirdproof.ai/vendors/linear",
+        "title": "Linear SOC 2 Report & Security Status (2026) - ThirdProof.ai",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "100 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "BFOfGrZ7jqukamxA",
+        "url": "https://www.accountablehq.com/post/is-linear-hipaa-compliant-baa-phi-and-security-explained-2026",
+        "title": "Is Linear HIPAA Compliant? BAA, PHI, and Security Explained (2026)",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "267 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "3z05MeW3J56Cq3UP",
+        "url": "https://www.pilotstack.online/reviews/linear",
+        "title": "Linear Review (2026): Pricing, Pros, Cons & Top… - PilotStack",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "67 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Oy33z7eqkrEvD8Gs",
+        "url": "https://howtoharden.com/guides/linear/",
+        "title": "Linear Hardening Guide",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "6 days ago"
+          }
+        }
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "8YgHAaAkVuEyANMG",
+        "url": "https://workflowautomation.net/reviews/linear",
+        "title": "Linear Review 2025 - Features, Pricing & Alternatives",
+        "providerMetadata": {
+          "anthropic": {
+            "pageAge": "257 days ago"
+          }
+        }
+      }
+    ],
+    "body": {
+      "model": "claude-haiku-5-5",
+      "id": "msg_011ChjLiDMUFoEd1Ns1vJbVT",
+      "type": "message",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS8QYKEAgUGAI4AUIIdGhpbmtpbmcSDCEyq8azKhzNtDfpxBoMAPwyIohZqXXl13avIjAPEjP0dag/o7gtAVOEUPmS4JXYZOHxVr7WiZKzwBO+upg7AMIekO8J6TL5ITuxJzUqjgYtBNaNuXntPx8dm0n7QWIoSldK22DgLnvKfCGo3b820eHXkdS717dI426THQDAGnIDa4+TrFrl56UkPyHGI5c7GCFq5nc+Kn0D53VmfdDtC1VEnbnEMhKRroHlSVpqBGuVwjBWtvYPW0qwZvpIL7FXDhRMrZr7piRWoKbn1wG7yOsW5OqYPyaFoSgBqbN5SMjZRh+AVBqR1G/KH5E9HN8b/fVU5dUsdUOLgvvlJX1zwnh7vsC2alh2g4ZGz2IMyKk+wQbh2ZoCMcJKzoiPCqafBOfDmJKuWthq1nDG1K6PIZvW6a6Lxmm8rpj1sO4jBNdwGf2YLAA8OaogSW8UmPLPgokewYZT/ESPYqHhy4APg+xKjDocW1whRf+RcpGel8CBshe85DFCSy9pBhaWb29kahBvacA4MQQf705SHJ+5QTzs3dpVvyER1wmmro+59OFaV4rG04QRGh/W9N2OtkSc9Enk7AxnkyWPP12f216p6F1076rOnVwlOM4j/279rOkm600570dDggCaetdM/lomNdosM3JlWloJzBEapGRT1aGaTmanq5LR0Uwn+ygk+iUSxCfLP6D5rKXDoB7jZxpceyirsw5mp2hEUx1aqjHiY8c2DJxaDKPbEGy26KbtbSYJ58L7q7Y+VocNtFOEPz1+GeCy2jqAVw6ei3kH0r/fsLQB9mCx3OtiOAiaP8q9Kduz8TQLDaVJ3SzAuODTpoxZoN+o532q7MlKgvI2Mimoe1RAHZJukjsVbMXYAIWc1wQgg2P5N4WoQ4mS1JBtKb/GuvhwPcj8hQQ27zubIK2n/dpQ53hNQaafCN5OjbdrrVEj4k5UVJc4lYe+9dD37fnYOU5Xq70octhxvWHTf42OqG3bahERPbIny0Xhzbj4fAxd2SItU31tdoZKkpSA7m4wSQn5nCBlZoCjLzlno63ez/xBtNrvvWfN29l20iVZ4xaCkdIz7Tqkx+ES3CsxzvE0pR2h+XDgoP3rKctnlgYyNobVln21Wpjf/rrhCFbd0uJQHVzdt5qjFc6ZHjYomRgB"
+        },
+        {
+          "type": "server_tool_use",
+          "id": "srvtoolu_0135KHwWGBKm4o7zsBqMkqkt",
+          "name": "web_search",
+          "input": {
+            "query": "Linear app SOC 2 compliance"
+          }
+        },
+        {
+          "type": "web_search_tool_result",
+          "tool_use_id": "srvtoolu_0135KHwWGBKm4o7zsBqMkqkt",
+          "content": [
+            {
+              "type": "web_search_result",
+              "title": "Secure",
+              "url": "https://linear.app/features/secure",
+              "encrypted_content": "EtYICioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDINM5shhEQdb3mFkthoMPlfL1qginpSjufopIjCtJpOmYQwTSBTOHNBX5yiS4MUsVY32gtl/S6AY6IayPQ876WvxvbVVGE4VcJJDyQIq2Qe4tR5qxwXbWygAJnj8HsenaVxbi5Ixb7/OAWtG4Q1xFy0KD0PMCBv+jukGihChUSJ+ySJcLu72UU523wee8zKhTFddBu/270FXU0WgwYsyZzFzlFNxsiNUk8Twq0wngjLfXdtF9cWNHZAqOo6UAIlHVLipk0PfMnvB50pfy8aV5yLybTxlOYvyl8hNS6KUKkeHrpr4lRg6PDn/EbojPqc2LRMpQ+gnGQvhmskWbdYxXAyy5bBNxAmoxSUAREh+UbYXMHhqQjJCPRsSOq5ZKJqs0dnj/7z3d1rq7zLzy4fQeiOsSUM8SejbjMB175p8YYNOiXS4k7oH8ZkQ8OgYpw8T12IFx397Ys0wW5ivis/sbkmtkF9fM/T1jLuZ1oKoFjt4DaoBnqMIyPRikD80iyFyIp9Ck6X4LTY4Kvgl1hGPuS+sZsNWEQIhCC18ZrXEuUgeQJ4w9ArNkXxSZYDcwrdfMZoQP8ppTTi8DHGdJFmG0O3q9Q/a8hxqahxtAzoTza0gnKG4uHjP91XQ3Y2qgnRt7E37eJXYx8rjPH7bWHFDTfjbJaysRJbPbeiDWlkWyPwoFs6XVBWCicDdvYcKCPHJITXDBrZk2BsTT/K9tdKAao0/A91uLhUSHFJRqjtY8bKb7M9T5WCleDzExZH/Z2n23IHFIFLl7q1So+F92Dk/ga2WCzK6axZz/E/XcvEy+qLrodl+U+NNJWvAYVOCVfmde7/UOgSH99m29yslvrEm0qpst2GWC55yBHpyyBH8RTZq1tTlkswr8wvy2YPzCmsbAvfzLR1AIz04YxgcMT5jTPLJyrfhu+a4R2HLNelvqS9PGLUzLRJmOJ+2OjLgYRBwGxzWEHVcGPu7Dwy3ucZYItdIuZM9DEih6I/b1itcmxDju3F2ar2zLSiYZn8roJv99Sxq/w48gPmAiO/TvVgKWt8THn4CnBPp+aMWtAOcU3fo7Kd8wnJzRcyF62k+lc9eQEcX9cuFKXuCvb6unJlN9PhlzMOH1T9CQDwkD9wDJrtEJzGP39lgoXvHqF9ykzHmTcvAbnjIDWed/SJI532vKMtkb2wBD0JpJF7vDei7gWzBf/D4QMznnd3xc47vY0dUcKceF8chUq8GJ9YXolJQ9qIb6kyoz65BL9yHy3QKJMMzTIZWMsY+96tY5nl9nxbcfVKScmrQ8CzXjxU9YwpH6BRabiGOTo9c1fxFd1c14kbwQ9CiU4Cd1fRT9CR8L1PgoNsILZ5mOKiATfJJ+ax3EYx5zkQ9EQF5ZRyFlePuXCgHLCwF6HPE60eavJNI66HKzHzPeuIMqkNPGAM=",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Security",
+              "url": "https://linear.app/security",
+              "encrypted_content": "Eq4HCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDDul2vNpATrVB0RoIhoMULigu/EREadR6Mc/IjAGeY93V/uIN4cTKcc2SCNIIChl9kgPmh+HQXas9GqChpffRXvFFxdnd6vhcTz3Ry4qsQZ6YdVNzZT3kIxkZGpRs8pTUcgyriiTyZFmG9PUfMYwAFrbkawpaOeOyeLH6qsnVu/f1I+2LV4oNHtPTn5bG4AV6pO9MaT1uYzNQuRq26iLr2ji8KlyCeqC5lVBALD4stEU4JT9f7p0YSIqs0ssdRT561pqWg+kqNkiJvhro8sAnb1kR30OkENE51r3+0vaVzvsO2/KhQQHp5s+Aw+L8jLH8jC0YiewzuYvl2We4VmJ/fl/nHmUaZgTxVnj7iSnNctb+ghfHHxBx7MK1lKNBNr7iTd0sJt/FKJEjTdb8qv3AEJwrgVpIMAakIrFo1lgEEjPTIpNT4hk55pcGbgRb0fwX4oppdcprrmHA34Il4JZjvBqdES91cCsVPDk9fXZ5DNfUpyU12iO4fd3vBHcf6SeGthZI31KJZcDCCTReFFk+QR2tmGzTkI3uwzvqXtjtUakSaC7+fmmPK+Yl9c9y6OclSVxdRwUHezashfuLSmaFt3MZk00uoDATQJ6UdGPe2eRKjgnXyLzzjS4cmYUXP+zQGyRvcHyGghKK5fyNBs5CE+Qa7wCfeGG7o1hmjhKHAFLQCBGDOqX1G0lcC/1mWGOIvKJ96PgQUc2fdIojkLzJ9ukhkgTNIETyNyEjWI/os0mZ8MRMWsz2y7VSE+Wup4y9DVRlQ7KDPLp0cH99hkMNQ2gvXF2Y9rYG4r6i+CbHp4M6F2f+PWrKgs5wUddGlVli9t6do19N7cQe4RPBDHGw7U6bzc7YU2eLvrxP0R3nWQRSZtCBVGhx+frwVVwxMuRq7P1ui/mbdE6HN2eeapQ1DMk/T0VuVw1QVNF0KwqLks+ax8cTKw/3yfuspIqHuJ4xWRmmcvkW2HO3+rrRciaF6iOh+zux0/bFBzJQUFObxHX+3+hxcvB3yrHZ3xUc2hhSLV5XgwJLyXmJ2CZ0UqE/R2JUBHr22tM6ziH1beTU6b6ImPGSwCQWmXjsdl+yLnKTtZWr0aD9e8nhSa8slotJ/HwdVmXPkYjoqLQZy4voDZV+m1wMHqjqv56wgGN6wUCZ+vVRy313SObBmM4nmwtpNkb80xcWP02vosxItj3/CdBGAM=",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Security & Compliance (SOC 2, ISO 27001)",
+              "url": "https://aifoxx.com/trust/linear",
+              "encrypted_content": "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",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear SOC 2 Type II compliance · SOC2C",
+              "url": "https://soc2c.com/company/linear",
+              "encrypted_content": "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",
+              "page_age": null
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear SOC 2 Report & Security Status (2026) - ThirdProof.ai",
+              "url": "https://thirdproof.ai/vendors/linear",
+              "encrypted_content": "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",
+              "page_age": "100 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Is Linear HIPAA Compliant? BAA, PHI, and Security Explained (2026)",
+              "url": "https://www.accountablehq.com/post/is-linear-hipaa-compliant-baa-phi-and-security-explained-2026",
+              "encrypted_content": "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",
+              "page_age": "267 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Review (2026): Pricing, Pros, Cons & Top… - PilotStack",
+              "url": "https://www.pilotstack.online/reviews/linear",
+              "encrypted_content": "Es4NCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDGO36D6qS8iBNi70/hoMnN1eDJuujOUvQMbzIjAFtV0T4fj0jiSkORW2qtUVsHRvomf8T4iKDXFGZJAhSULxoRduWdJfhqFcr2oYo3wq0QwkMISHmA+lm0VTs4GWfeiRGVvjpleFLnWjYmtqYaoNz3VVO0cjAJfO63tgOZBKaztyH+7kNMnpRa30yeTb6lm8D2c7AKQEsFwqVRd3XYQZY6H+Jv6S0hnBxlzjcgwPm0VTbKpevEPjNsYnHDMsBUDZCnXlDUtgIbLZUxnTwZwNGd6Qz6diPLlCnnUZXUAVRHdcXkpDo7qc3fAkeXMDVhRW9UVRc352vpAhhM+pAgUy7gGPOoSvsb3+I5QeOEqg80dk8G+LfPyJOhLzEqVMHOPhpa8gSWI4KLXcHRdUC++nBe4eVOrO194pwtXXaXwzKLFusqfIVOcdiYe3+6LNZBTi2YZZDKhZTr0ELLGNPg0PSmn8MThWIOea8wLHirJcMry9pjKAotYeewU1FqqCUqpdDDr/klnCzojEMLIVlm81MqiaZDR0Ke0VEmOQXRnC+T+Wg4gFrr0Njor/RiKrM3yGreO10gMhgABsFLRqGJXnxlgKXAj3W+v/pd11x0A8bw/A7sCa7rnmrVkf6QR/6d01MQTeElUT/J6Kltofld/Z3xpe75EA8nQhALRgWHicJlbbcgsjh9fYhSvyoetKuBl+pU0wKdCw8H+FMc/cXztbtu+i/odjbE+Hx1D7iul4DCKBzvl3eR6F22VDbzB0mHoZzF7di2VvjkNRNftEpr9M4msfKz3XLeDsD9w9odN9UE64Nq8bk4haUmiMMXN5piUAmNzFy5UKaSxuVONZPdpFuWLOuYfsKy6CopYVJo0zryc1VHV/hKOzDmUTkleK81FjRwym5vPmjLG3Ocr9eSeC43lY24PJscZm9I7ggA32WItM1OGCeJ4kS5uqfiwt9xIewP+c9ESiNiFYro6exxBuNd/HQ7l7BfQ8smINrx6ls/d8CsBHX5/efsqwk3mZGXfauxmTGCx4DSkFPnqG/Zhnlb4M+QAa00Z/I1zaCqKfWdheafv+PAu5qvdANUItGYqQWV0nq74I06UgBX83+LAVCQJ7XMfYkpcFBwWmcu7xg7wzH3zMPucT9Nn2/gLZbii8oVuQvFI5sMbaBze3sWTA5e09MDKMU1hiM8abFVgPcWlkETaGW0CuXRC1Tel4x9YDl5+pcH3a1HYBPpek7/7QocL0vRon1oEzLKMLepR5Fqmlbo4KSgibLGA+1UihwvIVZ1fAASjW83KA0y171ZzgXJTuMaVbDKBld75uyGB7Le0TO6fm1/fgHq/qLwZnvSAW4LtITyPeOukHOe4/PLD4bZsoOCepmeS7/bqIOTgcL9ZfeIYsz17+ONnYMu5LSnNfhE8pWeR619yaRXg/Ua995dyORG5ZSYjf5oLXeSH0jEg0urQzkAkYbX7SS06iab2mdhRkyNX9sCIu5xh6Cko5yxXUgkgQ8jKWLQUBHF8ZT+BefUzltq5uRRk/C5WPdxJzIfULAEZeabWjUjdRfneqMeE6XFY/Q6RkLHPEgtieReFiEhHaY5Z9yJJaQK0GLLhdIxbiIpYG7SdIlzDtzjcSidTaUw673DcxLcJ/GjNNWIQDAdg7pXYScQ8dxzp1gVey5jSqB0hrTV6iBCXZHnSsbD8XNv5iyq/Avy36nHUscogbsHBOM16KbQpxP87HLS6VSfMUftoxlB5SOtHF0ohwmEmMqmNq94gJwtJAalQNOKX8I1Fvg2Jo77w7x+YZanMMst8WtZarvCXca3nyI4uUOGV/ntveIl+tNjtHxQjqb56QnmcsfRebnJ62qf/0pogl1AX4S/Z7LRanYlYmlt+t/dDne4mfqk2y0JyI4CLhlVyhTFx5OWGNo875QMB/3lzA/QccBLw9ysn9iHUFWit2e1JTYqEINOXgiOLgi++QVCkQDN6TiBtd7BCYIAhIRSq1eWiu1N+7Gcy+8V5HCC6iHwnkupRFiuW65+cUWPMGBhbd8oChza0i0PkrjVg2H0mBp+TetbhPHbSHk2Qmr3V6XTCtp6w0BbY44jRxyXHCg6/YTiUuJj8pPyWbTwnXvF/wMNVTOhO9egmb9R+BRlcUi9Wb57yRiLRYU7HCdM5eOmsbJpzn+tirG/wO48WZW0AMIAC1WxTczodidxqDxSbQs6CepPjahwaL6ncEHclbfiUGyKVMEEHF0j7T8KT9ZQTUX9Nr493cKQLsKDh816J0J7YYAw==",
+              "page_age": "67 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Hardening Guide",
+              "url": "https://howtoharden.com/guides/linear/",
+              "encrypted_content": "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",
+              "page_age": "6 days ago"
+            },
+            {
+              "type": "web_search_result",
+              "title": "Linear Review 2025 - Features, Pricing & Alternatives",
+              "url": "https://workflowautomation.net/reviews/linear",
+              "encrypted_content": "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",
+              "page_age": "257 days ago"
+            }
+          ],
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "thinking",
+          "thinking": "",
+          "signature": "CAQS7ggKEAgUGAI4AUIIdGhpbmtpbmcSDNS9xPerors/ccKDUBoMjO3muirS/K/kqQpeIjB/5xkz39VsBHI9KJN89tgkcEz1NCzuqmNQYE2mymKyDCAzROhlDMMkCj9L7gmWEmcqiwhgq2IXO3eSjyMXb4XXN97QE85qCagmfrFY5/sFA614R/tC4LaZKp/5w4jW+R1YK1eLf0C0DQPfhUcsgSPVmWsI5qGeE7FrrK0A2sG16yXjrA4w/BMBDh7G97MNYmdAiSCbbBomjV6Rqp+tJevPIahalIfTVyWSh9pLFqN+OFNmKIXaSfPCk0kEUTvT6Br7mU27HXYaOy8X8aMHkZEvLlfdVOUSsWUCyKGOjXLHxlQYpkfEltsbQHJ4ksfD2F+SPnY90c9MyjVvbVzvr5qt/OMLuap+D6LWA3whReKny5D8E/4270fn117P7BWpusc1BLdPuId78sKIPjq0v5rgHy6eELeqf14jkiHa0YSSh1LQ4AJzaXAHQyhhgnWmKV7KDK5o2+K1kIt9VyhEMk5RcuSsQdInbCv63sZo0mJO+f3Yq4sn0dpeNLNw63XwHXsmSYPGTQ6X69dJDXF4RHBGWvVeZTiG2nKvnEtX7JFmH208MW2P414Hp+D4Gj5pYigObNF8ugo7KxwfJV3yATcQowxm535eaTNWr52zjRAj8nJO/t44mMItxRmRKBuCC9C8kKf1FcVush8+4jsp6tk7rFBGG2sM4EQoIR1jmVlVp95663fWI8cf9CrUEIRZCVnrxotXS4clcZkDaWRcjA1sW0a17VEmSy17z74OG1z512kUY75g67Fq1RPbwisZXmmQ0r0ZqLLMGGRHh+Tw5ncKERfoeznIsC+B9ba7nOedzlm+qbVOrNTGviKo4JjvuYAEigFktvekxTP1bPmCXe5lt0lW69DZSo2zwj//pMtnBr/2E469P9t6cdwykt38BgEfrxTD6tgnuULqijZw0J2kcUrBX7GRTUqSWR+FDceskgXxuJx6XRe/uO5sWA6c0rTM/Wc101E6Q3P3YmTnXST7O5/33LWgx9ydDx2bPkJGehqAMzw/mTH8Jgv8UPDDjPfetP2foOomKkw2LxU8s9gTwXRolJGj9E/baauM660FxbpoD8sXn/2b3t7LKp8VleUyGYWUEOtEc8pa6HUHZXrmKNI3p27atJgFJKlIiAPqdWJgPhcJ4goSewj6iG+Dhsu2JFjmirQg3h1ktXunlJDreRSb11dIR0xsW1xGlp08uC2zJhhteerJQYlx8shf8Fg0PqnnK3ieM4mYzfKmcnm8fBd1mmsBusUqmkegl/GyUH7ffXdME102KJV0Q7+1Gw5sjLYBYfdncbhFd2uBCQ1pNdpigZgzFUHZwfm+8YNpDHCdgkty+ujpPHz5lEwD97QnPBKstIgxKWQxFZigIF3O1TQlSlZru5k8kS8lrBKXFWR7BXsrhm0S6gYC+zMV9W81alC2+0L+6/VP4ESx1t6QxUCYHuzMcV975NCxIncYAQ=="
+        },
+        {
+          "type": "text",
+          "text": "Yes. Linear says it holds a SOC 2 Type II report, though you'd need to request the report itself to verify the audit's scope.\n\n- **Linear's own claim:** Its security page says "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Linear’s high bar for security standards and policies has been **independently verified in a SOC 2 Type II audit**.\n\n",
+              "url": "https://linear.app/features/secure",
+              "title": "Secure",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDBjAd4iaMPhH1cZWiRoM3vI97OWJdgbjOh8TIjC7w1A0jl4rv+25nuBV9OY8W05wDlhaQnhx7gVJZEzafilmgnnUeK4Zm0PJCAnaDOAqEwXt5IzD4Qw37scR7F795/tKYRoYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Linear's high bar for security standards and policies has been independently verified in a SOC 2 Type II audit."
+        },
+        {
+          "type": "text",
+          "text": "\n- **Trust center:** Linear's security page also describes SOC 2 as something it "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "Request BAA→\n\n# Safe, secure, and private\nVisit trust center↗\n\n- SOC 2 SOC 2 compliance Linear undergoes regular Service Organization Controls audits ...",
+              "url": "https://linear.app/security",
+              "title": "Security",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDNylrzY0FpzTF90uFxoMZ81JhM88Qg47bH7SIjADY+IsQ9rdDsGtIyD7vbULJ9/kQc47zmZoxg9FV/5+3ZCnECz/8NeB0SsQ13tYTHoqEzPuvtqZtUTaGRjtnpiZK3wpTUUYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "undergoes regularly"
+        },
+        {
+          "type": "text",
+          "text": ", and points to a trust center where you can request the report.\n- **Third-party listings:** Several review and vendor-tracking sites repeat the claim, such as "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "**Linear is SOC 2 Type II certified** and GDPR compliant. ",
+              "url": "https://www.pilotstack.online/reviews/linear",
+              "title": "Linear Review (2026): Pricing, Pros, Cons & Top… - PilotStack",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDJu5To2kWLUyU3CgqhoMMmqNklAp7xq7Y3NQIjBYzXBlj70QQ2tY4TkMt6rKJuIUnQB35oFZ0qKY1cqeHTU/NE9AuUEjWQi9wTMzxrAqE1D0X94dvEArUOCQiv5kkZsZj30YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "Linear is SOC 2 Type II certified and GDPR compliant."
+        },
+        {
+          "type": "text",
+          "text": " These sites mostly rely on Linear's own statements, so they don't count as independent confirmation.\n\nThe report is confidential. One vendor-assessment site notes that "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "There is no public registry for SOC 2, so the report itself has to come from Linear — ThirdProof does not hold or distribute it.\n\n",
+              "url": "https://thirdproof.ai/vendors/linear",
+              "title": "Linear SOC 2 Report & Security Status (2026) - ThirdProof.ai",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDJsFO1FYh0uLHCGABhoMfqEWhcYiFIIgSyNjIjDm9qCZyTJjp9BDM7Iay+atdXqu7C6ide4+J4OULxNLneYqT5Lvj+gO3paPR3obkaIqE1Hv+LPITT+MRFk2CysuMgtfF9kYBA=="
+            }
+          ],
+          "type": "text",
+          "text": "there is no public registry for SOC 2, so the report itself has to come from Linear"
+        },
+        {
+          "type": "text",
+          "text": ". If you need proof for a vendor review, request the report and bridge letter through Linear's trust center and check the audit period and scope. The Enterprise plan also includes features that support compliance, such as audit logs, which "
+        },
+        {
+          "citations": [
+            {
+              "type": "web_search_result_location",
+              "cited_text": "All audit logs are retained for 90 days.\n\n",
+              "url": "https://linear.app/features/secure",
+              "title": "Secure",
+              "encrypted_index": "Eo8BCioIFhgCIiQxOTA1N2Q3NS1hY2Q1LTQyYjQtYmI3NC04YzE5MzRlYTI0NmYSDPTiJkuKNlsLSpSzzhoM+BiVMrJ8xNnUpu8xIjA6pQBFXlR3bw9EeHcXmjsUOELmMUCSwcTR7vqrV7zlRyJwhBuk9DArk0Q2k+yfHe4qE6IV9G+xZE4pvh5AV4201VRZXl8YBA=="
+            }
+          ],
+          "type": "text",
+          "text": "are retained for 90 days."
+        }
+      ],
+      "container": null,
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "stop_details": null,
+      "usage": {
+        "input_tokens": 13619,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 748,
+        "output_tokens_details": {
+          "thinking_tokens": 240
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard",
+        "server_tool_use": {
+          "web_search_requests": 1,
+          "web_fetch_requests": 0
+        }
+      },
+      "diagnostics": null
+    }
+  }
+}

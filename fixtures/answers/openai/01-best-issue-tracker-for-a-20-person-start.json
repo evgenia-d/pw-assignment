@@ -1,0 +1,714 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "Best issue tracker for a 20-person startup: Notion or something else?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "**For a 20-person startup, I’d choose Linear for issue tracking and keep Notion for docs.**\n\nNotion can track engineering work—including bugs, tasks, and sprints—and has the advantage of keeping that work next to project docs. But its project system is built from flexible databases, so you’ll be shaping and maintaining the workflow yourselves. ([notion.com](https://www.notion.com/product/projects?utm_source=openai))\n\nLinear is my default if your team builds software: it’s purpose-built around issues and team workflows, and it links issues to GitHub branches, commits, and pull requests. Its Basic plan is listed at **$10 per user/month billed yearly**—about **$200/month for 20 people**—with unlimited issues. ([linear.app](https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai))\n\n**Consider Jira instead** if you need highly customizable workflows, extensive permissions, or expect complex cross-team planning. Jira’s Standard plan is listed at **$7.91 per user/month**; the tradeoff is more setup and administration than I’d usually want for a small startup. ([atlassian.com](https://www.atlassian.com/en/software/jira/pricing?utm_source=openai))\n\n**Rule of thumb:**  \n- **Linear:** software team that wants a clean, focused tracker.  \n- **Notion:** lightweight, flexible task tracking is enough, and keeping everything together matters most.  \n- **Jira:** complexity, process control, or existing Jira use justifies the overhead.\n\nIf you’re torn, run the same small backlog in Linear and Notion for a week. Pick the one the team actually updates without being chased.",
+    "usage": {
+      "inputTokens": 25479,
+      "inputTokenDetails": {
+        "noCacheTokens": 21024,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 20
+      },
+      "outputTokens": 853,
+      "outputTokenDetails": {
+        "textTokens": 353,
+        "reasoningTokens": 500
+      },
+      "totalTokens": 26332,
+      "raw": {
+        "input_tokens": 25479,
+        "input_tokens_details": {
+          "cache_write_tokens": 20,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 20
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 853,
+        "output_tokens_details": {
+          "reasoning_tokens": 500
+        },
+        "total_tokens": 26332
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mtz1sdvN3ArL08Xd",
+        "url": "https://www.shortcut.com/pricing/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "IKDwFPIyJuf5stLJ",
+        "url": "https://www.atlassian.com/en/software/jira/pricing"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "2U6xEeYBi33xjcTI",
+        "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "MmIZgcjRpZp1eLI2",
+        "url": "https://www.shortcut.com/faq/"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ssd4lSGXZyjrKPT5",
+        "url": "https://www.atlassian.com/software/jira/pricing.Use"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "oaN1nvxxeOBLfiDN",
+        "url": "https://linear.app/docs/creating-issues"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "222SMEPbiIa8GwgC",
+        "url": "https://linear.app/docs/triage-intelligence"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dwDTGauztmEn98Fy",
+        "url": "https://linear.app/docs/linear-agent"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "IM6XroeUB5wxCF7C",
+        "url": "https://linear.app/features"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ftoUhYNMM46upeO1",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Rf65QInxlsJs6xBf",
+        "url": "https://wac-cdn-a.atlassian.com/software/free"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7rlMJC8vgfch5AQE",
+        "url": "https://linear.app/docs/triage?tabs=36dbc0f97e0d"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7JRmBFKgp8AslCFR",
+        "url": "https://www.atlassian.com/dam/jcr%3Ad0b98946-fb77-403d-a823-785376a41079/Advanced-Roadmaps-vs-Jira-Align.pdf#page=3"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "bKG5IgpKhxfdv8ue",
+        "url": "https://pages.eml.atlassian.com/rs/594-ATC-127/images/Setting%20users%20up%20for%20success%20in%20Atlassian%20Cloud%20products.pdf#page=14"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "HNVjwPgICl0WXD8J",
+        "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRA-6.3-280115.pdf#page=12"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "97e6HGuYerVYmyiA",
+        "url": "https://wac-cdn.atlassian.com/dam/jcr%3A41c7aee9-97b5-4f34-940c-1ff180895c18/Atlassian%20Service%20Level%20Agreement%20%283.24.24%29.pdf?cdnVersion=1541#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "Rou7h5CfVRbSyaaH",
+        "url": "https://wac-cdn.atlassian.com/dam/jcr%3A41c7aee9-97b5-4f34-940c-1ff180895c18/Atlassian%20Service%20Level%20Agreement%20%283.24.24%29.pdf?cdnVersion=2606#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "m26XOKdDbxs5KAGF",
+        "url": "https://wac-cdn.atlassian.com/dam/jcr%3A41c7aee9-97b5-4f34-940c-1ff180895c18/Atlassian%20Service%20Level%20Agreement%20%283.24.24%29.pdf?cdnVersion=2696#page=2"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "XMBfXQLYV5uEB5yf",
+        "url": "https://linear.app/docs/github-integration"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "KNgXGjJ2pvuaTtc2",
+        "url": "https://linear.app/docs/code-and-reviews"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "XtKGmYcsob21SLQw",
+        "url": "https://linear.app/integrations/engineering"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "WYeY7aObUE2kTVpN",
+        "url": "https://linear.app/docs/github-to-linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "IogZppYqAXsgatHm",
+        "url": "https://linear.app/docs/reviews"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "vNUBjnm73o7ZZFZ5",
+        "url": "https://linear.app/integrations/github?_rsc=1daac"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "nQXfJ4vitFR4I5LH",
+        "url": "https://linear.app/docs/linear-cloud-coding-agent"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "MKqO81v0QynuwOcF",
+        "url": "https://linear.app/docs/linear-agent"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "FHM0hpglFTHozrPd",
+        "url": "https://linear.app/integrations/inference-bureau"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "RTQ42X7Klon4VfxR",
+        "url": "https://linear.app/docs/code-intelligence"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "S6TMskGGPyU5Cm8J",
+        "url": "https://linear.app/switch/migration-guide"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "IUa3fPTPMyxTYZ9j",
+        "url": "https://linear.app/docs/gitlab"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "eWBcZQCJ3BcMO1e3",
+        "url": "https://www.notion.com/product/projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "LXNJDkrG6bu2VpbM",
+        "url": "https://www.notion.com/en-gb/help/guides/getting-started-with-projects-and-tasks?nxtPslug=getting-started-with-projects-and-tasks"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "dgPup4esHgcq89oP",
+        "url": "https://www.notion.com/product/projects?gspk=YnJpYW5mcmFuY2lzODE2NA&gsxid=pjzTpgPHugGbbo&ps_partner_key=YnJpYW5mcmFuY2lzODE2NA&ps_xid=pjzTpgPHugGbbo&pscd=affiliate.notion.so"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "0sDVVF5IrvQmux2W",
+        "url": "https://www.notion.com/product/projects?gspk=bW9oYW1lZGhhbW1hbmk5NjM2&gsxid=LD65kEEcijpF6u&ps_partner_key=bW9oYW1lZGhhbW1hbmk5NjM2&ps_xid=LD65kEEcijpF6u&pscd=affiliate.notion.so"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "O9Cy7FO1M5PI1BHS",
+        "url": "https://www.notion.com/product/projects?gspk=dGhlc3NhbmcxNDQz&gsxid=NMt8cXSWboSEXD&ps_partner_key=dGhlc3NhbmcxNDQz&ps_xid=NMt8cXSWboSEXD&pscd=affiliate.notion.so"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "mxDMJ0P9A6AYaaqM",
+        "url": "https://www.notion.com/help/guides/connected-workspace-for-product-teams-to-collaborate-ideate-and-launch?_ck=34f93fc9bcd426db13c090baa004a57da7d09f1177867418f10198e43b9d1d8a"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "6o5BGXVTfEjdyFeZ",
+        "url": "https://www.notion.com/product/projects?gspk=Z2Vvcmdlbm92aWs4ODMx&gsxid=c34JikKgkVIuiE&ps_partner_key=Z2Vvcmdlbm92aWs4ODMx&ps_xid=c34JikKgkVIuiE&pscd=affiliate.notion.so"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "eopJjbnEk8SL8u7Z",
+        "url": "https://www.notion.com/en-gb/help/guides/getting-started-with-projects-and-tasks"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "deE03RP3jqrPwUOb",
+        "url": "https://www.notion.com/nb/help/guides/this-project-management-system-connects-the-dots-for-your-product-team"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "DrMtuYjS71cJ39RU",
+        "url": "https://www.notion.com/help/guides/accomplish-more-with-connected-project-management?_ck=cadf9ee9a526d5c7c35f39e58e0b46f2abfb8222ce1fd1e85bbf1234bcf33dbf"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "qsh3VL6WjUF120zs",
+        "url": "https://www.notion.com/nl/help/guides/project-management-that-evolves-with-your-team"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "PanVhJl78LwvEb95",
+        "url": "https://www.notion.com/product/projects?gspk=Y2hhbmRhbmt1bWFy&gsxid=OWjShg1KhH4wkI&ps_partner_key=Y2hhbmRhbmt1bWFy&ps_xid=OWjShg1KhH4wkI&pscd=affiliate.notion.so"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "OI1gIA8Gvw59NbvR",
+        "url": "https://info.notion.com/rs/414-XMY-838/images/Notion_Strategic%20Knowledge%20Management%20in%20the%20Age%20of%20AI.pdf?version=0#page=22"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "EqqSfg2vgqUixbGh",
+        "url": "https://www.notion.com/product/projects?utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "hU7NcGbZoIwK7C9Y",
+        "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "FwsfDztMtyYj9sLJ",
+        "url": "https://www.atlassian.com/en/software/jira/pricing?utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_07b12e40bcb2ea0c006b148b12643c87d29cb411774cbe4c2f",
+      "object": "response",
+      "created_at": 1796508434,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508446,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_07b12e40bcb2ea0c006b148b14b34c87d2a73ecbe0543a61fc",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIsfo-vFigz2ae7LxSbxQhDYbwbnxyI-TdHxZU4qTMfHCMciM2XdPoR3g5qWdKZ28dN-5sOy2cRbC15GhLWo5K1cj-G9Yx4bRCKtgOgI2WB9CzukOpCp2SiNVKIxVhkd3EwSSr09eRoB2BFlvcVcCYhTi0VufFPGAQyEB3tsNx8Lpq7TxctpK5J0ADLmQTSYad2ogi9sJxIqbHZy3eFxv5hZWskYwqLHL6OGwOEpmdD9xzGCRY4Uxn1dyrFK7d79hWcekHrLMrnDI6pogLO7tsJ0Zb3fM3h_8jE5vN9GPV8mPOkcRBXO9QTcIphaQe_aIsbv9PLFxM8TqDUrrgtFruDu7iJ64mVVskvo9drwgbsjTlCse_ukt64jKzqnb8dlGV3T6ae1f4PLsL7pnPQqdmBzPVfqfTR6wgrrXyGp8HgOkdgZgD1GaRHHQ_Xvcg2jhgd98n95fPQucr7uOIm4NJSNcl_rDATvJL7CZuSMFND7wM-y6QfqqNc9JD5vMgW6waylk-pTQe-L9Q7dDeJSPm2rbUk6mDuv3jTMP5YjcpBg78LLQ6UGlcb1sjTmjk6ewVWAtT8jM8GkgZjgDmxVWzSG2whTg_qMuViepNIQ6709ChifyPVCWbhSVXXjq21vgzO8a0T8qWwWtrznFUkl5nyJnIMg9whtdTUTM3Ka5qM9_zM9db6LpayQMowaXqPuf4aPp4oSfKPKWfUD2Y7-doIM5wq8pvMk1Lu0Fyjw9TidKMaXjLBJg8id3iWs0yazLInEdfc8HBs5qvLKxrRu6w637la6H50IjoRSoETfjichT6ym28OAiaO3E21VvixPt47w4SBwnDDrKkpGeDKb8MmDDxvpZgn7KFDTYq1Hg0zJH7rB-oZbEmrkNyD7EVskpTj6B_lLd5ATBqu_AfUmyL2LC4xZOibRcaln6Zif4p88IinaDeXc0T32Z64wlr-mSMuKCwZCJdkbO5bPdD5wDH2N5zi_OOCB5JET4LGoQQhr-oKcFtDLO5rBXCnHAFDLlYRNVWqRuiuENa7QTTL5xz5R35YosOYDePmiRV-idB7SqEGdp3TYrmDs5hMxkOFiBf8DiiEBJXdMPZfF-OhykzXQxsLKp45tKVQNrOhwZa9YZSE2lSUWSXtz1SVyS9GKsD4TYUKo_fPaVJYp9kleEHB7pq6rO6LXmJ_5NS4Kch8oy8xoBZHVXfNKsn7m0nqMlQl6A3_yfSjIJVgQasENRypyQeRvAlKDOkUEwoDqdUFXUEBdoRfSRHZPfSq2Gp6pRN3oc66AJ9q9qUG-GUnmGkyQv6Tb-DEtK-RpP0EJUiIQDb9GZYZK5iEeLLLRCrjJ_gQu7FYSkRoCcbFIBw1soxkL_oT-i-K61wS0LX4GSHFryHJ_2pTH4WM6bc8XMd-YmH_Jp5WFGQhI5oJDzX4iA-0M8yKPLMF6oUJNhKpUL-FbvQIBqIg7HIJVHuW427Uk-XIXgQiUVXzQM_NIEsRCKTZ_pkmzmUFrS2gcJyhlwUZEEN8LmbF-CDiPuIf-5TxNUfomNQUfJeuejgzcUawjexNRxFBU62kTlKX_5jiKNWZzJS3y4lQmZ818MkLoWcyCc1NFEpg8xnSXhef8o2rsBj9Dk6e5GuofuR0CwJ7ln4wvTicHPTvykoWwWcRNMhjdtq63q5H4wIcB5dw1wRE9VbGLcvtPLEzz0StTE4CjkdOMAYGS7HvtSZbdBv2xTvcP4HlzQQDmaAM_FE9EttKhVNmT_gOJfEo1DTiT3WAkGNFTb8RTixHuOOi_bpSj2W2e8z_16R_YxZzuGoYMT6D10laT8N94_H0jDvBnM-KU2gssKPf2zjt2N_d1O2zzfE6Y1NSguGZMoi2cwx4CRNUctRf8haU31fAmadXzrEitjaSs_rg_j-2NK1S1paU9UdQbBW-Vz-bbLKEDmjbNjzDe-EQGvmB7UdvfQpSaYI5F0PD-qQRSLyM6dp8vok424ykygcVT0U3I7FDL0p85t9ztz8VDvDRUd2Mm5OhXkKtghoKw42gRlE4qS3ywJNbRLNXvybQ99C0GuVO7UXdBSrU53-FC8eWwpHTn8094IBLWWMMHM8Us-RjZQy6qlaaBdiypSqor0jsWBnvwvqErGSEZ3DfTswWYNo8pyJroOb3A37mROzZevSLYvio0PYcS65fkm1q2h4o2jg31TmKqg-E4Z7IoJmiN1bfRCqPy7B5Q2jSgmOFARXl3SNxtl1ZWxZ3pC_yM0QvBs5i4LxnOA1kf8ldzDfEKt9xD8mplHCe1S9Ys892Vtz88qX8CZN37FHNouZbWLgMk_zwACRPIcRENtieuHXu7ptrSSVj0APrRKSTtmN4dn0yQfsmaHYg6xhLGuA7uj7mkp_AxF87etOLh68Gb8v8NMRikB893GxwRiZtYO_DpQ4awK4sNnN71JXFAX_IYvU7cT8ald3Cx6RH7Ti9W0Q9NDeXo5R7WayiGZ3K6-OvH6Zc4VewulvSnmRZVNa-t-UnKK7CRS0NDtEtudSy9lgomMGgIiGA-FxnlUXeZKzEywnItkNC62MbEYctnhd8UCUUMadhn1VkLi7il3H5UoQZvFnp-KNK99EpngvUsWvNxin3GAd5MhdjJsIdNb8Fv2kfU9Jj5RGbKo_5yiqYXUE9A3Hq7JapHSIFeEewoHGbzwn9-Vb96p2xJqH5txKkUMt21cidcgVb_bhe_yqoHL2taoRWhrAZ1a212ve6kPig24WRnjNtxeWz1eNdZkPL19-2RypMBbY_CsJk8XcX_Uxsszh0le15ZAii8QNYAT3PVA7yyHOS63PLB0h3grE56Yr5NHa8P8oL4L5Tnd51megRjUKY7OkD25xZ_-p6uWzYWiN7z2DCGBiQ1Kb-xmE8RsQ2OqYSXJoKfx4StqNQN_4h1Eg6LDXyTtbMUVU_xMEqpJ1RZ_BqZGyV0-oAoFrhphtXYPYSy2esiSsMrGdRNQk0xtk4GRJqCO1O9GUHOxaEh8_opUGroOiVPqITHJVjPHg9ZnBb4Fe3x3tpqaSo8hBTXxxl08PP6-KfvaUpcZ7O0vFqLFRBj0-I2VAladDg6BWgHtHvGgmcfJTYdhDjRFXz_McV7wiT0NYwyPal7mMN9PJlftkGuxZNoSP0JjaiTRhizC4XIYd9hBI0eKtgOQY-6IUx6U-6OoyZU7Uo2s6-YYXGSDCPqooSlqw2e1VWaNIQVKAHIQxakjZhd97IzfejTXIrpNCwXTUEJsgfsq9LGZZOvctLiisdQNIy3bQWyYclOAeI0b9JFSLLr-t5p-wi6NIiHc0QuApHnm8I9dnaxk4Gc0h_8wEGxJRVhh2OTw1X0IiJOIjC8Tv_3AMfx9h2dDb6y_uvUItD3a0ZcB0LXAGOeJ-sKIcwvRqw5UKuS",
+          "summary": []
+        },
+        {
+          "id": "ws_07b12e40bcb2ea0c006b148b15318c87d29b2d499e03b4aea8",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:linear.app/pricing Linear pricing issue tracking features",
+              "site:notion.so/pricing Notion pricing project management issue tracker",
+              "site:atlassian.com/software/jira/pricing Jira pricing free plan features",
+              "site:shortcut.com/pricing Shortcut pricing project management"
+            ],
+            "query": "site:linear.app/pricing Linear pricing issue tracking features",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/pricing/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/en/software/jira/pricing"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d"
+              },
+              {
+                "type": "url",
+                "url": "https://www.shortcut.com/faq/"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/software/jira/pricing.Use"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/creating-issues"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/triage-intelligence"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/linear-agent"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/features"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn-a.atlassian.com/software/free"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/triage?tabs=36dbc0f97e0d"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/dam/jcr%3Ad0b98946-fb77-403d-a823-785376a41079/Advanced-Roadmaps-vs-Jira-Align.pdf#page=3"
+              },
+              {
+                "type": "url",
+                "url": "https://pages.eml.atlassian.com/rs/594-ATC-127/images/Setting%20users%20up%20for%20success%20in%20Atlassian%20Cloud%20products.pdf#page=14"
+              },
+              {
+                "type": "url",
+                "url": "https://product-downloads.atlassian.com/software/jira/downloads/documentation/JIRA-6.3-280115.pdf#page=12"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn.atlassian.com/dam/jcr%3A41c7aee9-97b5-4f34-940c-1ff180895c18/Atlassian%20Service%20Level%20Agreement%20%283.24.24%29.pdf?cdnVersion=1541#page=2"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn.atlassian.com/dam/jcr%3A41c7aee9-97b5-4f34-940c-1ff180895c18/Atlassian%20Service%20Level%20Agreement%20%283.24.24%29.pdf?cdnVersion=2606#page=2"
+              },
+              {
+                "type": "url",
+                "url": "https://wac-cdn.atlassian.com/dam/jcr%3A41c7aee9-97b5-4f34-940c-1ff180895c18/Atlassian%20Service%20Level%20Agreement%20%283.24.24%29.pdf?cdnVersion=2696#page=2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_07b12e40bcb2ea0c006b148b174c1087d28131008982415f3a",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIsfaqWwMQvZmKg9trCVtJw7cJdozpmqcsmWQrwJNbqwOPzugQs_S-nRBsIzzFeqsm8sSvg7fXO1rKA9iy8mtWN1sx5TQzyZx97-XGpmRc6w5siQv23Ca14X1eVLiNDQp2-DDFAuKlc8YoyPWviPqaqkOvifiONWisqLxyF3Pe5-69__KuOijniJmBisgtUl8azLJgr3NJ72iJ3fkhghyr-qjm_5loLiS_7oJzMNBA84E0FZX7ErKd1TVx-BhLjPYWVC6A1Gh5NAdS88nNmVgQGblEJYeoKCUPToG13rr0mcxK4lQXXNFPS8vy01Ul_2RIbweUXwegt0LIgID0l4mgoYx5gYfZ0Vur3J_FIu4ApItuZ9ocYaVZ-WQvZfcd9vO6R9yDIrBIz5uJilv9mAZkOJNCyZVJkxkqoZJXR8U4vWtDppa-7DqKpYTenuIuCkIgWG5F8pbscv-Dr8h1IDmNgAZfY4qH7MqLfpnFizUdIL7NB_FKOYeUCsC73rpEDbjUuIfERHQAy0Hl60IHNN4xmEi752sub_5HYYxPJUJc-UX5kX6WHxlZzZLyD19PbLEKa_qckRhTo1yzTCzZaqgjjb26wM0ZiyMlmJO13AzTlQ0FckwqLDAOIo6ZkUSao9AJnzK9bdh75XYDbBYwN3SfZSBOQt0cZd1yiNxQmOCavmqPygeDnnMxfCWeNeZLiiSCHvaMOAMcFU42cK85_1de0U9k6MXE4knNYwr5KJWtueWXMaBh7NX5kSyTcAVue8SOs88XmpEVobkkyc281h5aqKoWujeHucSwdt4kIn5wf47j3bEOxbhautoJhu4UGFxTu-0uaxcnxcPHjEGrb0n1xKSEdReLRUhzMlmIqCLbLPEi8-O5fBn9dEckUpnM8sG_D3CrNJdHngxs-FKGjAbz8VBWHFAdfGd-RY-ExQKqyU_JA2a1cc0TeFv_bKW6J7awmOhngQNJQtgBcF_i81wgsGLT0QO3-BrSrB0vu5ONQNLMvfCqifR0EHL2lI0LCNjbwFZMfGijwIHfEuZYXn7ktsNdR9Rk9Dnu6bpWLNT3PSxwc5zPo36N1RwcnEVvM1eE5ajEEzH98ZJhIVn5wUnDFQ7w48vKgYIKL0PqDuHx-VD9jf6kgzZyWRx64ackuboAxthmzMo5CAv9WNNEwcM1Lb4bk2sUdElTyVM-ho_fiZphbJnxauwOGu2KcLGc3u2nUveitrxyNo32Zm8OismISLxix9zu1CI9DeYbWn78VKGj2XcOrPQ04sT-8xiR-iZZWsYtbwhTCarq7YjbbPhfz80oq_GyzObh6q-uwRBlKZQqyZ6DlYpwzBG35SnKZVTmZ5Ff0jGLmkmEv3S_SAsB_zUzyouL1YaiIh4HOqr7U48OnntatNmV6gFQ0e4xQe9e61cf1dZ9YTBHXoeCB5a51oCVHAZiJ6nMLGW9lXlLH7PjeygJ21zl64ozK95-tuDCuzSIgvMcSnbO9YOEvZxhG6rr5vXMi9zSm0xLVCLgDCWmvRmjwxVn4hvACJFlqjp2hkrWn8flLm6do2gCWIAEsJ-eu0LMSAuM1QvLvBp1tBV__m8OtAJthkypRZaoIo5Q-mxfbsKI9pGZg-MR_XBmCVIX6Aw02p6b-PZTRFMjaGcJRKXell6HX4DXjmY1VUJy9iBSCUU83PJPl7tw2uJyU_l1V99PqXnCUUjJv34ZI2FhBiDeB1k--Mde-a5w2Eawrc2fsodDs627GZN2iAOumGdA2QjxCT7AVesl7DJQ5_dbgxpJ2AOZngALOZqyFN0udKMb_ccrqCnO32JoNBkrAKQdynMRakeuMwEiD-2ogQjlNXGZl5MHTXXtg-iaDmMALyYx1MwyLk6wTgkjm6FmIVO4xXWUbYtXRhej0LYLukM-zNxzoe-b2R7OyzwGv0fp8ZxHs-Py5ucuj9U2HLbM6S5nz1ZsDLT8IED_Vy1nYG_OjzDgJLM5BMoMsmWZf0qnVhVvHHAaSlAbLv0nzzGyRk0RWGP7uC9zUxP7F76Th9r__jgLKA723QPLfU88Uh6RxX7qJPHdyC5sR_wxGAIC_8ls8tIZ2vov-NBWqf2JifiNe2sA6TVVw6NQmYLip3QQT7fNQ3EUPuBXAu0tYiNe5Ds3BDgd_LjS2oATTecKKMU_S8KvWXNJwU7tWsnaNf0CwoGwLF4lgkyCoXrv7rbImFYgMSmDuZVCrWwMw1Zc47Ij6V9ra35TuwMnOmR9ffCPMpwjMPdr9rdgAeT3L794WdlNkyTRDYZAwdxwy284wgPkLTyZ9WIWaRnhu5fyawamxKtB7FiixcLL0PbFja06QkOv5KN9Wzj5T_jpDKKZGPT9XsOivrjQAyquJEGHIv7Z1ynh_PQa9t4FI5DmsUYu6fDfUb6H9ILW7-LPhh8ttRRyS-VY1ggNcysB3SakApxIt5qPS3nD08EAXgYoHZuh2uhIdjlJ4q0JUgkY1KoWMXAjMXMrCJxiDyFacc04XmJ92vpieycedfbGT5CUuLDRO4jtsW9JAA3GaNJjpocl0i_0szD47-VEsh27cKEjlLVZDUvInYoFtPqJ2PkGZe83obom3r8L0GTPTmr1aFDUw8iMt0q2ti57bNyy-f2b4xm3ZkaDJyT9MrHCBq08oq303oaarE96k4L6-JYIPcd_gsdvv-41NazK64xCIP3RZ7XfXDR7w2l_12d1urTOefGOSeB31BO4RuSFGHO64PS1QQrZMU5OdaFdNZ9pvyOkpAf1FF2CR41RLGzQnIcVUTzi1YvGAQ_OtDCGLkSeKLki4JvuzfLCkhm0pdvF1IdB-PTwGLmV6LiVymwEe88hbzUgnrdLk0pb85TXF8R7C1ewUww-e9bA9japMYHXaGVtLAXO0Os35ia7wL5PWLxCaRYQkfqPK2rNnoomkgFlFsO89WnPS_4R-jMuzS83Zhwa2KmHnO0TmhcFF6RWGs7KUHeXtELal8rL6IgfJcvZ34ePaFuBaIwoznyWrp45_txqXHQnxG-vhNW1DpfL3rxO0-3iYZwyyHgsWdIZosN08dVl3X0XT7d1JgH7UdsVafrd7n-5sAezcXnTZxZVBjiZdQWj35wVYydlE81-FuB72F36HM93-9u8bvPx1hkJQnsXczIIuOybREAohiteEuCJqNfQ636_6By9bu8oytEJxfSZO_-uYPESVuHAmAqk72OsZfDNS1pDmJHNKURjjhbmL132wtLAVOGryZqzJR0rQSutFMHK9qnMMyJ9X1BeKKg0DHaf6ifzN-1BKUusUQVDD8snKD7X5zvO3MOVhtaCFDvYqDUeG--WOYS1Dn5ibMZl0Qrdu4Ib3U5DbbRUhp3K3PhUHd8pspOe88xInBRhwn_slOna8qISlxhQXIvFIxCwkYb51ZZuQH2TD62VIprigpLyETA7IRldgg7AfMC_Fmr9UhKMMnCOOR5xZc_XcuoaK804Bh-eot_TiLffSfUKVPN9k7eFs06Xc0H01K3QxzQYGw5lt8hrIcW65muC5VNtpzW050AniL6QTeZ_VP5W9_-dfcRrzArlJhMuejXjNEHoA5bE2MP5n_kZP6L9ZBEDay_PB6KCfRCGjf8WpkB0KHnPncch4ln4IMCUe-U4bSzrVZaJcUdoAXmga6qFRdJgQX9WeuP_aLXNew0m83V6_rCRNDz0kVLAZBrrJP7PxYC_XRmt4E8bbpufREFrOJMSefFK8Eq__Yq1Giy9nx-qF0k0OY3pvrIcdrcN-PvmQB3WY1ivGDImaogaobujyc_bfmZEe37tzUblILwFmFaTlfbLk10t7a5P-NA4SHWvniGKT1lpc07aFeXgUzc0Dq3eeszoZR6V6KqAPcIZBSZQtUvtl7sPLNkqSgpgUxR3R6eVWbwEL5LT4omAKMukvn3AsI4AfZ-lr3qsAqNlTmOeeLqlxBw4xpJRrYJ8_lUrB4iRnnOFQm9m-i6h8Scc_mm-1qhogLo7c96xnaZ034jxO-lTaBU8lHzPx78kate25kClqNVtWZjWLlWUGQ0pVQzsU6SSDXrXSt7roQTGtzUz81q8yQaTxgs85Br_NUgM1brpnneIw9Ms6vtehNm8cNVp-_Jm6uELFT5QeyuQV5QGrVenQnWN27CZyMNoGcSa4h1TRcMR7GOBc_dWOIwEzbcKTwGqY6DPfMFz_d5cf3BwBAT2YbLaU9p2kSIBMPoJbX3NNSYAtcWotXMAScaygPERYhrGIqG_Kg0LrsdyqU60CLtnQgNr4eK5hy2hAl4RrZ80iJRDvSxpwEykv8sWzoWbszrszjwYgTHj-y5-qpGkrvVv7O85NOfYiSTW9nhuhfsD61Ljxozw0Zw7pSzdP5PMJaZjUqouZIqPSUPi--ndO330XNmxKTG1SNFXRLYd9CbYxCJzpZMbokhiMj47dfa7lv-sLz6ocnO4n7z1fFy2Dte4jhrPogBoWUVfiZWs08AeGVxBtwwaZG8-0kzZUrmlp290FQPjVsok1UmnUxTb6O6o1_5YzYvNtU9d2qTyEsN0ivOMZiN_3YwHtsZsO4XfZ-DVfer7L60CmxVTtOdpYR_Lw_DgdS9kp5cK1FsCfon9gy1HtoDwn9bEJTToT5Y664Ji6dTYU6NzcUJ6v-BbC6AqYtUbdbDGHKH2F-M666OQWJnAzK3NHsE5LjwszQJcvVQOG4gyvqO6zBFQyYgZGHQsIM8X_PwpZup8eUNCsX03KDDk0Un_YkFP8KcnBqyJoH0PmfFpE0tAQ_EILhARvC2hosyzyb7T1ZhEjWSVUW7tD61526hd6cZcm99G_hTlug6rYZlccHZ8i5eFdqYs1DzT7hSqTvpATEdlaXem0ye3vif_pyGReNFmV9XlnCxktvBS6X0l2PFqJDbJVji2tqcjwIUKSIlSr-iwojlvs4hhxzzq9plJV2UgbcMtgC9M-Xn7Sgm42vQX0u8oTPMXRtnXfK79MD-qRlQJmAA41Z_sNYn9qMW-bHU3hPVDkZu3MnvW8_7JA3Yp34uYipIro4wxdZWTD9-ecsB3CZlEqCMdJjT2MNrhqhXEQfht4xTKM91cp6DVOpVBhwx8Fib92Z82xzm3C0LZfUPtDQq1UNeJfe1OhOtiVyAmmc1zVjsnQN9Cbl5Fagmn2vw-N6x2za7KfCTO7WA97ysZ2VQWMOF73LgHOeYrSxg674eeZbTDWH76A8HnlYRKi8hzUnapSIVhMdGHtTd9bcWOalAiMyphqHyMzHEOHVS4shLmA5lA9BtUg6i422elY02HL6EhkFXDzDYLGjMADPn4OFz9_Q4-FQJ5cymTJA8YafzjgujoWfFuVNiy-9TC28NDjGZm2ACv0LTSdxWNRQRFpNoDTYrhKmQ-5w0kzcigCAdOUcVzDaUk6f0AKSgReuuiQ_coKXkuE-M-0ADvM4wqFjqs9tRE1gUwnVJkN_2t9QHnhvMJMOF64jaSKExtOQt9rtpA0fWaPTCc2Xj-I5FhmbDulHhD5QU-F7v5Ngt0Qw4slZipwtOwg1UhuLPRxCr_vODUQ2ikCpI0ONlpm22wf0NsU9Fu9E45cSJOx_U-3dMROznAD1K8ZGxe90GMvdlzJQ5u4YSO0mvyA1Vqjnc8UvhLR7bqd9M-Xwj0rT51xVLWGFKnOK_HAIE59aIQVqJGjG120wLkla6FD2FrRAmcIolbPj0_EITmMP6B8eD7RIbeEZM94tAAiX",
+          "summary": []
+        },
+        {
+          "id": "ws_07b12e40bcb2ea0c006b148b1772f087d28b4a3873169df604",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:notion.so/help project management issues database Notion official",
+              "site:notion.so/pricing project management pricing Notion official",
+              "site:linear.app/docs GitHub integration pull requests Linear official"
+            ],
+            "query": "site:notion.so/help project management issues database Notion official",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/github-integration"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/code-and-reviews"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/integrations/engineering"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/github-to-linear"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/reviews"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/integrations/github?_rsc=1daac"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/linear-cloud-coding-agent"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/linear-agent"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/integrations/inference-bureau"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/code-intelligence"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/switch/migration-guide"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/gitlab"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_07b12e40bcb2ea0c006b148b1922a487d28dd6dcc7a60de64a",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFIsfxqm0hMJrY8uby2puXajHqXCgJXlZeI5xncuAz24ohgLtUSa9xl5ooHsggRWBni5wPxOfeZHVi1r9rnDRG_qMoG_W9UNlL2wWJ7NM08bjz4-h3FAZWEImW7KbCJA-uHUTQxUTpR6cbOynUz26AIgjR__WRcZNv7v9Mc7EYkL3vZHFCuFJ7dO2nYsEMdiTWlXuqoyri0dYkAlFPXxmJ8yzVg8qWjrZnuTyNNqZ5JN_L6U4BmBnQ_pXg2q_FR4k-oErwtYuRS3P5c_M43VvDlmfvBaUGoZOcLE38BMOwVvOjel-0EYs06nTzHIHc0he21lfDpMp8U27ED-O2itp9otJ2xeTXEJs3Ahzi8tlJ_E0BS15xYeTgx85OMXPKHLwne-zR-1mfan8Ju2yOmrl1YwAN2Ej2hFX_TtkHDoXN9z3LJJVPMXZolYk4EWHLGaeHVhX5aJrf9vRKAlEdbpLmdHntWnipJbJ3YuBBBbJYJ_nnB5IpeZnVDxYMIERa1rHLDC8M0NKxojFpanR59C2u1sCMd0Ut0b0pWAHQSBFvBQtjHCRislbbs3JWE-Y7UeAzvvfLAspUDjXB_edL3zPSR2QNEnCECPAyfgHpKV9gBY79Yi3lriFyVOBoNXwxR6bO8ZyQBnzF7BitzMBOLSM4z1Vk6aaydHp_jsnY2WfEaxaymc-7iDASZWyQXy81vutVRNuegFaMSGgbMs4QSeruxv7iOmk1W_QdKCt-UhGNC-XpJ5M2hV24n3FlBl_owJuayia03OVMOmjxcoF-FwwI0-CWNXv3FLTd76_uYKvnHLvyYDe3JYLt93cH3VLoHJh3e60a_psFPEFYlPcLiTaXCOXwxWw8MMiQ6wxk90AYQSr2n5AiakcauW6Q6_iFXSwYp_L5P9RV2k9XxosadP3xNu-LYNRMuBlzkKOpCnZLLHfZXGLxO2rAg_sDVkJyjiCvqmGLFEtAT5a1xNuX8ZJCaGo8gZCZSk4Aiy62t-_TxsCl76YlydUlnOV4NitZ7QhBi7xgUddusBoh3AQ5WEyop_Nqhpp5NVWqh9f8JanBXfUbQ4rso7Mi6jUQ1SrwXoM6yu2od_ya9ZEFZUcS3w5hq5LNtXel-pTR81tfTLWtuWJF9DVLQ3A4DzRvIj5ziUehdT--XJzSRN8dD6J457cixwuFiImINmkhehamBE_cm_bgOXTXVm3uCpCzFJvVXYrVmqn25kOWLZaawqiAYH5F-Ppiq7nujhA97ZkLr9MKP-KYhgTs982RT28WdZX-qQ_9NRlDAhex6GOLbaqIWyvrIbELZqSivPFwmSvIUIa4bJjqeaq-pL2y1VrX6ItIh-6BJxMTKqNafiG0RfDC71BDCMWjBe_ShQdemuWxuvcVd_jOZ_dutPNwlY9nppE1RjNTRPYAx4cqcjkNxML97o6JPtZRkxLZU3fcd6q-wXzTOaoRNp4tsOJROX2mUtteZbKq9btp8urcnsXWgZowOR7v-y0m5pSLnIO1j6TIodFPVeNvIa7Ddhcf25BMe10mu6zR3l31Pu8JX7M2LIuHsS0517wXfm_J2PTS1Ich0rgEFOcciZCSnhJCUki-64vSvashvOmb2aFbvyvSRiEtN2pGI7NlUfiQ6pUziEE4UKh3kkeir5s75N3zsdQ1Fq1Iafd2t0upeyBDKiEjYUqASfi-g6L4jmJvS8RJV2ski8KY4Jz0JkgADKTQo0qsSd3rqfP77MfL6bBt5Fh8KZ7mNwn9PSIl3vwnMtEFCLNCCx_CICDwot47mvv2u1DNvPovh1s_glnpZQXhmCIUS5jbPPTiMd9f4_qsG2zhYlPsdUYyZwpDAR6yr1p9jmDKp0or7Xqp2AmG4zViOTd2FORwnQ1AFUWwn_kZtMPGuzr4Gl_fIY9PgiBHEgw7_k6FemuTArgEGM07LGg0Pmldr79Ovx4kQ1Fli5El1azWDEt-T0dXYGx2WaZEZagJxY9d5AAzQaCSarRt3Mh4zliN8QRWtX277CFzRMbwG1ElAeQXqP91SVDUDSCNCZa2kgpFjS-po-0G_p1_B8X9cKsbNlbmkUF9Y8iRhDYLHoakLcRxi5MxFJuVT6k9_5mkzu-QHwkKLzEHY9VPhcOoGDi_BJPjtGoazXtXM-HonOGkioRNGYXcRZVRKuIWSu5gW-F-AqT-qnHK56Yl41PHVV4ILOPnJX33nR3bIgxr-s1KlGeQ7clGhgQjfHcFDIoVr8U9X-rCvxgOaRI4bJhLQ67VNBHkvuTyb6T8GSCeiZA4jgj0aywYBRPAivahCrwaPtfcw0zcxFzhe-rsOLvQd_xoQ_0uy2qyLZ2W96nDBhG8ipFeUw0Vt2CYLnZMXoFUB0HGSvVxA3U7rwnTisw9QnbJd7V6dwf3UjFeX5g8820AfIRvZotjY1QBuqGjqcKcGRq99POpkjNp8rKOBGlSfnLjoOK2NxkhLi0nT6jiGpXoZpp7p1oyCISA-ti5bXrK-3HpeFmBRKZuH1HmdUmgBYrvmEeo3h9R8tjteUE6phoKET7k94Zm3qipGEcSq20WMvVrbkqUhegEF0X-nWGQ-lVH2d8AWZS7JXn28CKWoRYbI_VjXihbohkAXTwjePhgq0z3hH7y6sW2YYiAeKUbCELVwrWVPFJDstqRmz7DKCHtTC1bNXpTSwGPXxZxSLtcEPhM1LiSkqCX_eOW1GK70q-_WkFzI5ztDK_jelOf4LlKiRiFn8Lklw9p-4B57HCkPrElwCs2Kf6Tkbyxt3DsZdnkZuFx7z6YxyLovo1iU9qFnYuT6WaManI36HUiCTMt5rYNNJuaZY7c_sXbMQ8XKodqgAEqBtChlnqfWVPCd7OSKvNGKx_1B_HACifkrxJshTMnS3s0gklbUDTHsT8Omw5dawaGBhROn6Brn_O535ae9Tp2L-O8pqHelAqmRXxpOn3HJRWXDDtC2LVvhJplissPleuYz20v6fSSPeZWz58HlqPNRW3WXYhtiXs_tBnpqwO0u0XuheI4K8HABMpj-I8NKre1TtGOJiB9eD8I8ZRKie6VATNzQl69dN4IDESkbnl5lPeVLl-In2SNTqYyh7toTMfJOjUwcvGus_YoEDAEzRnyw3NUAod5Qve2PqWV-p-booYqciLnhLLQw1Yd2iH_ElJd_pdY5cojSVWS87s0bGdijIqooHNLQP_v9zZERuAs_9yzJk9QeBM3_ckR7cICPZ_Jtmt2LpfU4QBLuDs-1XfbvKJGdBivMUgO0a1xaG4tM-OWsXhNs8mk-h5zliGgNA8z_pjL-61unr7q7SAzisYaUZMP54rUBj1eoavVj2n9qaeXiQdJMrbf7AFQjw7qHc7QIo2vm0SSMrvim1dFyTmvc6JaGpAUDWl80f0sv-jAzS2w-t26Hw_eevKNTW7mKTt59yg5K18GzQbBdVyYY30UIWT9_RG6TPgca4E6WNzZMV6P3z0dr2WLCakfNvCVfvCGrZyCcjKLLOZYGeROFJx5W06ySp38YELCwp2LOFbD9rQwu6xOK2ual5GUJH3luTPmdVSXlQRbW4bAbDkS-ig7pcHRnJ5XeS2sfsckQV6yf6PNEqqLP5LTjdomEHF8SeDjqu1KxrsnLbEeKWz85z5gYyqv0nuJeShu4uarlJZXL1wJr3fM_iQJp5vaZRHba5lfNtueH9yiUM91PkDMibbfvM_JwqEZVou1mhs9RB7lIoH6kRVXmbSsmzEyEYsKF7_Fx0GxxuEwvtJ9q2qEt5ZxZ5aXRwWzMRMBz030K5M4sabADFd_1tr9BRCgWtiSddAMcGsrIHkYxdZrHUwryQ_zW6SciWiQMY8EPYrc0DG_Ztx2n9BlBgTDIPnd4_O1uplXaMWl0tr4xWi9KBgGFpkRA8fTwGbsNrq5yWWneTKq9FU639JNNh23cNkhajsbabtRyIbJcynFCSydEEATf3l-w-gvweCxHA0w-_1ofouchazQmnYXp4NZZlIDzEPKlOg5_oO9O8fx-sE5iFHuscJG9kvj3vFR85U85uO-q7OyHR2mKp0z1oqN-HxWb04CWEIZlV_tUyPH7VHsCi5pfkPRPsZd70IfE85eJkKlzqK8xCjL4lTBDzzi-HaGPXnhO2CQOHi8lgH1ZIxHRpB5lxx2-bsLZdna6ULcTkyZlpG1ww4UA5PRYIf0gNQUKoSQ_8HQc6lFnQh6B1_zbHkf6cyDcibfBl669m82r11MHFzxm4-juj_dgC3ed3XYoqpMO19uC379BrvlAy5eIQb2LMRdWouoOB2l0MkIIax_LL5qRpKqPigebw-xmC1XiclTayuxlGyf54RbeGkTx4CMJDU4ye0xfyQiyTxQCUGGZBqw05fOFEgXjoiNfiOPdFIL0JrbjzUvl1bqEfbi5gYDsCUIAndk4IyUMaIknS8jiAQMXsZaHL0cCI2wjd4myyBCNbwTuo5SqOXLAMF-3UGqeztxmn-8oWs7rwlUYWxVnplAfINLZmYAWuSIEf417wuvr8iq8p4VIStIMcmjDEchNifIv8uRMlTO2hz-wj8AmpdfHHG3UcSeWN4kopCckH7xtO1I09ra0H9ccjneMLHtmaeJfh99jrzVbh8EaaDUWIJWNmas_uCpKx-8DpABwLHPj1d6hGd0U7qXWCsJuczrFNEdvdTgtSY-aUy05-yiRyPG-4nuiqwOOzTBz8HKmYDCnZ3hJ0VqH_12wLc_iL2u7MnyENP8-K-7Plx4DbKTzcoZe3YKTNDgyysfp_JHmGXw9xX1vPCFsLPVpcXKmeCvdcYGvTE0lzcK6q7HArjix4LjQ95hDgHkFOwV03iaAwmo5vmiSLhZSdRRRInfRMlNSm3U4_Hx1nSr4ahD4rNVHf87OEtmI4ZOBhEsRW3r6PddXNzxFute-DtM6egsjLtbTHOHKgFKtfsXRwSExTsV8_T7rkvq0jJOz46ZzzqrK5wp6o_1VZgbpCLCjPiRWWERwmAT0IE8uB5HsQJAasZcyFaA-jPvIHSGSfybk8ChCBDiUiHRJh4YzOwB51eF1GANkXorr0d8R7r_cfTUk8xbl7LQjY8EDqkmKcyJAXREkat_Pku-lwMkZggcBWzDy2KVlQc-1dwMlzlYo7UYQav9k47l0quuLCEQEG17hZ0JQt94JBBR1iSXdZLbtZ5WC2r9yHj8zKrCrUbl8-9g5F4m1casO9jblS0bfi-gppVAe-L0XAS1NwRrtPL765JaR4maCXL88YRBmfWtrRcdAA7GxOdyDnuBY-Ntferxn5xYlsHSo2w9XEhlrfFTQtFn5gY1baHlmndT2Pa_0rx-OEgIdQtOnbpPSyu_ZjV_dxsns085TycCkQbmm2nWeow56ebenYz_lyXK6dwQ-x7HQc-uOH8pdiEEa3UHoO94phDHDIxhZ9PU-IuADYbq3iPxQSLS7DvE9x3w0LpebQkOtc4dgVW56alHbzmYoQaoxGazFH8nIfLQXsolJwFK8Uz-XO1UpNGOHDeYeyRgbZ5uo3F4RQUXmm1NAWeL_Gu_oa0g0Y760JzLJDhGwt3Aow0dYUTNrGqJ3mExN0r67JBjtaGosbHWgIZpp_wDFycx7z0fZtx2rC2-9wFesVYaTP2MyA7ycuZ1-eEOfBfAkVy4dUXc1LNnoJGTbmuURNLYrj1plrPbC9YiZMEkY8g3EOTQEjyvzNeV-5wrJ3uDedkReQwmHys3AiheRL4ZI6H1cGCNWhn25pVqwv8gQvVAhWfzvH-TeOmGIDSE02CSTwICriu5WVyFL0bVBFCUjPOW-w6Y_20ptZVDzjqvExM7qOYyIwI9N4YKu7SfTThaiL1X0punpTsj9nG8iLDjtg2JiM6c47Bc6EGMcKc5BS_-mOpTzRBBc6DBbGeghvMsktk1Zsm1mhMONSTn5267kNQ_enU81qaJ3HfL_vf3sPoV0Jw1cIa0fIM0PdKdT55UO2M2HNOlQslQXYov_vxhvzwU-ZfUUMTAEUcUmjeNZfie0zO70Hoy0dt4Y5dDyBP2bow2WwMTiohI4_SlMKiksAGjeavAmtAiAu5cjT4-TOmvyFLih_nd1MeHH6JJ7cA7H-cEDbjMQhtWcYZAxRkNZ3bqMpHoawisYze0pkE9hUET5c6rWOCoaGTwNW5NfnrUKVbXJTnASPK-st54Miv6BWhMfAFgA5h_n8m-kzJ6i9nvJlUjcIKO2Jc7pGT9d_bq9PaD752lyVklHH7Fed8ySjCg0u8W8ExZhsmjXz1IcTM3KMdiOQpYcKMcqS1uZTH7P-qg0BZvVtnuGVArwvHUvuP_0fz6ZPRRtPbfuH9hCf_73YxPkLuvoNlQLmPqUyEQvbZbQagIeyDI6oLcYZmP0h_usmbfduQIRcq9tFHYrzlKnIFDoCI77l5AKsMVVlWKzr40nOqHkRbjZEBFY4Yyakr5YL1albhsadjJk-_t8ZglMCz6IE_QJtWgt-RAKvsAwCmKCUjpoH0rjsV4vu6oKpLySGk8761SjZMkL6oDIK1k51boVjxE7lj6kwcNrlNCgFJohn5kGFPe3rNsUfpv--3vhAUj0xPj8dRU1yx9FsspLbxnsNbRC4fuBC5w0k2IPuEi2ucz0rlBXugSd9nk86PDQI78V4NOFpCFmzrfr0gosHcXRPfMP0Z95giCzm1kpl5TrhKwINl48gt49vaChirNZ2tOP7CZbaNTA_xZG0CvauxQ_O299mUWqZNnvxA8xFRVPk7cgmpUOgw6Ul6Zbpriv8qWcXFwZ0LxZIXIEDdzn7lGuRya6ZMchO5hE2xdCxNPUaaRZh0prPHc7U4WcNZDKkR7Y-kGANR32hBIMknCAQrp8iN0DJ_a3c83vvFV290GJhs3qfQ6Am5Db9aNzhIYt78IPDms30SzQBkpzR58fi_TFVMwaTC2CiZxO5uYXRYCPb4YHyiJPGogVnkEgJIg1CSRhf7Z1Env4g_JGWgQl_TRgIzEeXLNiU-3xelgyptoF_GdYtHp7GbNoV8BkbXAZE5GL8OowPkuycbmKzFMmj6R7C8G-QEZicrPE9ku92n0IR2KfsY6z7UOBaBC3yquUGU10H3Jjsp_Dey1PdPXewNZLtN9K7fqkniDfto5YJh5FpEHztj1yPIeJalRnXeQQo16UyPWqyJ2zBBmhcgUGf_SzhIPW87b9jnuKRP93M3awkTV4bQpZfScHILjFwKS-1xFIHWsTWB8ukhZAs699WMwxun27ZgtvIpBB0pqtNQgLpf5d2hlDsQrIz-R8a6dicg3oGAfUvNVhuiaT8kneIOOceXM38OpYrH1hnjlZJtowDqFNLeMILqiqJ5kVgTLAh5WJSKN_UWMQiDE5IL9bOJNSrDZZ2eINH6zXA_N9XdEgbLpbfSzAeJnq_WZbyFKBslACflKoyUdykzon-nsQOCEPXTmnremuDbmaISicJXu4yzUKfzVkYvlPU8U6OWjblnCXRXasPFMY2knj4Nzex2-Fwyh_YpMtaZwE-JvnsVePMsJJFWRjfUUpcVtDX7gU2pK5H66A80aCtzs3T4e7GhbXRuptYNbuFpNKwGA79oLe_6ttWpWlp7eq-9FFP0cjUGYTB-CLk20NDE0HnzmDtIkDQU7tNOXy5knZLLBE2RDdrf3-ioPcJQb-3p-iGBF5wT9TBUFZLcNs9NAY8EolVG1s4XxrwvkVTfytxKsrxAXSMfOlvI1l2wSfzL6SEIzoMLJz1xNoZBUZhxaiCOksM42p5WASXnzFGZpD_F6oR2J73HIEhIbpu7xhQdx3eAwIw08xq24n7m2TwOb4m8jj6SyrtsXqhx6H6x22kZiZ9tTGW26FvQClzi0hhM1CxSUnkHSxf-eCukxHbfSEAYesJVDan9djhXnAbnFOUYUCQl5PcjI0tbQGlToONROMBcIwl3PgRW1bBQ3v2HhEmoMugn1ueVqJjmprIP0dgVSqMuoM54gqBq6_NNdDjqT9xJszCvzjSfn6qa6NIL3z-aJQ==",
+          "summary": []
+        },
+        {
+          "id": "ws_07b12e40bcb2ea0c006b148b1a655887d2a8f27d9ab8579f96",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "Notion pricing official projects tasks databases pricing site:notion.so/pricing",
+              "Notion projects product task management databases official site:notion.com/product/projects"
+            ],
+            "query": "Notion pricing official projects tasks databases pricing site:notion.so/pricing",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/en-gb/help/guides/getting-started-with-projects-and-tasks?nxtPslug=getting-started-with-projects-and-tasks"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects?gspk=YnJpYW5mcmFuY2lzODE2NA&gsxid=pjzTpgPHugGbbo&ps_partner_key=YnJpYW5mcmFuY2lzODE2NA&ps_xid=pjzTpgPHugGbbo&pscd=affiliate.notion.so"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects?gspk=bW9oYW1lZGhhbW1hbmk5NjM2&gsxid=LD65kEEcijpF6u&ps_partner_key=bW9oYW1lZGhhbW1hbmk5NjM2&ps_xid=LD65kEEcijpF6u&pscd=affiliate.notion.so"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects?gspk=dGhlc3NhbmcxNDQz&gsxid=NMt8cXSWboSEXD&ps_partner_key=dGhlc3NhbmcxNDQz&ps_xid=NMt8cXSWboSEXD&pscd=affiliate.notion.so"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/help/guides/connected-workspace-for-product-teams-to-collaborate-ideate-and-launch?_ck=34f93fc9bcd426db13c090baa004a57da7d09f1177867418f10198e43b9d1d8a"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects?gspk=Z2Vvcmdlbm92aWs4ODMx&gsxid=c34JikKgkVIuiE&ps_partner_key=Z2Vvcmdlbm92aWs4ODMx&ps_xid=c34JikKgkVIuiE&pscd=affiliate.notion.so"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/en-gb/help/guides/getting-started-with-projects-and-tasks"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/nb/help/guides/this-project-management-system-connects-the-dots-for-your-product-team"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/help/guides/accomplish-more-with-connected-project-management?_ck=cadf9ee9a526d5c7c35f39e58e0b46f2abfb8222ce1fd1e85bbf1234bcf33dbf"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/nl/help/guides/project-management-that-evolves-with-your-team"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects?gspk=Y2hhbmRhbmt1bWFy&gsxid=OWjShg1KhH4wkI&ps_partner_key=Y2hhbmRhbmt1bWFy&ps_xid=OWjShg1KhH4wkI&pscd=affiliate.notion.so"
+              },
+              {
+                "type": "url",
+                "url": "https://info.notion.com/rs/414-XMY-838/images/Notion_Strategic%20Knowledge%20Management%20in%20the%20Age%20of%20AI.pdf?version=0#page=22"
+              },
+              {
+                "type": "url",
+                "url": "https://www.notion.com/product/projects?utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai"
+              },
+              {
+                "type": "url",
+                "url": "https://www.atlassian.com/en/software/jira/pricing?utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "msg_07b12e40bcb2ea0c006b148b1c271487d28c748addf4a445de",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 419,
+                  "start_index": 346,
+                  "title": "Your connected workspace for wiki, docs & projects | Notion",
+                  "url": "https://www.notion.com/product/projects?utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 817,
+                  "start_index": 716,
+                  "title": "Pricing – Linear",
+                  "url": "https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai"
+                },
+                {
+                  "type": "url_citation",
+                  "end_index": 1186,
+                  "start_index": 1099,
+                  "title": "Jira pricing: Free, Standard, Premium, Enterprise | Atlassian",
+                  "url": "https://www.atlassian.com/en/software/jira/pricing?utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "**For a 20-person startup, I’d choose Linear for issue tracking and keep Notion for docs.**\n\nNotion can track engineering work—including bugs, tasks, and sprints—and has the advantage of keeping that work next to project docs. But its project system is built from flexible databases, so you’ll be shaping and maintaining the workflow yourselves. ([notion.com](https://www.notion.com/product/projects?utm_source=openai))\n\nLinear is my default if your team builds software: it’s purpose-built around issues and team workflows, and it links issues to GitHub branches, commits, and pull requests. Its Basic plan is listed at **$10 per user/month billed yearly**—about **$200/month for 20 people**—with unlimited issues. ([linear.app](https://linear.app/pricing?sid=e5156821-2ddc-49f1-9390-b07e0cd0709d&utm_source=openai))\n\n**Consider Jira instead** if you need highly customizable workflows, extensive permissions, or expect complex cross-team planning. Jira’s Standard plan is listed at **$7.91 per user/month**; the tradeoff is more setup and administration than I’d usually want for a small startup. ([atlassian.com](https://www.atlassian.com/en/software/jira/pricing?utm_source=openai))\n\n**Rule of thumb:**  \n- **Linear:** software team that wants a clean, focused tracker.  \n- **Notion:** lightweight, flexible task tracking is enough, and keeping everything together matters most.  \n- **Jira:** complexity, process control, or existing Jira use justifies the overhead.\n\nIf you’re torn, run the same small backlog in Linear and Notion for a week. Pick the one the team actually updates without being chased."
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 3
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 25479,
+        "input_tokens_details": {
+          "cache_write_tokens": 20,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 20
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 853,
+        "output_tokens_details": {
+          "reasoning_tokens": 500
+        },
+        "total_tokens": 26332
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

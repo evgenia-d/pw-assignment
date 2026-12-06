@@ -1,0 +1,330 @@
+{
+  "recorded": {
+    "provider": "openai",
+    "modelId": "gpt-6-luna",
+    "recordedAt": "2026-12-05T22:07:13.319Z",
+    "prompt": "Is Linear good for product roadmaps?",
+    "script": "scripts/record-answers.ts"
+  },
+  "response": {
+    "text": "**Yes—Linear is good for internal product roadmaps**, especially if your team already uses it to plan and ship work.\n\nIt lets you group projects under broader goals with **Initiatives**, then view projects on a timeline with dates, milestones, and dependencies. That makes it useful for connecting strategy to execution and tracking progress without maintaining a separate roadmap tool. ([linear.app](https://linear.app/docs/initiatives?utm_source=openai))\n\n**It’s a weaker fit** if you need a polished, customer-facing roadmap or a highly specialized planning system. Linear’s roadmap is closely tied to its projects and delivery workflow, so it’s best when the roadmap is mainly for coordinating your team.\n\n**Rule of thumb:** If you want “what are we working on, when, and how does it support our goals?”—Linear should work well. If you want “what can customers browse, vote on, or follow?”—you may want a dedicated tool alongside it.",
+    "usage": {
+      "inputTokens": 8478,
+      "inputTokenDetails": {
+        "noCacheTokens": 4031,
+        "cacheReadTokens": 4435,
+        "cacheWriteTokens": 12
+      },
+      "outputTokens": 366,
+      "outputTokenDetails": {
+        "textTokens": 207,
+        "reasoningTokens": 159
+      },
+      "totalTokens": 8844,
+      "raw": {
+        "input_tokens": 8478,
+        "input_tokens_details": {
+          "cache_write_tokens": 12,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 366,
+        "output_tokens_details": {
+          "reasoning_tokens": 159
+        },
+        "total_tokens": 8844
+      }
+    },
+    "sources": [
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "lAoZqChUDy9cAym6",
+        "url": "https://linear.app/docs/timeline"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "uyiorblzaLXASXtg",
+        "url": "https://linear.app/docs/initiatives"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "1tbWd18PLpBOjxYV",
+        "url": "https://linear.app/plan"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "qYoBbBYWkgedmG4j",
+        "url": "https://linear.app/docs/initiatives?noRedirect=1"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "q8LWhwM1C7dcrJ1Y",
+        "url": "https://linear.app/learn/intro-to-linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "ReXbQTqGPjAS9ThD",
+        "url": "https://linear.app/docs/projects?_rsc=1x8md"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "x8f5fLqP82fAh6bd",
+        "url": "https://linear.app/now/building-at-the-early-stage"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "sWkGG8hLgE6Ivmsm",
+        "url": "https://linear.app/plan?_rsc=eyb99"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "sPDVdx2U0JOmcO0a",
+        "url": "https://linear.app/docs/projects"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "byQnMHDGjlcvG25I",
+        "url": "https://linear.app/now/how-we-run-projects-at-linear"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "7pb8vLd8eJquf8Nk",
+        "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "AEtTyAVOYVOPZYAS",
+        "url": "https://linear.app/changelog/2026-02-05-linear-mcp-for-product-management"
+      },
+      {
+        "type": "source",
+        "sourceType": "url",
+        "id": "JvnL3tRU9MHRX5Ii",
+        "url": "https://linear.app/docs/initiatives?utm_source=openai"
+      }
+    ],
+    "body": {
+      "id": "resp_096f7fe69e6043f5006b148b577b6887d2b8528493b9523809",
+      "object": "response",
+      "created_at": 1796508503,
+      "status": "completed",
+      "access_programs": null,
+      "background": false,
+      "billing": {
+        "payer": "developer"
+      },
+      "completed_at": 1796508507,
+      "error": null,
+      "frequency_penalty": 0,
+      "image": {
+        "context_compression": "disabled"
+      },
+      "incomplete_details": null,
+      "input_transformations": [],
+      "instructions": null,
+      "max_output_tokens": 4000,
+      "max_tool_calls": null,
+      "model": "gpt-6-luna",
+      "moderation": null,
+      "output": [
+        {
+          "id": "rs_096f7fe69e6043f5006b148b58103c87d2829460d2ed56b3fb",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItcdMhOGEifUyHHwEBgNPNETWTmLPDaOB1LpM5alwJdxlRer-J41kQSTKwwf5NHITuABbljquKlp8KX7U1CUFfjg5duOKENmMb2-psbtpg1fKaXGns-Yj37clypJ7LI-JmAdsmrpaifAvRPmOTEFg1m56Er8AMXveNuwTShePF7z0Kdwo33coDkI1cRWOTj6JVegpAd_-KMrL_1B4uulFUhLe8KAJURXUdPsghrW1ydt4AxdR7SMGOKH2eV3WzjHYjKs5Kdk4rh2MdZoxogbFmKayi0dBZmyQHn6ZwvHoKRt7s8djLLsDLqBZUqfk9lDAYPJPdQIKroYTirIfd12arloS-_kSRx302yujaOpdJMUCSbLmlXfp2l6br74yAc5_fkZz4_1pZwHG7WX-7UIwMTKuRh07HT8wqBwEn4Z1thoEu909sRCUMEfc0-4T7Ed3p3AeJpgc9VLKWeMJf-XRI4qS1m1C-akl9C8R0iYGv7EEsO1AzGBDD8OQfmwTe2c1NJ6bPuAA7wf4qHoC5V3c48R3orAvjzH_sy-knt6J0mi9leZRkZ5UYZ9QGhPby-T4Qlq85bEtL8AwAH2EhKiNQyuEn9KOwzGY0gpvo1ECPpDfrOJrp5zFCHzJMnrIwYBcZZqwowfGf2gYdc-tlGZKOO9RDkNMdzgbXKnPEFwouuxMaDrQTyCmN9f6NHYQQNDMih9M6cTKbDQMYvS36iS1N1Mtczs_r_D-YaDsJKn3inGcf53x-04w-P0vAvI4g9y-7zvhRtgqXzPwuiEVuwsBe_k6q00m4IiA3ei_4EasbtxI6zJl6JphzwrLv4Pwz77ST-Du5ePQ4LWRQRTV1YhkbxG34DxMzBbYGX_5dHFqGdaQP6fmmZ_N5pjc1D1APJXQkHB3E8LPNMHnzk4i09JGt-vmz37aAlu39NfxZzghC4dTI7GhSLH5OgX4DJUUI9Q8i4Ajd3p4E615gH9bOMUF2gbUNgxyT9ORDTjEb7izWU5z2XUcj-Ca0e3Wfe51f-zY6wM-CPSa4FY2P4aSHn4xLUXCU0oFoV2e87FyZ-qFAiMPi1KS-X8YkLkT6znbydQ2-3wyeDJlmnoAEpJodxSQm5KK5LKIaI5YYPiUfsZ3tXVKTnZDyhFksegcAtf5XX6PZB0TL5AFcmi-60zsyQGZwRhsK-CL02PpHursQn3Y2tG2A5tqpNCoz_a259DUiJU68L99Jk5JJffSzuzV4VhxRt0eO-Ri09K9cSFmzZop46oBlVf-ALSwiLU2evuIN7otsOBvOViWlq3gEFAdsKDvhyBo66e7JnA8INwZxTyHqlu7631EYEnJ-tojKZJRrRQPPZXVBIoIqB17OEczejxO78_SSWgJZgRRN7HJlTAaFEEyBY79fMZbtJNjA5_z90hy1Qh3zn1WUetnvCvnewCfl7sDsvJsC9cGwvlZ_OoZltPi_8bANMcoab9Yx6anzMCpDC87ysob78TQrhL9lVBX2-4_s-IVzCSx8oflh86RsEUJW4UaN3IMz28tBWFbCjvJbK1QZqqCB1-A1w8o1If03ggiXc5OUrUJn1im4QpQNNXsmd0cTpNcS5z6N1NjS73RUtOsaGv8szSUC5mvKuKwgaGd4nUGqN1Ue7VV8y-PduOuQ_IZ58z01FZjV0DwffZQmWfw8d54ULVGzdp7jJ4Y1WktDa-59vH12wGcAnN2p4buH8NSTMTVqVeb6GWCQFvblRVloL89mYSgvw3WaKekD8pNPsFGh9JECYLD4hbZigv6gw9hDtjdAnWVdX9eGDU9nwOFEfSo_xcJVg9UnjK4p2EZf1cswFRZOwmykhCXDG-3V8PCIWtkoNz-c4UGE1g0Kznx5j_OFOg5ZzePRjV5L8r1JvaNJmfN2mVBdCKvN-Bo7hHEiMSuBtAS-By_bOS8p_Q3XcL7CJFM8oEsUWPaqyMv5bdhUDOWhEDI_lOucqIqYDbyH-aK9pg5RqR9ekIc8xwEtKDPHh5Ff43DyxcrgJKUpFK2MaN8DGPjOsgjhvTgs3CRjuxXEDo8upUGdn3poiqMclNHNIhR9mvMUGcCF51lJ-fOF2AGvE3Dz_Hw0PrtOe-R-R_fBHRqOlvGAz67rs1RPhsil5T3J1qcwp-ld0JxZed456l9YF_X0vWY-AA3aiGKvPRNCLKO77QfKIDzKgAcDtlieLYgrrliRFhL7b3dgx1Gegry3UpxH1zc1XvhioN8ujar-70oP0auSTGF5jBtt2RMJDOCoGN9MdTq0Z9zcre5u-tFTe1U6VC9K9DhWr0ugedRpJQYDuozxTrmZJmmNgibyF-nlFt_monCK25HDplusEJEIZVmCHKggPq1MEDTmIFd--FlXBtZcKAzLgW_ipUNR84fi1vqEAs0FW8k4OqSMbyV9NMKAjfrJKVP5qbzMxRz1nS6rdDnuBz6JzGweV2ohgs3Fk4zpyfdWkbd2fk3Dqp_mFpEEbLKzt4hE3cdUa52nVR9uBBXqlRdlBooqjbEEZFp8bSHlemIRsXgDU57LIqeJ5I5GyzEKDHn0FetHRdCwPTXWBi7Ox-8utTbBTPLbMP5wwu6RfpUX9DKbstkRfZNvDjisZcrIDLbI7dMM2ftKEix2dlr2B0PI4J5K042JmHr3MfUSe_-IIyjxOXfwCOmy5WfMP-KhDgOriUHGP4QlfmQQqpvEs_7_eQZ4DTST2zssdZQxZSXktaqb5bSRraTiARC8rqhKGJdUlkNo09o0bF3XIrkvskb5hNysPT05L3tlzJtEEwqv8gEjk9izx36rjsz8qDvr0i_q4rEahfZAJg-Tz9N-tj6Hp86BYMuQjI-NRGcnKJFNH05pUFhRegp4GMeLHp2A4tlw=",
+          "summary": []
+        },
+        {
+          "id": "ws_096f7fe69e6043f5006b148b58428487d2bfed81f3d589fbe9",
+          "type": "web_search_call",
+          "status": "completed",
+          "action": {
+            "type": "search",
+            "queries": [
+              "site:linear.app/docs roadmap Linear product roadmaps initiatives projects timeline",
+              "site:linear.app product roadmaps Linear initiatives roadmap official"
+            ],
+            "query": "site:linear.app/docs roadmap Linear product roadmaps initiatives projects timeline",
+            "sources": [
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/timeline"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/initiatives"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/plan"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/initiatives?noRedirect=1"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/learn/intro-to-linear"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/projects?_rsc=1x8md"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/now/building-at-the-early-stage"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/plan?_rsc=eyb99"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/projects"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/now/how-we-run-projects-at-linear"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/conceptual-model?_rsc=1bead"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/changelog/2026-02-05-linear-mcp-for-product-management"
+              },
+              {
+                "type": "url",
+                "url": "https://linear.app/docs/initiatives?utm_source=openai"
+              }
+            ]
+          }
+        },
+        {
+          "id": "rs_096f7fe69e6043f5006b148b59deec87d29d1cfbe526cd08f0",
+          "type": "reasoning",
+          "content": [],
+          "encrypted_content": "gAAAAABrFItcXAHOp8ANI1wksIPimkHda-2Ukots17Ei70hWqTV_4RMNje0w3TPpKaWJ8knH6xwWUGKUMJwJQC-FR-wXAgP7CEsNBOcYM_JU-qBthAaae352pb8yRD0EQlWLIEZXP2Q2OT7D3clQvIYyr-f3lY2jqpitot-24r15wpyhawQYI25xipA_ykGLO1MF2hUiBppKYmtJTgXrlyT5kFc99wif8rcZlVjnk7EyE78ugLVK8MhY1iEQR2YvO-77Bm9qX33Stlqtf3KRnX2ewSQ6bYOgBOrUd6Ti1maDgrdtH5jGIxlBLXLCn1gTfkrGUzRPGp_jd0EhTRaY-sHpdIHTP8HollT_l5z3azRKlzKgVGYL7fqFSB_NMN22ufvm2fm1Ko8PYAAZ_42kFVylYI-Skxb9EjNxFEi0A2iy3tRci9bI7ZeYiebRODofdu-Z1kce3Ev4W_a6Pu89HXimucirdWryqqKbPA6MbOujgcjyjvYqtmNKGcxvqwF1SAG4ZhMx4uuZUeKhXuE1-EFB-m-3VyHv0HTXCYiqlShDV_iOlBolYUm0c5WxVrnNoWcRYUTOATNnZYqXFoATOFfhVCg68_wvlKRe7l77lJfePAq0a9Y4kkSCQsbtF5WCSdH_919wM-YI9wbfEJM5iZHr4g8U1D62NPz2jmwzMy9qnnOPvtQlUKOKrS0L85ol55KqeUgGQAbwqIm1EqOc0OLOqa3TU3l-SIBoAf-VXliVj_TCqR-vYv9D8zaAs3FluUfmtW3QylFkcoJ6DAdbZOa0PNnsIaxYygAP6eZKK2s_x0Vi01gSNW0SF2LANyeIB5RvsGPxOM0FySA_FJ6UzAkB-N5bR2F9Ru8UnCITcrSnhCelW0tRF86RIo_UIwqi_QLwERVpznWDt25PF1xbNui3T_USOlfKNH7X3Iv7jKNdrx-At6INUOgoAX2vMCM-MjR9u-yWNEglWIG1dP0zsRMWUIzocxoJaUh2fUN5QGI7o7eQVBc7qvvFdaG6GldgBv0c4BxHZ0B8-mq_19r4faAHs614SUbfEey2XHvx8inBhcYptXWoAqsatAQJhQGFF-CC8h3qF72FLEl5YOv-l2WJ_vSkfg7GItyeV-cKmxiuNDXhTUWBtqpyeelQATJRZ5FQPuK-xBziNjalh0A1e1HkIGqYyCX7ZODLsKYSzfTl2GlJ6JcBxBlChLmD9b_JxyZbofSr6Gcm9PESgMbJ1tq5Pzq06B5vtRWG3aTzYikGnjnfknh6Zd1Xi8EDC9_N4TBoce4SbjjlbY5R5zJRZscWqckWRmvdeWRe0Vc2eXIup7ablIIG7u9vlgE2XopWXmUiNHtbGB3x7ts6hhikEre4zYNWHldKIjjsRpnCBrQpy7TIwIRLqZdXGcAOpNjTJVLQttHtVe5WqZQXSEw9oEdYCh2RsLx51IcqRmyE7fPgOHZAg3ekGJiLBQYU2Ot65AaxMifw1DQ8_231mVXkETpiXLDF5tRS8-rOnmBpnSL25lllZqHvSL1l90m561dcKbIyYPWzhWC6Y28MrrUZKfeQz5CYJQb6sX9YWls3SUEtQ4JRSYLOkA4AGlGWqCNbBFXxveF0L3fXDtdX8aYRSTBqDv_t-t8oZeViyvHocDwjDUhpRDz4ZoRIzvn3O9TVfaCvW4HhSGggzARp5G7enjT71LYpsFUTdv5X68Xg_jDqCEkv5ZURRmNhQDSJPtLpYyiuh6lQTczbDh1j5jagBA4UCy8JeswjOCHbhxpcLN5-XqZE9xiRQ2_Ski-hkB8QHHqKSofNv8_h6MShAi9emO6iQmd8wiTUffywAMzCqiVe9YGleEgO-GnLG0gsndfUKvEgVnMln_oKHouG9vYkn95xXZ0hIf9nlJYFHorcRdoQWq9_gJWwcF0ahxn0vh9_VM63z4-Vi5vg7IJby87ww0HLkvvlakh_otKYgBmiDeX0Wp0eOhTcI7L5dilv26EAuzhbex_4ULxr4zz3Ji6g49ZeNAivxTt8akFkbjb3_6yC118qYOMc8gxNcLg9djC5y_caPpJOEqzh03BxzOQ6-yqowRjsaKp5-UU_U-G-yR3-ftTsVfMZkoHptLo97mxki5VsJnvbQOTpMGhSIvrYesCfgBYZ9gSW9jhAWpdlTulJMVs5Ds7Ii1v0acJpYRUIe9uOb9abhS22mn2hhUAVIE_zu152c6x7Xvhh_RtUL-Wtp2YFzq8fTYYN9uwq-0NiAtZfu3xRW-YAnrUW04YV3b7PKg7T_78rZd8MjYC9TEMzHzCdRK0RJ4jgb5QAEZPzp8Aewvdm6NtEXc7IW-TZ6Es9oa3ckk0WoRqPKRp5ADVjKIxuyhxslxOv86rvj1vZxMCI_ya26VM92w13dskRl6ok3uu54aY2j9L1OcL_0j8-Sof77Kl_X5rICWsPdNUVhmG5XzjI-IJ0MPjzi5tOnCPkBTbEw_f9gXATm8enVjgVw6cPyBWVeZu3SNaEEoMyFMlB5yqreJKg5cfgwYc4OYYoSf9QI4iJmHUe9UG2OuAwbBscrPfxiy7JSxQC2QTI1uYMlNKkcDLqhtzqB50vXyGbFtyJn82nUAIsxySF7eznXBDpQETrjFRRumec55NZBrPV1wYCshuFZVM6aeOWh5-If2UOhorUwrSERs55UdC_dWJniL2gkfk4gGaxu46H78TXRU7QZHZFUq5pxHoUJBiN9Eh8pYnWijkExhwP-jQE6B4YmxWa6VaT9vcPZS1eUXfNWKuImIBWCvUP6UnME4HahooI-lgfxv7K-frN9GZoOjYreN1uX0WJx7kqYF6ZJsG7zxf1QRsQ6D3LemxVQYB9ACCs5_zzoTdzB91g1NNhdgwwNKBRsiNgjn4TTtlwgIO7ES0OifD1-BV-BWKP79aGHHD7tlSggYezWb9xS8jyMSnZffUBN1lsmMWRfpzwsWuDr_z0ebP9J_-wyGSUoDe6U5pWS6I6EtHmpsCASk77RrU6R_Ynx3TVrWLj-Iz2kVfM9BzurY7bnh88vuNE_1FEn9-GmVF51GyWViY6VmOwBrNySbZuOgawwgNU35jWCADD90uuvaMy4EFDcSOHAEwi0AZvsS8RzWriaSEeyoaZG9T-py1vwB9I2snLxizNr00dkDu1hndEnorxudw6Hw3l1n5VOf72480iucUj1eLWozwZ7xFu8IrlpebHjV6OxDS-BQSDBmg4fFJ6nDQUei2h8VXppK5cqw8f2umgd8_XAKo5ewhesOPNDftXwvz3w8teEYPphtA302pWdG1ikCSJvwffB6lOEcL66nOcz40-xKiuOP3wBkK-06D2-nVbWhSrQKYZ9huB3HgCacuaC4wBw5F6InSir035jvn_TM4LoiMqQZZBWKxwJOjcnebOB8nLw3VCJLtN7pAMUGyaolQdwpdjTcecomKvwNjr9Euf1xg67FRglm408JIGABE1Qjc7YeUvBqdXYS4IpeNUM5K4VXDzViPkmLyrWZ8VoWTO573IjgB0XgnH9gNx1ceCpqoqEywVkgYYVLcgF5vpTk0wst9fooRsEB6PMqiAWBqCOMLhrlSjlqKCz3XFPthQ9vMEE0Dy1YPXE6zNK92e0-YxPHpZE6Y1KligaKQoV5v6DOkIK2h8UM5XlAgCovlb0bXim5MPFlv7N_GsZLWWolE5bEHao3h57UE2OIxusjLCNmd119aEz64cAZRjn5Y9Ku9ddlzVLU5tPyfgOy8cKyJ3L4eakIM2gpo2GOKnrk6kHJUovngd0RuW-zrUCpMXZKRhJjCedlXDCDfx55WFa2Zpe_hpoc9y5qSuMhGx75Gcs10CGHiDn_XUCszsnq_k5vcQAb9vy6XlHCzlcLxk47v2jI0G1ar2XTBeLBCyw1G2iIzKLRpG7DO-iLnHhRJBm9bB0XZuKetyESm_5UwGTzMKnGBR9rF29XccK9zdpYN1fdJHxO9E8RqG6bqu2cjVLCvOblenaiLKr6KVxrz9LnyS35qS-B_FIVpbkXOt_xN124S4Lwjk3kujW3-xNn5jsJQgNZ8YKqcaCNsJqoS3xkvPTo1eX8eQa6kNtzt8a0Y-dCBN18592hmvJEdaLZ0OxQydbC6UdgWUudhi4ojcWMzDUoAqNOkQQOSn1zrAT5ArEUSEt97Emt8GdeXIWUsFTCWStWM7JGuQQaS-vMrGOGieW2s942bcJUJFUgC8YCG4uWl2vjDmkDsqXXQ8fxaKxCm8WCwzvFXD3QHCMxtqAFoYGcr9RIxcYkQxEqkljewPEqE2XI1lfpN5OvZVLebokO8oMhd7mRR9vPvXYQlYL99hjU-HLsaj74wrAFtEWl0sLSXpeDJI90YDbDwEqLFTel0Ptq6EDYEXjVWYGDrbuXWdyMctrPvMs-0lPbUpaRl2Iwe_NKt8HGqiGKAkUSiq6hitofdqhKT7JcDVEq61DmrOcu097qSBbHl2uFKmqlparalVPIkN7Dx4AnUPrWzDIYak2ETlpurqlNVgY72YQtJ1cGxIUTOwMUyn1UcTrFJroMOPG6vqSryZ0Y0y4Z5-GiZzED3VO4FtyYZ4Bb0jO3Ol7KeR1p2uVb9bjK8v00F6Yk9XltOvI45OIZuYb1tRq9Y7UPt7J-ByDKu489wyY1n_CFhEn0nhfdVzFTawkhoDLdpsFkFTpLewEj4WVtcQPPCFv1-ipbSPol7cdy45eMczAJFiAgFUIB3bz9iw-c41dZ9iBgw-H-6WgMSBV138kOvEujcwcPPJPLHlQAzjsw62Y7hC9beEk4mEeAkb0T_oySp1iAXnpIa-XbE-uLOwUN6RwwuIwROZU1FmPN_CX-vb_4X-SwSug-ECzYXno7imU9nTwg8pYsr-vYMCV3ZF65Fh6fCQKaRNgvR-JhyQT-WxiI5TUAYOfjjxmXm0BEHmffpC1_6pUF2YFkgZCU2yxCUZUpZ0onz5M7HhPpIr51c60QTdPuYitRPiF6hq8BczVLTN2pJVzwBeemqGJpTSHPN9WkFMn_JT0yQPWrqApj_7RrbXPGJqESIVanR6VMZ9o6_Yr5htMknQJfvFXeEOsSPPrvS2yGiQw6JfAuVRIdm4S7VYX0E-iOPo4phLadxu-ek6sOlUUY1uxZ8Fh8vOHCia3qYrnglWkR0ll-L-Dp8lXxANALjDtrLcnEs_z9uehj13ykNHvEyPDVHQHwR9Lu2yUm3eBCFBz4If69SCOnGT1-QyWn1GqT4oLMnI7fs2icT839d5l8ABGvYvBEUK0I8D1Bsy08bfCg1kh_Vx4sFlJDB8xhysSHHpg3vWpok0rJFokx-5YcKJLq9NvflTbmY39IH_1M0hSFyVG0KZc2O_xscV94OEbZZh_lRIwoy1uknOn2ZcICsdi-v7aAaJ4AsF-KhIPZLM-5TxGaqfTnp6LFS_VgmkOvGVhvN2xA0vVQsDnotBgHQoLX3yFxMdyx_tU3QM1skv_v7hvUT1lC_kh9Zu7djLEWPzw9f9u9wO2p53t2Zfz6fcP0DZYpcbyYRpcRtje57MMJQgIm9QDTvFXPf2ScFFaXPoyC3AgoIGigblAXlfMrLXtchGoczBMYnXJakMEhnips3whr4cvaB-y4EeL7D38JARMxNjZ6DWIoVY-7gMJleo9zES-mjBcu8QJR1FHtnTkWNxdKoEVaQw99j8EoBOkXfQkI13fg1Ie8FBmbFXvuCieKta_YYPlP06u0FBstcHUj_XUs5DdqAe6H_16z-K9g==",
+          "summary": []
+        },
+        {
+          "id": "msg_096f7fe69e6043f5006b148b5a3dc887d2aff2597835d1d84e",
+          "type": "message",
+          "status": "completed",
+          "content": [
+            {
+              "type": "output_text",
+              "annotations": [
+                {
+                  "type": "url_citation",
+                  "end_index": 456,
+                  "start_index": 387,
+                  "title": "Initiatives – Linear Docs",
+                  "url": "https://linear.app/docs/initiatives?utm_source=openai"
+                }
+              ],
+              "logprobs": [],
+              "text": "**Yes—Linear is good for internal product roadmaps**, especially if your team already uses it to plan and ship work.\n\nIt lets you group projects under broader goals with **Initiatives**, then view projects on a timeline with dates, milestones, and dependencies. That makes it useful for connecting strategy to execution and tracking progress without maintaining a separate roadmap tool. ([linear.app](https://linear.app/docs/initiatives?utm_source=openai))\n\n**It’s a weaker fit** if you need a polished, customer-facing roadmap or a highly specialized planning system. Linear’s roadmap is closely tied to its projects and delivery workflow, so it’s best when the roadmap is mainly for coordinating your team.\n\n**Rule of thumb:** If you want “what are we working on, when, and how does it support our goals?”—Linear should work well. If you want “what can customers browse, vote on, or follow?”—you may want a dedicated tool alongside it."
+            }
+          ],
+          "phase": "final_answer",
+          "role": "assistant"
+        }
+      ],
+      "parallel_tool_calls": true,
+      "presence_penalty": 0,
+      "previous_response_id": null,
+      "prompt_cache_key": null,
+      "prompt_cache_retention": "24h",
+      "reasoning": {
+        "context": "all_turns",
+        "effort": "medium",
+        "mode": "standard",
+        "summary": null
+      },
+      "safety_identifier": null,
+      "service_tier": "default",
+      "store": true,
+      "temperature": 1,
+      "text": {
+        "format": {
+          "type": "text"
+        },
+        "verbosity": "medium"
+      },
+      "tool_choice": "auto",
+      "tool_usage": {
+        "image_gen": {
+          "input_tokens": 0,
+          "input_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "output_tokens": 0,
+          "output_tokens_details": {
+            "image_tokens": 0,
+            "text_tokens": 0
+          },
+          "total_tokens": 0
+        },
+        "web_search": {
+          "num_requests": 1
+        }
+      },
+      "tools": [
+        {
+          "type": "web_search",
+          "return_token_budget": "default",
+          "search_content_types": [
+            "text"
+          ],
+          "search_context_size": "medium",
+          "user_location": {
+            "type": "approximate",
+            "city": null,
+            "country": "US",
+            "region": null,
+            "timezone": null
+          }
+        }
+      ],
+      "top_logprobs": 0,
+      "top_p": 0.98,
+      "truncation": "disabled",
+      "usage": {
+        "input_tokens": 8478,
+        "input_tokens_details": {
+          "cache_write_tokens": 12,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12
+          },
+          "cached_tokens": 4435
+        },
+        "output_tokens": 366,
+        "output_tokens_details": {
+          "reasoning_tokens": 159
+        },
+        "total_tokens": 8844
+      },
+      "user": null,
+      "metadata": {}
+    }
+  }
+}

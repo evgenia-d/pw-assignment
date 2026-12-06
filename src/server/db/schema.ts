@@ -10,7 +10,19 @@
 import { randomUUID } from "node:crypto";
 import { type SQL, sql } from "drizzle-orm";
 import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { ALIAS_KINDS } from "@/domain/aliases";
+import { ALIAS_KINDS, ENTITY_KINDS } from "@/domain/aliases";
+import { CHECK_STATUSES, CLAIM_CATEGORIES, POLARITIES } from "@/domain/claims";
+import { USAGE_STEPS } from "@/domain/cost";
+import { EVIDENCE_TIERS, SNAPSHOT_STATUSES } from "@/domain/evidence";
+import {
+  ACTIVE_RUN_STATUSES,
+  ANSWER_STATUSES,
+  PROVIDERS,
+  RUN_STAGES,
+  RUN_STATUSES,
+  RUN_TRIGGERS,
+} from "@/domain/runs";
+import { SOURCE_TYPES } from "@/domain/url";
 import { OUTCOMES, QUOTE_LABELS, VERDICTS } from "@/domain/verdicts";
 
 const id = () => text("id").primaryKey().$defaultFn(() => randomUUID());
@@ -22,30 +34,6 @@ function oneOf(column: SQL, values: readonly string[]): SQL {
     sql`, `,
   )})`;
 }
-
-export const ENTITY_KINDS = ["brand", "competitor"] as const;
-export const RUN_TRIGGERS = ["run", "recheck", "retry"] as const;
-export const RUN_STATUSES = ["queued", "running", "succeeded", "failed", "interrupted"] as const;
-/** Statuses that hold the one-active-run-per-project lock. */
-export const ACTIVE_RUN_STATUSES = ["queued", "running"] as const;
-export const RUN_STAGES = ["answers", "mentions", "extract", "group", "evidence", "judge", "outcomes"] as const;
-export const PROVIDERS = ["anthropic", "openai", "perplexity"] as const;
-export const ANSWER_STATUSES = ["queued", "running", "succeeded", "failed", "interrupted"] as const;
-export const SOURCE_TYPES = ["own", "competitor", "third_party"] as const;
-export const CLAIM_CATEGORIES = [
-  "pricing",
-  "plans_limits",
-  "features",
-  "integrations",
-  "security_compliance",
-  "company_facts",
-  "other",
-] as const;
-export const POLARITIES = ["affirms", "denies"] as const;
-export const CHECK_STATUSES = ["pending", "checked", "failed"] as const;
-export const SNAPSHOT_STATUSES = ["ok", "unavailable"] as const;
-export const EVIDENCE_TIERS = ["own", "third_party"] as const;
-export const USAGE_STEPS = ["answer", "extract", "group", "judge"] as const;
 
 // ─── Project configuration ────────────────────────────────────────────────
 
@@ -420,7 +408,8 @@ export const usage = sqliteTable(
     outputTokens: integer("output_tokens").notNull().default(0),
     cacheReadTokens: integer("cache_read_tokens").notNull().default(0),
     cacheWriteTokens: integer("cache_write_tokens").notNull().default(0),
-    searches: integer("searches").notNull().default(0),
+    /** Null = the provider doesn't report it (Perplexity). */
+    searches: integer("searches"),
     /** Null = price unknown (e.g. a model missing from the price table); totals then show "unknown", never $0. */
     costMicros: integer("cost_micros"),
     ok: integer("ok", { mode: "boolean" }).notNull(),
