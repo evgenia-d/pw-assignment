@@ -7,10 +7,8 @@ import { createLivePageFetcher } from "./fetch/fetch-page";
 import { createAnthropicCheckLlm } from "./llm/check-model";
 import { DEFAULT_STAGES } from "./pipeline";
 import { createAnswerProviders } from "./providers";
-import type { RunContext } from "./runs/context";
+import { ANSWER_TIMEOUT_MS, type RunContext } from "./runs/context";
 
-/** SPEC: 120s per answer call. */
-const ANSWER_TIMEOUT_MS = 120_000;
 
 const g = globalThis as typeof globalThis & { __promptwatchRunContext?: RunContext };
 

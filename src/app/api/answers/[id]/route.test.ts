@@ -1,6 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { answerDetailSchema } from "@/contract/answer-detail";
+import { answerWarning } from "@/domain/answer-errors";
 import { answers, claimGroups, claims, groupSources, prompts, quotes, runs, snapshots } from "@/server/db/schema";
 import type { RunContext } from "@/server/runs/context";
 import { NOW, type TestDb, seededTestDb } from "@/server/testing/helpers";
@@ -29,6 +30,14 @@ function answerId(promptText: string, provider: "anthropic" | "openai"): string 
 describe("GET /api/answers/:id", () => {
   it("returns 404 for an unknown answer", async () => {
     expect((await get("nope")).status).toBe(404);
+  });
+
+  it("lists every warning on a succeeded answer, not only the first", async () => {
+    await runScenario(t.db, t.projectId);
+    const id = answerId(PRICE_PROMPT, "anthropic");
+    const stored = answerWarning({ unreadable: true, truncated: true, searchFailed: false });
+    t.db.update(answers).set({ errorType: stored.errorType, errorMessage: stored.errorMessage }).where(eq(answers.id, id)).run();
+    expect((await detail(id)).warnings).toEqual(["unreadable_body", "truncated"]);
   });
 
   it("returns a conflicting claim with what the deciding page says and the spans of every claim in the group", async () => {

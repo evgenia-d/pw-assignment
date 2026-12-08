@@ -6,6 +6,9 @@ import type { PageFetcher } from "@/server/fetch/fetch-page";
 import type { CheckLlm } from "@/server/llm/check-model";
 import type { AnswerProvider } from "@/server/providers";
 
+/** SPEC: 120s per answer call. */
+export const ANSWER_TIMEOUT_MS = 120_000;
+
 /** Everything a run needs from the outside world, passed in so tests use fakes. */
 export interface RunContext {
   db: Db;

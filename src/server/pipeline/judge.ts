@@ -2,7 +2,8 @@ import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import { type JudgeOutput, judgeOutputSchema } from "@/contract/llm/judge";
 import { parseQualifiers } from "@/domain/claims";
-import { type EvidenceTier, judgedText } from "@/domain/evidence";
+import { judgedText } from "@/domain/evidence";
+import type { EvidenceTier } from "@/domain/evidence-vocab";
 import { type JudgedPage, failedQuotes, judgePages } from "@/domain/quotes";
 import type { FailureKind } from "@/domain/retry";
 import { modelsFor } from "@/server/config/models";
@@ -16,6 +17,7 @@ import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@
 import { readablePageTexts } from "@/server/snapshot-text";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 import { isRunLive } from "@/server/runs/live";
+import { countChecked, startCheckProgress } from "@/server/runs/progress";
 
 /** Concurrent judge calls after the first (one provider: Anthropic). */
 const CONCURRENCY = 3;
@@ -148,8 +150,10 @@ export const judgeStage: PipelineStage = {
     if (groups.length === 0) return NEXT_STAGE;
     const brand = brandForRun(ctx.db, runId).name;
     const results: GroupResult[] = [];
+    startCheckProgress(runId, groups.length);
     const judgeInto = async (group: Group) => {
       results.push(await judgeGroup(ctx, runId, brand, group));
+      countChecked(runId);
     };
     const [firstGroup, ...rest] = groups;
     if (firstGroup) await judgeInto(firstGroup);

@@ -9,10 +9,11 @@ const POLL_MS = 2_000;
 export const isActive = (status: RunStatus): boolean => (ACTIVE_RUN_STATUSES as readonly RunStatus[]).includes(status);
 
 /**
- * Polls GET /api/runs/:id every ~2s while the run is queued or running, and stops once it ends
- * (calling `onFinished` once). No run id → no polling. A failed poll is retried on the next tick.
+ * Polls GET /api/runs/:id every ~2s while the run is queued or running, and stops once it ends or is
+ * gone (404), calling `onFinished` once (with null when gone), so the header leaves "Running". No run id
+ * → no polling. Any other failed poll is retried on the next tick.
  */
-export function useRunStatus(runId: string | null, onFinished: (status: RunStatusResponse) => void): RunStatusResponse | null {
+export function useRunStatus(runId: string | null, onFinished: (status: RunStatusResponse | null) => void): RunStatusResponse | null {
   const [status, setStatus] = useState<RunStatusResponse | null>(null);
   const onFinishedRef = useRef(onFinished);
   useEffect(() => {
@@ -35,7 +36,10 @@ export function useRunStatus(runId: string | null, onFinished: (status: RunStatu
         }
       } catch (error) {
         // The run is gone (project deleted): stop. Anything else (network blip, restart): try again.
-        if (error instanceof ApiError && error.status === 404) return;
+        if (error instanceof ApiError && error.status === 404) {
+          if (!cancelled) onFinishedRef.current(null);
+          return;
+        }
       }
       if (!cancelled) timer = setTimeout(() => void tick(), POLL_MS);
     };

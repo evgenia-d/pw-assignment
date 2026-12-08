@@ -5,7 +5,7 @@
  * a third-party page decides when the own site is silent.
  */
 import type { GroupStatus } from "./claim-view";
-import type { EvidenceTier } from "./evidence";
+import type { EvidenceTier } from "./evidence-vocab";
 
 export interface LookGroup {
   id: string;

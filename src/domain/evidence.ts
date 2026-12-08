@@ -1,16 +1,11 @@
 /**
- * Evidence vocabularies, shared by the schema (CHECK constraints) and the evidence and judge stages, and
- * the rule that picks which pages are checked for which claim group (SPEC "Evidence pages").
+ * The rule that picks which pages are checked for which claim group (SPEC "Evidence pages"), page
+ * snapshots, and how much of a page the judge reads. The vocabularies live in evidence-vocab.ts (no
+ * parser, so the client can use them).
  */
 import { MAX_PAGE_CHARS, MIN_PAGE_CHARS, cutText, htmlToText } from "./html-to-text";
 import { type SourceType, normalizeUrl } from "./url";
-
-export const SNAPSHOT_STATUSES = ["ok", "unavailable"] as const;
-export type SnapshotStatus = (typeof SNAPSHOT_STATUSES)[number];
-
-/** Which pages may decide an outcome: the brand's own, or a third party's. */
-export const EVIDENCE_TIERS = ["own", "third_party"] as const;
-export type EvidenceTier = (typeof EVIDENCE_TIERS)[number];
+import type { EvidenceTier, SnapshotStatus, UnavailableReason } from "./evidence-vocab";
 
 /**
  * How much of a cited third-party page the judge reads (SPEC, settled 2026-12-06). Third-party pages are
@@ -37,44 +32,9 @@ export function checkedChars(tier: EvidenceTier, storedLength: number, storedTru
   return storedTruncated ? MAX_PAGE_CHARS : null;
 }
 
-/** Why a page couldn't be used as evidence. Stored on the snapshot; the UI shows the label. */
-export const UNAVAILABLE_REASONS = [
-  "invalid_url",
-  "unsupported_scheme",
-  "unsupported_port",
-  "private_address",
-  "robots",
-  "too_many_redirects",
-  "http_error",
-  "unsupported_type",
-  "too_large",
-  "timeout",
-  "unreachable",
-  "near_empty",
-  "unreadable",
-] as const;
-export type UnavailableReason = (typeof UNAVAILABLE_REASONS)[number];
-
 /** SPEC fetch etiquette: 2 MB cap per page (streamed), 15 s per page. */
 export const MAX_PAGE_BYTES = 2 * 1024 * 1024;
 export const PAGE_TIMEOUT_MS = 15_000;
-
-/** Wording from SPEC Edge cases ("blocked: private address", "blocked by robots", "unsupported type"). */
-export const UNAVAILABLE_REASON_LABELS: Record<UnavailableReason, string> = {
-  invalid_url: "invalid URL",
-  unsupported_scheme: "blocked: not http(s)",
-  unsupported_port: "blocked: non-standard port",
-  private_address: "blocked: private address",
-  robots: "blocked by robots",
-  too_many_redirects: "too many redirects",
-  http_error: "page returned an error",
-  unsupported_type: "unsupported type",
-  too_large: `page over ${String(MAX_PAGE_BYTES / 1024 / 1024)} MB`,
-  timeout: "timed out",
-  unreachable: "couldn't connect",
-  near_empty: "near-empty page (likely rendered by JavaScript)",
-  unreadable: "couldn't read page",
-};
 
 /** What a guarded fetch returns (server/fetch/ssrf-guard.ts uses this type as its result). */
 export type PageResult =

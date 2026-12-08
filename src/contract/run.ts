@@ -63,6 +63,8 @@ export const runStatusResponseSchema = z.object({
     finishedAt: z.string().nullable(),
   }),
   answers: answerCounts,
+  /** Claim groups judged so far, while the run is in its judge stage ("Checking claims · 5/12"); else null. */
+  groups: z.object({ done: z.number().int().nonnegative(), total: z.number().int().nonnegative() }).nullable(),
   /** Every cell of the run, for the live Prompts table. */
   cells: z.array(liveCellSchema),
 });

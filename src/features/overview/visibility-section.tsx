@@ -126,9 +126,12 @@ export function VisibilitySection({ projectId, visibility, mode, onModeChange }:
           <>
             {brandName} is missing from {plural(set.brandMissing, "answer")}
             {mode === "unprompted" ? " to prompts that don't name it" : ""}.
-            <Link href={promptsHref(projectId, "not_mentioned")} className="font-medium underline decoration-ring underline-offset-[3px]">
-              See which prompts
-            </Link>
+            {/* The Prompts filter lists every prompt; in the unprompted view it wouldn't match the count. */}
+            {mode === "unprompted" ? null : (
+              <Link href={promptsHref(projectId, "not_mentioned")} className="font-medium underline decoration-ring underline-offset-[3px]">
+                See which prompts
+              </Link>
+            )}
           </>
         )}
       </p>

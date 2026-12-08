@@ -5,8 +5,8 @@ import type { ProjectHeader as HeaderData } from "@/contract/project";
 import type { RunStatusResponse } from "@/contract/run";
 import { cn } from "@/lib/utils";
 import { failedRunText, shortDate, timeAgo } from "./format";
-import { STAGE_LABELS } from "./labels";
 import { promptsHref } from "./links";
+import { progress } from "./run-progress";
 
 export type ProjectTab = "overview" | "prompts" | "claims" | "settings";
 
@@ -18,16 +18,6 @@ interface Props {
   starting: boolean;
   onRunNow: () => void;
   now: number;
-}
-
-/** Stage text and bar fill: answers count up ("Asking models · 14/24"); later stages show the stage only. */
-function progress(status: RunStatusResponse | null): { label: string; fraction: number | null } {
-  if (!status || status.run.status === "queued" || !status.run.stage) return { label: "Starting", fraction: null };
-  const { stage } = status.run;
-  if (stage !== "answers") return { label: STAGE_LABELS[stage], fraction: null };
-  const { total, byStatus } = status.answers;
-  const done = byStatus.succeeded + byStatus.failed + byStatus.interrupted;
-  return { label: `${STAGE_LABELS.answers} · ${done}/${total}`, fraction: total === 0 ? 0 : done / total };
 }
 
 function RunMeta({ header, now }: { header: HeaderData; now: number }) {
@@ -116,8 +106,12 @@ export function ProjectHeader({ header, tab, running, starting, onRunNow, now }:
           </div>
         </div>
 
+        {/* Announced: the stage only. The visible count changes every poll and would be read out each time. */}
+        <p role="status" className="sr-only">
+          {p ? p.stage : ""}
+        </p>
         {p ? (
-          <div role="status" className="flex items-center gap-3 text-[13px]">
+          <div className="flex items-center gap-3 text-[13px]">
             <span className="whitespace-nowrap font-medium">{p.label}</span>
             <span className="h-1 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
               <span

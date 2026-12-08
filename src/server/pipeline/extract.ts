@@ -17,7 +17,8 @@ import { isRunLive } from "@/server/runs/live";
 
 /** Concurrent extraction calls (one provider: Anthropic). */
 const CONCURRENCY = 3;
-const TIMEOUT_MS = 120_000;
+/** SPEC: 120s per call, as for answers. */
+export const EXTRACT_TIMEOUT_MS = 120_000;
 
 type Extraction =
   | { ok: true; claims: VerifiedClaim[]; rejected: number }
@@ -61,7 +62,7 @@ async function extractOne(ctx: RunContext, runId: string, brand: Brand, target: 
     { runId, answerId: target.id, step: "extract", provider: "anthropic", modelId: model.modelId },
     {
       attempt: (signal) => ctx.checkLlm.generate(extractRequest(model, brand.name, target.plainText), signal),
-      timeoutMs: TIMEOUT_MS,
+      timeoutMs: EXTRACT_TIMEOUT_MS,
       schema: extractionOutputSchema,
     },
   );

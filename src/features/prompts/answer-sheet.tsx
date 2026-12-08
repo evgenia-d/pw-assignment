@@ -10,14 +10,13 @@ import type { Provider } from "@/domain/runs";
 import { cn } from "@/lib/utils";
 import { ErrorCard } from "@/ui/error-card";
 import { dateTime, plural } from "@/ui/format";
-import { PROVIDER_LABELS, SOURCE_TYPE_LABELS, failureLabel } from "@/ui/labels";
+import { ANSWER_WARNING_NOTES, PROVIDER_LABELS, SOURCE_TYPE_LABELS, failureLabel } from "@/ui/labels";
 import { claimsHref } from "@/ui/links";
 import { ModalDialog } from "@/ui/modal-dialog";
 import { SourceLink } from "@/ui/source-link";
 import { OUTCOME_ORDER, outcomeStatus } from "@/ui/status-map";
 import type { ApiState } from "@/ui/use-api";
 import { claimNote } from "./lines";
-import type { AnswerErrorType } from "@/domain/answer-errors";
 
 const UNDERLINE_CLASS: Record<UnderlineKind, string> = {
   conflicting: "underline decoration-wavy decoration-outcome-conflicting decoration-[1.5px] underline-offset-4",
@@ -52,7 +51,7 @@ function ClaimsSection({ detail, claims }: { detail: AnswerDetail; claims: Answe
   const summary = OUTCOME_ORDER.filter((s) => s !== "confirmed")
     .map((status) => [status, problems.filter((c) => c.status === status).length] as const)
     .filter(([, n]) => n > 0)
-    .map(([status, n]) => `${n} ${outcomeStatus[status].label.toLowerCase()}`)
+    .map(([status, n]) => (status === "check_failed" ? `${String(n)} couldn't be checked` : `${String(n)} ${outcomeStatus[status].label.toLowerCase()}`))
     .join(" · ");
 
   if (claims.length === 0) return null;
@@ -171,15 +170,7 @@ function Body({ detail }: { detail: AnswerDetail }) {
   );
 }
 
-/** The line under a succeeded answer that carries a warning. */
-const ANSWER_WARNINGS: Partial<Record<AnswerErrorType, string>> = {
-  truncated: "Cut off at the token limit; its claims were still checked",
-  web_search_error: "Web search failed for this answer",
-  unreadable_body: "Couldn't read this answer's sources from the response; its citations and search count are unknown",
-};
-
 function Meta({ detail }: { detail: AnswerDetail }) {
-  const warning = detail.status === "succeeded" && detail.errorType !== null ? ANSWER_WARNINGS[detail.errorType] : undefined;
   return (
     <>
       <p className="flex flex-wrap gap-x-1.5 text-[12.5px] text-foreground/70">
@@ -193,7 +184,11 @@ function Meta({ detail }: { detail: AnswerDetail }) {
           </>
         ) : null}
       </p>
-      {warning ? <p className="text-[12.5px] text-warning">{warning}</p> : null}
+      {detail.warnings.map((w) => (
+        <p key={w} className="text-[12.5px] text-warning">
+          {ANSWER_WARNING_NOTES[w]}
+        </p>
+      ))}
     </>
   );
 }

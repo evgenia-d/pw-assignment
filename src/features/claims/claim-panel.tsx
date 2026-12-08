@@ -3,7 +3,6 @@ import { ChevronDown } from "lucide-react";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { ClaimGroupView, ClaimMention, QuoteView, SourceView } from "@/contract/claims";
-import { UNAVAILABLE_REASON_LABELS } from "@/domain/evidence";
 import type { Provider } from "@/domain/runs";
 import { cn } from "@/lib/utils";
 import { pageStatement } from "@/domain/comparison";
@@ -12,12 +11,13 @@ import { ComparisonBlock } from "@/ui/comparison-block";
 import { FilterChips } from "@/ui/filter-chips";
 import { citeLabels, hostOf, plural } from "@/ui/format";
 import { withoutBullet } from "@/domain/plain-text";
-import { CATEGORY_LABELS, PROVIDER_LABELS } from "@/ui/labels";
+import { CATEGORY_LABELS, PROVIDER_LABELS, UNAVAILABLE_REASON_LABELS } from "@/ui/labels";
 import { OutcomeBadge } from "@/ui/outcome-badge";
 import { QuoteBlock } from "@/ui/quote-block";
 import { SourceLink } from "@/ui/source-link";
 import { VerdictLabel } from "@/ui/verdict-label";
 import { groupQuietRows, orderRows } from "./source-rows";
+import { citedNoteSource, summaryLine } from "./summary-line";
 
 export type OpenSnapshot = (source: SourceView, quote: QuoteView) => void;
 
@@ -58,7 +58,9 @@ function SourceRow({ source, group, brandDomain, onSnapshot, showValue = false, 
       }}
     />
   ));
-  const rationale = source.rationale ? <p className="text-[12px] text-muted-foreground">{source.rationale}</p> : null;
+  // Model text about the page, never verified: only as the checker's note, muted, and only under a verified
+  // quote it explains, never as a row's only content.
+  const rationale = source.rationale && quotes.length > 0 ? <p className="text-[12px] italic text-muted-foreground">Checker&apos;s note: {source.rationale}</p> : null;
   if (deciding) {
     // "Decided by": the page first, its verdict on the right, the deciding quote tinted below (canvas Claims2).
     return (
@@ -130,9 +132,9 @@ function FoldedRow({ sources, notes }: { sources: readonly SourceView[]; notes: 
 function SourceList({ title, sources, ...rest }: { title: string; sources: readonly SourceView[]; group: ClaimGroupView; brandDomain: string; onSnapshot: OpenSnapshot; showValue?: boolean; deciding?: boolean }) {
   if (sources.length === 0) return null;
   const notesOf = (s: SourceView) => sourceNotes(s, rest.group, rest.brandDomain).join(" · ");
-  // A row with no quote and no rationale prints only its verdict, URL and notes; those that match fold together.
+  // A row with no verdict quote prints only its verdict, URL and notes (no checker's note without a quote); those that match fold together.
   // Rows then go by verdict (orderRows); "Decided by" never folds, and its order is the deciding order.
-  const quietKey = (s: SourceView) => (!rest.deciding && verdictQuotes(s).length === 0 && !s.rationale ? `${s.verdict ?? "unavailable"}|${notesOf(s)}` : null);
+  const quietKey = (s: SourceView) => (!rest.deciding && verdictQuotes(s).length === 0 ? `${s.verdict ?? "unavailable"}|${notesOf(s)}` : null);
   const grouped = groupQuietRows(sources, quietKey);
   const rows = rest.deciding ? grouped : orderRows(grouped, (s) => s.verdict);
   return (
@@ -232,28 +234,15 @@ function WhatModelsSaid({ group, providers }: { group: ClaimGroupView; providers
   );
 }
 
-/** Which site the answers that state the claim cite most: "2 of 5 cite reviews.example ↗". */
+/** Which backing third-party site the answers that state the claim cite most: "2 of 5 cite reviews.example ↗". */
 function CitedNote({ group }: { group: ClaimGroupView }) {
-  const top = group.sources.filter((s) => s.tier === "third_party" && s.citedByCount > 0).sort((a, b) => b.citedByCount - a.citedByCount)[0];
+  const top = citedNoteSource(group.sources);
   if (!top) return null;
   return (
     <span className="inline-flex flex-wrap items-center gap-1">
       {top.citedByCount} of {group.mentions.total} cite <SourceLink page={top} label={hostOf(top.url)} className={URL_TEXT} />
     </span>
   );
-}
-
-/** The one line a Confirmed, Inconclusive or Couldn't-check claim gets instead of a comparison. */
-function summaryLine(group: ClaimGroupView, brandDomain: string): string | null {
-  // "Doesn't mention" only when at least one own page was read; otherwise it is unknown, not silent.
-  const ownRead = group.sources.some((s) => s.tier === "own" && s.verdict !== null);
-  if (group.status === "confirmed" && group.thirdPartyOnly) {
-    return ownRead ? `${brandDomain} doesn't mention this. If it matters, state it on your own site.` : `No ${brandDomain} page could be read; third-party pages state this.`;
-  }
-  if (group.status === "confirmed") return `${brandDomain} states this.`;
-  if (group.status === "inconclusive" && group.sourcesDisagree) return `${ownRead ? `${brandDomain} doesn't mention this` : `No ${brandDomain} page could be read`}, and third-party pages disagree.`;
-  if (group.status === "inconclusive") return group.sources.some((s) => s.verdict !== null) ? "No checked page states this." : "No checked page could be read.";
-  return null;
 }
 
 /** The detail of one claim group (SPEC "Claims" panel, top to bottom). */

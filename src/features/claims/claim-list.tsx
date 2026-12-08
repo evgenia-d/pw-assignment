@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { CollapsibleGroup } from "@/ui/collapsible-group";
 import { plural } from "@/ui/format";
 import { CATEGORY_LABELS } from "@/ui/labels";
-import { outcomeStatus } from "@/ui/status-map";
+import { needsUpdateStatus, outcomeStatus } from "@/ui/status-map";
 import type { Section } from "./filters";
 
 /** Keys that move focus between claim rows (the list is one tab stop per section, not one per row). */
@@ -75,7 +75,12 @@ function ClaimRow({ group, selected, tabStop, hintId, onSelect, onFocus }: { gro
               Third-party only
             </span>
           ) : null}
-          {group.needsUpdate ? <span className="rounded bg-warning-bg px-1.5 py-px font-medium text-warning">Needs update</span> : null}
+          {group.needsUpdate ? (
+            <span className={cn("inline-flex items-center gap-1 rounded px-1.5 py-px font-medium", needsUpdateStatus.bgClass, needsUpdateStatus.textClass)}>
+              <needsUpdateStatus.icon className="size-3" aria-hidden="true" />
+              {needsUpdateStatus.label}
+            </span>
+          ) : null}
         </span>
       </button>
     </li>

@@ -34,7 +34,7 @@ const NOT_READ_RANK = 2;
 
 /**
  * Rows by what their pages say (see VERDICT_RANK), and within one verdict the pages with something of their
- * own (a quote or a rationale) before the folded row. Stable: ties keep the stored page order.
+ * own (a verdict quote) before the folded row. Stable: ties keep the stored page order.
  */
 export function orderRows<T>(rows: readonly SourceRowItem<T>[], verdictOf: (s: T) => Verdict | null): SourceRowItem<T>[] {
   const first = (r: SourceRowItem<T>) => (r.kind === "one" ? r.source : r.sources[0]);

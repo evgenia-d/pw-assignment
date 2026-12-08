@@ -5,6 +5,8 @@ const own = (verdict: CheckedSource["verdict"], id = "own"): CheckedSource & { i
 const third = (verdict: CheckedSource["verdict"], id = "third"): CheckedSource & { id: string } => ({ id, tier: "third_party", verdict });
 
 describe("verdictFor (per source, from verified quote labels)", () => {
+  // Also the SPEC edge case "the page adds a condition the claim lacks": "$10 per user/month" supports,
+  // "Billed yearly" is related → still Supports (recorded case: judge-recorded.test.ts).
   it("is Supports with a supporting quote and no contradicting one", () => {
     expect(verdictFor(["supports", "related"])).toBe("supports");
   });
@@ -23,11 +25,6 @@ describe("verdictFor (per source, from verified quote labels)", () => {
 
   it("is Nothing relevant with no quotes", () => {
     expect(verdictFor([])).toBe("nothing_relevant");
-  });
-
-  it("keeps Supports when the page adds a condition the claim lacks (quoted as related)", () => {
-    // "$10 per user/month" supports, "Billed yearly" related → still Supports (SPEC Verdicts edge case).
-    expect(verdictFor(["supports", "related"])).toBe("supports");
   });
 });
 

@@ -4,8 +4,9 @@ import type { RunStatusResponse } from "@/contract/run";
 import { ANSWER_STATUSES, type AnswerStatus } from "@/domain/runs";
 import type { Db } from "@/server/db/client";
 import { answers, prompts, runs } from "@/server/db/schema";
+import { checkProgress } from "./progress";
 
-/** Run status, stage and answer counts for the progress header, and every cell for the live Prompts table; null for an unknown run. */
+/** Run status, stage, answer counts and (while judging) checked claims for the progress header, and every cell for the live Prompts table; null for an unknown run. */
 export function getRunStatus(db: Db, runId: string): RunStatusResponse | null {
   const run = db
     .select({
@@ -38,5 +39,6 @@ export function getRunStatus(db: Db, runId: string): RunStatusResponse | null {
     .where(eq(answers.runId, runId))
     .orderBy(asc(prompts.position), asc(answers.provider))
     .all();
-  return { run, answers: { total, byStatus }, cells };
+  const groups = run.status === "running" && run.stage === "judge" ? checkProgress(runId) : null;
+  return { run, answers: { total, byStatus }, groups, cells };
 }

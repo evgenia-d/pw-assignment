@@ -1,5 +1,6 @@
 import "server-only";
-import type { PageResult, UnavailableReason } from "@/domain/evidence";
+import type { PageResult } from "@/domain/evidence";
+import type { UnavailableReason } from "@/domain/evidence-vocab";
 import { BlockedAddressError, type Transport } from "./transport";
 
 /**

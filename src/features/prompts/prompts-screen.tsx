@@ -187,7 +187,8 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
 
   return (
     <>
-      {activeRunId && !live && body.run ? <PreviousRunNote projectId={projectId} run={body.run} /> : null}
+      {/* Only a Re-check keeps the old cells here (a Run now shows live ones; before its first poll, nothing yet). */}
+      {activeRunId && runStatus?.run.trigger === "recheck" && body.run ? <PreviousRunNote projectId={projectId} run={body.run} recheck progressLink={false} /> : null}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <label className="relative">
@@ -356,7 +357,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
             {!live && body.prompts.some((p) => p.cells.some((c) => shownCellView(c).kind === "unknown")) ? (
               <span>— Mention unknown until the next run ({body.brand.name}&apos;s names changed)</span>
             ) : null}
-            <span>Click any answer to read it</span>
+            <span>{live ? "Answers can be opened as they arrive. Mentions and claims appear on this table when the run finishes." : "Click any answer to read it"}</span>
           </p>
         ) : null}
       </section>

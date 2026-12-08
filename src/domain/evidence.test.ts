@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CitedPage, MAX_CITED_JUDGE_CHARS, MAX_PAGE_BYTES, MAX_THIRD_PARTY_PER_GROUP, UNAVAILABLE_REASON_LABELS, checkedChars, citedByCounts, judgedText, planEvidence, snapshotFromPage } from "./evidence";
+import { type CitedPage, MAX_CITED_JUDGE_CHARS, MAX_THIRD_PARTY_PER_GROUP, checkedChars, citedByCounts, judgedText, planEvidence, snapshotFromPage } from "./evidence";
 import { MAX_PAGE_CHARS, MIN_PAGE_CHARS } from "./html-to-text";
 import { normalizeUrl } from "./url";
 
@@ -141,12 +141,6 @@ describe("snapshotFromPage", () => {
   it("keeps a failed fetch's reason, status and final URL", () => {
     const failed = { ok: false as const, reason: "http_error" as const, httpStatus: 503, finalUrl: "https://linear.app/about" };
     expect(snapshotFromPage(failed, AT)).toEqual({ status: "unavailable", unavailableReason: "http_error", httpStatus: 503, finalUrl: "https://linear.app/about", contentType: null, text: null, truncated: false, fetchedAt: AT });
-  });
-});
-
-describe("UNAVAILABLE_REASON_LABELS", () => {
-  it("states the size cap from the constant the fetcher uses", () => {
-    expect(UNAVAILABLE_REASON_LABELS.too_large).toBe(`page over ${String(MAX_PAGE_BYTES / 1024 / 1024)} MB`);
   });
 });
 

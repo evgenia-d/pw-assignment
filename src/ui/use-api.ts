@@ -10,21 +10,22 @@ export type ApiState<T> =
 
 /**
  * GETs a tab's one API call. `refreshKey` changing (a run finished) refetches; data already shown stays
- * on screen meanwhile, so a refresh never flashes the loading state.
+ * on screen meanwhile, so a refresh never flashes the loading state. A new `url` (the overlay's model
+ * switcher) is another resource: it shows loading until its own response, never the previous one's data.
  */
 export function useApi<T>(url: string, schema: z.ZodType<T>, refreshKey: unknown = 0): ApiState<T> & { retry: () => void } {
-  const [state, setState] = useState<ApiState<T>>({ status: "loading" });
+  const [state, setState] = useState<{ url: string; state: ApiState<T> }>({ url, state: { status: "loading" } });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     requestJson(url, schema, { signal: controller.signal }).then(
       (data) => {
-        setState({ status: "ok", data });
+        setState({ url, state: { status: "ok", data } });
       },
       (error: unknown) => {
         if (controller.signal.aborted) return;
-        setState({ status: "error", message: error instanceof Error ? error.message : "Something went wrong." });
+        setState({ url, state: { status: "error", message: error instanceof Error ? error.message : "Something went wrong." } });
       },
     );
     return () => {
@@ -33,9 +34,10 @@ export function useApi<T>(url: string, schema: z.ZodType<T>, refreshKey: unknown
   }, [url, schema, refreshKey, attempt]);
 
   const retry = useCallback(() => {
-    setState({ status: "loading" });
+    setState({ url, state: { status: "loading" } });
     setAttempt((n) => n + 1);
-  }, []);
+  }, [url]);
 
-  return { ...state, retry };
+  const shown: ApiState<T> = state.url === url ? state.state : { status: "loading" };
+  return { ...shown, retry };
 }

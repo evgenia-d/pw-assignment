@@ -3,7 +3,7 @@ import { z } from "zod";
 import { GROUP_STATUSES } from "@/domain/claim-view";
 import { ANSWER_STATUSES, PROVIDERS } from "@/domain/runs";
 import { SOURCE_TYPES } from "@/domain/url";
-import { ANSWER_ERROR_TYPES } from "@/domain/answer-errors";
+import { ANSWER_ERROR_TYPES, ANSWER_WARNING_TYPES } from "@/domain/answer-errors";
 
 const count = z.number().int().nonnegative();
 const spanSchema = z.object({ start: count, end: count });
@@ -35,6 +35,8 @@ export const answerDetailSchema = z.object({
   status: z.enum(ANSWER_STATUSES),
   /** Why it failed, or a warning (the UI shows its label). The stored message is the same fixed text. */
   errorType: z.enum(ANSWER_ERROR_TYPES).nullable(),
+  /** Every warning on a succeeded answer (cut off, unreadable sources, search failed); empty otherwise. */
+  warnings: z.array(z.enum(ANSWER_WARNING_TYPES)),
   retries: count,
   searches: count.nullable(),
   createdAt: z.string(),

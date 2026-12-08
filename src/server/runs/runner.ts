@@ -9,6 +9,7 @@ import { answers, projects, prompts, runs } from "@/server/db/schema";
 import { errorDetail, log } from "@/server/log";
 import type { PipelineStage, RunContext } from "./context";
 import { activeRun } from "./latest";
+import { clearCheckProgress } from "./progress";
 import { activeRunIds, runJob } from "./registry";
 
 export type StartFailure = {
@@ -111,7 +112,14 @@ export function startRun(ctx: RunContext, projectId: string, trigger: StartRunRe
 
 /** Starts a created run's job in the background over `stages`; the job's one catch marks the run failed. */
 function launchRun(ctx: RunContext, runId: string, stages: readonly PipelineStage[]): void {
-  runJob(runId, () => executeRun(ctx, runId, stages), (error) => {
+  const job = async () => {
+    try {
+      await executeRun(ctx, runId, stages);
+    } finally {
+      clearCheckProgress(runId);
+    }
+  };
+  runJob(runId, job, (error) => {
     markRunFailed(ctx, runId, error);
   });
 }

@@ -13,6 +13,26 @@ export default tseslint.config(
       "@typescript-eslint/no-misused-promises": "error",
       "@typescript-eslint/restrict-template-expressions": ["error", { allowNumber: true }],
       "@typescript-eslint/consistent-type-imports": "error",
+      // Model and page text is untrusted: it is rendered as text, never as HTML (CLAUDE.md hard rules).
+      "no-restricted-syntax": [
+        "error",
+        { selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']", message: "Render model and page text as text, never as HTML." },
+        { selector: "Property[key.name='dangerouslySetInnerHTML']", message: "Render model and page text as text, never as HTML." },
+      ],
+    },
+  },
+  {
+    // Client-reachable code: these modules parse HTML (cheerio), which must not reach the browser bundle.
+    files: ["src/ui/**/*.{ts,tsx}", "src/features/**/*.{ts,tsx}", "src/contract/**/*.ts"],
+    ignores: ["**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: ["@/domain/evidence", "@/domain/html-to-text"].map((name) => ({ name, message: "Parses HTML; use @/domain/evidence-vocab or @/ui/labels in client-reachable code." })),
+          patterns: [{ group: ["**/domain/evidence", "**/domain/html-to-text"], message: "Parses HTML; use @/domain/evidence-vocab or @/ui/labels in client-reachable code." }],
+        },
+      ],
     },
   },
   { files: ["**/*.mjs"], ...tseslint.configs.disableTypeChecked },

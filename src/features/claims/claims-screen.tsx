@@ -1,5 +1,5 @@
 "use client";
-import { ChevronDown, FileText } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ import { plural } from "@/ui/format";
 import { CATEGORY_LABELS, PROVIDER_LABELS } from "@/ui/labels";
 import { PreviousRunNote } from "@/ui/previous-run-note";
 import { SnapshotDialog } from "@/ui/snapshot-dialog";
-import { OUTCOME_ORDER, outcomeStatus } from "@/ui/status-map";
+import { OUTCOME_ORDER, needsUpdateStatus, outcomeStatus } from "@/ui/status-map";
 import { useApi } from "@/ui/use-api";
 import { ClaimList } from "./claim-list";
 import { ClaimPanel } from "./claim-panel";
@@ -53,7 +53,7 @@ function SnapshotLoader({ target, onClose }: { target: SnapshotTarget; onClose: 
 function Footer({ run, brandName }: { run: NonNullable<ClaimsResponse["run"]>; brandName: string }) {
   return (
     <p className="text-[12px] text-muted-foreground">
-      {plural(run.claimsRejected, "claim")} rejected (not in the answer or not about {brandName}) · {plural(run.quotesDropped, "quote")} dropped (couldn&apos;t be verified on the page)
+      {plural(run.claimsRejected, "claim")} rejected (not in the answer or not about {brandName}) · {plural(run.quotesDropped, "quote")} dropped (not found on the page)
     </p>
   );
 }
@@ -110,7 +110,7 @@ function PanelBox({ groupId, children }: { groupId: string; children: ReactNode 
 }
 
 export function ClaimsScreen({ projectId }: { projectId: string }) {
-  const { activeRunId, resultsVersion, recheck, starting } = useProjectRun();
+  const { activeRunId, runStatus, resultsVersion, recheck, starting } = useProjectRun();
   const claims = useApi(`/api/projects/${projectId}/claims`, claimsResponseSchema, resultsVersion);
   const router = useRouter();
   const pathname = usePathname();
@@ -167,7 +167,8 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
 
   return (
     <>
-      {activeRunId ? <PreviousRunNote projectId={projectId} run={run} /> : null}
+      {/* After the first poll: until then a Re-check would get the Run wording and its progress link. */}
+      {activeRunId && runStatus ? <PreviousRunNote projectId={projectId} run={run} recheck={runStatus.run.trigger === "recheck"} progressLink /> : null}
       {run.groupingFailed ? (
         <p role="status" className="rounded-[10px] bg-warning-bg px-4 py-3 text-sm text-warning">
           Claims couldn&apos;t be grouped this run, so each claim is shown on its own. Re-check claims to try again.
@@ -221,8 +222,8 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
               filters.needsUpdate ? "border-primary bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-muted/60",
             )}
           >
-            <FileText className="size-3.5" aria-hidden="true" />
-            Needs update
+            <needsUpdateStatus.icon className="size-3.5" aria-hidden="true" />
+            {needsUpdateStatus.label}
             <span className={cn("tabular-nums", filters.needsUpdate ? "text-primary-foreground/80" : "text-muted-foreground")}>{needsUpdateCount}</span>
           </button>
           {needsUpdateOff ? (

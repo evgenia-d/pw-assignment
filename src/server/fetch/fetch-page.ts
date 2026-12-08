@@ -1,5 +1,6 @@
 import "server-only";
-import { MAX_PAGE_BYTES, PAGE_TIMEOUT_MS, type UnavailableReason } from "@/domain/evidence";
+import { MAX_PAGE_BYTES, PAGE_TIMEOUT_MS } from "@/domain/evidence";
+import type { UnavailableReason } from "@/domain/evidence-vocab";
 import { robotsAllows } from "@/domain/robots";
 import { type GuardDeps, type GuardedResult, guardedFetch } from "./ssrf-guard";
 import { nodeTransport } from "./transport";

@@ -4,7 +4,7 @@
  * verdict, outcome and "Decided by" is derived in code from the quotes that pass.
  */
 import type { CheckStatus } from "./claims";
-import type { EvidenceTier } from "./evidence";
+import type { EvidenceTier } from "./evidence-vocab";
 import { OUTCOMES, type QuoteLabel, type Verdict, decidedBy, decidingTier, needsUpdate, outcomeFor, thirdPartyDisagreeing, thirdPartySplit, verdictFor } from "./verdicts";
 
 export interface StoredQuote {

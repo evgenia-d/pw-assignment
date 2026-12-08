@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answerWarning, copiedErrorMessage } from "./answer-errors";
+import { answerWarning, answerWarnings, copiedErrorMessage } from "./answer-errors";
 
 describe("copiedErrorMessage", () => {
   it("replaces provider error text with the fixed message for the type", () => {
@@ -31,5 +31,25 @@ describe("answerWarning", () => {
 
   it("types a cut-off answer before a failed search", () => {
     expect(answerWarning({ unreadable: false, truncated: true, searchFailed: true })).toEqual({ errorType: "truncated", errorMessage: "Answer cut off at the token limit; Web search failed" });
+  });
+});
+
+describe("answerWarnings", () => {
+  it("reads back every warning a succeeded answer stored, in stored order", () => {
+    const stored = answerWarning({ unreadable: true, truncated: true, searchFailed: false });
+    expect(answerWarnings("succeeded", stored.errorType, stored.errorMessage)).toEqual(["unreadable_body", "truncated"]);
+  });
+
+  it("lists a warning once even if a stored message repeats it", () => {
+    expect(answerWarnings("succeeded", "truncated", "Answer cut off at the token limit; Answer cut off at the token limit")).toEqual(["truncated"]);
+  });
+
+  it("has none for a failed answer or one without a warning", () => {
+    expect(answerWarnings("failed", "timeout", "Timed out")).toEqual([]);
+    expect(answerWarnings("succeeded", null, null)).toEqual([]);
+  });
+
+  it("falls back to the stored type when the message isn't a list of fixed warnings", () => {
+    expect(answerWarnings("succeeded", "truncated", "provider said something")).toEqual(["truncated"]);
   });
 });

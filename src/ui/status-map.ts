@@ -10,6 +10,7 @@ import {
   CircleMinus,
   CircleSlash,
   CircleX,
+  FilePenLine,
   type LucideIcon,
 } from "lucide-react";
 import type { GroupStatus } from "@/domain/claim-view";
@@ -39,6 +40,9 @@ export const outcomeStatus: Record<OutcomeStatus, StatusStyle> = {
   confirmed: { label: "Confirmed", icon: CircleCheck, ...confirmed },
   check_failed: { label: "Couldn't check", icon: CircleDashed, ...inconclusive },
 };
+
+/** "Needs update": the brand's own pages disagree with each other (a flag on a claim, not an outcome). */
+export const needsUpdateStatus: StatusStyle = { label: "Needs update", icon: FilePenLine, textClass: "text-warning", bgClass: "bg-warning-bg", barClass: "bg-warning" };
 
 /** Order of outcome groups in lists: problems first. */
 export const OUTCOME_ORDER: readonly OutcomeStatus[] = ["conflicting", "inconclusive", "confirmed", "check_failed"];

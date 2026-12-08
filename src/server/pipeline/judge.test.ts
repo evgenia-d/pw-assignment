@@ -5,7 +5,12 @@ import { MAX_CITED_JUDGE_CHARS } from "@/domain/evidence";
 import { decidedBy, needsUpdate } from "@/domain/verdicts";
 import { claimGroups, groupSources, quotes, runs, snapshots, usage } from "@/server/db/schema";
 import type { CheckRequest } from "@/server/llm/check-model";
+import type { RunStatusResponse } from "@/contract/run";
 import { waitForRun } from "@/server/runs/registry";
+import { getRunStatus } from "@/server/runs/status";
+import { NEXT_STAGE, type PipelineStage } from "@/server/runs/context";
+import { checkProgress } from "@/server/runs/progress";
+import { DEFAULT_STAGES } from "@/server/pipeline";
 import { startRun } from "@/server/runs/runner";
 import { claimIn, groupByValue, judgeBasicPrice, lineClaims, pagesIn } from "@/server/testing/check-fakes";
 import { type FakeResponse, linearRoutes, testPageFetcher } from "@/server/testing/fetch-fakes";
@@ -178,6 +183,56 @@ describe("judge and outcomes stages", () => {
     expect(rows).toHaveLength(3);
     for (const r of rows) expect(r).toMatchObject({ modelId: "claude-opus-5-5", ok: true });
     expect(new Set(rows.map((r) => r.groupId)).size).toBe(3);
+  });
+});
+
+describe("claim-check progress", () => {
+  it("reports how many claim groups are checked while judging, and nothing once the run ends", async () => {
+    const seen: (RunStatusResponse["groups"] | undefined)[] = [];
+    const { runId } = await run((request) => {
+      const running = t.db.select({ id: runs.id }).from(runs).where(eq(runs.status, "running")).get();
+      seen.push(running ? getRunStatus(t.db, running.id)?.groups : undefined);
+      return judgeBasicPrice(request);
+    });
+    expect(seen).toHaveLength(3);
+    expect(seen[0]).toEqual({ done: 0, total: 3 });
+    expect(seen.slice(1).every((g) => g !== null && g !== undefined && g.total === 3 && g.done >= 1)).toBe(true);
+    expect(getRunStatus(t.db, runId)?.groups).toBeNull();
+    // The entry itself is gone, not just hidden by the run's status.
+    expect(checkProgress(runId)).toBeNull();
+  });
+
+  it("counts every judged group by the end of the stage", async () => {
+    let atEnd: ReturnType<typeof checkProgress> = null;
+    const probe: PipelineStage = {
+      name: "outcomes",
+      run: (_ctx, runId) => {
+        atEnd = checkProgress(runId);
+        return Promise.resolve(NEXT_STAGE);
+      },
+    };
+    const { fetcher } = testPageFetcher(ROUTES);
+    const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "extract" ? lineClaims(request) : stepOf(request) === "group" ? groupByValue(request) : judgeBasicPrice(request)));
+    const ctx = testContext(t.db, providers(), { checkLlm, openPageFetcher: () => fetcher, stages: [...DEFAULT_STAGES.filter((s) => s.name !== "outcomes"), probe] });
+    const started = startRun(ctx, t.projectId);
+    if (!started.ok) throw new Error(started.code);
+    await waitForRun(started.runId);
+    expect(atEnd).toEqual({ done: 3, total: 3 });
+  });
+
+  it("clears the count when a stage throws after judging", async () => {
+    const boom: PipelineStage = {
+      name: "outcomes",
+      run: () => Promise.reject(new Error("boom")),
+    };
+    const { fetcher } = testPageFetcher(ROUTES);
+    const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "extract" ? lineClaims(request) : stepOf(request) === "group" ? groupByValue(request) : judgeBasicPrice(request)));
+    const ctx = testContext(t.db, providers(), { checkLlm, openPageFetcher: () => fetcher, stages: [...DEFAULT_STAGES.filter((s) => s.name !== "outcomes"), boom] });
+    const started = startRun(ctx, t.projectId);
+    if (!started.ok) throw new Error(started.code);
+    await waitForRun(started.runId);
+    expect(t.db.select({ status: runs.status }).from(runs).where(eq(runs.id, started.runId)).get()?.status).toBe("failed");
+    expect(checkProgress(started.runId)).toBeNull();
   });
 });
 

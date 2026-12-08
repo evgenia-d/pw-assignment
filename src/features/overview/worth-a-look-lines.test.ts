@@ -11,10 +11,14 @@ const none: WorthALook = {
 const texts = (look: WorthALook, checked = 10) => worthALookLines(look, "p1", "linear.app", checked).map(lineText);
 
 describe("worthALookLines", () => {
-  it("says conflicts contradict linear.app only when the own site decided every one", () => {
+  it("says conflicts contradict linear.app when the own site decided every one", () => {
     const look = { ...none, conflicting: { facts: 3, answers: 7, prompts: 3, allDecidedByOwnSite: true } };
     expect(texts(look)[0]).toBe("3 facts contradict linear.app, repeated in 7 answers to 3 prompts.");
-    expect(texts({ ...look, conflicting: { ...look.conflicting, allDecidedByOwnSite: false } })[0]).toBe("3 facts contradict a checked page, repeated in 7 answers to 3 prompts.");
+  });
+
+  it("says conflicts contradict a checked page when a third-party page decided any", () => {
+    const look = { ...none, conflicting: { facts: 3, answers: 7, prompts: 3, allDecidedByOwnSite: false } };
+    expect(texts(look)[0]).toBe("3 facts contradict a checked page, repeated in 7 answers to 3 prompts.");
   });
 
   it("links conflicts to the filtered Claims and Prompts tabs", () => {

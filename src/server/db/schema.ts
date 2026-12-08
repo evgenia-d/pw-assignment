@@ -15,7 +15,7 @@ import { ANSWER_ERROR_TYPES } from "@/domain/answer-errors";
 import { CHECK_STATUSES, CLAIM_CATEGORIES, POLARITIES } from "@/domain/claims";
 import { USAGE_STEPS } from "@/domain/cost";
 import { FAILURE_KINDS } from "@/domain/retry";
-import { EVIDENCE_TIERS, SNAPSHOT_STATUSES, UNAVAILABLE_REASONS } from "@/domain/evidence";
+import { EVIDENCE_TIERS, SNAPSHOT_STATUSES, UNAVAILABLE_REASONS } from "@/domain/evidence-vocab";
 import {
   ACTIVE_RUN_STATUSES,
   ANSWER_STATUSES,

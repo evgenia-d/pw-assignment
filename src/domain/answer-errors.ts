@@ -4,6 +4,7 @@
  * so it goes to the log only, never to the database or the seed file.
  */
 import { FAILURE_KINDS } from "./retry";
+import type { AnswerStatus } from "./runs";
 
 export const ANSWER_FAILURE_TYPES = [...FAILURE_KINDS, "store_failed", "run_failed", "interrupted"] as const;
 export const ANSWER_WARNING_TYPES = ["unreadable_body", "truncated", "web_search_error"] as const;
@@ -51,4 +52,21 @@ export function copiedErrorMessage(errorType: AnswerErrorType | null, message: s
   if (errorType === null) return null;
   if (message !== null && message.split("; ").every((m) => FIXED_MESSAGES.has(m))) return message;
   return ANSWER_ERROR_MESSAGES[errorType];
+}
+
+const WARNING_BY_MESSAGE: ReadonlyMap<string, AnswerWarningType> = new Map(ANSWER_WARNING_TYPES.map((t) => [ANSWER_ERROR_MESSAGES[t], t]));
+
+/**
+ * Every warning on a succeeded answer, read back from its stored message (the row keeps one type, and the
+ * message lists them all). A message that isn't a list of fixed warnings (an older row) gives its type only.
+ */
+export function answerWarnings(status: AnswerStatus, errorType: AnswerErrorType | null, errorMessage: string | null): AnswerWarningType[] {
+  if (status !== "succeeded" || errorType === null) return [];
+  const listed = (errorMessage ?? "").split("; ").map((m) => WARNING_BY_MESSAGE.get(m));
+  if (listed.length > 0 && listed.every((t) => t !== undefined)) return [...new Set(listed)];
+  return isWarning(errorType) ? [errorType] : [];
+}
+
+function isWarning(t: AnswerErrorType): t is AnswerWarningType {
+  return (ANSWER_WARNING_TYPES as readonly AnswerErrorType[]).includes(t);
 }

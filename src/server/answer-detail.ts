@@ -1,6 +1,7 @@
 import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import type { AnswerClaim, AnswerDetail } from "@/contract/answer-detail";
+import { answerWarnings } from "@/domain/answer-errors";
 import { groupBy } from "@/domain/collections";
 import { pageStatement } from "@/domain/comparison";
 import { brandMentioned, findMentions } from "@/domain/mentions";
@@ -70,6 +71,7 @@ export function getAnswerDetail(db: Db, answerId: string): AnswerDetail | null {
       modelId: answers.modelId,
       status: answers.status,
       errorType: answers.errorType,
+      errorMessage: answers.errorMessage,
       retries: answers.retries,
       searches: answers.searches,
       createdAt: answers.createdAt,
@@ -103,6 +105,7 @@ export function getAnswerDetail(db: Db, answerId: string): AnswerDetail | null {
     modelId: a.modelId,
     status: a.status,
     errorType: a.errorType,
+    warnings: answerWarnings(a.status, a.errorType, a.errorMessage),
     retries: a.retries,
     searches: a.searches,
     createdAt: a.createdAt,

@@ -2,7 +2,7 @@
 import { z } from "zod";
 import { GROUP_STATUSES } from "@/domain/claim-view";
 import { CLAIM_CATEGORIES } from "@/domain/claims";
-import { EVIDENCE_TIERS, UNAVAILABLE_REASONS } from "@/domain/evidence";
+import { EVIDENCE_TIERS, UNAVAILABLE_REASONS } from "@/domain/evidence-vocab";
 import { PROVIDERS } from "@/domain/runs";
 import { SOURCE_TYPES } from "@/domain/url";
 import { QUOTE_LABELS, VERDICTS } from "@/domain/verdicts";

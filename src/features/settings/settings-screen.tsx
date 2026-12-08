@@ -151,7 +151,11 @@ function SettingsForm({ initial, projectId }: { initial: SettingsResponse; proje
           </h3>
           <p className="text-[13px] text-muted-foreground">Scanned for in the same answers. No extra model calls.</p>
         </div>
-        {errors.competitors ? <p className="text-xs text-outcome-conflicting">{errors.competitors}</p> : null}
+        {errors.competitors ? (
+          <p id="competitors-error" className="text-xs text-outcome-conflicting">
+            {errors.competitors}
+          </p>
+        ) : null}
         {draft.competitors.length === 0 ? <p className="text-[13px] text-muted-foreground">No competitors yet.</p> : null}
         <ul className="flex flex-col gap-3">
           {draft.competitors.map((c, i) => (
@@ -189,6 +193,10 @@ function SettingsForm({ initial, projectId }: { initial: SettingsResponse; proje
         <Button
           ref={addCompetitorRef}
           type="button"
+          // A list-wide error (duplicate names) has no input of its own: this button carries it, so a failed
+          // submit focuses it and a screen reader reads the error (see useFocusFirstInvalid).
+          aria-describedby={errors.competitors ? "competitors-error" : undefined}
+          data-invalid={errors.competitors ? "" : undefined}
           variant="outline"
           size="sm"
           className="self-start"

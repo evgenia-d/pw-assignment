@@ -27,7 +27,7 @@ function OverviewSkeleton() {
 }
 
 export function OverviewScreen({ projectId }: { projectId: string }) {
-  const { activeRunId, resultsVersion } = useProjectRun();
+  const { activeRunId, runStatus, resultsVersion } = useProjectRun();
   const overview = useApi(`/api/projects/${projectId}/overview`, overviewResponseSchema, resultsVersion);
   const router = useRouter();
   const pathname = usePathname();
@@ -56,7 +56,8 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
 
   return (
     <>
-      {activeRunId ? <PreviousRunNote projectId={projectId} run={run} /> : null}
+      {/* After the first poll: until then a Re-check would get the Run wording and its progress link. */}
+      {activeRunId && runStatus ? <PreviousRunNote projectId={projectId} run={run} recheck={runStatus.run.trigger === "recheck"} progressLink /> : null}
       <VisibilitySection projectId={projectId} visibility={visibility} mode={mode} onModeChange={setMode} />
       <AccuracyCard projectId={projectId} domain={brand.domain} accuracy={accuracy} />
     </>

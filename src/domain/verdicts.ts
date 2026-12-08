@@ -3,7 +3,7 @@
  * the rules that derive them in code (SPEC Definitions: per-source verdict, outcome, Decided by, Needs
  * update). The model only labels quotes; no verdict exists without a verified quote.
  */
-import type { EvidenceTier } from "./evidence";
+import type { EvidenceTier } from "./evidence-vocab";
 
 /** Per claim group, computed in code from per-source verdicts. */
 export const OUTCOMES = ["confirmed", "conflicting", "inconclusive"] as const;

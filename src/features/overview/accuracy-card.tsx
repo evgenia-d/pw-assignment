@@ -1,4 +1,4 @@
-import { ChevronRight, CircleCheck, FilePenLine, type LucideIcon } from "lucide-react";
+import { ChevronRight, CircleCheck, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { OverviewResponse } from "@/contract/overview";
 import type { Accuracy } from "@/domain/score";
@@ -6,7 +6,7 @@ import { OUTCOMES, type Outcome } from "@/domain/verdicts";
 import { cn } from "@/lib/utils";
 import { money, plural } from "@/ui/format";
 import { PROVIDER_LABELS } from "@/ui/labels";
-import { outcomeStatus } from "@/ui/status-map";
+import { outcomeStatus, needsUpdateStatus } from "@/ui/status-map";
 import { type LookLine, lineText, worthALookLines } from "./worth-a-look-lines";
 
 type AccuracyData = NonNullable<OverviewResponse["accuracy"]>;
@@ -40,7 +40,7 @@ const LINE_ICON: Record<LookLine["kind"], { icon: LucideIcon; className: string 
   conflicting: { icon: outcomeStatus.conflicting.icon, className: outcomeStatus.conflicting.textClass },
   inconclusive: { icon: outcomeStatus.inconclusive.icon, className: outcomeStatus.inconclusive.textClass },
   check_failed: { icon: outcomeStatus.check_failed.icon, className: outcomeStatus.check_failed.textClass },
-  needs_update: { icon: FilePenLine, className: "text-warning" },
+  needs_update: { icon: needsUpdateStatus.icon, className: needsUpdateStatus.textClass },
   needs_update_none: { icon: CircleCheck, className: "text-muted-foreground" },
 };
 
@@ -78,7 +78,7 @@ function CostLine({ cost }: { cost: AccuracyData["cost"] }) {
       <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         <ChevronRight className="size-3.5 transition-transform group-open:rotate-90" aria-hidden="true" />
         Run cost {money(cost.total)}
-        {cost.perGroupChecked !== null ? ` · about ${money(cost.perGroupChecked)} per claim checked` : null}
+        {cost.perGroupChecked !== null ? ` · about ${money(cost.perGroupChecked)} per claim checked` : " · per claim checked —"}
       </summary>
       <dl className="mt-2 grid max-w-xs grid-cols-[1fr_auto] gap-x-6 gap-y-1 pl-5 tabular-nums">
         {stages.map((s) => (

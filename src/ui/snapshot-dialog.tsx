@@ -1,12 +1,13 @@
 "use client";
 import { X } from "lucide-react";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { QuoteView, SnapshotResponse } from "@/contract/claims";
 import { quoteOnPage } from "@/domain/claim-view";
-import { UNAVAILABLE_REASON_LABELS } from "@/domain/evidence";
+import { UNAVAILABLE_REASON_LABELS } from "@/ui/labels";
 import { ErrorCard } from "./error-card";
+import { ModalDialog } from "./modal-dialog";
 import { dateTime, pageLabel } from "./format";
 import { SourceLink } from "./source-link";
 import type { ApiState } from "./use-api";
@@ -46,58 +47,48 @@ function SnapshotText({ snapshot, quote }: { snapshot: SnapshotResponse; quote: 
 
 /**
  * The stored text of a checked page with one quote marked by its offsets, the fetch time, and a link to
- * the live page. Native <dialog>: focus moves in, Escape closes, focus returns to the opener.
+ * the live page. A ModalDialog: focus moves in, Escape closes, focus returns to the opener.
  */
 export function SnapshotDialog({ page, quote, state, onClose }: { page: { url: string; finalUrl: string | null }; quote: QuoteView; state: ApiState<SnapshotResponse> & { retry: () => void }; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  // Before paint, so the dialog never shows inline for a frame.
-  useLayoutEffect(() => {
-    const dialog = ref.current;
-    if (dialog && !dialog.open) dialog.showModal();
-  }, []);
-
   return (
-    <dialog
-      ref={ref}
-      aria-labelledby="snapshot-title"
-      onClose={onClose}
-      className="m-auto max-h-[85vh] open:flex w-[min(760px,92vw)] flex-col rounded-[10px] border bg-card p-0 text-foreground shadow-xl backdrop:bg-foreground/30"
-    >
-      <header className="flex items-start gap-3 border-b px-5 py-4">
-        <div className="flex min-w-0 flex-1 flex-col gap-1">
-          <h2 id="snapshot-title" className="truncate text-[15px] font-semibold">
-            Snapshot · {pageLabel(page.finalUrl ?? page.url)}
-          </h2>
-          <p className="text-[12px] text-muted-foreground">
-            {state.status === "ok" ? `Fetched ${dateTime(state.data.fetchedAt)} · ` : null}The live page may have changed since. ·{" "}
-            <SourceLink page={page} quote={quote.text} label="Open live page" />
-          </p>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="Close snapshot"
-          title="Close snapshot"
-          onClick={() => {
-            ref.current?.close();
-          }}
-        >
-          <X aria-hidden="true" />
-        </Button>
-      </header>
-      <div className="flex flex-col gap-3 overflow-y-auto px-5 py-4">
-        {state.status === "loading" ? (
-          <div aria-busy="true" aria-label="Loading snapshot" className="flex flex-col gap-2">
-            {Array.from({ length: 6 }, (_, i) => (
-              <Skeleton key={i} className="h-4 w-full" />
-            ))}
+    <ModalDialog labelledBy="snapshot-title" onClose={onClose} className="max-h-[85vh] w-[min(760px,92vw)] flex-col open:flex">
+      {(close) => (
+        <>
+          <header className="flex items-start gap-3 border-b px-5 py-4">
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <h2 id="snapshot-title" className="truncate text-[15px] font-semibold">
+                Snapshot · {pageLabel(page.finalUrl ?? page.url)}
+              </h2>
+              <p className="text-[12px] text-muted-foreground">
+                {state.status === "ok" ? `Fetched ${dateTime(state.data.fetchedAt)} · ` : null}The live page may have changed since. ·{" "}
+                <SourceLink page={page} quote={quote.text} label="Open live page" />
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Close snapshot"
+              title="Close snapshot"
+              onClick={close}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </header>
+          <div className="flex flex-col gap-3 overflow-y-auto px-5 py-4">
+            {state.status === "loading" ? (
+              <div aria-busy="true" aria-label="Loading snapshot" className="flex flex-col gap-2">
+                {Array.from({ length: 6 }, (_, i) => (
+                  <Skeleton key={i} className="h-4 w-full" />
+                ))}
+              </div>
+            ) : state.status === "error" ? (
+              <ErrorCard message={state.message} onRetry={state.retry} />
+            ) : (
+              <SnapshotText snapshot={state.data} quote={quote} />
+            )}
           </div>
-        ) : state.status === "error" ? (
-          <ErrorCard message={state.message} onRetry={state.retry} />
-        ) : (
-          <SnapshotText snapshot={state.data} quote={quote} />
-        )}
-      </div>
-    </dialog>
+        </>
+      )}
+    </ModalDialog>
   );
 }
