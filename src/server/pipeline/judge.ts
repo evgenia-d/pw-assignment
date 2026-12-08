@@ -17,12 +17,12 @@ import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@
 import { readablePageTexts } from "@/server/snapshot-text";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 import { isRunLive } from "@/server/runs/live";
+import { JUDGE_TIMEOUT_MS } from "@/server/config/timeouts";
 import { countChecked, startCheckProgress } from "@/server/runs/progress";
 
 /** Concurrent judge calls after the first (one provider: Anthropic). */
 const CONCURRENCY = 3;
 /** Opus at effort high over ~21k tokens of pages; Spike B took 2–6 s on 5k. */
-const TIMEOUT_MS = 180_000;
 
 interface Source {
   id: string;
@@ -95,7 +95,7 @@ async function judgeGroup(ctx: RunContext, runId: string, brand: string, group: 
   const target = { runId, groupId: group.id, step: "judge" as const, provider: "anthropic" as const, modelId: model.modelId };
   const first = await callRecorded<JudgeOutput>(ctx, target, {
     attempt: (signal) => ctx.checkLlm.generate(judgeRequest(model, brand, group.claim, own, cited), signal),
-    timeoutMs: TIMEOUT_MS,
+    timeoutMs: JUDGE_TIMEOUT_MS,
     schema: judgeOutputSchema,
   });
   if (!first.ok) {
@@ -109,7 +109,7 @@ async function judgeGroup(ctx: RunContext, runId: string, brand: string, group: 
   if (failed.length > 0) {
     const retry = await callRecorded<JudgeOutput>(ctx, target, {
       attempt: (signal) => ctx.checkLlm.generate(judgeRetryRequest(model, brand, group.claim, own, cited, failed), signal),
-      timeoutMs: TIMEOUT_MS,
+      timeoutMs: JUDGE_TIMEOUT_MS,
       schema: judgeOutputSchema,
     });
     // A failed retry keeps the first pass: its verified quotes still stand, the rest are dropped.

@@ -187,9 +187,9 @@ describe("judge and outcomes stages", () => {
 });
 
 describe("claim-check progress", () => {
-  it("reports how many claim groups are checked while judging, and nothing once the run ends", async () => {
+  it("reports how many claim groups are checked while judging", async () => {
     const seen: (RunStatusResponse["groups"] | undefined)[] = [];
-    const { runId } = await run((request) => {
+    await run((request) => {
       const running = t.db.select({ id: runs.id }).from(runs).where(eq(runs.status, "running")).get();
       seen.push(running ? getRunStatus(t.db, running.id)?.groups : undefined);
       return judgeBasicPrice(request);
@@ -197,9 +197,34 @@ describe("claim-check progress", () => {
     expect(seen).toHaveLength(3);
     expect(seen[0]).toEqual({ done: 0, total: 3 });
     expect(seen.slice(1).every((g) => g !== null && g !== undefined && g.total === 3 && g.done >= 1)).toBe(true);
+  });
+
+  it("drops the count once the run ends", async () => {
+    const { runId } = await run(judgeBasicPrice);
     expect(getRunStatus(t.db, runId)?.groups).toBeNull();
     // The entry itself is gone, not just hidden by the run's status.
     expect(checkProgress(runId)).toBeNull();
+  });
+
+  it("shows no count once the run has moved past judging, even while the count is still kept", async () => {
+    let shown: RunStatusResponse["groups"] | undefined;
+    let kept: ReturnType<typeof checkProgress> = null;
+    const probe: PipelineStage = {
+      name: "outcomes",
+      run: (_ctx, runId) => {
+        kept = checkProgress(runId);
+        shown = getRunStatus(t.db, runId)?.groups;
+        return Promise.resolve(NEXT_STAGE);
+      },
+    };
+    const { fetcher } = testPageFetcher(ROUTES);
+    const checkLlm = fakeCheckLlm((request) => (stepOf(request) === "extract" ? lineClaims(request) : stepOf(request) === "group" ? groupByValue(request) : judgeBasicPrice(request)));
+    const ctx = testContext(t.db, providers(), { checkLlm, openPageFetcher: () => fetcher, stages: [...DEFAULT_STAGES.filter((s) => s.name !== "outcomes"), probe] });
+    const started = startRun(ctx, t.projectId);
+    if (!started.ok) throw new Error(started.code);
+    await waitForRun(started.runId);
+    expect(kept).not.toBeNull();
+    expect(shown).toBeNull();
   });
 
   it("counts every judged group by the end of the stage", async () => {

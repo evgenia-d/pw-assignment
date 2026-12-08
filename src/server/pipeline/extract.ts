@@ -13,12 +13,12 @@ import { log } from "@/server/log";
 import { brandForRun } from "@/server/projects/entities";
 import { extractRequest } from "@/server/prompts/extract";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
+import { EXTRACT_TIMEOUT_MS } from "@/server/config/timeouts";
 import { isRunLive } from "@/server/runs/live";
 
 /** Concurrent extraction calls (one provider: Anthropic). */
 const CONCURRENCY = 3;
 /** SPEC: 120s per call, as for answers. */
-export const EXTRACT_TIMEOUT_MS = 120_000;
 
 type Extraction =
   | { ok: true; claims: VerifiedClaim[]; rejected: number }

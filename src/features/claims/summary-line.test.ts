@@ -28,12 +28,16 @@ describe("summaryLine", () => {
     );
   });
 
-  it("says third-party pages disagree on an Inconclusive claim, and whether the brand's site was read", () => {
-    const sources = [page("third_party", "supports"), page("third_party", "contradicts")];
-    expect(summaryLine(group("inconclusive", [page("own", "nothing_relevant"), ...sources], { sourcesDisagree: true }), "linear.app")).toBe(
+  const disagreeing = [page("third_party", "supports"), page("third_party", "contradicts")];
+
+  it("says third-party pages disagree on an Inconclusive claim the brand's site doesn't mention", () => {
+    expect(summaryLine(group("inconclusive", [page("own", "nothing_relevant"), ...disagreeing], { sourcesDisagree: true }), "linear.app")).toBe(
       "linear.app doesn't mention this, and third-party pages disagree.",
     );
-    expect(summaryLine(group("inconclusive", [page("own", null), ...sources], { sourcesDisagree: true }), "linear.app")).toBe(
+  });
+
+  it("says third-party pages disagree on an Inconclusive claim when no brand page could be read", () => {
+    expect(summaryLine(group("inconclusive", [page("own", null), ...disagreeing], { sourcesDisagree: true }), "linear.app")).toBe(
       "No linear.app page could be read, and third-party pages disagree.",
     );
   });

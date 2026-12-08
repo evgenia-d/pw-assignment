@@ -32,9 +32,6 @@ export function checkedChars(tier: EvidenceTier, storedLength: number, storedTru
   return storedTruncated ? MAX_PAGE_CHARS : null;
 }
 
-/** SPEC fetch etiquette: 2 MB cap per page (streamed), 15 s per page. */
-export const MAX_PAGE_BYTES = 2 * 1024 * 1024;
-export const PAGE_TIMEOUT_MS = 15_000;
 
 /** What a guarded fetch returns (server/fetch/ssrf-guard.ts uses this type as its result). */
 export type PageResult =

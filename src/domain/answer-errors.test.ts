@@ -44,8 +44,11 @@ describe("answerWarnings", () => {
     expect(answerWarnings("succeeded", "truncated", "Answer cut off at the token limit; Answer cut off at the token limit")).toEqual(["truncated"]);
   });
 
-  it("has none for a failed answer or one without a warning", () => {
+  it("has none for a failed answer", () => {
     expect(answerWarnings("failed", "timeout", "Timed out")).toEqual([]);
+  });
+
+  it("has none for a succeeded answer without a warning", () => {
     expect(answerWarnings("succeeded", null, null)).toEqual([]);
   });
 

@@ -27,3 +27,7 @@ export const UNAVAILABLE_REASONS = [
   "unreadable",
 ] as const;
 export type UnavailableReason = (typeof UNAVAILABLE_REASONS)[number];
+
+/** SPEC fetch etiquette: 2 MB cap per page (streamed), 15 s per page. Here, not in evidence.ts, so the UI label can use it. */
+export const MAX_PAGE_BYTES = 2 * 1024 * 1024;
+export const PAGE_TIMEOUT_MS = 15_000;

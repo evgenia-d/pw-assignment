@@ -3,7 +3,7 @@ import { ANSWER_ERROR_MESSAGES, type AnswerErrorType, type AnswerWarningType } f
 import type { ClaimCategory } from "@/domain/claims";
 import type { AnswerStatus, Provider, RunStage } from "@/domain/runs";
 import type { SourceType } from "@/domain/url";
-import type { UnavailableReason } from "@/domain/evidence-vocab";
+import { MAX_PAGE_BYTES, type UnavailableReason } from "@/domain/evidence-vocab";
 
 export const PROVIDER_LABELS: Record<Provider, string> = {
   anthropic: "Claude",
@@ -58,7 +58,7 @@ export const UNAVAILABLE_REASON_LABELS: Record<UnavailableReason, string> = {
   too_many_redirects: "too many redirects",
   http_error: "page returned an error",
   unsupported_type: "unsupported type",
-  too_large: "page over 2 MB",
+  too_large: `page over ${String(MAX_PAGE_BYTES / 1024 / 1024)} MB`,
   timeout: "timed out",
   unreachable: "couldn't connect",
   near_empty: "near-empty page (likely rendered by JavaScript)",

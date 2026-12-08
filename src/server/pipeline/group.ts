@@ -11,9 +11,9 @@ import { log } from "@/server/log";
 import { brandForRun } from "@/server/projects/entities";
 import { groupRequest } from "@/server/prompts/group";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
+import { GROUP_TIMEOUT_MS } from "@/server/config/timeouts";
 import { isRunLive } from "@/server/runs/live";
 
-const TIMEOUT_MS = 180_000;
 
 interface RunClaim extends GroupableClaim {
   subject: string;
@@ -67,7 +67,7 @@ async function proposeGroups(ctx: RunContext, runId: string, brand: string, runC
     { runId, step: "group", provider: "anthropic", modelId: model.modelId },
     {
       attempt: (signal) => ctx.checkLlm.generate(groupRequest(model, brand, input), signal),
-      timeoutMs: TIMEOUT_MS,
+      timeoutMs: GROUP_TIMEOUT_MS,
       schema: groupingOutputSchema,
     },
   );
