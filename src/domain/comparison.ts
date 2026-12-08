@@ -32,19 +32,46 @@ export interface TextPart {
 }
 
 const wordKey = (word: string) => word.toLowerCase().replace(/[.,;:!?]+$/, "");
+/** A token that is a word or a figure, not punctuation ("/", "—", "·") that every value shares. */
+const isWord = (token: string) => /[\p{L}\p{N}]/u.test(token);
 
-/** `text` split into runs, words absent from `other` marked (case and trailing punctuation ignored); whitespace is never marked. */
+/** The distinct words of a text, as compared (case and trailing punctuation ignored, punctuation tokens left out). */
+function wordKeys(text: string): Set<string> {
+  return new Set(text.split(/\s+/).filter(isWord).map(wordKey));
+}
+
+/** `text` split into runs, words absent from `other` marked; whitespace and punctuation are never marked. */
 export function differingWords(text: string, other: string): TextPart[] {
-  const otherWords = new Set(other.split(/\s+/).map(wordKey));
+  const otherWords = wordKeys(other);
   const parts: TextPart[] = [];
   for (const token of text.split(/(\s+)/)) {
     if (token === "") continue;
-    const differs = !/^\s+$/.test(token) && !otherWords.has(wordKey(token));
+    const differs = isWord(token) && !otherWords.has(wordKey(token));
     const last = parts[parts.length - 1];
     if (last && last.differs === differs) last.text += token;
     else parts.push({ text: token, differs });
   }
   return parts;
+}
+
+/** Share of a side's distinct words the other side must also have before differing words are marked. */
+const MIN_SHARED = 0.5;
+
+function sharedShare(text: string, other: string): number {
+  const own = wordKeys(text);
+  if (own.size === 0) return 0;
+  const otherWords = wordKeys(other);
+  return [...own].filter((w) => otherWords.has(w)).length / own.size;
+}
+
+/**
+ * Both sides of a comparison as runs. Words are marked only when each side shares at least half its words
+ * with the other: two unrelated statements would otherwise be marked red from end to end.
+ */
+export function comparisonParts(ai: string, page: string): { ai: TextPart[]; page: TextPart[] } {
+  const similar = sharedShare(ai, page) >= MIN_SHARED && sharedShare(page, ai) >= MIN_SHARED;
+  const whole = (text: string): TextPart[] => (text === "" ? [] : [{ text, differs: false }]);
+  return similar ? { ai: differingWords(ai, page), page: differingWords(page, ai) } : { ai: whole(ai), page: whole(page) };
 }
 
 /** Longest first token still shown large as a figure ("$1,000", "99.9%"). */

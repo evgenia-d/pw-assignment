@@ -47,6 +47,12 @@ export function pageLabel(url: string): string {
   }
 }
 
+/** Labels for the pages an answer cites: the host, or host and path when another cited page shares that host. */
+export function citeLabels(urls: readonly string[]): string[] {
+  const hosts = urls.map(hostOf);
+  return urls.map((url, i) => (hosts.filter((h) => h === hosts[i]).length > 1 ? pageLabel(url) : (hosts[i] ?? url)));
+}
+
 /**
  * Micro-dollars as money: "$2.84"; three decimals under $0.10 so a per-claim cost reads "$0.066", not
  * "$0.07"; null (a call with no known price) → "unknown", never "$0". `cents`: always two decimals, so

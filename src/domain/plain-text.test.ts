@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { toPlainText } from "./plain-text";
+import { toPlainText, withoutBullet } from "./plain-text";
 
 describe("toPlainText", () => {
   it("strips bold markers so **Linear** reads Linear", () => {
@@ -78,5 +78,15 @@ describe("toPlainText", () => {
   it("is deterministic: the same input gives the same output", () => {
     const md = "**Basic at $10 per user per month**\n- **Free:** Free is $0";
     expect(toPlainText(md)).toBe(toPlainText(md));
+  });
+});
+
+describe("withoutBullet", () => {
+  it("drops the list bullet a sentence starts with", () => {
+    expect(withoutBullet("• Discovery and feedback: Linear Asks")).toBe("Discovery and feedback: Linear Asks");
+  });
+
+  it("leaves a sentence without a bullet as it is", () => {
+    expect(withoutBullet("Linear costs $10 • per user")).toBe("Linear costs $10 • per user");
   });
 });

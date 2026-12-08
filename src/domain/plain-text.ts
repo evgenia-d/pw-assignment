@@ -67,10 +67,19 @@ export function toPlainText(markdown: string): string {
 
     let line = raw.replace(BLOCKQUOTE, "").replace(HEADING, "");
     const bullet = BULLET.exec(line);
-    if (bullet) line = `${bullet[1] ?? ""}• ${line.slice(bullet[0].length)}`;
+    if (bullet) line = `${bullet[1] ?? ""}${LIST_BULLET}${line.slice(bullet[0].length)}`;
     out.push(stripInline(line));
   }
 
   // A dropped rule leaves two blank lines; keep at most one.
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+/** How a list item starts in plain text. */
+export const LIST_BULLET = "• ";
+
+/** A sentence without the bullet its list item starts with; still a suffix of the sentence, so still on the text. */
+export function withoutBullet(sentence: string): string {
+  const trimmed = sentence.trimStart();
+  return trimmed.startsWith(LIST_BULLET) ? trimmed.slice(LIST_BULLET.length).trimStart() : sentence;
 }

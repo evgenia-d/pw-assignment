@@ -126,6 +126,7 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 - **One run is a noisy sample.** Answers vary between runs, so a single run's visibility and accuracy move by several points.
 - **API answers stand in for app answers** (per the brief): no app system prompt, memory or location.
 - **JavaScript-only content is invisible.** Pages are read as server HTML; a price shown only by client code reads as "not stated" (Inconclusive), and a near-empty page is marked unavailable.
+- **Quote links can't reach text inside page widgets.** A quote link (`#:~:text=`) scrolls to the quote on the live page, but linear.app draws its prices with an animated number component the browser's text search can't enter, so a link to a pricing quote opens the page without a highlight. Snapshot always shows the quote marked on the stored copy.
 - **Own evidence is the configured page list.** An unlisted linear.app page an answer cited is not fetched; old blog or changelog posts are out on purpose.
 - **Needs update needs two own pages that disagree.** Linear's pages may simply agree, so the demo may show "Needs update: none".
 - **Mentions are exact.** "Monday" the weekday counts as Monday.com; a brand alias nobody configured is missed.

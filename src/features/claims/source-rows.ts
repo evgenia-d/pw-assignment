@@ -1,3 +1,5 @@
+import type { Verdict } from "@/domain/verdicts";
+
 /** One source row, or several look-alike quiet sources folded into one row ("Nothing relevant · 12 pages"). */
 export type SourceRowItem<T> = { kind: "one"; source: T } | { kind: "many"; key: string; sources: T[] };
 
@@ -24,4 +26,25 @@ export function groupQuietRows<T>(sources: readonly T[], quietKey: (s: T) => str
     }
   }
   return rows;
+}
+
+/** Pages that say something about the claim, then Nothing relevant, then pages not read (null). */
+const VERDICT_RANK: Record<Verdict, number> = { supports: 0, contradicts: 0, mixed: 0, nothing_relevant: 1 };
+const NOT_READ_RANK = 2;
+
+/**
+ * Rows by what their pages say (see VERDICT_RANK), and within one verdict the pages with something of their
+ * own (a quote or a rationale) before the folded row. Stable: ties keep the stored page order.
+ */
+export function orderRows<T>(rows: readonly SourceRowItem<T>[], verdictOf: (s: T) => Verdict | null): SourceRowItem<T>[] {
+  const first = (r: SourceRowItem<T>) => (r.kind === "one" ? r.source : r.sources[0]);
+  const rank = (r: SourceRowItem<T>) => {
+    const s = first(r);
+    const verdict = s === undefined ? null : verdictOf(s);
+    return verdict === null ? NOT_READ_RANK : VERDICT_RANK[verdict];
+  };
+  return rows
+    .map((row, i) => ({ row, i }))
+    .sort((a, b) => rank(a.row) - rank(b.row) || Number(a.row.kind === "many") - Number(b.row.kind === "many") || a.i - b.i)
+    .map(({ row }) => row);
 }

@@ -1,7 +1,7 @@
 "use client";
 import { ChevronDown, FileText } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useId, useState } from "react";
+import { type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -88,6 +88,24 @@ function FilterSelect({ label, allLabel, value, options, onChange }: { label: st
       </select>
       <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
     </label>
+  );
+}
+
+/** Space left above the panel when the page scrolls back to it. */
+const PANEL_GAP = 16;
+
+/** The panel's box. Another claim chosen while the page is scrolled down the previous panel starts at its title. */
+function PanelBox({ groupId, children }: { groupId: string; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Before paint, so the new panel never shows mid-way for a frame.
+  useLayoutEffect(() => {
+    const top = ref.current?.getBoundingClientRect().top;
+    if (top !== undefined && top < 0) window.scrollBy({ top: top - PANEL_GAP });
+  }, [groupId]);
+  return (
+    <div ref={ref} className="min-w-0 rounded-[10px] border bg-card">
+      {children}
+    </div>
   );
 }
 
@@ -255,7 +273,7 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
             )}
           </div>
           {selected ? (
-            <div className="min-w-0 rounded-[10px] border bg-card">
+            <PanelBox groupId={selected.id}>
               <ClaimPanel
                 group={selected}
                 providers={providers.map((p) => p.provider)}
@@ -266,8 +284,12 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
                 onRecheck={recheck}
                 recheckDisabled={busy}
               />
-            </div>
+            </PanelBox>
           ) : null}
+          {/* Focus stays on the list row, so screen readers hear which claim the panel now shows. */}
+          <p role="status" className="sr-only">
+            {selected ? `Showing: ${selected.canonicalText}` : ""}
+          </p>
         </div>
       )}
 

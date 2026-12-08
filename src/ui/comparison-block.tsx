@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { differingWords, splitLead } from "@/domain/comparison";
+import { type TextPart, comparisonParts, splitLead } from "@/domain/comparison";
 import { cn } from "@/lib/utils";
 import { verdictStatus } from "./status-map";
 
@@ -10,10 +10,10 @@ const FIGURE_AT = 8;
 
 const contradicts = verdictStatus.contradicts;
 
-function Marked({ text, other }: { text: string; other: string }) {
+function Marked({ parts }: { parts: readonly TextPart[] }) {
   return (
     <>
-      {differingWords(text, other).map((p, i) =>
+      {parts.map((p, i) =>
         p.differs ? (
           <mark key={i} className="rounded-sm bg-outcome-conflicting-bg px-0.5 text-outcome-conflicting">
             {p.text}
@@ -49,24 +49,25 @@ function PageLabel({ pageName }: { pageName: string }) {
 
 /**
  * "AI answers say $8" ≠ "linear.app says $10" for a Conflicting claim. `aiNote` sits under the AI side
- * (which site the answers cite), `pageLink` under the page side. Long values stack in two rows.
+ * (which site the answers cite), `pageLink` under the page side. Long values stack in two rows, the differing words marked when the two share most words.
  */
 export function ComparisonBlock({ ai, page, pageName, aiNote, pageLink }: { ai: string; page: string; pageName: string; aiNote?: ReactNode; pageLink?: ReactNode }) {
   const stacked = ai.length > STACK_AT || page.length > STACK_AT;
   if (stacked) {
+    const parts = comparisonParts(ai, page);
     return (
       <dl className="flex flex-col overflow-hidden rounded-[10px] border text-[15px]">
         <div className="flex flex-col gap-1 px-5 py-4">
           <dt className="text-[12px] text-muted-foreground">AI answers say</dt>
           <dd className="font-medium">
-            <Marked text={ai} other={page} />
+            <Marked parts={parts.ai} />
           </dd>
           {aiNote ? <dd className="text-[12px] text-foreground/70">{aiNote}</dd> : null}
         </div>
         <div className={cn("flex flex-col gap-1 border-t border-outcome-conflicting/20 px-5 py-4", contradicts.bgClass)}>
           <PageLabel pageName={pageName} />
           <dd className="font-medium">
-            <Marked text={page} other={ai} />
+            <Marked parts={parts.page} />
           </dd>
           {pageLink ? <dd className="text-[12px]">{pageLink}</dd> : null}
         </div>

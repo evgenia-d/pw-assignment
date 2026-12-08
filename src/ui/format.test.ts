@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { money } from "./format";
+import { citeLabels, money } from "./format";
 
 describe("money", () => {
   it("shows three decimals under $0.10 so a per-claim cost isn't rounded away", () => {
@@ -22,5 +22,15 @@ describe("money", () => {
 
   it("shows a stage that cost nothing at the breakdown's precision", () => {
     expect(money(0, { cents: true })).toBe("$0.00");
+  });
+});
+
+describe("citeLabels", () => {
+  it("names each cited page by its host", () => {
+    expect(citeLabels(["https://www.ones.com/blog/a", "https://linear.app/pricing"])).toEqual(["ones.com", "linear.app"]);
+  });
+
+  it("adds the path when two cited pages share a host, so they don't read as one", () => {
+    expect(citeLabels(["https://ones.com/blog/a", "https://www.ones.com/blog/b/"])).toEqual(["ones.com/blog/a", "ones.com/blog/b"]);
   });
 });

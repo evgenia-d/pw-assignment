@@ -10,13 +10,14 @@ import { pageStatement } from "@/domain/comparison";
 import { disagreeSides } from "@/domain/verdicts";
 import { ComparisonBlock } from "@/ui/comparison-block";
 import { FilterChips } from "@/ui/filter-chips";
-import { hostOf, plural } from "@/ui/format";
+import { citeLabels, hostOf, plural } from "@/ui/format";
+import { withoutBullet } from "@/domain/plain-text";
 import { CATEGORY_LABELS, PROVIDER_LABELS } from "@/ui/labels";
 import { OutcomeBadge } from "@/ui/outcome-badge";
 import { QuoteBlock } from "@/ui/quote-block";
 import { SourceLink } from "@/ui/source-link";
 import { VerdictLabel } from "@/ui/verdict-label";
-import { groupQuietRows } from "./source-rows";
+import { groupQuietRows, orderRows } from "./source-rows";
 
 export type OpenSnapshot = (source: SourceView, quote: QuoteView) => void;
 
@@ -65,7 +66,6 @@ function SourceRow({ source, group, brandDomain, onSnapshot, showValue = false, 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="flex min-w-0 flex-wrap items-center gap-x-2">
             <SourceLink page={source} quote={quotes[0]?.text} className={cn("max-w-full", URL_TEXT)} />
-            {source.tier === "own" ? <span className="text-[12px] text-muted-foreground">· {brandDomain}</span> : null}
             {showValue && source.sourceValue ? <span className="font-medium">says {source.sourceValue}</span> : null}
           </span>
           <VerdictLabel verdict={verdict} />
@@ -131,14 +131,17 @@ function SourceList({ title, sources, ...rest }: { title: string; sources: reado
   if (sources.length === 0) return null;
   const notesOf = (s: SourceView) => sourceNotes(s, rest.group, rest.brandDomain).join(" · ");
   // A row with no quote and no rationale prints only its verdict, URL and notes; those that match fold together.
+  // Rows then go by verdict (orderRows); "Decided by" never folds, and its order is the deciding order.
   const quietKey = (s: SourceView) => (!rest.deciding && verdictQuotes(s).length === 0 && !s.rationale ? `${s.verdict ?? "unavailable"}|${notesOf(s)}` : null);
+  const grouped = groupQuietRows(sources, quietKey);
+  const rows = rest.deciding ? grouped : orderRows(grouped, (s) => s.verdict);
   return (
     <section className="flex flex-col gap-1 border-t border-muted pt-4">
       <h3 className={SECTION_HEADING}>
         {title} · {sources.length}
       </h3>
       <ul>
-        {groupQuietRows(sources, quietKey).map((row) =>
+        {rows.map((row) =>
           row.kind === "one" ? <SourceRow key={row.source.id} source={row.source} {...rest} /> : <FoldedRow key={`${rest.group.id}:${row.key}`} sources={row.sources} notes={row.sources[0] ? notesOf(row.sources[0]) : ""} />,
         )}
       </ul>
@@ -147,16 +150,17 @@ function SourceList({ title, sources, ...rest }: { title: string; sources: reado
 }
 
 function MentionItem({ mention }: { mention: ClaimMention }) {
+  const labels = citeLabels(mention.cites.map((c) => c.url));
   return (
     <li className="flex flex-col gap-1 border-t border-muted py-2.5 first:border-t-0">
-      <p className="text-sm leading-relaxed">{mention.sentence}</p>
+      <p className="text-sm leading-relaxed">{withoutBullet(mention.sentence)}</p>
       <p className="flex flex-wrap items-center gap-x-1.5 text-[12px] text-muted-foreground">
         <span className="font-medium text-foreground/80">{PROVIDER_LABELS[mention.provider]}</span>
         <span aria-hidden="true">·</span>
         <span className="min-w-0 truncate">“{mention.promptText}”</span>
-        {mention.cites.map((c) => (
+        {mention.cites.map((c, i) => (
           <span key={c.url} className="inline-flex items-center gap-1">
-            <span aria-hidden="true">·</span> cites <SourceLink page={{ url: c.url, finalUrl: null }} label={hostOf(c.url)} />
+            <span aria-hidden="true">·</span> cites <SourceLink page={{ url: c.url, finalUrl: null }} label={labels[i]} />
           </span>
         ))}
       </p>
