@@ -3,6 +3,7 @@
  * applied to an extractor's output before anything is stored (SPEC "Claims").
  */
 import type { Alias } from "./aliases";
+import { isPresenceValue, statesValue } from "./values";
 import { mentionsEntity } from "./mentions";
 import { findExact, normalizeText } from "./verify";
 
@@ -46,9 +47,15 @@ export interface VerifiedClaim extends ExtractedClaim {
   spanEnd: number;
 }
 
+/** What one extraction reads: the prompt as asked, and the answer's plainText (the only source of facts). */
+export interface AnswerInput {
+  question: string;
+  plainText: string;
+}
+
 export interface VerifiedClaims {
   claims: VerifiedClaim[];
-  /** Dropped and counted (Claims tab footer): span not found in the answer, or text doesn't name the brand. */
+  /** Dropped and counted (Claims tab footer): span not found in the answer, text doesn't name the brand, or value taken from the question. */
   rejected: number;
   /** Valid claims past the per-answer cap. */
   capped: number;
@@ -59,19 +66,28 @@ function cleanQualifiers(qualifiers: readonly string[]): string[] {
 }
 
 /**
+ * True when the question states the claim's value and the claim's own span doesn't: the fact came from the
+ * question (or from another sentence about something else). Yes/no values are exempt: the question may name
+ * the subject the answer affirms ("Is Linear SOC 2 compliant?" → "Yes").
+ */
+function valueFromQuestion(question: string, c: ExtractedClaim): boolean {
+  return !isPresenceValue(c.value) && statesValue(question, c.value) && !statesValue(c.span, c.value);
+}
+
+/**
  * The extractor's claims for one answer, in order: a claim whose span isn't an exact substring of the
- * plainText, or whose text doesn't name the brand (SPEC: a claim "names the brand"), is rejected and
- * counted; an exact duplicate (same text after normalization) is merged into the first; the rest are
+ * plainText, whose text doesn't name the brand (SPEC: a claim "names the brand"), or whose value only the
+ * question states (the question may give a subject, never a fact) is rejected and counted; an exact duplicate (same text after normalization) is merged into the first; the rest are
  * capped at 15. Spans are stored as offsets into the plainText.
  */
-export function verifyClaims(plainText: string, extracted: readonly ExtractedClaim[], brandAliases: readonly Alias[]): VerifiedClaims {
+export function verifyClaims(answer: AnswerInput, extracted: readonly ExtractedClaim[], brandAliases: readonly Alias[]): VerifiedClaims {
   const claims: VerifiedClaim[] = [];
   const seen = new Set<string>();
   let rejected = 0;
   let capped = 0;
   for (const c of extracted) {
-    const span = findExact(plainText, c.span);
-    if (!span || !mentionsEntity(c.text, brandAliases)) {
+    const span = findExact(answer.plainText, c.span);
+    if (!span || !mentionsEntity(c.text, brandAliases) || valueFromQuestion(answer.question, c)) {
       rejected++;
       continue;
     }

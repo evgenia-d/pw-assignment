@@ -72,7 +72,7 @@ describe("GET /api/projects/:id/overview accuracy", () => {
   it("has no score when nothing was checked", async () => {
     await runOnce();
     const acc = (await overview()).accuracy;
-    expect(acc?.overall).toEqual({ confirmed: 0, conflicting: 0, inconclusive: 0, checked: 0, score: null });
+    expect(acc?.overall).toEqual({ confirmed: 0, confirmedThirdPartyOnly: 0, conflicting: 0, inconclusive: 0, checked: 0, score: null });
     expect(acc?.worthALook.conflicting.facts).toBe(0);
   });
 

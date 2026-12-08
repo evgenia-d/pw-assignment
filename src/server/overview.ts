@@ -40,7 +40,7 @@ function accuracyOf(db: Db, run: RunRow, answerRows: readonly AnswerRow[], provi
     const answer = answerById.get(p.answerId);
     const verdicts = p.groupId === null ? undefined : checked.get(p.groupId)?.verdicts;
     if (!answer || p.groupId === null || !verdicts) return [];
-    return [{ answerId: answer.id, promptId: answer.promptId, groupId: p.groupId, provider: answer.provider, outcome: verdicts.status === "check_failed" ? null : verdicts.status }];
+    return [{ answerId: answer.id, promptId: answer.promptId, groupId: p.groupId, provider: answer.provider, outcome: verdicts.status === "check_failed" ? null : verdicts.status, thirdPartyOnly: verdicts.thirdPartyOnly }];
   });
   const report = accuracy(scored, providers.map((p) => p.provider));
 

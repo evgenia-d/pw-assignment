@@ -26,7 +26,7 @@ Other commands: `npm run check` (typecheck + lint + tests), `npm run build && np
 
 ## The recorded Linear run
 
-`seed/run-2026-12-08.json`: one Run now on 2026-12-08, 8 prompts × 2 answer models (Claude Opus 5.5 and GPT-6.2 Astra, both with web search; Perplexity left out, see Known limits), fact-checked against 15 configured linear.app pages and the 30 third-party pages the answers cited. 16 of 16 answers succeeded, in 4 min 54 s.
+`seed/run-2026-12-08.json`: one Run now on 2026-12-08, 8 prompts × 2 answer models (Claude Opus 5.5 and GPT-6.2 Astra, both with web search; Perplexity left out, see Known limits), fact-checked against 15 configured linear.app pages and the 30 pages the answers cited (29 third-party, 1 competitor). 16 of 16 answers succeeded, in 4 min 54 s.
 
 | | Claude Opus 5.5 | GPT-6.2 Astra | All |
 |---|---|---|---|
@@ -38,8 +38,11 @@ Other commands: `npm run check` (typecheck + lint + tests), `npm run build && np
 | **Accuracy** | **88%** | **80%** | **85%** |
 
 - 90 claim groups: 69 confirmed, 1 conflicting, 20 inconclusive, 0 Couldn't check, 0 Needs update. 343 quotes stored, every one an exact passage of its page; 0 dropped.
-- The one conflict: Claude said "Linear initiatives nest into projects"; three third-party guides it was checked against say initiatives contain projects (the reverse). linear.app's configured pages don't say, so the Overview line reads "contradict a checked page", not linear.app.
-- All 20 inconclusive groups are claims no checked page states (e.g. "Linear's app load time is about 0.5 seconds", sandbox pricing for coding agents). None came from third-party pages disagreeing.
+- The one conflict: Claude said "Linear initiatives nest into projects"; three third-party guides it was checked against say initiatives contain projects (the reverse). linear.app's configured pages don't say, so the Overview line reads "contradict a checked page", not linear.app. The verdict reads "nest into" literally; the rest of Claude's sentence ("a planning layer that spans from OKRs down to individual issues") suggests it meant initiatives above projects, so a reader may side with Claude.
+- 19 of the 20 inconclusive groups are claims no checked page states (e.g. "Linear's app load time is about 0.5 seconds", sandbox pricing for coding agents). The other is an extraction miss: asked about the free plan, GPT's "file uploads up to 10 MB" became "Linear's file uploads are limited to 10 MB per file.", losing "Free plan", while Claude's same fact kept it and is Confirmed. None came from third-party pages disagreeing.
+- 19 of the 116 confirmed mentions (18 groups) rest only on third-party pages: linear.app's pages say nothing about them. They count in full, and the Overview says how many. One is circular: the page that "confirms" Claude's sentence about a 2024 changelog is the one Claude copied it from.
+- Two identical rows read "Linear is SOC 2 Type II compliant.": one claim's value was "yes", the other's "SOC 2 Type II", so the guard kept them apart.
+- **Fixed after this recording** (in code and tests, not in the seed; re-recording costs ~$7): extraction now reads the question as data, so the 10 MB claim would keep "Free plan"; the grouping guard counts a value that only repeats its attribute as "yes" (what's left must be one generic word like "compliance"), so the two SOC 2 rows would merge (it touches 1 of the run's 138 claims).
 - Competitors named alongside: Jira 6 / 16 answers, GitHub Projects 4, Notion 4, Monday 3.
 
 ## Screenshots
@@ -94,6 +97,7 @@ The database enforces one active run per project (a partial unique index, so a s
 - A *claim mention* is one answer stating one claim group (counted once per answer, even if the answer repeats it).
 - *Checked* = the group has an outcome. Inconclusive counts in the denominator (an unverifiable claim isn't accurate); Couldn't check is left out.
 - Nothing checked → "—", never 0%.
+- A claim confirmed only by third-party pages (linear.app silent) counts as confirmed. The card says how many confirmed mentions rest only on third-party pages, so the share is visible; a blog can repeat the AI's own source.
 
 ## Cost per check
 
@@ -131,13 +135,16 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 | Evidence | all 15 own pages as one prompt-cached bundle + ≤3 cited pages per claim | retrieval misses silently turn true claims Inconclusive | keyword top-K passages | own pages exceeded ~50 |
 | Authority | own site decides; third party only when the own site is silent, and only if third-party pages agree (else Inconclusive) | the brand's site is the ground truth about the brand; one stale blog shouldn't make the AI "wrong" | symmetric rules; any third-party "against" page → Conflicting | — |
 | Cited page cap | the judge reads the first 15,000 characters of a cited third-party page; own pages whole | cited pages are uncached in every judge call and were most of its cost | send the stored 40,000 | a fact the AI cited sat deep in long pages |
+| Extraction input | the answer plus its question, both as data; the question may only supply an implied subject: a claim whose value the question states but its own sentence doesn't is rejected in code, and spans come from the answer | "file uploads up to 10 MB", asked about the free plan, lost "Free plan" and came out Inconclusive | the answer alone (smaller prompt) | the extractor began copying facts from the question |
 | Claim text | a one-claim group is judged on the claim's own sentence; a merged group on the grouper's canonical sentence (kept only if it states the group's value) | the grouper's rewrite once dropped "before rising to $16 in October 2025" and a true claim turned Conflicting | always the canonical sentence | merged groups lost conditions too |
+| Complete sets | a full list contradicts only within what it lists: every paid tier says nothing about a free plan, so leaving it out is Nothing relevant | the judge marked linear.app/switch Contradicts for "Linear has a free plan" because it listed only the paid tiers | any omission from a list contradicts | a page's scope wasn't clear from the page and real errors slipped through as Nothing relevant |
 | Verdicts | computed in code from verified quote labels | no verdict without a verified quote | LLM verdicts | — |
 | Quote cap | keeps the first supports and first contradicts quote first | the cap can never change a verdict | model order | — |
 | Read path | quotes re-verified and outcomes re-derived at read time on every tab | tabs can't disagree; nothing unverified shown | trust stored columns (a mismatch is logged) | read cost mattered |
 | SSRF | `request-filtering-agent` checks the address where the connection is made; manual redirects re-checked (≤5) | a resolve-then-check can be raced by DNS | hand-written ranges + pinned lookup | — |
 | robots.txt | linear wildcard matcher | a regex took 106 s on a hostile rule | regex | — |
 | Hidden text | kept | Linear's prices sit in a visually-hidden span for screen readers | strip hidden elements | pages used hidden text to game checks |
+| Latency | rounded to whole milliseconds when measured; the seed export re-reads its file through the import schema | `performance.now()` fractions stored in INTEGER columns made the seed fail its own import | a lenient seed schema | a column needed real decimals |
 | Money | integer micro-dollars; unknown price → "unknown" | float sums drift; under-reporting is worse than unknown | floats; 0 with a footnote | every price verified |
 | Failures | fixed error labels in the UI, details only in logs | provider error bodies never reach the browser | show the provider message | — |
 | UI | three tabs (Overview, Prompts, Claims), filters in the URL, one API call per tab | Overview links open filtered tabs | five tabs (Answers, Pages) | users needed to browse answers |
@@ -154,6 +161,7 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 - **Needs update needs two own pages that disagree.** Linear's pages may simply agree, so the demo may show "Needs update: none".
 - **Mentions are exact.** "Monday" the weekday counts as Monday.com; a brand alias nobody configured is missed.
 - **A cited page can sway labels, not quotes.** Third-party pages share the judge call with the own pages. An injected page can't plant a quote (every quote must be on the page it's attributed to) and can't set an outcome (that's code), but it could push the model to label a real linear.app quote "contradicts". Next step: judge cited pages in a separate call from the own pages.
+- **Opinions still slip into extraction** now and then ("Linear's reporting is cleaner but shallower than Jira's"); they end up Inconclusive, which lowers the score rather than inflating it.
 - **Grouping prefers splitting.** Yes/no claims group only when their attribute matches after normalization, so "request the SOC 2 report via the Trust Center" worded two ways can show as two rows. A missed merge shows one fact twice; a wrong merge would check one claim against another's evidence.
 - **Third-party evidence is per group.** A group is checked against the pages its own answers cited, so a claim and its reverse can meet different pages: in the recorded run "initiatives nest into projects" is Conflicting from three guides, while "Initiatives can contain Projects" (cited elsewhere) is Inconclusive.
 - **Judge input**: one claim group's qualifiers are merged, so a group with mixed conditions ("billed yearly" and "monthly") is judged against both.

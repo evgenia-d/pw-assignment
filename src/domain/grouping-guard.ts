@@ -5,6 +5,7 @@
  * harmless, a wrong merge ("$8" with "$10") hides an error.
  */
 import type { ClaimCategory, Polarity } from "./claims";
+import { isPresenceValue, statesValue, valueKey } from "./values";
 import { normalizeText } from "./verify";
 
 export interface GroupableClaim {
@@ -26,39 +27,6 @@ export interface Group extends ProposedGroup {
   category: ClaimCategory;
 }
 
-/** Hedges the extractor should have put in qualifiers; dropped here so "around $8" groups with "$8". */
-const LEADING_HEDGE = /^(?:~\s*|(?:around|about|approximately|approx\.?|roughly|circa)\s+)/;
-
-/** The value as the guard compares it: normalized, lowercase, no leading hedge or trailing punctuation. */
-export function valueKey(value: string): string {
-  return normalizeText(value)
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .replace(LEADING_HEDGE, "")
-    .replace(/[.,;:!]+$/, "")
-    .trim();
-}
-
-/** Values that only say "it has it": the fact is in the attribute, so the canonical text is checked against that. */
-const PRESENCE_VALUES = new Set(["yes", "no"]);
-
-/** True for "yes"/"no" values, whose fact is in the attribute ("has a free plan"). */
-export function isPresenceValue(value: string): boolean {
-  return PRESENCE_VALUES.has(valueKey(value));
-}
-
-/**
- * True when `text` states `value` as a whole token ("$8" in "costs $8/user", not in "costs $80"),
- * under the same normalization as the guard's value key.
- */
-export function statesValue(text: string, value: string): boolean {
-  const v = valueKey(value);
-  if (v === "") return false;
-  const t = normalizeText(text).toLowerCase().replace(/\s+/g, " ");
-  const escaped = v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u").test(t);
-}
-
 /** Negation words: a canonical text with one can flip what the group affirms, so it isn't trusted. */
 const NEGATION = /(?<![\p{L}\p{N}])(?:not|no|never|none|without|lacks?|doesn't|don't|isn't|aren't|can't|cannot|won't)(?![\p{L}\p{N}])/u;
 
@@ -75,9 +43,28 @@ function canonicalFor(proposed: string, first: GroupableClaim): string {
   return statesValue(proposed, fact) ? proposed : first.text;
 }
 
-/** What must match for two claims to share a group: polarity and value, plus the attribute when the value is yes/no. */
+/** What may be left of an attribute once its value is taken out, for the value to say only "it has it". */
+const GENERIC_REST = /^(?:compliance|compliant|certification|certified|support|integrations?)?$/;
+
+/**
+ * True when the value only repeats its attribute (value "SOC 2 Type II", attribute "SOC 2 Type II compliance"):
+ * it says "it has it". Taking the value out of the attribute must leave nothing or one generic word, so a
+ * value that is only part of the attribute ("SOC 2" of "SOC 2 Type II compliance"), a list item ("GitHub" of
+ * "GitHub and GitLab integrations") or one of two prices ("from $8 to $10") stays apart. A yes/no value
+ * ("no" in "no-code") is never rewritten.
+ */
+function repeatsAttribute(claim: GroupableClaim): boolean {
+  if (isPresenceValue(claim.value) || !statesValue(claim.attribute, claim.value)) return false;
+  const rest = normalizeText(claim.attribute).toLowerCase().replace(/\s+/g, " ").replace(valueKey(claim.value), " ").trim();
+  return GENERIC_REST.test(rest);
+}
+
+/**
+ * What must match for two claims to share a group: polarity and value, plus the attribute when the value is
+ * yes/no. A value that only repeats its attribute keys as "yes".
+ */
 function key(claim: GroupableClaim): string {
-  const value = valueKey(claim.value);
+  const value = repeatsAttribute(claim) ? "yes" : valueKey(claim.value);
   const attribute = isPresenceValue(value) ? normalizeText(claim.attribute).toLowerCase().replace(/\s+/g, " ") : "";
   return `${claim.polarity}\u0000${value}\u0000${attribute}`;
 }

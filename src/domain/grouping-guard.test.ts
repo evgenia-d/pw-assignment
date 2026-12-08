@@ -1,24 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { type GroupableClaim, guardGroups, statesValue, ungrouped, valueKey } from "./grouping-guard";
+import { type GroupableClaim, guardGroups, ungrouped } from "./grouping-guard";
 
 function c(id: string, value: string, overrides: Partial<GroupableClaim> = {}): GroupableClaim {
   return { id, text: `Linear Basic costs ${value} per user per month.`, attribute: "Basic price", value, polarity: "affirms", category: "pricing", ...overrides };
 }
-
-describe("valueKey", () => {
-  it("ignores case, spacing and trailing punctuation", () => {
-    expect(valueKey("  $10  Per User. ")).toBe(valueKey("$10 per user"));
-  });
-
-  it("drops a leading hedge, which is a qualifier, not part of the value", () => {
-    expect(valueKey("around $8")).toBe(valueKey("$8"));
-    expect(valueKey("~$8")).toBe(valueKey("$8"));
-  });
-
-  it("keeps different numbers apart", () => {
-    expect(valueKey("$8")).not.toBe(valueKey("$10"));
-  });
-});
 
 describe("guardGroups", () => {
   it("splits a group whose claims state $8 and $10", () => {
@@ -42,6 +27,40 @@ describe("guardGroups", () => {
   it("keeps 'yes' claims about the same attribute together, whatever its case or spacing", () => {
     const claims = [c("a", "yes", { attribute: "Free plan" }), c("b", "Yes", { attribute: "free  plan" })];
     expect(guardGroups([{ canonicalText: "Linear has a free plan.", claimIds: ["a", "b"] }], claims)).toHaveLength(1);
+  });
+
+  it("counts a value that repeats its attribute as 'yes' (the recorded run's two identical SOC 2 rows)", () => {
+    const claims = [c("a", "yes", { attribute: "SOC 2 Type II compliance" }), c("b", "SOC 2 Type II", { attribute: "SOC 2 Type II compliance" })];
+    expect(guardGroups([{ canonicalText: "Linear is SOC 2 Type II compliant.", claimIds: ["a", "b"] }], claims)).toHaveLength(1);
+  });
+
+  it("keeps a value that isn't a whole phrase of its attribute apart from 'yes'", () => {
+    const claims = [c("a", "yes", { attribute: "SOC 2 Type II compliance" }), c("b", "SOC 2 Type I", { attribute: "SOC 2 Type II compliance" })];
+    expect(guardGroups([{ canonicalText: "Linear is SOC 2 compliant.", claimIds: ["a", "b"] }], claims)).toHaveLength(2);
+  });
+
+  it("keeps two list items apart when the attribute names both", () => {
+    const attribute = "GitHub and GitLab integrations";
+    const claims = [c("a", "GitHub", { attribute }), c("b", "GitLab", { attribute })];
+    expect(guardGroups([{ canonicalText: "Linear integrates with GitHub.", claimIds: ["a", "b"] }], claims)).toHaveLength(2);
+  });
+
+  it("keeps a value that is only part of its attribute apart from 'yes' ('SOC 2' under 'SOC 2 Type II compliance')", () => {
+    const attribute = "SOC 2 Type II compliance";
+    const claims = [c("a", "yes", { attribute }), c("b", "SOC 2", { attribute })];
+    expect(guardGroups([{ canonicalText: "Linear is SOC 2 compliant.", claimIds: ["a", "b"] }], claims)).toHaveLength(2);
+  });
+
+  it("keeps $8 and $10 apart when the attribute names both", () => {
+    const attribute = "Standard price change from $8 to $10";
+    const claims = [c("a", "$8", { attribute }), c("b", "$10", { attribute })];
+    expect(guardGroups([{ canonicalText: "Linear Standard rose to $10.", claimIds: ["a", "b"] }], claims)).toHaveLength(2);
+  });
+
+  it("keeps 'no' apart from 'yes' when the attribute contains the word no", () => {
+    const attribute = "no-code workflow builder";
+    const claims = [c("a", "yes", { attribute }), c("b", "no", { attribute })];
+    expect(guardGroups([{ canonicalText: "Linear has a no-code workflow builder.", claimIds: ["a", "b"] }], claims)).toHaveLength(2);
   });
 
   it("ignores the attribute when the value isn't yes/no", () => {
@@ -132,18 +151,6 @@ describe("guardGroups", () => {
   it("takes the group's category from its first claim", () => {
     const claims = [c("a", "$10", { category: "plans_limits" }), c("b", "$10")];
     expect(guardGroups([{ canonicalText: "X", claimIds: ["a", "b"] }], claims)[0]?.category).toBe("plans_limits");
-  });
-});
-
-describe("statesValue", () => {
-  it("finds the value as a whole token, ignoring case and hedges", () => {
-    expect(statesValue("Linear Basic costs $8/user.", "around $8")).toBe(true);
-    expect(statesValue("Linear is SOC 2 Type II certified.", "soc 2 type ii")).toBe(true);
-  });
-
-  it("doesn't find $8 inside $80 or 2 inside 250", () => {
-    expect(statesValue("Linear Basic costs $80.", "$8")).toBe(false);
-    expect(statesValue("Capped at 250 issues.", "2")).toBe(false);
   });
 });
 

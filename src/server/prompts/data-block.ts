@@ -1,7 +1,7 @@
 import "server-only";
 
 /** Every tag the prompts use for a data block: text inside any block may not open or close one of them. */
-const BLOCK_TAGS = ["answer", "claims", "claim", "page", "failed_quotes"] as const;
+const BLOCK_TAGS = ["question", "answer", "claims", "claim", "page", "failed_quotes"] as const;
 const BLOCK_TAG = new RegExp(`<(/?)(${BLOCK_TAGS.join("|")})(?![\\w-])`, "gi");
 
 /**

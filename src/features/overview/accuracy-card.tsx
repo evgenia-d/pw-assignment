@@ -113,6 +113,11 @@ export function AccuracyCard({ projectId, domain, accuracy }: { projectId: strin
             </span>
           </p>
           <p className="text-[12.5px] text-muted-foreground">Confirmed claim mentions ÷ checked claim mentions (Inconclusive counts as checked).</p>
+          {overall.confirmedThirdPartyOnly > 0 ? (
+            <p className="text-[12.5px] text-muted-foreground">
+              {overall.confirmedThirdPartyOnly} of the {overall.confirmed} confirmed {overall.confirmedThirdPartyOnly === 1 ? "rests" : "rest"} only on third-party pages; the score counts {overall.confirmedThirdPartyOnly === 1 ? "it" : "them"}.
+            </p>
+          ) : null}
         </div>
         {overall.checked > 0 ? <Breakdown overall={overall} /> : null}
         {byProvider.length > 0 ? (

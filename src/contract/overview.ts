@@ -24,6 +24,7 @@ const visibilitySetSchema = z.object({
 
 const accuracySchema = z.object({
   confirmed: count,
+  confirmedThirdPartyOnly: count,
   conflicting: count,
   inconclusive: count,
   checked: count,

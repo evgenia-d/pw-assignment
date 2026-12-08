@@ -3,8 +3,9 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { recordedAnswerSchema } from "@/contract/answer";
 import { deriveAliases } from "@/domain/aliases";
-import { verifyClaims } from "@/domain/claims";
-import { guardGroups, valueKey } from "@/domain/grouping-guard";
+import { type AnswerInput, verifyClaims } from "@/domain/claims";
+import { guardGroups } from "@/domain/grouping-guard";
+import { valueKey } from "@/domain/values";
 import { toPlainText } from "@/domain/plain-text";
 import { RESPONSE_PARSERS } from "@/server/providers/parsers";
 import { z } from "zod";
@@ -24,9 +25,10 @@ function load(file: string) {
   return recordedCheckSchema.parse(JSON.parse(readFileSync(file, "utf8")));
 }
 
-function answerPlainText(file: string): string {
+/** The recorded answer as extraction reads it: the prompt as asked and the answer's plainText. */
+function answerInput(file: string): AnswerInput {
   const fixture = recordedAnswerSchema.parse(JSON.parse(readFileSync(file, "utf8")));
-  return toPlainText(RESPONSE_PARSERS[fixture.recorded.provider](fixture.response).text);
+  return { question: fixture.recorded.prompt, plainText: toPlainText(RESPONSE_PARSERS[fixture.recorded.provider](fixture.response).text) };
 }
 
 describe("recorded extraction fixtures", () => {
@@ -38,10 +40,10 @@ describe("recorded extraction fixtures", () => {
     expect(extractionOutputSchema.safeParse(load(file).output).success).toBe(true);
   });
 
-  it.each(extractionFiles)("%s: every claim's span verifies in its answer's plainText and its text names Linear", (file) => {
+  it.each(extractionFiles)("%s: every claim's span verifies in its answer's plainText, its text names Linear, and its value isn't taken from the question", (file) => {
     const fixture = load(file);
     const claims = extractionOutputSchema.parse(fixture.output).claims;
-    expect(verifyClaims(answerPlainText(fixture.recorded.source), claims, LINEAR).rejected).toBe(0);
+    expect(verifyClaims(answerInput(fixture.recorded.source), claims, LINEAR).rejected).toBe(0);
   });
 });
 
@@ -60,7 +62,7 @@ describe("recorded extraction behaviour (SPEC extraction edge cases)", () => {
   ])("extracts no claim from an opinion-only sentence (%s)", (file, opinion) => {
     expect(claimsOf(file).filter((c) => c.span.includes(opinion) || c.text.includes(opinion))).toEqual([]);
     // The sentence is really in the answer, so the check above isn't vacuous.
-    expect(answerPlainText(load(file).recorded.source)).toContain(opinion);
+    expect(answerInput(load(file).recorded.source).plainText).toContain(opinion);
   });
 
   it("splits a sentence that lists several prices into one claim per price", () => {

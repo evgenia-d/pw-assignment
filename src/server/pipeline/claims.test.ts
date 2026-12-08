@@ -106,6 +106,12 @@ describe("extract stage", () => {
     expect(request?.prompt.trimEnd().endsWith("</answer>")).toBe(true);
   });
 
+  it("sends each answer's question as asked, in its own data block before the answer", async () => {
+    const { checkLlm } = await run();
+    const request = checkLlm.requests.find((r) => stepOf(r) === "extract" && answerIn(r).includes("$8"));
+    expect(request?.prompt).toMatch(/<question>\nHow much does Linear cost per user\?\n<\/question>[\s\S]*<answer>/);
+  });
+
   it("rejects a claim whose span isn't in the answer and counts it on the run", async () => {
     const withFake: Reply = (request) => {
       const real = lineClaims(request).claims;

@@ -4,7 +4,7 @@
  */
 import type { Polarity } from "./claims";
 import type { Outcome, QuoteLabel } from "./verdicts";
-import { isPresenceValue, statesValue } from "./grouping-guard";
+import { isPresenceValue, statesValue } from "./values";
 
 /**
  * The AI side, "AI answers say …": the group's value ("$8"), or its claim text when the value alone can't

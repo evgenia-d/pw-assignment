@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, gt, inArray } from "drizzle-orm";
 import { type ExtractionOutput, extractionOutputSchema } from "@/contract/llm/extraction";
 import type { Alias } from "@/domain/aliases";
-import { type VerifiedClaim, verifyClaims } from "@/domain/claims";
+import { type AnswerInput, type VerifiedClaim, verifyClaims } from "@/domain/claims";
 import type { FailureKind } from "@/domain/retry";
 import { modelsFor } from "@/server/config/models";
 import { eachLimited } from "@/server/concurrency";
@@ -24,10 +24,8 @@ type Extraction =
   | { ok: true; claims: VerifiedClaim[]; rejected: number }
   | { ok: false; kind: FailureKind };
 
-interface Target {
-  id: string;
-  plainText: string;
-}
+/** One answer to extract: its question (the prompt as asked) gives an implied subject, never a fact. */
+type Target = { id: string } & AnswerInput;
 
 interface Brand {
   name: string;
@@ -45,14 +43,14 @@ const NO_EXTRACTION = "Couldn't extract claims from any answer";
 function loadTargets(db: Db, runId: string): { brand: Brand; targets: Target[] } {
   const brand = brandForRun(db, runId);
   const rows = db
-    .select({ id: answers.id, plainText: answers.plainText })
+    .select({ id: answers.id, question: answers.promptText, plainText: answers.plainText })
     .from(answers)
     .innerJoin(mentions, and(eq(mentions.answerId, answers.id), eq(mentions.entityId, brand.id)))
     .innerJoin(prompts, eq(prompts.id, answers.promptId))
     .where(and(eq(answers.runId, runId), eq(answers.status, "succeeded"), gt(mentions.count, 0)))
     .orderBy(asc(prompts.position), asc(answers.provider))
     .all();
-  return { brand: { name: brand.name, aliases: brand.aliases }, targets: rows.flatMap((r) => (r.plainText ? [{ id: r.id, plainText: r.plainText }] : [])) };
+  return { brand: { name: brand.name, aliases: brand.aliases }, targets: rows.flatMap((r) => (r.plainText ? [{ id: r.id, question: r.question, plainText: r.plainText }] : [])) };
 }
 
 async function extractOne(ctx: RunContext, runId: string, brand: Brand, target: Target): Promise<Extraction> {
@@ -61,7 +59,7 @@ async function extractOne(ctx: RunContext, runId: string, brand: Brand, target: 
     ctx,
     { runId, answerId: target.id, step: "extract", provider: "anthropic", modelId: model.modelId },
     {
-      attempt: (signal) => ctx.checkLlm.generate(extractRequest(model, brand.name, target.plainText), signal),
+      attempt: (signal) => ctx.checkLlm.generate(extractRequest(model, brand.name, target), signal),
       timeoutMs: EXTRACT_TIMEOUT_MS,
       schema: extractionOutputSchema,
     },
@@ -70,7 +68,7 @@ async function extractOne(ctx: RunContext, runId: string, brand: Brand, target: 
     log("warn", "extract.failed", { runId, answerId: target.id, kind: result.kind, message: result.message });
     return { ok: false, kind: result.kind };
   }
-  const verified = verifyClaims(target.plainText, result.value.claims, brand.aliases);
+  const verified = verifyClaims(target, result.value.claims, brand.aliases);
   if (verified.capped > 0) log("info", "extract.capped", { runId, answerId: target.id, capped: verified.capped });
   return { ok: true, claims: verified.claims, rejected: verified.rejected };
 }

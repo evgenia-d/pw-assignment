@@ -45,6 +45,7 @@ function write(file: string, record: RecordedCheck): void {
 interface Answer {
   provider: Provider;
   file: string;
+  question: string;
   plainText: string;
 }
 
@@ -57,7 +58,7 @@ const answers: Answer[] = readdirSync(ANSWERS, { withFileTypes: true })
       .map((f) => {
         const fixture = recordedAnswerSchema.parse(JSON.parse(readFileSync(join(ANSWERS, d.name, f), "utf8")));
         const parsed = RESPONSE_PARSERS[fixture.recorded.provider](fixture.response);
-        return { provider: fixture.recorded.provider, file: join(ANSWERS, d.name, f), plainText: toPlainText(parsed.text) };
+        return { provider: fixture.recorded.provider, file: join(ANSWERS, d.name, f), question: fixture.recorded.prompt, plainText: toPlainText(parsed.text) };
       }),
   )
   .filter((a) => mentionsEntity(a.plainText, aliases));
@@ -65,7 +66,7 @@ const answers: Answer[] = readdirSync(ANSWERS, { withFileTypes: true })
 const allClaims: (VerifiedClaim & { source: string })[] = [];
 await Promise.all(
   answers.map(async (a) => {
-    const request = extractRequest(models.extract, brand, a.plainText);
+    const request = extractRequest(models.extract, brand, { question: a.question, plainText: a.plainText });
     try {
       const { value, usage } = await llm.generate(request, AbortSignal.timeout(TIMEOUT_MS));
       const dir = join("fixtures/extraction", a.provider);
@@ -76,7 +77,7 @@ await Promise.all(
         console.error(`${a.file}: output doesn't match the schema`);
         return;
       }
-      const verified = verifyClaims(a.plainText, parsed.data.claims, aliases);
+      const verified = verifyClaims(a, parsed.data.claims, aliases);
       allClaims.push(...verified.claims.map((c) => ({ ...c, source: a.file })));
       console.log(`${a.file}: ${String(parsed.data.claims.length)} claims, ${String(verified.rejected)} rejected, ${String(verified.capped)} capped, ${costLabel(callCost("anthropic", models.extract.modelId, usage))}`);
     } catch (error) {
