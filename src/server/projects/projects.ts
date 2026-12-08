@@ -79,7 +79,7 @@ export function getProjectHeader(db: Db, projectId: string): ProjectHeader | nul
 
   const laterFailedRun =
     finished && finished.id !== shown?.id && isFailedStatus(finished.status)
-      ? { id: finished.id, finishedAt: finished.finishedAt, status: finished.status }
+      ? { id: finished.id, finishedAt: finished.finishedAt, status: finished.status, errorMessage: finished.errorMessage }
       : null;
 
   return {
@@ -91,7 +91,7 @@ export function getProjectHeader(db: Db, projectId: string): ProjectHeader | nul
     laterFailedRun,
     activeRunId: active?.id ?? null,
     // ISO UTC strings compare in time order. A Run now in progress will pick the changes up, so no banner
-    // then; a Re-check won't (it reuses stored answers and mentions).
+    // then; a Re-check won't (it reuses the stored answers).
     stale: shown !== undefined && active?.trigger !== "run" && project.configChangedAt > answersAskedAt(db, shown),
   };
 }

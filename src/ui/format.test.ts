@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { citeLabels, money } from "./format";
+import { citeLabels, failedRunText, money } from "./format";
 
 describe("money", () => {
   it("shows three decimals under $0.10 so a per-claim cost isn't rounded away", () => {
@@ -32,5 +32,28 @@ describe("citeLabels", () => {
 
   it("adds the path when two cited pages share a host, so they don't read as one", () => {
     expect(citeLabels(["https://ones.com/blog/a", "https://www.ones.com/blog/b/"])).toEqual(["ones.com/blog/a", "ones.com/blog/b"]);
+  });
+});
+
+describe("failedRunText", () => {
+  const now = Date.parse("2026-12-06T10:02:00.000Z");
+  const failed = { finishedAt: "2026-12-06T10:00:00.000Z", status: "failed" as const, errorMessage: "No provider returned an answer" };
+
+  it("says why a later run failed and that the shown run is the one before", () => {
+    expect(failedRunText(failed, now, true)).toBe("The run 2 min ago failed (No provider returned an answer), so this is the one before");
+  });
+
+  it("says why the run failed when there is no earlier run to show", () => {
+    expect(failedRunText(failed, now, false)).toBe("The run 2 min ago failed: No provider returned an answer");
+  });
+
+  it("says an interrupted run was interrupted, without repeating the reason", () => {
+    const interrupted = { ...failed, status: "interrupted" as const, errorMessage: "Interrupted by a server restart" };
+    expect(failedRunText(interrupted, now, true)).toBe("The run 2 min ago was interrupted, so this is the one before");
+    expect(failedRunText(interrupted, now, false)).toBe("The run 2 min ago was interrupted");
+  });
+
+  it("leaves the reason out when none was stored", () => {
+    expect(failedRunText({ ...failed, errorMessage: null }, now, false)).toBe("The run 2 min ago failed");
   });
 });

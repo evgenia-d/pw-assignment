@@ -3,7 +3,7 @@ import { and, count, countDistinct, eq, inArray, isNotNull, max, ne, notExists, 
 import type { PromptCounts, PromptImpact, PromptView } from "@/contract/prompts";
 import { type Db, type Tx, transaction } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, groupSources, projects, prompts, snapshots } from "@/server/db/schema";
-import { activeRun } from "@/server/runs/latest";
+import { refuseWhileRunning } from "@/server/runs/latest";
 import { markConfigChanged } from "./entities";
 
 type Failure<S extends number, C extends string> = { ok: false; status: S; code: C; message: string };
@@ -85,7 +85,8 @@ export function deletePrompt(db: Db, promptId: string, now: string): DeletePromp
   return transaction(db, (tx): DeletePromptResult => {
     const prompt = tx.select({ projectId: prompts.projectId }).from(prompts).where(eq(prompts.id, promptId)).get();
     if (!prompt) return notFound;
-    if (activeRun(tx, prompt.projectId)) return { ok: false, status: 409, code: "run_active", message: "A run is in progress. Delete the prompt when it finishes." };
+    const running = refuseWhileRunning(tx, prompt.projectId, "Delete the prompt");
+    if (running) return running;
 
     const impact = impactOf(tx, promptId);
     const deleted = { answers: impact.answers, claimMentions: impact.claimMentions };

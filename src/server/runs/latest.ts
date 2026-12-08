@@ -40,3 +40,11 @@ export function activeRun(db: Db | Tx, projectId: string): RunRow | undefined {
     .where(and(eq(runs.projectId, projectId), inArray(runs.status, [...ACTIVE_RUN_STATUSES])))
     .get();
 }
+
+/**
+ * 409 for a write that would change what an active run reads (a prompt delete, a settings save): run inside
+ * the write's IMMEDIATE transaction, so a run being created and the write take turns.
+ */
+export function refuseWhileRunning(tx: Tx, projectId: string, action: string): { ok: false; status: 409; code: "run_active"; message: string } | null {
+  return activeRun(tx, projectId) ? { ok: false, status: 409, code: "run_active", message: `A run is in progress. ${action} when it finishes.` } : null;
+}

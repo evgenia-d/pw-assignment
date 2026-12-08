@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import type { ProjectHeader as HeaderData } from "@/contract/project";
 import type { RunStatusResponse } from "@/contract/run";
 import { cn } from "@/lib/utils";
-import { shortDate, timeAgo } from "./format";
+import { failedRunText, shortDate, timeAgo } from "./format";
 import { STAGE_LABELS } from "./labels";
 import { promptsHref } from "./links";
 
@@ -32,7 +32,16 @@ function progress(status: RunStatusResponse | null): { label: string; fraction: 
 
 function RunMeta({ header, now }: { header: HeaderData; now: number }) {
   const run = header.shownRun;
-  if (!run) return <span>No runs yet</span>;
+  if (!run) {
+    // A first run that failed must say so, or the page looks as if nothing happened.
+    return header.laterFailedRun ? (
+      <span className="text-warning" suppressHydrationWarning>
+        {failedRunText(header.laterFailedRun, now, false)}
+      </span>
+    ) : (
+      <span>No runs yet</span>
+    );
+  }
   const failed = run.total - run.succeeded;
   return (
     <>
@@ -57,7 +66,7 @@ function RunMeta({ header, now }: { header: HeaderData; now: number }) {
         <>
           <span aria-hidden="true">·</span>
           <span className="text-warning" suppressHydrationWarning>
-            The run {header.laterFailedRun.finishedAt ? timeAgo(header.laterFailedRun.finishedAt, now) : ""} {header.laterFailedRun.status === "failed" ? "failed" : "was interrupted"}, so this is the one before
+            {failedRunText(header.laterFailedRun, now, true)}
           </span>
         </>
       ) : null}

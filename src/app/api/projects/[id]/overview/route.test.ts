@@ -162,4 +162,11 @@ describe("project header", () => {
     await runOnce();
     expect(getProjectHeader(t.db, t.projectId)?.shownRun).toMatchObject({ succeeded: 8, total: 16 });
   });
+
+  it("names a failed first run and its reason, with no run to show", () => {
+    t.db.insert(runs).values({ projectId: t.projectId, trigger: "run", status: "failed", errorMessage: "No provider returned an answer", modelConfig: "{}", createdAt: "2026-12-06T01:00:00.000Z", finishedAt: "2026-12-06T01:01:00.000Z" }).run();
+    const header = getProjectHeader(t.db, t.projectId);
+    expect(header?.shownRun).toBeNull();
+    expect(header?.laterFailedRun).toMatchObject({ status: "failed", errorMessage: "No provider returned an answer" });
+  });
 });

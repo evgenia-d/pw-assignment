@@ -353,6 +353,9 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
               <Check className="size-3.5 text-muted-foreground/70" aria-hidden="true" />
               {live ? "Answered" : `Mentions ${body.brand.name}, no conflicting claims`}
             </span>
+            {!live && body.prompts.some((p) => p.cells.some((c) => shownCellView(c).kind === "unknown")) ? (
+              <span>— Mention unknown until the next run ({body.brand.name}&apos;s names changed)</span>
+            ) : null}
             <span>Click any answer to read it</span>
           </p>
         ) : null}

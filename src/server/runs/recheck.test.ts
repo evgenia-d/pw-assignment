@@ -1,8 +1,11 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { answers, citations, claimGroups, claims, mentions, runs, usage } from "@/server/db/schema";
+import { answers, citations, claimGroups, claims, entities, mentions, runs, usage } from "@/server/db/schema";
 import { groupByValue, judgeBasicPrice, lineClaims } from "@/server/testing/check-fakes";
-import { type TestDb, answer, fakeCheckLlm, fakeProvider, httpError, seededTestDb, stepOf, testContext } from "@/server/testing/helpers";
+import { NOW, type TestDb, answer, fakeCheckLlm, fakeProvider, httpError, seededTestDb, stepOf, testContext } from "@/server/testing/helpers";
+import { updateSettingsRequestSchema } from "@/contract/project";
+import { RECHECK_SKIPPED_STAGES } from "@/domain/runs";
+import { getSettings, updateSettings } from "@/server/projects/settings";
 import { startRecheck } from "./recheck";
 import { waitForRun } from "./registry";
 import { startRun } from "./runner";
@@ -45,6 +48,19 @@ async function recheck(ctx: ReturnType<typeof setup>["ctx"]) {
   return started.runId;
 }
 
+/** Adds another name for the brand through Settings, which clears its mention counts in every run. */
+function renameBrand() {
+  const s = getSettings(t.db, t.projectId);
+  if (!s) throw new Error("no project");
+  const { name, websiteUrl, competitors, evidenceUrls } = s;
+  const saved = updateSettings(t.db, t.projectId, updateSettingsRequestSchema.parse({ name, websiteUrl, otherNames: ["Linear App"], competitors, evidenceUrls }), NOW);
+  if (!saved.ok) throw new Error(saved.code);
+  const brand = t.db.select({ id: entities.id }).from(entities).where(and(eq(entities.projectId, t.projectId), eq(entities.kind, "brand"))).get();
+  if (!brand) throw new Error("no brand");
+  expect(t.db.select().from(mentions).where(eq(mentions.entityId, brand.id)).all()).toHaveLength(0);
+  return brand;
+}
+
 const answersOf = (runId: string) => t.db.select().from(answers).where(eq(answers.runId, runId)).orderBy(asc(answers.promptId), asc(answers.provider)).all();
 
 describe("startRecheck", () => {
@@ -80,21 +96,41 @@ describe("startRecheck", () => {
     expect(claimed).toHaveLength(0);
   });
 
-  it("copies each answer's citations and mentions", async () => {
+  it("copies each answer's citations", async () => {
     const { ctx } = setup();
     const sourceRunId = await runOnce(ctx);
     const runId = await recheck(ctx);
-    const rowsOf = (id: string) => {
+    const citationsOf = (id: string) => {
       const ids = answersOf(id).filter((a) => a.status === "succeeded").map((a) => a.id);
-      return {
-        citations: t.db.select({ url: citations.normalizedUrl, sourceType: citations.sourceType, position: citations.position }).from(citations).where(inArray(citations.answerId, ids)).orderBy(asc(citations.url)).all(),
-        mentions: t.db.select({ entityId: mentions.entityId, count: mentions.count }).from(mentions).where(inArray(mentions.answerId, ids)).orderBy(asc(mentions.entityId), asc(mentions.count)).all(),
-      };
+      return t.db.select({ url: citations.normalizedUrl, sourceType: citations.sourceType, position: citations.position }).from(citations).where(inArray(citations.answerId, ids)).orderBy(asc(citations.url)).all();
     };
-    const copied = rowsOf(runId);
-    expect(copied).toEqual(rowsOf(sourceRunId));
-    expect(copied.citations.length).toBeGreaterThan(0);
-    expect(copied.mentions.length).toBeGreaterThan(0);
+    const copied = citationsOf(runId);
+    expect(copied).toEqual(citationsOf(sourceRunId));
+    expect(copied.length).toBeGreaterThan(0);
+  });
+
+  it("recounts mentions with the current names instead of copying them", async () => {
+    const { ctx } = setup();
+    await runOnce(ctx);
+    const brand = renameBrand();
+    const runId = await recheck(ctx);
+    const ids = answersOf(runId).filter((a) => a.status === "succeeded").map((a) => a.id);
+    const counts = t.db.select({ count: mentions.count }).from(mentions).where(and(inArray(mentions.answerId, ids), eq(mentions.entityId, brand.id))).all();
+    expect(counts).toHaveLength(ids.length);
+    expect(counts.every((c) => c.count > 0)).toBe(true);
+  });
+
+  it("skips only the answers stage: extraction reads the mention rows the mentions stage writes", () => {
+    expect(RECHECK_SKIPPED_STAGES).toEqual(["answers"]);
+  });
+
+  it("still extracts claims after the brand's names changed", async () => {
+    const { ctx } = setup();
+    await runOnce(ctx);
+    renameBrand();
+    const runId = await recheck(ctx);
+    const ids = answersOf(runId).map((a) => a.id);
+    expect(t.db.select().from(claims).where(inArray(claims.answerId, ids)).all().length).toBeGreaterThan(0);
   });
 
   it("re-runs extraction, grouping, evidence, judging and outcomes on the copies", async () => {

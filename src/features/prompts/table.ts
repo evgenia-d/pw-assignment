@@ -18,6 +18,8 @@ export function shownCellView(cell: PromptCell | undefined): CellView {
   if (cell.status === "running") return { kind: "asking", answerId, startedAt: null };
   if (cell.conflicting > 0) return { kind: "conflicting", answerId, n: cell.conflicting };
   if (cell.mentionsBrand === false) return { kind: "not_mentioned", answerId };
+  // Null: the brand's names changed after the run, so whether it mentions the brand is unknown.
+  if (cell.mentionsBrand === null) return { kind: "unknown", answerId };
   return { kind: "ok", answerId };
 }
 
@@ -48,6 +50,8 @@ export function cellLabel(view: CellView, model: string, now: number): string {
       return `${model} answer: ${plural(view.n, "conflicting claim")}. Open answer`;
     case "not_mentioned":
       return `${model} answer: doesn't mention the brand. Open answer`;
+    case "unknown":
+      return `${model} answer: brand mention unknown until the next run. Open answer`;
     case "failed":
       return `${model}: failed, ${view.reason}. Open details`;
   }

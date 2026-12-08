@@ -17,7 +17,7 @@ export async function GET(_request: Request, { params }: Params): Promise<Respon
   return Response.json(settings);
 }
 
-/** Replace the settings. 200 with the stored settings. */
+/** Replace the settings. 200 with the stored settings; 409 while a run is active. */
 export async function PUT(request: Request, { params }: Params): Promise<Response> {
   const { id } = await params;
   const body = await readJsonBody(request);

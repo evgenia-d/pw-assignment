@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { type SettingsResponse, updateSettingsRequestSchema } from "@/contract/project";
-import { entities, mentions } from "@/server/db/schema";
+import { entities, mentions, runs } from "@/server/db/schema";
 import { startRun } from "@/server/runs/runner";
 import { waitForRun } from "@/server/runs/registry";
 import { NOW, type TestDb, answer, fakeProvider, seededTestDb, testContext } from "@/server/testing/helpers";
@@ -54,5 +54,15 @@ describe("updateSettings and stored mention counts", () => {
     save((s) => ({ ...s, competitors: s.competitors.filter((c) => c.id !== notion) }));
     expect(mentionRows(notion)).toBe(0);
     expect(t.db.select().from(entities).where(eq(entities.id, notion)).get()).toBeUndefined();
+  });
+
+  it("refuses to save while a run is active, so the run's mention counts are never deleted mid-run", () => {
+    t.db.insert(runs).values({ projectId: t.projectId, trigger: "run", status: "running", modelConfig: "{}", createdAt: NOW }).run();
+    const s = getSettings(t.db, t.projectId);
+    if (!s) throw new Error("no project");
+    const { name, websiteUrl, competitors, evidenceUrls } = s;
+    const result = updateSettings(t.db, t.projectId, updateSettingsRequestSchema.parse({ name, websiteUrl, otherNames: ["Linear App"], competitors, evidenceUrls }), NOW);
+    expect(result).toMatchObject({ ok: false, status: 409, code: "run_active" });
+    expect(mentionRows(idOf("Linear"))).toBe(8);
   });
 });

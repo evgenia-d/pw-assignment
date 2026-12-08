@@ -18,6 +18,14 @@ describe("shownCellView", () => {
     expect(shownCellView(cell({ status: "interrupted" }))).toEqual({ kind: "failed", answerId: "a1", reason: "Interrupted" });
     expect(shownCellView(cell())).toEqual({ kind: "ok", answerId: "a1" });
   });
+
+  it("shows an answer whose brand count was cleared as unknown, never as mentioning the brand", () => {
+    expect(shownCellView(cell({ mentionsBrand: null }))).toEqual({ kind: "unknown", answerId: "a1" });
+  });
+
+  it("still shows conflicts on an answer whose brand count was cleared", () => {
+    expect(shownCellView(cell({ mentionsBrand: null, conflicting: 1 }))).toEqual({ kind: "conflicting", answerId: "a1", n: 1 });
+  });
 });
 
 describe("liveCellView", () => {
@@ -34,6 +42,7 @@ describe("cellLabel", () => {
   it("says the model and what is wrong, for screen readers", () => {
     expect(cellLabel({ kind: "conflicting", answerId: "a", n: 2 }, "GPT", 0)).toBe("GPT answer: 2 conflicting claims. Open answer");
     expect(cellLabel({ kind: "not_run" }, "GPT", 0)).toBe("GPT: not run yet");
+    expect(cellLabel({ kind: "unknown", answerId: "a" }, "GPT", 0)).toBe("GPT answer: brand mention unknown until the next run. Open answer");
     expect(cellLabel({ kind: "asking", answerId: "a", startedAt: "2026-12-06T10:00:00.000Z" }, "GPT", Date.parse("2026-12-06T10:00:12.000Z"))).toBe("GPT: asking, 12s");
   });
 });

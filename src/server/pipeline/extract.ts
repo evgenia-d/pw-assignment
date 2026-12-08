@@ -36,7 +36,11 @@ interface Brand {
 /** No answer's extraction worked: the run must not replace the previous run's claims (SPEC Edge cases). */
 const NO_EXTRACTION = "Couldn't extract claims from any answer";
 
-/** The brand and the run's succeeded answers that mention it, in prompt order. */
+/**
+ * The brand and the run's succeeded answers that mention it, in prompt order. Reads the run's own mention
+ * rows, so every run kind must run the mentions stage first (a Re-check recounts them; settings saves are
+ * refused during a run): without them this finds no answers and the run still succeeds.
+ */
 function loadTargets(db: Db, runId: string): { brand: Brand; targets: Target[] } {
   const brand = brandForRun(db, runId);
   const rows = db

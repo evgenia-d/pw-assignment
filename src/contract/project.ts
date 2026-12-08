@@ -148,7 +148,15 @@ export const projectHeaderSchema = z.object({
     })
     .nullable(),
   /** The newest finished run when it failed or was interrupted after the shown one. */
-  laterFailedRun: z.object({ id: z.string(), finishedAt: z.string().nullable(), status: z.enum(FAILED_RUN_STATUSES) }).nullable(),
+  laterFailedRun: z
+    .object({
+      id: z.string(),
+      finishedAt: z.string().nullable(),
+      status: z.enum(FAILED_RUN_STATUSES),
+      /** One of the runner's fixed messages ("No provider returned an answer"), never provider text. */
+      errorMessage: z.string().nullable(),
+    })
+    .nullable(),
   activeRunId: z.string().nullable(),
   /** Prompts or settings changed after the shown run started (hidden while a run is active). */
   stale: z.boolean(),

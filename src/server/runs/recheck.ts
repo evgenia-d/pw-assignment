@@ -3,7 +3,7 @@ import { and, asc, eq, inArray, notInArray } from "drizzle-orm";
 import { RECHECK_SKIPPED_STAGES, type RunStage, UNFINISHED_ANSWER_STATUSES } from "@/domain/runs";
 import { modelsFor } from "@/server/config/models";
 import type { Tx } from "@/server/db/client";
-import { answers, citations, mentions } from "@/server/db/schema";
+import { answers, citations } from "@/server/db/schema";
 import type { RunContext } from "./context";
 import { latestSucceededRun } from "./latest";
 import { type StartRunResult, createRun } from "./runner";
@@ -14,7 +14,7 @@ const skipped: readonly RunStage[] = RECHECK_SKIPPED_STAGES;
 const finished = (runId: string) => and(eq(answers.runId, runId), notInArray(answers.status, [...UNFINISHED_ANSWER_STATUSES]));
 
 /**
- * Copies one run's answers into another, each with its citations and mention counts and a pointer to the
+ * Copies one run's answers into another, each with its citations and a pointer to the
  * answer it copies. Failed and interrupted answers come along as they are, so their cells still say Failed
  * (nothing was re-asked); the stages after them only read succeeded answers. Fields are listed one by one, so a new answer column has to be
  * decided here. `extractError` isn't copied: extraction runs again. Usage columns come along: they describe that answer, and the run's
@@ -30,7 +30,6 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
   if (source.length === 0) return;
   const ids = source.map((a) => a.id);
   const citationRows = tx.select().from(citations).where(inArray(citations.answerId, ids)).all();
-  const mentionRows = tx.select().from(mentions).where(inArray(mentions.answerId, ids)).all();
 
   for (const a of source) {
     const copy = tx
@@ -66,16 +65,13 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
         tx.insert(citations).values({ answerId: copy.id, url: c.url, normalizedUrl: c.normalizedUrl, title: c.title, snippet: c.snippet, sourceType: c.sourceType, position: c.position }).run();
       }
     }
-    for (const m of mentionRows) {
-      if (m.answerId === a.id) tx.insert(mentions).values({ answerId: copy.id, entityId: m.entityId, count: m.count }).run();
-    }
   }
 }
 
 /**
  * Re-check claims (SPEC +A2, D2): a run with trigger "recheck" that copies the latest succeeded run's
- * answers (with citations and mentions) in one BEGIN IMMEDIATE transaction, then runs stages
- * 3→7 on them. It never calls the answer providers. Same one-active-run lock as Run now (→ 409).
+ * answers (with citations) in one BEGIN IMMEDIATE transaction, then runs stages 2→7 on them
+ * (mentions are recounted with the current names). It never calls the answer providers. Same one-active-run lock as Run now (→ 409).
  */
 export function startRecheck(ctx: RunContext, projectId: string): StartRunResult {
   return createRun(

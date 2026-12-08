@@ -3,11 +3,12 @@ import { and, asc, eq, notInArray } from "drizzle-orm";
 import type { SettingsResponse, UpdateSettingsInput } from "@/contract/project";
 import { type Db, type Tx, transaction } from "@/server/db/client";
 import { entities, evidenceUrls, projects } from "@/server/db/schema";
+import { refuseWhileRunning } from "@/server/runs/latest";
 import { insertEntity, loadEntities, markConfigChanged, replaceAliases } from "./entities";
 
 export type UpdateSettingsResult =
   | { ok: true; settings: SettingsResponse }
-  | { ok: false; status: 400 | 404; code: "not_found" | "unknown_competitor"; message: string };
+  | { ok: false; status: 400 | 404 | 409; code: "not_found" | "unknown_competitor" | "run_active"; message: string };
 
 const customNames = (aliases: readonly { text: string; kind: string }[]) => aliases.filter((a) => a.kind === "custom").map((a) => a.text);
 
@@ -49,6 +50,10 @@ export function updateSettings(db: Db, projectId: string, input: UpdateSettingsI
   return transaction(db, (tx): UpdateSettingsResult => {
     const before = readSettings(tx, projectId);
     if (!before) return { ok: false, status: 404, code: "not_found", message: "Project not found." };
+    // A changed name clears that entity's mention counts in every run, the active one included: its
+    // extraction would then find no answers that mention the brand.
+    const running = refuseWhileRunning(tx, projectId, "Save the settings");
+    if (running) return running;
     const known = new Set(before.competitors.map((c) => c.id));
     if (input.competitors.some((c) => c.id !== undefined && !known.has(c.id))) {
       return { ok: false, status: 400, code: "unknown_competitor", message: "A competitor in the form no longer exists. Reload and try again." };

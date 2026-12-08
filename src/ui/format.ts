@@ -1,3 +1,4 @@
+import type { ProjectHeader } from "@/contract/project";
 /** Small display formatters. Time comes in as an argument so render output is predictable. */
 
 const MINUTE = 60_000;
@@ -65,4 +66,20 @@ export function money(micros: number | null, { cents = false }: { cents?: boolea
   if (cents) return dollars < 0.01 ? "<$0.01" : `$${dollars.toFixed(2)}`;
   if (dollars < 0.001) return "<$0.001";
   return `$${dollars.toFixed(dollars < 0.1 ? 3 : 2)}`;
+}
+
+/**
+ * The header line for a run that failed or was interrupted after the shown one (or with no run to show).
+ * The reason is one of the runner's fixed messages; an interrupted run's reason only repeats "interrupted".
+ */
+export function failedRunText(
+  run: Pick<NonNullable<ProjectHeader["laterFailedRun"]>, "finishedAt" | "status" | "errorMessage">,
+  now: number,
+  hasShownRun: boolean,
+): string {
+  const when = run.finishedAt ? ` ${timeAgo(run.finishedAt, now)}` : "";
+  const what = run.status === "failed" ? "failed" : "was interrupted";
+  const reason = run.status === "failed" ? run.errorMessage : null;
+  if (hasShownRun) return `The run${when} ${what}${reason ? ` (${reason})` : ""}, so this is the one before`;
+  return `The run${when} ${what}${reason ? `: ${reason}` : ""}`;
 }

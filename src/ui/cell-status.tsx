@@ -12,6 +12,8 @@ export type CellView =
   | { kind: "ok"; answerId: string }
   | { kind: "conflicting"; answerId: string; n: number }
   | { kind: "not_mentioned"; answerId: string }
+  /** The brand's names changed after the run, so its stored count was cleared: mention unknown. */
+  | { kind: "unknown"; answerId: string }
   | { kind: "failed"; answerId: string; reason: string };
 
 /** "12s", "1m 05s": time since the call started. */
@@ -56,6 +58,8 @@ function Content({ view, now }: { view: CellView; now: number }) {
         </Pill>
       );
     }
+    case "unknown":
+      return <span className="text-[12.5px] text-muted-foreground">—</span>;
     case "not_mentioned":
       return (
         <Pill className="bg-muted text-foreground/80">
