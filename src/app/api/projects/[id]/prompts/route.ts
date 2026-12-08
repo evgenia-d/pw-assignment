@@ -1,7 +1,7 @@
 import { promptRequestSchema } from "@/contract/prompts";
 import { getRunContext } from "@/server/app-context";
 import { errorResponse, invalidBody, readJsonBody, withErrors } from "@/server/http";
-import { getPromptTable } from "@/server/prompt-table";
+import { getPromptTable } from "@/server/read/prompt-table";
 import { addPrompt } from "@/server/projects/prompts";
 
 export const runtime = "nodejs";

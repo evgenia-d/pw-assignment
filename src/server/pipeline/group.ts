@@ -9,7 +9,7 @@ import { answers, claimGroups, claims, prompts, runs } from "@/server/db/schema"
 import { callRecorded } from "@/server/llm/recorded-call";
 import { log } from "@/server/log";
 import { brandForRun } from "@/server/projects/entities";
-import { groupRequest } from "@/server/prompts/group";
+import { groupRequest } from "@/server/llm/prompts/group";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 import { GROUP_TIMEOUT_MS } from "@/server/config/timeouts";
 import { isRunLive } from "@/server/runs/live";

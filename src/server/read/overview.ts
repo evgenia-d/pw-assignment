@@ -6,12 +6,12 @@ import { entitiesNamedIn } from "@/domain/mentions";
 import { accuracy } from "@/domain/score";
 import { type VisibilityAnswer, type VisibilityMode, type VisibilitySet, visibility } from "@/domain/visibility";
 import { worthALook } from "@/domain/worth-a-look";
-import { checkGroups } from "@/server/claims";
+import { checkGroups } from "@/server/read/claims";
 import type { Db } from "@/server/db/client";
 import { answers, claimGroups, claims, mentions, projects, usage } from "@/server/db/schema";
 import { loadEntities } from "@/server/projects/entities";
 import { latestSucceededRun } from "@/server/runs/latest";
-import { answerModels } from "@/server/runs/models";
+import { answerModels } from "@/server/runs/answer-models";
 import type { Provider } from "@/domain/runs";
 
 type RunRow = NonNullable<ReturnType<typeof latestSucceededRun>>;

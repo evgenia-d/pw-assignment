@@ -5,7 +5,7 @@ import { FAILED_RUN_STATUSES, type RunStatus } from "@/domain/runs";
 import { normalizeUrl } from "@/domain/url";
 import { type Db, transaction } from "@/server/db/client";
 import { answers, evidenceUrls, projects, prompts, runs } from "@/server/db/schema";
-import { listedClaimGroupCount } from "@/server/claims";
+import { listedClaimGroupCount } from "@/server/read/claims";
 import { activeRun, latestFinishedRun, latestSucceededRun } from "@/server/runs/latest";
 import { insertEntity } from "./entities";
 

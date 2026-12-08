@@ -13,8 +13,8 @@ import { claimGroups, claims, groupSources, quotes, snapshots } from "@/server/d
 import { callRecorded } from "@/server/llm/recorded-call";
 import { log } from "@/server/log";
 import { brandForRun } from "@/server/projects/entities";
-import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@/server/prompts/judge";
-import { readablePageTexts } from "@/server/snapshot-text";
+import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@/server/llm/prompts/judge";
+import { readablePageTexts } from "@/server/read/snapshot-text";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 import { isRunLive } from "@/server/runs/live";
 import { JUDGE_TIMEOUT_MS } from "@/server/config/timeouts";

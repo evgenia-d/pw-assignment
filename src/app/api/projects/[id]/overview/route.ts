@@ -1,6 +1,6 @@
 import { getDb } from "@/server/db/client";
 import { errorResponse, withErrors } from "@/server/http";
-import { getOverview } from "@/server/overview";
+import { getOverview } from "@/server/read/overview";
 
 export const runtime = "nodejs";
 

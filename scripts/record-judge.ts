@@ -18,7 +18,7 @@ import { modelsFor } from "@/server/config/models";
 import { parseSeedConfig } from "@/server/db/seed";
 import { env } from "@/server/env";
 import { createAnthropicCheckLlm } from "@/server/llm/check-model";
-import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@/server/prompts/judge";
+import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@/server/llm/prompts/judge";
 import { callCost, costLabel } from "@/server/usage";
 
 const SCRIPT = "scripts/record-judge.ts";

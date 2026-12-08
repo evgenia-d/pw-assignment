@@ -1,5 +1,5 @@
 import { getRunContext } from "@/server/app-context";
-import { getAnswerDetail } from "@/server/answer-detail";
+import { getAnswerDetail } from "@/server/read/answer-detail";
 import { errorResponse, withErrors } from "@/server/http";
 
 export const runtime = "nodejs";

@@ -20,8 +20,8 @@ import { modelsFor } from "@/server/config/models";
 import { parseSeedConfig } from "@/server/db/seed";
 import { env } from "@/server/env";
 import { createAnthropicCheckLlm } from "@/server/llm/check-model";
-import { extractRequest } from "@/server/prompts/extract";
-import { groupRequest } from "@/server/prompts/group";
+import { extractRequest } from "@/server/llm/prompts/extract";
+import { groupRequest } from "@/server/llm/prompts/group";
 import { RESPONSE_PARSERS } from "@/server/providers/parsers";
 import { callCost, costLabel } from "@/server/usage";
 

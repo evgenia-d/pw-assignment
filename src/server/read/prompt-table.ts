@@ -4,12 +4,12 @@ import type { PromptCell, PromptsResponse } from "@/contract/prompts";
 import { brandMentioned, mentionsEntity } from "@/domain/mentions";
 import { conflictingPerAnswer } from "@/domain/problem-cells";
 import { PROVIDERS, type Provider } from "@/domain/runs";
-import { checkGroups } from "@/server/claims";
+import { checkGroups } from "@/server/read/claims";
 import type { Db } from "@/server/db/client";
 import { answers, claimGroups, claims, mentions, projects, prompts } from "@/server/db/schema";
 import { loadEntities } from "@/server/projects/entities";
 import { latestSucceededRun } from "@/server/runs/latest";
-import { answerModels } from "@/server/runs/models";
+import { answerModels } from "@/server/runs/answer-models";
 
 /** Conflicting claim mentions per answer, from each group's read-time status (verified quotes, not the stored outcome). */
 function conflictingByAnswer(db: Db, runId: string, answerIds: readonly string[]): Map<string, number> {

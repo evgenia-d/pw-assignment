@@ -10,7 +10,7 @@ import { type PromptRow, type PromptsResponse, promptsResponseSchema } from "@/c
 import type { LiveCell, RunStatusResponse } from "@/contract/run";
 import { SHOW_FILTERS } from "@/domain/problem-cells";
 import { PROVIDERS, type Provider } from "@/domain/runs";
-import { useProjectRun } from "@/features/project/run-context";
+import { useProjectRun } from "@/features/project-shell/run-context";
 import { CellStatus, type CellView } from "@/ui/cell-status";
 import { EmptyState } from "@/ui/empty-state";
 import { ErrorCard } from "@/ui/error-card";

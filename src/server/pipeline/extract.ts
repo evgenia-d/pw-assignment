@@ -11,7 +11,7 @@ import { answers, claimGroups, claims, mentions, prompts, runs } from "@/server/
 import { callRecorded } from "@/server/llm/recorded-call";
 import { log } from "@/server/log";
 import { brandForRun } from "@/server/projects/entities";
-import { extractRequest } from "@/server/prompts/extract";
+import { extractRequest } from "@/server/llm/prompts/extract";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 import { EXTRACT_TIMEOUT_MS } from "@/server/config/timeouts";
 import { isRunLive } from "@/server/runs/live";

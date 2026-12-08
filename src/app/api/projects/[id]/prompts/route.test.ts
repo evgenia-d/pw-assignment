@@ -4,7 +4,7 @@ import { errorBodySchema } from "@/contract/run";
 import { eq } from "drizzle-orm";
 import { answers, claims, groupSources, projects, quotes } from "@/server/db/schema";
 import type { RunContext } from "@/server/runs/context";
-import { getPromptTable } from "@/server/prompt-table";
+import { getPromptTable } from "@/server/read/prompt-table";
 import { NOW, type TestDb, seededTestDb } from "@/server/testing/helpers";
 import { JIRA_PROMPT, PRICE_PROMPT, SOC2_PROMPT, runScenario, scenarioContext } from "@/server/testing/scenario";
 import { GET, POST } from "./route";

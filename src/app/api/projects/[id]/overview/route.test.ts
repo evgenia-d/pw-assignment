@@ -2,7 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { overviewResponseSchema } from "@/contract/overview";
 import type { Db } from "@/server/db/client";
-import { getClaims } from "@/server/claims";
+import { getClaims } from "@/server/read/claims";
 import { projects, prompts, runs, usage } from "@/server/db/schema";
 import { getProjectHeader } from "@/server/projects/projects";
 import { deletePrompt } from "@/server/projects/prompts";

@@ -1,4 +1,4 @@
-import { getClaims } from "@/server/claims";
+import { getClaims } from "@/server/read/claims";
 import { getDb } from "@/server/db/client";
 import { errorResponse, withErrors } from "@/server/http";
 

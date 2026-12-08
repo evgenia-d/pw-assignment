@@ -6,7 +6,7 @@ import { groupBy } from "@/domain/collections";
 import { pageStatement } from "@/domain/comparison";
 import { brandMentioned, findMentions } from "@/domain/mentions";
 import { pageLink } from "@/domain/text-fragment";
-import { checkGroups } from "@/server/claims";
+import { checkGroups } from "@/server/read/claims";
 import type { Db } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, mentions, projects, prompts, runs } from "@/server/db/schema";
 import { log } from "@/server/log";
