@@ -89,6 +89,13 @@ describe("PUT /api/projects/:id", () => {
     expect(errorBodySchema.parse(await res.json()).error.message).toContain("evidenceUrls.0");
   });
 
+  it("returns 400 for a page to check on a non-standard port (the fetcher would refuse it)", async () => {
+    const s = await get();
+    const res = await put({ ...asRequest(s), evidenceUrls: ["https://linear.app:8443/pricing"] });
+    expect(res.status).toBe(400);
+    expect(errorBodySchema.parse(await res.json()).error.message).toBe("evidenceUrls.0: Leave the port out: pages are only fetched on the standard ports.");
+  });
+
   it("returns 400 for a competitor id from another project", async () => {
     const s = await get();
     const res = await put({ ...asRequest(s), competitors: [{ id: "not-ours", name: "Jira" }] });

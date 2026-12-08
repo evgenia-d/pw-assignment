@@ -138,6 +138,10 @@ describe("classifyError", () => {
     expect(classifyError(apiError(401)).kind).toBe("client");
   });
 
+  it("doesn't retry a 408: like every 4xx but 429, it is a client error", () => {
+    expect(classifyError(apiError(408)).kind).toBe("client");
+  });
+
   it("reads a short retry-after header", () => {
     expect(classifyError(apiError(429, "{}", { "retry-after": "3" })).retryAfterMs).toBe(3_000);
   });

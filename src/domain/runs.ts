@@ -1,7 +1,8 @@
 /** Run and answer enums shared by the database schema and the API contract (one definition). */
 export const PROVIDERS = ["anthropic", "openai", "perplexity"] as const;
 export type Provider = (typeof PROVIDERS)[number];
-export const RUN_TRIGGERS = ["run", "recheck", "retry"] as const;
+/** Run now and Re-check. (Stretch "Retry failed answers" isn't built, so it has no trigger.) */
+export const RUN_TRIGGERS = ["run", "recheck"] as const;
 export const RUN_STATUSES = ["queued", "running", "succeeded", "failed", "interrupted"] as const;
 export type RunStatus = (typeof RUN_STATUSES)[number];
 /** Statuses of a run that has ended. */

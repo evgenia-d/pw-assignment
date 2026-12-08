@@ -10,6 +10,7 @@ import { parseSeedConfig } from "@/server/db/seed";
 import { env } from "@/server/env";
 import { createAdapters } from "@/server/providers";
 import type { ProviderAdapter } from "@/server/providers";
+import { callCost, costLabel } from "@/server/usage";
 
 const TIMEOUT_MS = 120_000;
 const OUT = "fixtures/answers";
@@ -37,7 +38,7 @@ async function record(adapter: ProviderAdapter): Promise<void> {
       if (secrets.some((s) => json.includes(s))) throw new Error("a key appeared in the response; not writing");
       writeFileSync(file, `${json}\n`);
       const parsed = adapter.parse(response);
-      console.log(`${adapter.provider} ${file}: ${parsed.citations.length} citations, ${String(parsed.usage.searches)} searches`);
+      console.log(`${adapter.provider} ${file}: ${parsed.citations.length} citations, ${String(parsed.usage.searches)} searches, ${costLabel(callCost(adapter.provider, adapter.modelId, parsed.usage))}`);
     } catch (error) {
       console.error(`${adapter.provider} "${prompt}" failed: ${error instanceof Error ? error.message : String(error)}`);
     }

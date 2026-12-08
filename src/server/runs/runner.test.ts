@@ -1,5 +1,7 @@
 import { and, desc, eq } from "drizzle-orm";
+import { APICallError } from "ai";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { UNREADABLE_BODY } from "@/server/providers/shared";
 import { answers, citations, prompts, runs, usage } from "@/server/db/schema";
 import { type TestDb, answer, fakeProvider, httpError, seededTestDb, testContext } from "@/server/testing/helpers";
 import { answersStage } from "@/server/pipeline/answers";
@@ -77,6 +79,24 @@ describe("startRun", () => {
     expect(run?.status).toBe("succeeded");
     expect(rows.filter((r) => r.provider === "anthropic" && r.status === "succeeded")).toHaveLength(8);
     expect(rows.filter((r) => r.provider === "openai").every((r) => r.status === "failed" && r.retries === 2)).toBe(true);
+  });
+
+  it("stores a fixed message on a failed answer, never the provider's error text (it can echo a masked key)", async () => {
+    const leaky = new APICallError({ message: "Incorrect API key provided: sk-proj-****abcd", url: "https://api.example/v1", requestBodyValues: {}, statusCode: 401, responseBody: "{}" });
+    const { rows } = await startAndWait(testContext(t.db, [fakeProvider("anthropic", ok), fakeProvider("openai", () => leaky)]));
+    const failed = rows.filter((r) => r.provider === "openai");
+    expect(failed.every((r) => r.status === "failed" && r.errorType === "client" && r.errorMessage === "Request refused")).toBe(true);
+  });
+
+  it("labels a succeeded answer whose body couldn't be read as unreadable, not as a web search failure", async () => {
+    const { rows } = await startAndWait(testContext(t.db, [fakeProvider("anthropic", () => ({ ...answer("x"), searchError: UNREADABLE_BODY, truncated: true }))]));
+    expect(rows.every((r) => r.status === "succeeded" && r.errorType === "unreadable_body")).toBe(true);
+    expect(rows[0]?.errorMessage).toBe("Couldn't read sources from the response; Answer cut off at the token limit");
+  });
+
+  it("stores a fixed message for a web search error, never the provider's error code", async () => {
+    const { rows } = await startAndWait(testContext(t.db, [fakeProvider("anthropic", () => ({ ...answer("x"), searchError: "max_uses_exceeded" }))]));
+    expect(rows.every((r) => r.errorType === "web_search_error" && r.errorMessage === "Web search failed")).toBe(true);
   });
 
   it("marks the run failed when no provider returned an answer", async () => {

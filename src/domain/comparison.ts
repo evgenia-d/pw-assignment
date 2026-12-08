@@ -4,15 +4,16 @@
  */
 import type { Polarity } from "./claims";
 import type { Outcome, QuoteLabel } from "./verdicts";
-import { isPresenceValue } from "./grouping-guard";
+import { isPresenceValue, statesValue } from "./grouping-guard";
 
 /**
- * The AI side, "AI answers say …": the group's value ("$8"), or its claim text when the value alone
- * can't stand for the fact (a yes/no value, or a denial).
+ * The AI side, "AI answers say …": the group's value ("$8"), or its claim text when the value alone can't
+ * stand for the fact (a yes/no value, or a denial) or isn't in the answer's verified sentence (the value is
+ * the extractor's reading, so it's shown only when the answer states it).
  */
-export function aiStatement(group: { value: string; polarity: Polarity; canonicalText: string }): string {
+export function aiStatement(group: { value: string; polarity: Polarity; canonicalText: string; sentence: string }): string {
   if (isPresenceValue(group.value) || group.polarity === "denies") return group.canonicalText;
-  return group.value.trim();
+  return statesValue(group.sentence, group.value) ? group.value.trim() : group.canonicalText;
 }
 
 /**

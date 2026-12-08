@@ -1,8 +1,8 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { overviewResponseSchema } from "@/contract/overview";
 import type { Db } from "@/server/db/client";
-import { projects, runs } from "@/server/db/schema";
+import { projects, runs, usage } from "@/server/db/schema";
 import { getProjectHeader } from "@/server/projects/projects";
 import { startRecheck } from "@/server/runs/recheck";
 import { startRun } from "@/server/runs/runner";
@@ -111,6 +111,15 @@ describe("GET /api/projects/:id/overview accuracy", () => {
     expect(stages.every((c) => c !== null && c > 0)).toBe(true);
     expect(cost.total).toBe(stages.reduce<number>((a, c) => a + (c ?? 0), 0));
     expect(cost.perGroupChecked).toBe(Math.round(((cost.extract ?? 0) + (cost.group ?? 0) + (cost.judge ?? 0)) / 3));
+  });
+
+  it("divides the fact-check cost only by claims the judge was asked about (a claim with no readable page costs nothing)", async () => {
+    await runScenario(t.db, t.projectId);
+    const judged = t.db.select({ groupId: usage.groupId }).from(usage).where(eq(usage.step, "judge")).all();
+    const skipped = judged[0]?.groupId;
+    if (!skipped) throw new Error("no judge call");
+    t.db.delete(usage).where(and(eq(usage.step, "judge"), eq(usage.groupId, skipped))).run();
+    expect((await overview()).accuracy?.cost.groupsChecked).toBe(2);
   });
 
   it("marks a Re-check's answer cost as reused", async () => {

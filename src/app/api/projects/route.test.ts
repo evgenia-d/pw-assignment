@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { createProjectResponseSchema, projectListResponseSchema, settingsResponseSchema } from "@/contract/project";
 import { errorBodySchema } from "@/contract/run";
 import type { Db } from "@/server/db/client";
+import { runs } from "@/server/db/schema";
 import { type TestDb, seededTestDb } from "@/server/testing/helpers";
 import { GET as getSettings } from "./[id]/route";
 import { GET, POST } from "./route";
@@ -54,7 +55,17 @@ describe("POST /api/projects", () => {
 
 describe("GET /api/projects", () => {
   it("lists projects with no last run before the first one", async () => {
-    const body = projectListResponseSchema.parse(await GET().json());
+    const body = projectListResponseSchema.parse(await (await GET()).json());
     expect(body.projects).toEqual([{ id: t.projectId, name: "Linear", websiteUrl: "https://linear.app", domain: "linear.app", lastRunAt: null }]);
+  });
+
+  it("gives each project the finish time of its newest succeeded run", async () => {
+    const run = (createdAt: string, finishedAt: string, status: "succeeded" | "failed") =>
+      t.db.insert(runs).values({ projectId: t.projectId, trigger: "run", status, modelConfig: "{}", createdAt, finishedAt }).run();
+    run("2026-12-06T10:00:00.000Z", "2026-12-06T10:05:00.000Z", "succeeded");
+    run("2026-12-07T10:00:00.000Z", "2026-12-07T10:05:00.000Z", "succeeded");
+    run("2026-12-08T10:00:00.000Z", "2026-12-08T10:05:00.000Z", "failed");
+    const body = projectListResponseSchema.parse(await (await GET()).json());
+    expect(body.projects[0]?.lastRunAt).toBe("2026-12-07T10:05:00.000Z");
   });
 });

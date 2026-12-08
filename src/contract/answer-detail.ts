@@ -3,6 +3,7 @@ import { z } from "zod";
 import { GROUP_STATUSES } from "@/domain/claim-view";
 import { ANSWER_STATUSES, PROVIDERS } from "@/domain/runs";
 import { SOURCE_TYPES } from "@/domain/url";
+import { ANSWER_ERROR_TYPES } from "@/domain/answer-errors";
 
 const count = z.number().int().nonnegative();
 const spanSchema = z.object({ start: count, end: count });
@@ -32,8 +33,8 @@ export const answerDetailSchema = z.object({
   provider: z.enum(PROVIDERS),
   modelId: z.string(),
   status: z.enum(ANSWER_STATUSES),
-  /** A failure kind (the UI shows its label). The stored message is provider text and is never sent. */
-  errorType: z.string().nullable(),
+  /** Why it failed, or a warning (the UI shows its label). The stored message is the same fixed text. */
+  errorType: z.enum(ANSWER_ERROR_TYPES).nullable(),
   retries: count,
   searches: count.nullable(),
   createdAt: z.string(),

@@ -1,6 +1,7 @@
 import "server-only";
-import { and, count, countDistinct, eq, inArray, isNotNull, max, ne, notExists, sql } from "drizzle-orm";
+import { and, count, countDistinct, eq, inArray, isNotNull, max, ne, notExists } from "drizzle-orm";
 import type { PromptCounts, PromptImpact, PromptView } from "@/contract/prompts";
+import { citedByCounts } from "@/domain/evidence";
 import { type Db, type Tx, transaction } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, groupSources, projects, prompts, snapshots } from "@/server/db/schema";
 import { refuseWhileRunning } from "@/server/runs/latest";
@@ -103,19 +104,26 @@ export function deletePrompt(db: Db, promptId: string, now: string): DeletePromp
       tx.delete(claimGroups)
         .where(and(inArray(claimGroups.id, touchedGroups), notExists(tx.select({ id: claims.id }).from(claims).where(eq(claims.groupId, claimGroups.id)))))
         .run();
-      // Surviving groups: "cited by N answers" counted again over the answers they still have (the
-      // evidence stage's rule: distinct answers of the group whose citations point at the page).
-      tx.update(groupSources)
-        .set({
-          citedByCount: sql`(
-            select count(distinct ${citations.answerId}) from ${claims}
-            join ${citations} on ${citations.answerId} = ${claims.answerId}
-            join ${snapshots} on ${snapshots.id} = ${groupSources.snapshotId}
-            where ${claims.groupId} = ${groupSources.groupId} and ${citations.normalizedUrl} = ${snapshots.normalizedUrl}
-          )`,
-        })
+      // Surviving groups: "cited by N answers" counted again over the answers they still have, by the
+      // evidence stage's rule (`citedByCounts`).
+      const sources = tx
+        .select({ id: groupSources.id, groupId: groupSources.groupId, tier: groupSources.tier, normalizedUrl: snapshots.normalizedUrl })
+        .from(groupSources)
+        .innerJoin(snapshots, eq(snapshots.id, groupSources.snapshotId))
         .where(inArray(groupSources.groupId, touchedGroups))
-        .run();
+        .orderBy(groupSources.groupId, groupSources.position)
+        .all();
+      const cited = tx
+        .selectDistinct({ groupId: claims.groupId, answerId: citations.answerId, normalizedUrl: citations.normalizedUrl })
+        .from(claims)
+        .innerJoin(citations, eq(citations.answerId, claims.answerId))
+        .where(inArray(claims.groupId, touchedGroups))
+        .all();
+      for (const groupId of new Set(sources.map((s) => s.groupId))) {
+        const own = sources.filter((s) => s.groupId === groupId);
+        const counts = citedByCounts(cited.filter((c) => c.groupId === groupId), own);
+        own.forEach((s, i) => tx.update(groupSources).set({ citedByCount: counts[i] ?? 0 }).where(eq(groupSources.id, s.id)).run());
+      }
     }
     markConfigChanged(tx, prompt.projectId, now);
     return { ok: true, deleted };

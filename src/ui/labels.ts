@@ -1,6 +1,6 @@
 /** Display names for providers and run stages: one place, so headers, tables and aria-labels agree. */
+import { ANSWER_ERROR_MESSAGES, type AnswerErrorType } from "@/domain/answer-errors";
 import type { ClaimCategory } from "@/domain/claims";
-import type { FailureKind } from "@/domain/retry";
 import type { AnswerStatus, Provider, RunStage } from "@/domain/runs";
 import type { SourceType } from "@/domain/url";
 
@@ -31,22 +31,10 @@ export const CATEGORY_LABELS: Record<ClaimCategory, string> = {
   other: "Other",
 };
 
-/** "Failed · Rate limited": an answer's error type (a failure kind, or one of our own) as a short reason. */
-const FAILURE_LABELS: Record<string, string> = {
-  rate_limit: "Rate limited",
-  quota: "Out of credits",
-  server: "Provider error",
-  network: "Network error",
-  timeout: "Timed out",
-  client: "Request refused",
-  invalid_response: "Unreadable response",
-  run_ended: "Run ended",
-  store_failed: "Couldn't store",
-} satisfies Record<FailureKind | "store_failed", string>;
-
-export function failureLabel(status: AnswerStatus, errorType: string | null): string {
+/** "Failed · Rate limited": an answer's error type as a short reason (the same fixed text the row stores). */
+export function failureLabel(status: AnswerStatus, errorType: AnswerErrorType | null): string {
   if (status === "interrupted") return "Interrupted";
-  return (errorType ? FAILURE_LABELS[errorType] : undefined) ?? "Failed";
+  return errorType ? ANSWER_ERROR_MESSAGES[errorType] : "Failed";
 }
 
 export const SOURCE_TYPE_LABELS: Record<SourceType, string> = {

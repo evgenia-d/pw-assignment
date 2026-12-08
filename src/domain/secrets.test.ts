@@ -25,6 +25,10 @@ describe("findKeyLike", () => {
     expect(findKeyLike("sk-something-very-long-and-hyphenated")).toBeNull();
   });
 
+  it("finds a masked key fragment a provider error echoes", () => {
+    expect(findKeyLike("Incorrect API key provided: sk-proj-****abcd")).toBe("sk-proj-****…");
+  });
+
   it("finds an exact configured secret anywhere", () => {
     expect(findKeyLike("prefixMYSECRETVALUEsuffix", ["MYSECRETVALUE"])).toBe("a configured API key");
   });

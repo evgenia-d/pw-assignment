@@ -90,7 +90,10 @@ export const updateSettingsRequestSchema = z
     v.evidenceUrls.forEach((url, i) => {
       const normalized = normalizeUrl(url);
       if (!normalized) ctx.addIssue({ code: "custom", path: ["evidenceUrls", i], message: "Enter a full URL starting with https://." });
-      else if (!isOnDomain(normalized, v.websiteUrl.domain)) {
+      // The fetcher only connects on 80/443 (URL drops a default port, so any port left is non-standard).
+      else if (new URL(normalized).port !== "") {
+        ctx.addIssue({ code: "custom", path: ["evidenceUrls", i], message: "Leave the port out: pages are only fetched on the standard ports." });
+      } else if (!isOnDomain(normalized, v.websiteUrl.domain)) {
         ctx.addIssue({ code: "custom", path: ["evidenceUrls", i], message: `Pages to check must be on ${v.websiteUrl.domain}.` });
       }
     });

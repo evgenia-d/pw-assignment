@@ -1,12 +1,14 @@
 import "server-only";
 import { and, asc, count, eq, inArray, notInArray } from "drizzle-orm";
 import type { StartRunRequest } from "@/contract/run";
+import { ANSWER_ERROR_MESSAGES } from "@/domain/answer-errors";
 import { ACTIVE_RUN_STATUSES, type RunStage, UNFINISHED_ANSWER_STATUSES } from "@/domain/runs";
 import { modelsFor } from "@/server/config/models";
 import { type Db, type Tx, transaction } from "@/server/db/client";
 import { answers, projects, prompts, runs } from "@/server/db/schema";
 import { errorDetail, log } from "@/server/log";
 import type { PipelineStage, RunContext } from "./context";
+import { activeRun } from "./latest";
 import { activeRunIds, runJob } from "./registry";
 
 export type StartFailure = {
@@ -59,6 +61,9 @@ export function createRun(
       if (!ctx.providers.some((p) => p.provider === "anthropic")) {
         return { ok: false, status: 400, code: "not_configured", message: "Set ANTHROPIC_API_KEY in .env.local to run checks." };
       }
+      // Inside BEGIN IMMEDIATE, so two starts can't both pass this check. The partial unique index (caught
+      // below) is a backstop for a writer that skips it, e.g. a script.
+      if (activeRun(tx, projectId)) return { ok: false, status: 409, code: "run_active", message: "A run is already in progress for this project." };
       const planned = plan(tx, now);
       if ("ok" in planned) return planned;
       const run = tx.insert(runs).values({ projectId, trigger: planned.trigger, status: "queued", modelConfig: planned.modelConfig, createdAt: now }).returning({ id: runs.id }).get();
@@ -182,7 +187,7 @@ function markRunFailed(ctx: RunContext, runId: string, error: unknown): void {
       .run();
     if (failed.changes === 0) return;
     tx.update(answers)
-      .set({ status: "failed", errorType: "run_failed", errorMessage: RUN_FAILED, finishedAt: now })
+      .set({ status: "failed", errorType: "run_failed", errorMessage: ANSWER_ERROR_MESSAGES.run_failed, finishedAt: now })
       .where(and(eq(answers.runId, runId), inArray(answers.status, [...UNFINISHED_ANSWER_STATUSES])))
       .run();
   });
@@ -204,7 +209,7 @@ export function interruptUnfinishedRuns(db: Db, now: string): number {
       .map((r) => r.id);
     if (stuck.length === 0) return 0;
     tx.update(answers)
-      .set({ status: "interrupted", errorType: "interrupted", errorMessage: "Interrupted", finishedAt: now })
+      .set({ status: "interrupted", errorType: "interrupted", errorMessage: ANSWER_ERROR_MESSAGES.interrupted, finishedAt: now })
       .where(and(inArray(answers.runId, stuck), inArray(answers.status, [...UNFINISHED_ANSWER_STATUSES])))
       .run();
     tx.update(runs).set({ status: "interrupted", errorMessage: "Interrupted by a server restart", finishedAt: now }).where(inArray(runs.id, stuck)).run();

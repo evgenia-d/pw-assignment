@@ -19,6 +19,7 @@ import { parseSeedConfig } from "@/server/db/seed";
 import { env } from "@/server/env";
 import { createAnthropicCheckLlm } from "@/server/llm/check-model";
 import { type JudgeClaim, judgeRequest, judgeRetryRequest, numberPages } from "@/server/prompts/judge";
+import { callCost, costLabel } from "@/server/usage";
 
 const SCRIPT = "scripts/record-judge.ts";
 const PAGES = "fixtures/pages/linear";
@@ -68,9 +69,9 @@ for (const { id, claim } of JUDGE_FIXTURE_CLAIMS) {
   }
   const failed = failedQuotes(new Map(ownPages.map((p) => [p.id, p.text])), parsed.data.sources);
   const quotes = parsed.data.sources.reduce((n, s) => n + s.quotes.length, 0);
-  console.log(`${id}: ${String(parsed.data.sources.length)} pages, ${String(quotes - failed.length)}/${String(quotes)} quotes verified; in ${String(usage.inputTokens)} (cache read ${String(usage.cacheReadTokens)}, write ${String(usage.cacheWriteTokens)}), out ${String(usage.outputTokens)}`);
+  console.log(`${id}: ${String(parsed.data.sources.length)} pages, ${String(quotes - failed.length)}/${String(quotes)} quotes verified; in ${String(usage.inputTokens)} (cache read ${String(usage.cacheReadTokens)}, write ${String(usage.cacheWriteTokens)}), out ${String(usage.outputTokens)}, ${costLabel(callCost("anthropic", model.modelId, usage))}`);
   if (failed.length === 0) continue;
   const retry = await llm.generate(judgeRetryRequest(model, brand, claim, ownPages, [], failed), AbortSignal.timeout(TIMEOUT_MS));
   write(join(OUT, `${id}-retry.json`), { recorded, input: { claim, pages: pageList, failed }, output: retry.value, usage: retry.usage });
-  console.log(`${id}: retry recorded for ${String(failed.length)} failed quotes`);
+  console.log(`${id}: retry recorded for ${String(failed.length)} failed quotes, ${costLabel(callCost("anthropic", model.modelId, retry.usage))}`);
 }

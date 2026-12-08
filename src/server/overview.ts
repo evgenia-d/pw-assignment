@@ -1,7 +1,7 @@
 import "server-only";
 import { asc, eq, inArray } from "drizzle-orm";
 import type { OverviewResponse } from "@/contract/overview";
-import { costByStage } from "@/domain/cost";
+import { costByStage, groupsJudged } from "@/domain/cost";
 import { entitiesNamedIn } from "@/domain/mentions";
 import { accuracy } from "@/domain/score";
 import { type VisibilityAnswer, type VisibilityMode, type VisibilitySet, visibility } from "@/domain/visibility";
@@ -49,10 +49,8 @@ function accuracyOf(db: Db, run: RunRow, answerRows: readonly AnswerRow[], provi
     scored,
   );
 
-  // Cost counts every group the judge was asked about, including ones whose claims were since deleted:
-  // the money was spent either way.
-  const groupsChecked = groupRows.filter((g) => g.checkStatus === "checked").length;
-  const usageRows = db.select({ step: usage.step, costMicros: usage.costMicros }).from(usage).where(eq(usage.runId, run.id)).all();
+  const usageRows = db.select({ step: usage.step, groupId: usage.groupId, costMicros: usage.costMicros }).from(usage).where(eq(usage.runId, run.id)).all();
+  const groupsChecked = groupsJudged(usageRows);
 
   return {
     overall: report.overall,

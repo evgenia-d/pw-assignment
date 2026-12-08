@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { costByStage, costMicros, failedAttemptCost, sumCosts } from "./cost";
+import { costByStage, costMicros, failedAttemptCost, groupsJudged, sumCosts } from "./cost";
 
 const M = 1_000_000;
 const opus = { inputPerMTok: 4 * M, outputPerMTok: 20 * M, cacheReadPerMTok: 200_000, cacheWritePerMTok: 5 * M };
@@ -66,6 +66,20 @@ describe("sumCosts", () => {
 
   it("is unknown when any part is unknown, never a partial sum", () => {
     expect(sumCosts([150, null])).toBeNull();
+  });
+});
+
+describe("groupsJudged", () => {
+  it("counts each group with a judge call once, failed checks included", () => {
+    const rows = [
+      { step: "judge" as const, groupId: "g1" },
+      { step: "judge" as const, groupId: "g1" },
+      { step: "judge" as const, groupId: "g2" },
+      { step: "extract" as const, groupId: null },
+      { step: "group" as const, groupId: "g3" },
+      { step: "judge" as const, groupId: null },
+    ];
+    expect(groupsJudged(rows)).toBe(2);
   });
 });
 

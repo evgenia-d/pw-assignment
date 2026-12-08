@@ -9,7 +9,7 @@ import { aiStatement } from "@/domain/comparison";
 import { checkedChars, judgedText } from "@/domain/evidence";
 import { pageLink } from "@/domain/text-fragment";
 import type { Db } from "@/server/db/client";
-import { answers, citations, claimGroups, claims, groupSources, projects, quotes, snapshots } from "@/server/db/schema";
+import { answers, citations, claimGroups, claims, groupSources, projects, prompts, quotes, snapshots } from "@/server/db/schema";
 import { log } from "@/server/log";
 import { readablePageTexts } from "@/server/snapshot-text";
 import { loadEntities } from "@/server/projects/entities";
@@ -126,6 +126,12 @@ export function checkGroups(db: Db, groups: readonly { id: string; checkStatus: 
   );
 }
 
+/** The answer sentence a claim's verified span covers ("" when the span no longer fits the text). */
+function sentenceOf(c: ClaimRow, answerById: Map<string, AnswerRow>): string {
+  const text = answerById.get(c.answerId)?.plainText;
+  return text && c.spanEnd <= text.length ? text.slice(c.spanStart, c.spanEnd) : "";
+}
+
 /** One mention per answer (first claim of that answer in the group), with the answer sentence by offsets. */
 function claimMentionsOf(members: readonly ClaimRow[], answerById: Map<string, AnswerRow>, citesOf: (answerId: string) => { url: string }[]): ClaimMention[] {
   const seen = new Set<string>();
@@ -159,8 +165,11 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
   const answerRows: AnswerRow[] = db
     .select({ id: answers.id, provider: answers.provider, modelId: answers.modelId, promptText: answers.promptText, plainText: answers.plainText })
     .from(answers)
+    .innerJoin(prompts, eq(prompts.id, answers.promptId))
     .where(eq(answers.runId, run.id))
-    .orderBy(asc(answers.createdAt), asc(answers.id))
+    // Prompt order, then model order, as the pipeline stages read them: every answer of a run shares one
+    // createdAt, so ordering by it would fall back to random ids.
+    .orderBy(asc(prompts.position), asc(answers.provider))
     .all();
   const answerIds = answerRows.map((a) => a.id);
   const answerById = new Map(answerRows.map((a) => [a.id, a]));
@@ -209,7 +218,7 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
         category: g.category,
         status: verdicts.status,
         checkError: verdicts.status === "check_failed" ? (g.checkError ?? "This claim wasn't checked") : null,
-        aiStatement: aiStatement({ value: first.value, polarity: first.polarity, canonicalText: g.canonicalText }),
+        aiStatement: aiStatement({ value: first.value, polarity: first.polarity, canonicalText: g.canonicalText, sentence: sentenceOf(first, answerById) }),
         thirdPartyOnly: verdicts.thirdPartyOnly,
         thirdPartyDisagrees: verdicts.thirdPartyDisagrees,
         needsUpdate: verdicts.needsUpdate,

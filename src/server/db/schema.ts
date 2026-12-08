@@ -11,8 +11,10 @@ import { randomUUID } from "node:crypto";
 import { type SQL, sql } from "drizzle-orm";
 import { check, index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { ALIAS_KINDS, ENTITY_KINDS } from "@/domain/aliases";
+import { ANSWER_ERROR_TYPES } from "@/domain/answer-errors";
 import { CHECK_STATUSES, CLAIM_CATEGORIES, POLARITIES } from "@/domain/claims";
 import { USAGE_STEPS } from "@/domain/cost";
+import { FAILURE_KINDS } from "@/domain/retry";
 import { EVIDENCE_TIERS, SNAPSHOT_STATUSES, UNAVAILABLE_REASONS } from "@/domain/evidence";
 import {
   ACTIVE_RUN_STATUSES,
@@ -39,6 +41,7 @@ function oneOf(column: SQL, values: readonly string[]): SQL {
 
 export const projects = sqliteTable("projects", {
   id: id(),
+  /** The brand's name, kept equal to its brand entity's name in the same transaction (create, settings). */
   name: text("name").notNull(),
   /** https origin, e.g. "https://linear.app". */
   websiteUrl: text("website_url").notNull(),
@@ -177,7 +180,9 @@ export const answers = sqliteTable(
     text: text("text"),
     /** Deterministic markdown-stripped text: the one text used for extraction, spans, mentions and display. */
     plainText: text("plain_text"),
-    errorType: text("error_type"),
+    /** Why it failed, or a warning on a succeeded answer (one list in `src/domain/answer-errors.ts`). */
+    errorType: text("error_type", { enum: ANSWER_ERROR_TYPES }),
+    /** The fixed message for errorType, never provider text (that goes to the log). */
     errorMessage: text("error_message"),
     /** Claim extraction failed for this answer (a failure kind, e.g. "invalid_response"); null = extracted or skipped. */
     extractError: text("extract_error"),
@@ -204,6 +209,7 @@ export const answers = sqliteTable(
     index("answers_copied_from_idx").on(t.copiedFromAnswerId),
     check("answers_provider_ck", oneOf(sql`provider`, PROVIDERS)),
     check("answers_status_ck", oneOf(sql`status`, ANSWER_STATUSES)),
+    check("answers_error_type_ck", sql`error_type is null or ${oneOf(sql`error_type`, ANSWER_ERROR_TYPES)}`),
   ],
 );
 
@@ -261,6 +267,10 @@ export const claimGroups = sqliteTable(
     canonicalText: text("canonical_text").notNull(),
     category: text("category", { enum: CLAIM_CATEGORIES }).notNull(),
     checkStatus: text("check_status", { enum: CHECK_STATUSES }).notNull().default("pending"),
+    /**
+     * What stage 7 decided at run time: an audit snapshot. Screens re-derive the outcome and these flags from
+     * re-verified quotes (`checkGroups`); `outcome` is compared with that to log `claims.outcome_mismatch`.
+     */
     outcome: text("outcome", { enum: OUTCOMES }),
     thirdPartyOnly: integer("third_party_only", { mode: "boolean" }).notNull().default(false),
     thirdPartyDisagrees: integer("third_party_disagrees", { mode: "boolean" }).notNull().default(false),
@@ -337,6 +347,7 @@ export const snapshots = sqliteTable(
     uniqueIndex("snapshots_run_url_uq").on(t.runId, t.normalizedUrl),
     check("snapshots_source_type_ck", oneOf(sql`source_type`, SOURCE_TYPES)),
     check("snapshots_status_ck", oneOf(sql`status`, SNAPSHOT_STATUSES)),
+    check("snapshots_unavailable_reason_ck", sql`unavailable_reason is null or ${oneOf(sql`unavailable_reason`, UNAVAILABLE_REASONS)}`),
   ],
 );
 
@@ -417,7 +428,7 @@ export const usage = sqliteTable(
     /** Null = price unknown (e.g. a model missing from the price table); totals then show "unknown", never $0. */
     costMicros: integer("cost_micros"),
     ok: integer("ok", { mode: "boolean" }).notNull(),
-    errorType: text("error_type"),
+    errorType: text("error_type", { enum: FAILURE_KINDS }),
     latencyMs: integer("latency_ms").notNull(),
     createdAt: text("created_at").notNull(),
   },
@@ -428,5 +439,6 @@ export const usage = sqliteTable(
     check("usage_step_ck", oneOf(sql`step`, USAGE_STEPS)),
     check("usage_provider_ck", oneOf(sql`provider`, PROVIDERS)),
     check("usage_cost_ck", sql`cost_micros is null or cost_micros >= 0`),
+    check("usage_error_type_ck", sql`error_type is null or ${oneOf(sql`error_type`, FAILURE_KINDS)}`),
   ],
 );

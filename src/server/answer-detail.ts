@@ -42,6 +42,8 @@ function answerClaims(db: Db, answerId: string, plainText: string | null): Answe
     if (!group || !first) return [];
     const { status, decidedBy, sourcesDisagree, needsUpdate } = group.verdicts;
     const decider = status === "conflicting" ? group.pages.find((p) => p.view.id === decidedBy[0])?.view : undefined;
+    // Only an http(s) page is named: the overlay shows its host ("linear.app disagrees").
+    const deciderUrl = decider ? pageLink(decider) : null;
     return [
       {
         groupId,
@@ -50,7 +52,7 @@ function answerClaims(db: Db, answerId: string, plainText: string | null): Answe
         sourcesDisagree,
         needsUpdate,
         spans: members.map((c) => ({ start: c.spanStart, end: c.spanEnd })),
-        pageSays: decider ? { url: pageLink(decider) ?? decider.url, value: pageStatement(decider, "conflicting") } : null,
+        pageSays: decider && deciderUrl ? { url: deciderUrl, value: pageStatement(decider, "conflicting") } : null,
       },
     ];
   });

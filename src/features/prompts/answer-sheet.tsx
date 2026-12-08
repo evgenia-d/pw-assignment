@@ -17,6 +17,7 @@ import { SourceLink } from "@/ui/source-link";
 import { OUTCOME_ORDER, outcomeStatus } from "@/ui/status-map";
 import type { ApiState } from "@/ui/use-api";
 import { claimNote } from "./lines";
+import type { AnswerErrorType } from "@/domain/answer-errors";
 
 const UNDERLINE_CLASS: Record<UnderlineKind, string> = {
   conflicting: "underline decoration-wavy decoration-outcome-conflicting decoration-[1.5px] underline-offset-4",
@@ -170,8 +171,15 @@ function Body({ detail }: { detail: AnswerDetail }) {
   );
 }
 
+/** The line under a succeeded answer that carries a warning. */
+const ANSWER_WARNINGS: Partial<Record<AnswerErrorType, string>> = {
+  truncated: "Cut off at the token limit; its claims were still checked",
+  web_search_error: "Web search failed for this answer",
+  unreadable_body: "Couldn't read this answer's sources from the response; its citations and search count are unknown",
+};
+
 function Meta({ detail }: { detail: AnswerDetail }) {
-  const warning = detail.status === "succeeded" ? (detail.errorType === "truncated" ? "Cut off at the token limit; its claims were still checked" : detail.errorType === "web_search_error" ? "Web search failed for this answer" : null) : null;
+  const warning = detail.status === "succeeded" && detail.errorType !== null ? ANSWER_WARNINGS[detail.errorType] : undefined;
   return (
     <>
       <p className="flex flex-wrap gap-x-1.5 text-[12.5px] text-foreground/70">

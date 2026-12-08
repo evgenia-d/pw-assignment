@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { type Alias, type EntityKind, buildAliases } from "@/domain/aliases";
 import type { Db, Tx } from "@/server/db/client";
 import { entities, entityAliases, mentions, projects, runs } from "@/server/db/schema";
@@ -77,4 +77,16 @@ export function brandForRun(db: Db | Tx, runId: string): EntityWithAliases {
   const brand = run ? loadEntities(db, run.projectId).find((e) => e.kind === "brand") : undefined;
   if (!brand) throw new Error(`run ${runId} or its brand not found`);
   return brand;
+}
+
+/** The brand's and competitors' domains, as citations are tagged own / competitor / third-party with them. */
+export function sourceDomainsOf(db: Db | Tx, projectId: string): { brandDomain: string; competitorDomains: string[] } {
+  const project = db.select({ domain: projects.domain }).from(projects).where(eq(projects.id, projectId)).get();
+  const competitorDomains = db
+    .select({ domain: entities.domain })
+    .from(entities)
+    .where(and(eq(entities.projectId, projectId), eq(entities.kind, "competitor")))
+    .all()
+    .flatMap((e) => (e.domain ? [e.domain] : []));
+  return { brandDomain: project?.domain ?? "", competitorDomains };
 }

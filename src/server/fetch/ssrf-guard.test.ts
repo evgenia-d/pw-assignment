@@ -71,6 +71,18 @@ describe("guardedFetch: redirects", () => {
     expect(await guardedFetch("https://b.example/", deps(transport), options())).toMatchObject({ ok: false, reason: "unsupported_scheme", finalUrl: null });
   });
 
+  it("refuses a redirect to a non-standard port without requesting it", async () => {
+    const transport = fakeTransport({ "https://a.example/": { status: 302, location: "https://a.example:8080/admin" } });
+    expect(await guardedFetch("https://a.example/", deps(transport), options())).toMatchObject({ ok: false, reason: "unsupported_port" });
+    expect(transport.requests).toHaveLength(1);
+  });
+
+  it("refuses a redirect to a URL with credentials without requesting it", async () => {
+    const transport = fakeTransport({ "https://a.example/": { status: 302, location: "https://user:pass@b.example/" } });
+    expect(await guardedFetch("https://a.example/", deps(transport), options())).toMatchObject({ ok: false, reason: "invalid_url" });
+    expect(transport.requests).toHaveLength(1);
+  });
+
   it("closes every redirect response it doesn't read", async () => {
     const transport = fakeTransport({ "https://linear.app/old": { status: 301, location: "/new" }, "https://linear.app/new": {} });
     await guardedFetch("https://linear.app/old", deps(transport), options());

@@ -1,5 +1,5 @@
 import "server-only";
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import Database from "better-sqlite3";
 import { type BetterSQLite3Database, drizzle } from "drizzle-orm/better-sqlite3";
@@ -29,7 +29,47 @@ export function openDatabase(path: string): Db {
 
 /** Applies the drizzle-kit migrations in `drizzle/` that haven't run yet. */
 export function migrateDatabase(db: Db): void {
-  migrate(db, { migrationsFolder: MIGRATIONS_FOLDER });
+  migrateFrom(db, MIGRATIONS_FOLDER);
+}
+
+/**
+ * Applies the migrations in `folder` with foreign keys off. drizzle-kit changes a CHECK by rebuilding the
+ * table (create a copy, copy rows, drop the old one, rename). Its own `PRAGMA foreign_keys=OFF` does nothing
+ * inside the migration transaction, so with keys on, dropping the old table would cascade-delete every
+ * child row (a rebuilt `runs` empties answers, claims and usage). Keys are checked once it's done; drizzle
+ * has committed by then, so a file database that already had data is copied first, and the error names the
+ * copy to restore.
+ */
+export function migrateFrom(db: Db, folder: string): void {
+  const backup = backupBeforeMigrating(db, folder);
+  db.$client.pragma("foreign_keys = OFF");
+  try {
+    migrate(db, { migrationsFolder: folder });
+  } finally {
+    db.$client.pragma("foreign_keys = ON");
+  }
+  const broken = db.$client.pragma("foreign_key_check") as unknown[];
+  if (broken.length > 0) {
+    const restore = backup === null ? "" : `; the database as it was before is at ${backup}`;
+    throw new Error(`migrations left ${String(broken.length)} rows with a broken foreign key${restore}`);
+  }
+}
+
+/**
+ * Copies a file database that has applied migrations and has more pending, to `<file>.before-migration-<n>`
+ * (n = migrations applied). Returns its path, or null when there is nothing to protect (in-memory, new or
+ * up to date). An existing copy for the same n is kept: it is the state before the first attempt.
+ */
+function backupBeforeMigrating(db: Db, folder: string): string | null {
+  const client = db.$client;
+  if (client.memory) return null;
+  const journal = JSON.parse(readFileSync(join(folder, "meta", "_journal.json"), "utf8")) as { entries: unknown[] };
+  const tracked = client.prepare("select 1 from sqlite_master where type = 'table' and name = '__drizzle_migrations'").get() !== undefined;
+  const applied = tracked ? (client.prepare("select count(*) as n from __drizzle_migrations").get() as { n: number }).n : 0;
+  if (applied === 0 || applied >= journal.entries.length) return null;
+  const backup = `${client.name}.before-migration-${String(applied)}`;
+  if (!existsSync(backup)) client.prepare("vacuum into ?").run(backup);
+  return backup;
 }
 
 /**

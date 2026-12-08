@@ -82,6 +82,15 @@ export interface StageCosts {
 }
 
 /**
+ * The denominator of "fact-check $ per claim checked": the claim groups the judge was called for, whether
+ * the check then succeeded or failed (their calls are in the cost). A group with no readable page made no
+ * call; counting it would make the average look cheaper than it was.
+ */
+export function groupsJudged(rows: readonly { step: UsageStep; groupId: string | null }[]): number {
+  return new Set(rows.flatMap((r) => (r.step === "judge" && r.groupId !== null ? [r.groupId] : []))).size;
+}
+
+/**
  * Cost per check (SPEC Definitions): one run's usage rows split by stage, plus the average fact-check
  * cost per claim group checked. A stage with an unknown call is unknown, and so is every sum it's in.
  */

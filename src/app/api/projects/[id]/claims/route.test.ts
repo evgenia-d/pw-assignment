@@ -1,8 +1,8 @@
-import { eq, inArray } from "drizzle-orm";
+import { asc, eq, inArray } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { type ClaimGroupView, claimsResponseSchema, snapshotResponseSchema } from "@/contract/claims";
 import type { Db } from "@/server/db/client";
-import { claimGroups, quotes, runs, snapshots } from "@/server/db/schema";
+import { claimGroups, prompts, quotes, runs, snapshots } from "@/server/db/schema";
 import { waitForRun } from "@/server/runs/registry";
 import { startRun } from "@/server/runs/runner";
 import { groupByValue, judgeBasicPrice, lineClaims } from "@/server/testing/check-fakes";
@@ -70,7 +70,7 @@ describe("GET /api/projects/:id/claims", () => {
     expect(right).toMatchObject({ status: "confirmed", category: "pricing", mentions: { total: 1, byProvider: { anthropic: 1 } } });
     expect(wrong).toMatchObject({ status: "conflicting", mentions: { total: 1, byProvider: { openai: 1 } } });
     // "free plan" claims: 16 answers, no price for the judge to read.
-    const free = byAi(body.groups, "available");
+    const free = byAi(body.groups, "Linear: available."); // "available" isn't in the answer's sentence
     expect(free).toMatchObject({ status: "inconclusive", decidedBy: [] });
     expect(free.mentions.total).toBe(14);
   });
@@ -90,6 +90,15 @@ describe("GET /api/projects/:id/claims", () => {
     expect(right.claimMentions).toEqual([
       expect.objectContaining({ provider: "anthropic", promptText: PRICE_PROMPT, sentence: "Linear Basic costs $10 per user per month.", cites: [{ url: "https://linear.app/pricing?utm_source=x" }, { url: "https://reviews.example/linear" }] }),
     ]);
+  });
+
+  it("lists a group's mentions in prompt order, then model order", async () => {
+    await runOnce();
+    const free = (await claimsBody()).groups.find((x) => x.canonicalText === "Linear: available.");
+    if (!free) throw new Error("no free-plan group");
+    const order = t.db.select({ text: prompts.text }).from(prompts).where(eq(prompts.projectId, t.projectId)).orderBy(asc(prompts.position)).all().map((p) => p.text);
+    const expected = order.filter((text) => text !== PRICE_PROMPT).flatMap((promptText) => [{ promptText, provider: "anthropic" }, { promptText, provider: "openai" }]);
+    expect(free.claimMentions.map((m) => ({ promptText: m.promptText, provider: m.provider }))).toEqual(expected);
   });
 
   it("hides a stored quote whose offsets no longer match the page, and the verdict it carried", async () => {

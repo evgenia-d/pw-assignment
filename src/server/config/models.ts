@@ -1,3 +1,4 @@
+import "server-only";
 /**
  * Model ids per tier and the price table cost is computed from.
  * Money is integer micro-dollars: $1 = 1,000,000; "$4 per million tokens" = 4_000_000 per MTok.

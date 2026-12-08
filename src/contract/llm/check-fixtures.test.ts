@@ -45,6 +45,31 @@ describe("recorded extraction fixtures", () => {
   });
 });
 
+describe("recorded extraction behaviour (SPEC extraction edge cases)", () => {
+  const claimsOf = (file: string) => extractionOutputSchema.parse(load(file).output).claims;
+  const all = extractionFiles.flatMap(claimsOf);
+
+  it("keeps a hedge as a qualifier, never in the value, so 'around $8' groups with '$8'", () => {
+    expect(all.filter((c) => /^(?:~|around|about|approximately|roughly)\b/i.test(c.value.trim()))).toEqual([]);
+    expect(all.some((c) => c.qualifiers.some((q) => /^(?:around|about)$/i.test(q)))).toBe(true);
+  });
+
+  it.each([
+    ["fixtures/extraction/anthropic/02-linear-vs-jira-for-engineering-teams.json", "Linear is usually the better fit for product-focused engineering teams"],
+    ["fixtures/extraction/openai/02-linear-vs-jira-for-engineering-teams.json", "Choose Linear if you want a fast, opinionated tool"],
+  ])("extracts no claim from an opinion-only sentence (%s)", (file, opinion) => {
+    expect(claimsOf(file).filter((c) => c.span.includes(opinion) || c.text.includes(opinion))).toEqual([]);
+    // The sentence is really in the answer, so the check above isn't vacuous.
+    expect(answerPlainText(load(file).recorded.source)).toContain(opinion);
+  });
+
+  it("splits a sentence that lists several prices into one claim per price", () => {
+    expect(all.filter((c) => (c.value.match(/\$\d/g) ?? []).length > 1)).toEqual([]);
+    const tiers = claimsOf("fixtures/extraction/anthropic/03-how-much-does-linear-cost-per-user.json").filter((c) => c.span.includes("$10 per user per month") && c.span.includes("$16"));
+    expect(tiers.map((c) => c.value).sort()).toEqual(["$10", "$16"]);
+  });
+});
+
 describe("recorded grouping fixture", () => {
   const fixture = load("fixtures/grouping/run.json");
   const input = z.array(groupingInputClaimSchema).parse(fixture.input);

@@ -1,6 +1,7 @@
 /** Prompt CRUD and GET /api/projects/:id/prompts (the Prompts tab's one call). */
 import { z } from "zod";
 import { ANSWER_STATUSES, PROVIDERS } from "@/domain/runs";
+import { ANSWER_ERROR_TYPES } from "@/domain/answer-errors";
 
 const count = z.number().int().nonnegative();
 
@@ -31,7 +32,7 @@ export const promptCellSchema = z.object({
   answerId: z.string(),
   status: z.enum(ANSWER_STATUSES),
   /** Why it failed (a failure kind), or a warning on a succeeded answer ("truncated"). */
-  errorType: z.string().nullable(),
+  errorType: z.enum(ANSWER_ERROR_TYPES).nullable(),
   /** Null when unknown: the brand's names changed since the run. */
   mentionsBrand: z.boolean().nullable(),
   /** Claim mentions in this answer whose group is Conflicting. */

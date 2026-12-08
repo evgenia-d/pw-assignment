@@ -63,6 +63,30 @@ describe("GET /api/answers/:id", () => {
     expect((await detail(id)).claims?.[0]).toMatchObject({ status: "conflicting", needsUpdate: true });
   });
 
+  it("compares the claim with the first of two deciding own pages, in list order", async () => {
+    await runScenario(t.db, t.projectId);
+    const id = answerId(PRICE_PROMPT, "openai");
+    const groupId = t.db.select({ g: claims.groupId }).from(claims).where(eq(claims.answerId, id)).get()?.g ?? "";
+    // A second own page now also contradicts the $8 claim, with its own verified quote and value.
+    const other = t.db
+      .select({ id: groupSources.id, text: snapshots.text })
+      .from(groupSources)
+      .innerJoin(snapshots, eq(snapshots.id, groupSources.snapshotId))
+      .where(and(eq(groupSources.groupId, groupId), eq(groupSources.tier, "own"), eq(snapshots.status, "ok"), eq(groupSources.verdict, "nothing_relevant")))
+      .get();
+    if (!other?.text) throw new Error("no other own page");
+    const line = other.text.split("\n").find((l) => l.length >= 20 && l.length <= 400);
+    if (!line) throw new Error("no quotable line on the page");
+    const start = other.text.indexOf(line);
+    const value = line.slice(0, 12);
+    t.db.update(groupSources).set({ verdict: "contradicts", sourceValue: value }).where(eq(groupSources.id, other.id)).run();
+    t.db.insert(quotes).values({ groupSourceId: other.id, text: line, label: "contradicts", start, end: start + line.length, position: 0 }).run();
+    expect((await detail(id)).claims?.[0]?.pageSays?.value).toMatch(/^\$10/);
+    // Moved ahead of /pricing in the list, the other page decides first.
+    t.db.update(groupSources).set({ position: -1 }).where(eq(groupSources.id, other.id)).run();
+    expect((await detail(id)).claims?.[0]?.pageSays?.value).toBe(value);
+  });
+
   it("returns the brand's positions in the answer text and its citations with their type", async () => {
     await runScenario(t.db, t.projectId);
     const d = await detail(answerId(PRICE_PROMPT, "anthropic"));

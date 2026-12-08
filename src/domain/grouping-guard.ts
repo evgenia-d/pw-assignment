@@ -39,7 +39,7 @@ export function valueKey(value: string): string {
     .trim();
 }
 
-/** Values that only say "it has it": the fact is in the attribute, so the canonical text can't be checked for them. */
+/** Values that only say "it has it": the fact is in the attribute, so the canonical text is checked against that. */
 const PRESENCE_VALUES = new Set(["yes", "no"]);
 
 /** True for "yes"/"no" values, whose fact is in the attribute ("has a free plan"). */
@@ -59,13 +59,20 @@ export function statesValue(text: string, value: string): boolean {
   return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "u").test(t);
 }
 
+/** Negation words: a canonical text with one can flip what the group affirms, so it isn't trusted. */
+const NEGATION = /(?<![\p{L}\p{N}])(?:not|no|never|none|without|lacks?|doesn't|don't|isn't|aren't|can't|cannot|won't)(?![\p{L}\p{N}])/u;
+
 /**
- * The model's canonical text, kept only when it states the group's value; otherwise the first claim's
- * own text. The grouper must never "correct" a group (members say $8, canonical text says $10).
+ * The model's canonical text, kept only when it states the group's fact (the value, or for yes/no values the
+ * attribute) and has no negation; otherwise the first claim's own text. The grouper must never "correct" a
+ * group (members say $8, canonical text says $10; members say SAML SSO, canonical text says SCIM). A denying
+ * group always keeps its first claim's text: whether a rewrite still denies can't be checked by words.
  */
 function canonicalFor(proposed: string, first: GroupableClaim): string {
-  if (isPresenceValue(first.value)) return proposed;
-  return statesValue(proposed, first.value) ? proposed : first.text;
+  if (first.polarity === "denies") return first.text;
+  if (NEGATION.test(normalizeText(proposed).toLowerCase())) return first.text;
+  const fact = isPresenceValue(first.value) ? first.attribute : first.value;
+  return statesValue(proposed, fact) ? proposed : first.text;
 }
 
 /** What must match for two claims to share a group: polarity and value, plus the attribute when the value is yes/no. */

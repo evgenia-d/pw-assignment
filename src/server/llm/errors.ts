@@ -58,7 +58,6 @@ export function classifyError(error: unknown): ClassifiedError {
     if (status >= 400 && status < 500 && isQuota(error)) return { kind: "quota", message };
     if (status === 429) return { kind: "rate_limit", message, retryAfterMs: retryAfterMs(error.responseHeaders) };
     if (status >= 500) return { kind: "server", message, retryAfterMs: retryAfterMs(error.responseHeaders) };
-    if (status === 408) return { kind: "network", message };
     return { kind: "client", message };
   }
   if (error instanceof Error) {

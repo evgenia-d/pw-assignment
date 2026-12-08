@@ -1,9 +1,12 @@
 import "server-only";
+import { copiedErrorMessage } from "@/domain/answer-errors";
 import { and, asc, eq, inArray, notInArray } from "drizzle-orm";
 import { RECHECK_SKIPPED_STAGES, type RunStage, UNFINISHED_ANSWER_STATUSES } from "@/domain/runs";
+import { classifySource } from "@/domain/url";
 import { modelsFor } from "@/server/config/models";
 import type { Tx } from "@/server/db/client";
 import { answers, citations } from "@/server/db/schema";
+import { sourceDomainsOf } from "@/server/projects/entities";
 import type { RunContext } from "./context";
 import { latestSucceededRun } from "./latest";
 import { type StartRunResult, createRun } from "./runner";
@@ -14,13 +17,13 @@ const skipped: readonly RunStage[] = RECHECK_SKIPPED_STAGES;
 const finished = (runId: string) => and(eq(answers.runId, runId), notInArray(answers.status, [...UNFINISHED_ANSWER_STATUSES]));
 
 /**
- * Copies one run's answers into another, each with its citations and a pointer to the
+ * Copies one run's answers into another, each with its citations (tagged with the current domains) and a pointer to the
  * answer it copies. Failed and interrupted answers come along as they are, so their cells still say Failed
  * (nothing was re-asked); the stages after them only read succeeded answers. Fields are listed one by one, so a new answer column has to be
  * decided here. `extractError` isn't copied: extraction runs again. Usage columns come along: they describe that answer, and the run's
  * own cost comes from its usage rows (a Re-check makes no answer calls, so its answer cost is 0).
  */
-function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
+function copyAnswers(tx: Tx, projectId: string, fromRunId: string, toRunId: string): void {
   const source = tx
     .select()
     .from(answers)
@@ -30,6 +33,8 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
   if (source.length === 0) return;
   const ids = source.map((a) => a.id);
   const citationRows = tx.select().from(citations).where(inArray(citations.answerId, ids)).all();
+  // Tagged again with today's domains: a site added as a competitor since is no longer third-party evidence.
+  const domains = sourceDomainsOf(tx, projectId);
 
   for (const a of source) {
     const copy = tx
@@ -44,7 +49,7 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
         text: a.text,
         plainText: a.plainText,
         errorType: a.errorType,
-        errorMessage: a.errorMessage,
+        errorMessage: copiedErrorMessage(a.errorType, a.errorMessage),
         retries: a.retries,
         latencyMs: a.latencyMs,
         inputTokens: a.inputTokens,
@@ -62,7 +67,7 @@ function copyAnswers(tx: Tx, fromRunId: string, toRunId: string): void {
       .get();
     for (const c of citationRows) {
       if (c.answerId === a.id) {
-        tx.insert(citations).values({ answerId: copy.id, url: c.url, normalizedUrl: c.normalizedUrl, title: c.title, snippet: c.snippet, sourceType: c.sourceType, position: c.position }).run();
+        tx.insert(citations).values({ answerId: copy.id, url: c.url, normalizedUrl: c.normalizedUrl, title: c.title, snippet: c.snippet, sourceType: classifySource(c.normalizedUrl, domains), position: c.position }).run();
       }
     }
   }
@@ -95,7 +100,7 @@ export function startRecheck(ctx: RunContext, projectId: string): StartRunResult
         trigger: "recheck",
         modelConfig: JSON.stringify({ tier: ctx.tier, extract, group, judge, answerModels, recheckOf: source.id }),
         fill: (fillTx, runId) => {
-          copyAnswers(fillTx, source.id, runId);
+          copyAnswers(fillTx, projectId, source.id, runId);
         },
       };
     },

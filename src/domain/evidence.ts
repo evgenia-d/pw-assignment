@@ -153,7 +153,7 @@ export interface EvidencePlan {
 }
 
 /** Distinct citing answers per normalized URL, in first-cited order (Map keeps insertion order). */
-function citingAnswers(citations: readonly CitedPage[]): Map<string, Set<string>> {
+function citingAnswers(citations: readonly Pick<CitedPage, "answerId" | "normalizedUrl">[]): Map<string, Set<string>> {
   const byUrl = new Map<string, Set<string>>();
   for (const c of citations) {
     const answers = byUrl.get(c.normalizedUrl) ?? new Set<string>();
@@ -163,10 +163,50 @@ function citingAnswers(citations: readonly CitedPage[]): Map<string, Set<string>
   return byUrl;
 }
 
+/** Origin + path, no query: "/pricing?sid=abc" and "/pricing" are one page. */
+function pathKey(normalizedUrl: string): string {
+  try {
+    const u = new URL(normalizedUrl);
+    return `${u.origin}${u.pathname.replace(/\/$/, "")}`;
+  } catch {
+    return normalizedUrl;
+  }
+}
+
+/** The configured own page a citation points at: the same URL, else the only one at the same origin and path. */
+function ownPageFor(normalizedUrl: string, ownKeys: readonly string[]): string | undefined {
+  if (ownKeys.includes(normalizedUrl)) return normalizedUrl;
+  const samePath = ownKeys.filter((k) => pathKey(k) === pathKey(normalizedUrl));
+  return samePath.length === 1 ? samePath[0] : undefined;
+}
+
+/** Distinct citing answers per configured own page (same URL, or the one own page at that origin and path). */
+function ownCitedBy(citations: readonly { answerId: string; normalizedUrl: string }[], ownKeys: readonly string[]): Map<string, number> {
+  const byPage = new Map<string, Set<string>>();
+  for (const c of citations) {
+    const page = ownPageFor(c.normalizedUrl, ownKeys);
+    if (page) byPage.set(page, (byPage.get(page) ?? new Set()).add(c.answerId));
+  }
+  return new Map([...byPage].map(([page, answers]) => [page, answers.size]));
+}
+
+/**
+ * "Cited by N answers" for each of a group's checked pages, from the citations of the answers it still has:
+ * an own page counts citations of its URL or its path (as when the run planned it), a third-party page
+ * its exact URL. Used again after a prompt delete removes some of the group's answers.
+ */
+export function citedByCounts(citations: readonly { answerId: string; normalizedUrl: string }[], sources: readonly { normalizedUrl: string; tier: EvidenceTier }[]): number[] {
+  const ownKeys = sources.filter((s) => s.tier === "own").map((s) => s.normalizedUrl);
+  const own = ownCitedBy(citations, ownKeys);
+  const exact = citingAnswers(citations);
+  return sources.map((s) => (s.tier === "own" ? (own.get(s.normalizedUrl) ?? 0) : (exact.get(s.normalizedUrl)?.size ?? 0)));
+}
+
 /**
  * Which pages to fetch and which to check per group:
  * - own list = the configured pages only, the same for every group (so the judge's own-page bundle can be
- *   prompt-cached). An own-site citation counts toward the configured page it points at; an unlisted
+ *   prompt-cached). An own-site citation counts toward the configured page it points at (same URL, or the
+ *   one configured page at its origin and path, so "/pricing?sid=…" counts for "/pricing"); an unlisted
  *   own-site page (blog, changelog) isn't fetched, so an old post can't become authoritative;
  * - per group, up to 3 third-party pages (competitor sites included) cited by its answers, most-cited
  *   first, ties in first-cited order;
@@ -188,7 +228,8 @@ export function planEvidence(input: EvidencePlanInput): EvidencePlan {
 
   const groups = input.groups.map((g) => {
     const citing = citingAnswers(g.citations);
-    const own: PlannedSource[] = ownKeys.map((normalizedUrl) => ({ normalizedUrl, tier: "own", citedByCount: citing.get(normalizedUrl)?.size ?? 0 }));
+    const ownCiting = ownCitedBy(g.citations, ownKeys);
+    const own: PlannedSource[] = ownKeys.map((normalizedUrl) => ({ normalizedUrl, tier: "own", citedByCount: ownCiting.get(normalizedUrl) ?? 0 }));
 
     const firstCite = new Map<string, CitedPage>();
     // A page already on the own list is checked as own, never a second time as third-party.

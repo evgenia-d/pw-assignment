@@ -1,13 +1,16 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
+import { ANSWER_ERROR_MESSAGES, answerWarning } from "@/domain/answer-errors";
 import { toPlainText } from "@/domain/plain-text";
 import { classifySource, dedupeCitations } from "@/domain/url";
 import { eachLimited } from "@/server/concurrency";
 import { transaction } from "@/server/db/client";
-import { answers, citations, entities, projects, prompts, runs } from "@/server/db/schema";
+import { answers, citations, prompts, runs } from "@/server/db/schema";
 import { callRecorded } from "@/server/llm/recorded-call";
 import { errorDetail, log } from "@/server/log";
+import { sourceDomainsOf } from "@/server/projects/entities";
 import type { AnswerProvider } from "@/server/providers";
+import { UNREADABLE_BODY } from "@/server/providers/shared";
 import { NEXT_STAGE, type PipelineStage, type RunContext } from "@/server/runs/context";
 
 /** SPEC: ~3 concurrent calls per provider. */
@@ -15,24 +18,10 @@ const CONCURRENCY_PER_PROVIDER = 3;
 
 type AnswerRow = typeof answers.$inferSelect;
 
-const STORE_FAILED = "Couldn't store the answer";
-
-interface SourceDomains {
-  brandDomain: string;
-  competitorDomains: string[];
-}
-
-function sourceDomains(ctx: RunContext, runId: string): SourceDomains {
+function sourceDomains(ctx: RunContext, runId: string): ReturnType<typeof sourceDomainsOf> {
   const run = ctx.db.select({ projectId: runs.projectId }).from(runs).where(eq(runs.id, runId)).get();
   if (!run) throw new Error(`run ${runId} not found`);
-  const project = ctx.db.select({ domain: projects.domain }).from(projects).where(eq(projects.id, run.projectId)).get();
-  const competitorDomains = ctx.db
-    .select({ domain: entities.domain })
-    .from(entities)
-    .where(and(eq(entities.projectId, run.projectId), eq(entities.kind, "competitor")))
-    .all()
-    .flatMap((e) => (e.domain ? [e.domain] : []));
-  return { brandDomain: project?.domain ?? "", competitorDomains };
+  return sourceDomainsOf(ctx.db, run.projectId);
 }
 
 /** The cell, only while it still has the expected status, so a late result never overwrites a finished cell. */
@@ -44,7 +33,7 @@ function isCell(id: string, status: "queued" | "running") {
  * Never throws: an error on our side (storing the result, writing usage) fails this cell only, so the
  * other cells keep going and the run isn't failed while calls are still in flight.
  */
-async function answerCell(ctx: RunContext, provider: AnswerProvider, row: AnswerRow, domains: SourceDomains): Promise<void> {
+async function answerCell(ctx: RunContext, provider: AnswerProvider, row: AnswerRow, domains: ReturnType<typeof sourceDomainsOf>): Promise<void> {
   try {
     await answerOne(ctx, provider, row, domains);
   } catch (error) {
@@ -53,7 +42,7 @@ async function answerCell(ctx: RunContext, provider: AnswerProvider, row: Answer
     try {
       ctx.db
         .update(answers)
-        .set({ status: "failed", errorType: "store_failed", errorMessage: STORE_FAILED, finishedAt: ctx.now() })
+        .set({ status: "failed", errorType: "store_failed", errorMessage: ANSWER_ERROR_MESSAGES.store_failed, finishedAt: ctx.now() })
         .where(isCell(row.id, "running"))
         .run();
     } catch (writeError) {
@@ -62,7 +51,7 @@ async function answerCell(ctx: RunContext, provider: AnswerProvider, row: Answer
   }
 }
 
-async function answerOne(ctx: RunContext, provider: AnswerProvider, row: AnswerRow, domains: SourceDomains): Promise<void> {
+async function answerOne(ctx: RunContext, provider: AnswerProvider, row: AnswerRow, domains: ReturnType<typeof sourceDomainsOf>): Promise<void> {
   // Claim the cell first: one that is no longer queued (failed by the run's catch, interrupted) must not
   // cost a provider call whose result would be dropped anyway.
   const claimed = ctx.db.update(answers).set({ status: "running", startedAt: ctx.now() }).where(isCell(row.id, "queued")).run();
@@ -81,15 +70,20 @@ async function answerOne(ctx: RunContext, provider: AnswerProvider, row: AnswerR
   const costTotal = result.costMicros;
 
   if (!result.ok) {
+    // The provider's own text stays in the log: it can echo request details (a masked key).
+    log("warn", "answer.failed", { runId: row.runId, answerId: row.id, provider: provider.provider, kind: result.kind, detail: result.message });
     ctx.db
       .update(answers)
-      .set({ status: "failed", errorType: result.kind, errorMessage: result.message, retries: result.retries, latencyMs: result.latencyMs, costMicros: costTotal, finishedAt })
+      .set({ status: "failed", errorType: result.kind, errorMessage: ANSWER_ERROR_MESSAGES[result.kind], retries: result.retries, latencyMs: result.latencyMs, costMicros: costTotal, finishedAt })
       .where(isCell(row.id, "running"))
       .run();
     return;
   }
 
   const a = result.value;
+  const unreadable = a.searchError === UNREADABLE_BODY;
+  if (a.searchError !== null) log("warn", "answer.search_error", { runId: row.runId, answerId: row.id, provider: provider.provider, detail: a.searchError });
+  const warning = answerWarning({ unreadable, truncated: a.truncated, searchFailed: a.searchError !== null });
   // One row per page however it was linked; non-http(s) URLs are dropped (never rendered as links).
   const cited = dedupeCitations(a.citations);
 
@@ -100,9 +94,9 @@ async function answerOne(ctx: RunContext, provider: AnswerProvider, row: AnswerR
         status: "succeeded",
         text: a.text,
         plainText: toPlainText(a.text),
-        // A succeeded answer can still carry a warning: cut off, or the search tool failed.
-        errorType: a.truncated ? "truncated" : a.searchError ? "web_search_error" : null,
-        errorMessage: [a.truncated ? "Answer cut off at the token limit" : null, a.searchError].filter(Boolean).join("; ") || null,
+        // A succeeded answer can still carry a warning: unreadable body, cut off, or the search tool failed.
+        errorType: warning.errorType,
+        errorMessage: warning.errorMessage,
         retries: result.retries,
         latencyMs: result.latencyMs,
         inputTokens: a.usage.inputTokens,

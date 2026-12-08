@@ -1,10 +1,20 @@
 import "server-only";
-import { type UsageStep, costMicros, failedAttemptCost } from "@/domain/cost";
+import { type TokenUsage, type UsageStep, costMicros, failedAttemptCost } from "@/domain/cost";
 import type { Provider } from "@/domain/runs";
 import { priceTable } from "@/server/config/models";
 import type { Db } from "@/server/db/client";
 import { usage } from "@/server/db/schema";
 import type { AttemptRecord } from "@/server/llm/call";
+
+/** What one successful call cost, in micro-dollars (null = price unknown). The recorder scripts print it too. */
+export function callCost(provider: Provider, modelId: string, tokens: TokenUsage): number | null {
+  return costMicros(tokens, priceTable.models[modelId], priceTable.searchPerCall[provider]);
+}
+
+/** "cost $0.0123" for a recorder script's log line ("cost unknown" without a price). */
+export function costLabel(micros: number | null): string {
+  return micros === null ? "cost unknown" : `cost $${(micros / 1_000_000).toFixed(4)}`;
+}
 
 export interface UsageTarget {
   runId: string;
@@ -21,7 +31,7 @@ export interface UsageTarget {
  */
 export function recordAttempt(db: Db, target: UsageTarget, attempt: AttemptRecord, createdAt: string): number | null {
   const cost = attempt.usage
-    ? costMicros(attempt.usage, priceTable.models[target.modelId], priceTable.searchPerCall[target.provider])
+    ? callCost(target.provider, target.modelId, attempt.usage)
     : attempt.errorKind
       ? failedAttemptCost(attempt.errorKind)
       : null;

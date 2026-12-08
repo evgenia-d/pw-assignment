@@ -105,6 +105,30 @@ describe("guardGroups", () => {
     expect(groups[0]?.canonicalText).toBe("Linear's Free plan is capped at 250 issues.");
   });
 
+  it("replaces a yes/no group's canonical text that names another feature", () => {
+    const claims = [c("a", "yes", { attribute: "SAML SSO", text: "Linear supports SAML SSO." }), c("b", "yes", { attribute: "SAML SSO", text: "Linear offers SAML SSO on Enterprise." })];
+    const groups = guardGroups([{ canonicalText: "Linear supports SCIM provisioning.", claimIds: ["a", "b"] }], claims);
+    expect(groups[0]?.canonicalText).toBe("Linear supports SAML SSO.");
+  });
+
+  it("keeps a yes/no group's canonical text that names the group's attribute", () => {
+    const claims = [c("a", "yes", { attribute: "SAML SSO" }), c("b", "yes", { attribute: "SAML SSO" })];
+    const groups = guardGroups([{ canonicalText: "Linear supports SAML SSO.", claimIds: ["a", "b"] }], claims);
+    expect(groups[0]?.canonicalText).toBe("Linear supports SAML SSO.");
+  });
+
+  it("replaces a canonical text that negates what the group's claims affirm", () => {
+    const claims = [c("a", "$10"), c("b", "$10")];
+    const groups = guardGroups([{ canonicalText: "Linear Basic doesn't cost $10 per user.", claimIds: ["a", "b"] }], claims);
+    expect(groups[0]?.canonicalText).toBe(claims[0]?.text);
+  });
+
+  it("gives a group of denying claims its first claim's text, since a rewrite can drop the negation", () => {
+    const claims = [c("a", "yes", { attribute: "free plan", polarity: "denies", text: "Linear has no free plan." }), c("b", "yes", { attribute: "free plan", polarity: "denies", text: "There is no free tier." })];
+    const groups = guardGroups([{ canonicalText: "Linear has a free plan.", claimIds: ["a", "b"] }], claims);
+    expect(groups[0]?.canonicalText).toBe("Linear has no free plan.");
+  });
+
   it("takes the group's category from its first claim", () => {
     const claims = [c("a", "$10", { category: "plans_limits" }), c("b", "$10")];
     expect(guardGroups([{ canonicalText: "X", claimIds: ["a", "b"] }], claims)[0]?.category).toBe("plans_limits");

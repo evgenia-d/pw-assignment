@@ -3,16 +3,20 @@ import { aiStatement, comparisonParts, differingWords, pageStatement, splitLead 
 
 describe("aiStatement", () => {
   it("is the claimed value for a value claim", () => {
-    expect(aiStatement({ value: "$8", polarity: "affirms", canonicalText: "Linear Basic costs $8 per user per month." })).toBe("$8");
+    expect(aiStatement({ value: "$8", polarity: "affirms", canonicalText: "Linear Basic costs $8 per user per month.", sentence: "Basic is $8 per user." })).toBe("$8");
   });
 
   it("is the claim text for a yes/no claim, since 'yes' alone says nothing", () => {
-    expect(aiStatement({ value: "yes", polarity: "affirms", canonicalText: "Linear has a free plan." })).toBe("Linear has a free plan.");
-    expect(aiStatement({ value: " No ", polarity: "affirms", canonicalText: "Linear has no free plan." })).toBe("Linear has no free plan.");
+    expect(aiStatement({ value: "yes", polarity: "affirms", canonicalText: "Linear has a free plan.", sentence: "It has a free plan." })).toBe("Linear has a free plan.");
+    expect(aiStatement({ value: " No ", polarity: "affirms", canonicalText: "Linear has no free plan.", sentence: "No free plan." })).toBe("Linear has no free plan.");
   });
 
   it("is the claim text for a denial, since the bare value would read as the opposite", () => {
-    expect(aiStatement({ value: "SAML SSO", polarity: "denies", canonicalText: "Linear doesn't offer SAML SSO." })).toBe("Linear doesn't offer SAML SSO.");
+    expect(aiStatement({ value: "SAML SSO", polarity: "denies", canonicalText: "Linear doesn't offer SAML SSO.", sentence: "No SAML SSO." })).toBe("Linear doesn't offer SAML SSO.");
+  });
+
+  it("is the claim text when the value isn't in the answer's verified sentence (the extractor may have sharpened it)", () => {
+    expect(aiStatement({ value: "$8", polarity: "affirms", canonicalText: "Linear Basic costs under $10 per user.", sentence: "Basic is under $10 per user." })).toBe("Linear Basic costs under $10 per user.");
   });
 });
 

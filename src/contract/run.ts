@@ -1,8 +1,25 @@
 /** Request and response shapes of the run endpoints. */
 import { z } from "zod";
 import { ANSWER_STATUSES, PROVIDERS, RUN_STAGES, RUN_STATUSES, RUN_TRIGGERS } from "@/domain/runs";
+import { ANSWER_ERROR_TYPES } from "@/domain/answer-errors";
 
-export const errorBodySchema = z.object({ error: z.object({ code: z.string(), message: z.string() }) });
+/** Every `error.code` the API returns: one list, so a route can't invent a code the client doesn't know. */
+export const ERROR_CODES = [
+  "invalid_body",
+  "not_found",
+  "run_active",
+  "duplicate_prompt",
+  "no_prompts",
+  "no_run",
+  "not_configured",
+  "unknown_competitor",
+  "foreign_host",
+  "foreign_origin",
+  "internal",
+] as const;
+export type ErrorCode = (typeof ERROR_CODES)[number];
+
+export const errorBodySchema = z.object({ error: z.object({ code: z.enum(ERROR_CODES), message: z.string() }) });
 export type ErrorBody = z.infer<typeof errorBodySchema>;
 
 /** POST /api/projects/:id/runs. Re-check has its own endpoint (POST /api/projects/:id/recheck, no body). */
@@ -28,7 +45,7 @@ export const liveCellSchema = z.object({
   status: z.enum(ANSWER_STATUSES),
   /** When the call started ("Asking · 12s"). */
   startedAt: z.string().nullable(),
-  errorType: z.string().nullable(),
+  errorType: z.enum(ANSWER_ERROR_TYPES).nullable(),
 });
 export type LiveCell = z.infer<typeof liveCellSchema>;
 

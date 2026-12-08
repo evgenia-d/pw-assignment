@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { type CitedPage, MAX_CITED_JUDGE_CHARS, MAX_PAGE_BYTES, MAX_THIRD_PARTY_PER_GROUP, UNAVAILABLE_REASON_LABELS, checkedChars, judgedText, planEvidence, snapshotFromPage } from "./evidence";
+import { type CitedPage, MAX_CITED_JUDGE_CHARS, MAX_PAGE_BYTES, MAX_THIRD_PARTY_PER_GROUP, UNAVAILABLE_REASON_LABELS, checkedChars, citedByCounts, judgedText, planEvidence, snapshotFromPage } from "./evidence";
 import { MAX_PAGE_CHARS, MIN_PAGE_CHARS } from "./html-to-text";
 import { normalizeUrl } from "./url";
 
@@ -43,6 +43,15 @@ describe("planEvidence", () => {
     expect(plan.pages).toHaveLength(2);
     expect(plan.pages[0]?.url).toBe("https://linear.app/pricing");
     expect(plan.groups[0]?.sources[0]).toEqual({ normalizedUrl: OWN[0], tier: "own", citedByCount: 1 });
+  });
+
+  it("counts an own-site citation with another query parameter toward the configured page at that path", () => {
+    const plan = planEvidence({
+      ownUrls: OWN,
+      groups: [{ groupId: "g1", citations: [cite("a1", "https://linear.app/pricing?sid=abc", "own"), cite("a2", "https://linear.app/pricing", "own")] }],
+    });
+    expect(plan.pages).toHaveLength(2);
+    expect(plan.groups[0]?.sources[0]).toEqual({ normalizedUrl: OWN[0], tier: "own", citedByCount: 2 });
   });
 
   it(`keeps at most ${String(MAX_THIRD_PARTY_PER_GROUP)} third-party pages per group, most-cited first, ties in first-cited order`, () => {
@@ -186,5 +195,21 @@ describe("checkedChars", () => {
   it("is null when the whole page was checked", () => {
     expect(checkedChars("own", 9_000, false)).toBeNull();
     expect(checkedChars("third_party", MAX_CITED_JUDGE_CHARS, false)).toBeNull();
+  });
+});
+
+describe("citedByCounts", () => {
+  it("counts distinct answers per page: own pages by URL or path, third-party pages by exact URL", () => {
+    const citations = [
+      { answerId: "a1", normalizedUrl: "https://linear.app/pricing?sid=x" },
+      { answerId: "a2", normalizedUrl: "https://linear.app/pricing" },
+      { answerId: "a2", normalizedUrl: "https://g2.com/linear" },
+      { answerId: "a3", normalizedUrl: "https://g2.com/linear?page=2" },
+    ];
+    const sources = [
+      { normalizedUrl: "https://linear.app/pricing", tier: "own" as const },
+      { normalizedUrl: "https://g2.com/linear", tier: "third_party" as const },
+    ];
+    expect(citedByCounts(citations, sources)).toEqual([2, 1]);
   });
 });

@@ -1,10 +1,10 @@
 import "server-only";
-import { asc, count, eq, min } from "drizzle-orm";
+import { and, asc, count, eq, max, min } from "drizzle-orm";
 import type { CreateProjectInput, ProjectHeader, ProjectListResponse } from "@/contract/project";
 import { FAILED_RUN_STATUSES, type RunStatus } from "@/domain/runs";
 import { normalizeUrl } from "@/domain/url";
 import { type Db, transaction } from "@/server/db/client";
-import { answers, evidenceUrls, projects, prompts } from "@/server/db/schema";
+import { answers, evidenceUrls, projects, prompts, runs } from "@/server/db/schema";
 import { activeRun, latestFinishedRun, latestSucceededRun } from "@/server/runs/latest";
 import { insertEntity } from "./entities";
 
@@ -14,14 +14,24 @@ function isFailedStatus(status: RunStatus): status is (typeof FAILED_RUN_STATUSE
 
 export function listProjects(db: Db): ProjectListResponse {
   const rows = db.select().from(projects).orderBy(asc(projects.createdAt)).all();
+  // Each project's newest succeeded run, in one query (runs_project_status_created_idx).
+  const latest = db
+    .select({ projectId: runs.projectId, createdAt: max(runs.createdAt).as("latest_created_at") })
+    .from(runs)
+    .where(eq(runs.status, "succeeded"))
+    .groupBy(runs.projectId)
+    .as("latest");
+  const finished = new Map(
+    db
+      .select({ projectId: runs.projectId, finishedAt: runs.finishedAt })
+      .from(runs)
+      .innerJoin(latest, and(eq(latest.projectId, runs.projectId), eq(latest.createdAt, runs.createdAt)))
+      .where(eq(runs.status, "succeeded"))
+      .all()
+      .map((r) => [r.projectId, r.finishedAt]),
+  );
   return {
-    projects: rows.map((p) => ({
-      id: p.id,
-      name: p.name,
-      websiteUrl: p.websiteUrl,
-      domain: p.domain,
-      lastRunAt: latestSucceededRun(db, p.id)?.finishedAt ?? null,
-    })),
+    projects: rows.map((p) => ({ id: p.id, name: p.name, websiteUrl: p.websiteUrl, domain: p.domain, lastRunAt: finished.get(p.id) ?? null })),
   };
 }
 

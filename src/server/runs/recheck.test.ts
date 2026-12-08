@@ -109,6 +109,22 @@ describe("startRecheck", () => {
     expect(copied.length).toBeGreaterThan(0);
   });
 
+  it("tags each copied citation with the current domains (a site added as a competitor since counts as one)", async () => {
+    const { ctx } = setup();
+    await runOnce(ctx);
+    const s = getSettings(t.db, t.projectId);
+    if (!s) throw new Error("no project");
+    const { name, websiteUrl, otherNames, competitors, evidenceUrls } = s;
+    const withReviews = [...competitors, { name: "Reviews", domain: "reviews.example", otherNames: [] }];
+    const saved = updateSettings(t.db, t.projectId, updateSettingsRequestSchema.parse({ name, websiteUrl, otherNames, competitors: withReviews, evidenceUrls }), NOW);
+    if (!saved.ok) throw new Error(saved.code);
+    const runId = await recheck(ctx);
+    const ids = answersOf(runId).map((a) => a.id);
+    const review = t.db.select({ sourceType: citations.sourceType }).from(citations).where(and(inArray(citations.answerId, ids), eq(citations.normalizedUrl, "https://reviews.example/linear"))).all();
+    expect(review.length).toBeGreaterThan(0);
+    expect(review.every((c) => c.sourceType === "competitor")).toBe(true);
+  });
+
   it("recounts mentions with the current names instead of copying them", async () => {
     const { ctx } = setup();
     await runOnce(ctx);

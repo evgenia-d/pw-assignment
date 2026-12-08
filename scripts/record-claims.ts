@@ -23,6 +23,7 @@ import { createAnthropicCheckLlm } from "@/server/llm/check-model";
 import { extractRequest } from "@/server/prompts/extract";
 import { groupRequest } from "@/server/prompts/group";
 import { RESPONSE_PARSERS } from "@/server/providers/parsers";
+import { callCost, costLabel } from "@/server/usage";
 
 const SCRIPT = "scripts/record-claims.ts";
 const ANSWERS = "fixtures/answers";
@@ -77,7 +78,7 @@ await Promise.all(
       }
       const verified = verifyClaims(a.plainText, parsed.data.claims, aliases);
       allClaims.push(...verified.claims.map((c) => ({ ...c, source: a.file })));
-      console.log(`${a.file}: ${String(parsed.data.claims.length)} claims, ${String(verified.rejected)} rejected, ${String(verified.capped)} capped`);
+      console.log(`${a.file}: ${String(parsed.data.claims.length)} claims, ${String(verified.rejected)} rejected, ${String(verified.capped)} capped, ${costLabel(callCost("anthropic", models.extract.modelId, usage))}`);
     } catch (error) {
       console.error(`${a.file} failed: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -104,5 +105,5 @@ if (!parsed.success) {
   console.error("grouping output doesn't match the schema");
 } else {
   const guarded = guardGroups(parsed.data.groups, input.map((c) => ({ ...c, category: "other" as const })));
-  console.log(`grouping: ${String(input.length)} claims → ${String(parsed.data.groups.length)} groups → ${String(guarded.length)} after the guard; ${String(usage.outputTokens)} output tokens`);
+  console.log(`grouping: ${String(input.length)} claims → ${String(parsed.data.groups.length)} groups → ${String(guarded.length)} after the guard; ${String(usage.outputTokens)} output tokens, ${costLabel(callCost("anthropic", models.group.modelId, usage))}`);
 }
