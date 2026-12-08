@@ -5,6 +5,7 @@ import { FAILED_RUN_STATUSES, type RunStatus } from "@/domain/runs";
 import { normalizeUrl } from "@/domain/url";
 import { type Db, transaction } from "@/server/db/client";
 import { answers, evidenceUrls, projects, prompts, runs } from "@/server/db/schema";
+import { listedClaimGroupCount } from "@/server/claims";
 import { activeRun, latestFinishedRun, latestSucceededRun } from "@/server/runs/latest";
 import { insertEntity } from "./entities";
 
@@ -84,6 +85,7 @@ export function getProjectHeader(db: Db, projectId: string): ProjectHeader | nul
       recordedAt: shown.recordedAt,
       succeeded: byStatus.find((r) => r.status === "succeeded")?.n ?? 0,
       total: byStatus.reduce((sum, r) => sum + r.n, 0),
+      claimCount: listedClaimGroupCount(db, shown.id),
     };
   }
 

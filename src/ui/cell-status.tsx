@@ -82,10 +82,19 @@ function Content({ view, now }: { view: CellView; now: number }) {
 
 /**
  * One prompt × model cell: quiet (a faint check) unless something is wrong. A cell with an answer is a
- * button that opens it; `label` is its full accessible name.
+ * button that opens it; `label` is its full accessible name, `hint` its hover text.
  */
-export function CellStatus({ view, label, now, selected, onOpen }: { view: CellView; label: string; now: number; selected: boolean; onOpen: (() => void) | null }) {
+export function CellStatus({ view, label, hint, now, selected, onOpen }: { view: CellView; label: string; hint: string | null; now: number; selected: boolean; onOpen: (() => void) | null }) {
   const base = "flex min-h-11 flex-1 items-center px-3 py-2 text-left";
+  // The hint sits on a wrapper: on the labelled element itself, screen readers would read it after the label.
+  return (
+    <span title={hint ?? undefined} className="flex flex-1">
+      <Inner view={view} label={label} now={now} selected={selected} onOpen={onOpen} base={base} />
+    </span>
+  );
+}
+
+function Inner({ view, label, now, selected, onOpen, base }: { view: CellView; label: string; now: number; selected: boolean; onOpen: (() => void) | null; base: string }) {
   if (!onOpen) {
     return (
       <span className={base} aria-label={label} role="img">

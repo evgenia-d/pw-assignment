@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PromptCell, PromptRow } from "@/contract/prompts";
 import { promptsHref } from "@/ui/links";
-import { cellLabel, liveCellView, parsePromptFilters, shownCellView, tableSections } from "./table";
+import { cellHint, cellLabel, liveCellView, parsePromptFilters, shownCellView, tableSections } from "./table";
 
 const cell = (over: Partial<PromptCell> = {}): PromptCell => ({ provider: "anthropic", answerId: "a1", status: "succeeded", errorType: null, mentionsBrand: true, conflicting: 0, ...over });
 const row = (id: string, position: number, cells: PromptCell[], text = `Prompt ${id} about Linear`): PromptRow => ({ id, text, position, namesBrand: true, cells });
@@ -44,6 +44,14 @@ describe("cellLabel", () => {
     expect(cellLabel({ kind: "not_run" }, "GPT", 0)).toBe("GPT: not run yet");
     expect(cellLabel({ kind: "unknown", answerId: "a" }, "GPT", 0)).toBe("GPT answer: brand mention unknown until the next run. Open answer");
     expect(cellLabel({ kind: "asking", answerId: "a", startedAt: "2026-12-06T10:00:00.000Z" }, "GPT", Date.parse("2026-12-06T10:00:12.000Z"))).toBe("GPT: asking, 12s");
+  });
+});
+
+describe("cellHint", () => {
+  it("explains only the cells shown as a bare icon or dash", () => {
+    expect(cellHint({ kind: "ok", answerId: "a" }, "Linear")).toBe("Mentions Linear, no conflicting claims");
+    expect(cellHint({ kind: "unknown", answerId: "a" }, "Linear")).toBe("Mention unknown until the next run (Linear's names changed)");
+    expect(cellHint({ kind: "conflicting", answerId: "a", n: 2 }, "Linear")).toBeNull();
   });
 });
 

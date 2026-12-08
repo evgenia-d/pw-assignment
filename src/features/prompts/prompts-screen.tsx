@@ -1,5 +1,5 @@
 "use client";
-import { Check, Plus, Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ import { RowMenu } from "@/ui/row-menu";
 import { useApi } from "@/ui/use-api";
 import { AnswerSheet, type SheetModel } from "./answer-sheet";
 import { DeletePromptDialog, PromptFormDialog } from "./prompt-dialogs";
-import { PROMPT_PARAMS, SHOW_LABELS, type TableSection, cellLabel, liveCellView, parsePromptFilters, shownCellView, tableSections } from "./table";
+import { PROMPT_PARAMS, SHOW_LABELS, type TableSection, cellHint, cellLabel, liveCellView, parsePromptFilters, shownCellView, tableSections } from "./table";
 
 /** The Add prompt button (toolbar or empty state; one of them is on screen): focus lands there after deleting the last row. */
 const ADD_PROMPT_ID = "add-prompt";
@@ -307,6 +307,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
                                 view={view}
                                 now={now}
                                 label={`${row.text}. ${cellLabel(view, PROVIDER_LABELS[c.provider], now)}`}
+                                hint={cellHint(view, body.brand.name)}
                                 selected={answerId !== null && answerId === filters.answer}
                                 onOpen={
                                   answerId
@@ -348,17 +349,10 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
             )}
           </table>
         </div>
-        {body.run || live ? (
-          <p className="flex flex-wrap gap-x-4 gap-y-1 border-t px-4 py-2.5 text-[12px] text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="size-3.5 text-muted-foreground/70" aria-hidden="true" />
-              {live ? "Answered" : `Mentions ${body.brand.name}, no conflicting claims`}
-            </span>
-            {!live && body.prompts.some((p) => p.cells.some((c) => shownCellView(c).kind === "unknown")) ? (
-              <span>— Mention unknown until the next run ({body.brand.name}&apos;s names changed)</span>
-            ) : null}
-            <span>{live ? "Answers can be opened as they arrive. Mentions and claims appear on this table when the run finishes." : "Click any answer to read it"}</span>
-          </p>
+        {live ? (
+          <p className="border-t px-4 py-2.5 text-[12px] text-muted-foreground">Answers can be opened as they arrive. Mentions and claims appear on this table when the run finishes.</p>
+        ) : body.run && body.prompts.some((p) => p.cells.some((c) => shownCellView(c).kind === "unknown")) ? (
+          <p className="border-t px-4 py-2.5 text-[12px] text-muted-foreground">— Mention unknown until the next run ({body.brand.name}&apos;s names changed)</p>
         ) : null}
       </section>
 

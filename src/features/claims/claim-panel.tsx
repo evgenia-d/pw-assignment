@@ -62,15 +62,14 @@ function SourceRow({ source, group, brandDomain, onSnapshot, showValue = false, 
   // quote it explains, never as a row's only content.
   const rationale = source.rationale && quotes.length > 0 ? <p className="text-[12px] italic text-muted-foreground">Checker&apos;s note: {source.rationale}</p> : null;
   if (deciding) {
-    // "Decided by": the page first, its verdict on the right, the deciding quote tinted below (canvas Claims2).
+    // "Decided by": verdict first, then the page, as in the rows below; the deciding quote full width and tinted
+    // (a two-column row would squeeze it).
     return (
       <li className="flex flex-col gap-2.5 border-t border-muted py-2.5 text-[13px] first:border-t-0">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="flex min-w-0 flex-wrap items-center gap-x-2">
-            <SourceLink page={source} quote={quotes[0]?.text} className={cn("max-w-full", URL_TEXT)} />
-            {showValue && source.sourceValue ? <span className="font-medium">says {source.sourceValue}</span> : null}
-          </span>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
           <VerdictLabel verdict={verdict} />
+          <SourceLink page={source} quote={quotes[0]?.text} className={cn("max-w-full", URL_TEXT)} />
+          {showValue && source.sourceValue ? <span className="font-medium">says {source.sourceValue}</span> : null}
         </div>
         {notes.length > 0 ? <p className="text-[12px] text-muted-foreground">{notes.join(" · ")}</p> : null}
         {quoteList}

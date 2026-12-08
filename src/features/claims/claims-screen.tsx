@@ -50,10 +50,21 @@ function SnapshotLoader({ target, onClose }: { target: SnapshotTarget; onClose: 
   return <SnapshotDialog page={target.source} quote={target.quote} state={state} onClose={onClose} />;
 }
 
-function Footer({ run, brandName }: { run: NonNullable<ClaimsResponse["run"]>; brandName: string }) {
+const RECHECK_HINT = "Checks the stored answers against the site again. Doesn't ask the AI models again: to see whether their answers changed, use Run now.";
+
+/** What the checker threw away, beside Re-check: shows that nothing unverified reaches the screen. The why is in each title. */
+function Discarded({ run, brandName }: { run: NonNullable<ClaimsResponse["run"]>; brandName: string }) {
+  const rejected = `not in the answer or not about ${brandName}`;
+  const dropped = "not found on the page";
   return (
     <p className="text-[12px] text-muted-foreground">
-      {plural(run.claimsRejected, "claim")} rejected (not in the answer or not about {brandName}) · {plural(run.quotesDropped, "quote")} dropped (not found on the page)
+      <span title={`Rejected: ${rejected}`}>
+        {plural(run.claimsRejected, "claim")} rejected<span className="sr-only"> ({rejected})</span>
+      </span>
+      {" · "}
+      <span title={`Dropped: ${dropped}`}>
+        {plural(run.quotesDropped, "quote")} dropped<span className="sr-only"> ({dropped})</span>
+      </span>
     </p>
   );
 }
@@ -118,6 +129,7 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
   const [snapshot, setSnapshot] = useState<SnapshotTarget | null>(null);
   const filters = parseFilters(params);
   const needsUpdateHintId = useId();
+  const recheckHintId = useId();
 
   const setParam = (key: Parameters<typeof withFilter>[1], value: string | null) => {
     const qs = withFilter(params, key, value).toString();
@@ -233,10 +245,16 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
           ) : null}
         </div>
         <div className="flex items-center gap-2.5">
-          <p className="max-w-[300px] text-right text-[12px] text-muted-foreground">Uses stored answers, re-reads the site. To see whether AI answers changed, use Run now.</p>
-          <Button variant="outline" size="sm" className="h-8" onClick={recheck} disabled={busy}>
-            Re-check claims
-          </Button>
+          <Discarded run={run} brandName={brand.name} />
+          {/* The title sits on a wrapper: a disabled button shows no tooltip. */}
+          <span title={RECHECK_HINT} className="inline-flex">
+            <Button variant="outline" size="sm" className="h-8" onClick={recheck} disabled={busy} aria-describedby={recheckHintId}>
+              Re-check claims
+            </Button>
+          </span>
+          <span id={recheckHintId} className="sr-only">
+            {RECHECK_HINT}
+          </span>
         </div>
       </div>
 
@@ -294,7 +312,6 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
         </div>
       )}
 
-      <Footer run={run} brandName={brand.name} />
       {snapshot ? (
         <SnapshotLoader
           key={`${snapshot.source.snapshotId}:${snapshot.quote.id}`}

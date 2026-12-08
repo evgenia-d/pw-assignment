@@ -1,5 +1,5 @@
 import "server-only";
-import { asc, eq, inArray } from "drizzle-orm";
+import { asc, countDistinct, eq, inArray } from "drizzle-orm";
 import type { ClaimGroupView, ClaimMention, ClaimsResponse, SnapshotResponse, SourceView } from "@/contract/claims";
 import { type GroupVerdicts, groupVerdicts, verifyStoredSource } from "@/domain/claim-view";
 import type { CheckStatus } from "@/domain/claims";
@@ -152,6 +152,21 @@ function claimMentionsOf(members: readonly ClaimRow[], answerById: Map<string, A
  * re-verified against the stored page text), Decided by, own pages that disagree, and its mentions.
  * Null for an unknown project.
  */
+/**
+ * How many groups getClaims lists for a run (the Claims tab count), without re-verifying any quote. Must
+ * follow getClaims' skip rule: a group with no claims left isn't listed.
+ */
+export function listedClaimGroupCount(db: Db, runId: string): number {
+  return (
+    db
+      .select({ n: countDistinct(claims.groupId) })
+      .from(claims)
+      .innerJoin(claimGroups, eq(claimGroups.id, claims.groupId))
+      .where(eq(claimGroups.runId, runId))
+      .get()?.n ?? 0
+  );
+}
+
 export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
   const project = db.select({ domain: projects.domain }).from(projects).where(eq(projects.id, projectId)).get();
   if (!project) return null;
@@ -199,7 +214,7 @@ export function getClaims(db: Db, projectId: string): ClaimsResponse | null {
   const groups = groupRows.flatMap((g): ClaimGroupView[] => {
     const members = claimsByGroup.get(g.id) ?? [];
     const first = members[0];
-    // A group with no claims left (e.g. its answer was deleted) has nothing to show.
+    // A group with no claims left (e.g. its answer was deleted) has nothing to show. listedClaimGroupCount follows this rule.
     if (!first) return [];
     const { pages, verdicts } = checked.get(g.id) ?? { pages: [], verdicts: verdictsOf(g, []) };
 

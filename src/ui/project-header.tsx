@@ -68,7 +68,7 @@ export function ProjectHeader({ header, tab, running, starting, onRunNow, now }:
   const tabs: { id: ProjectTab; label: string; href: string; count?: number }[] = [
     { id: "overview", label: "Overview", href: `/projects/${header.id}` },
     { id: "prompts", label: "Prompts", href: `/projects/${header.id}/prompts`, count: header.promptCount },
-    { id: "claims", label: "Claims", href: `/projects/${header.id}/claims` },
+    { id: "claims", label: "Claims", href: `/projects/${header.id}/claims`, count: header.shownRun?.claimCount },
   ];
   const p = running ? progress(running.status) : null;
 
@@ -135,7 +135,8 @@ export function ProjectHeader({ header, tab, running, starting, onRunNow, now }:
               )}
             >
               {t.label}
-              {t.count !== undefined ? <span className="ml-1 text-xs text-muted-foreground">{t.count}</span> : null}
+              {/* The space keeps screen readers from reading "Claims3". */}
+              {t.count !== undefined ? <span className="ml-1 text-xs text-muted-foreground">{` ${String(t.count)}`}</span> : null}
             </Link>
           ))}
         </nav>

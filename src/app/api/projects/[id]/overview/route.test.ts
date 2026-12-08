@@ -2,13 +2,15 @@ import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { overviewResponseSchema } from "@/contract/overview";
 import type { Db } from "@/server/db/client";
-import { projects, runs, usage } from "@/server/db/schema";
+import { getClaims } from "@/server/claims";
+import { projects, prompts, runs, usage } from "@/server/db/schema";
 import { getProjectHeader } from "@/server/projects/projects";
+import { deletePrompt } from "@/server/projects/prompts";
 import { startRecheck } from "@/server/runs/recheck";
 import { startRun } from "@/server/runs/runner";
 import { waitForRun } from "@/server/runs/registry";
 import { type TestDb, answer, fakeProvider, httpError, seededTestDb, testContext } from "@/server/testing/helpers";
-import { runScenario } from "@/server/testing/scenario";
+import { PRICE_PROMPT, runScenario } from "@/server/testing/scenario";
 import { GET } from "./route";
 
 const g = globalThis as typeof globalThis & { __promptwatchDb?: Db };
@@ -170,6 +172,21 @@ describe("project header", () => {
   it("counts the shown run's successful and total answers", async () => {
     await runOnce();
     expect(getProjectHeader(t.db, t.projectId)?.shownRun).toMatchObject({ succeeded: 8, total: 16 });
+  });
+
+  it("counts the shown run's claims as the Claims tab lists them", async () => {
+    await runScenario(t.db, t.projectId);
+    expect(getProjectHeader(t.db, t.projectId)?.shownRun?.claimCount).toBe(getClaims(t.db, t.projectId)?.groups.length);
+  });
+
+  it("stops counting the claims of a deleted prompt", async () => {
+    await runScenario(t.db, t.projectId);
+    const price = t.db.select({ id: prompts.id }).from(prompts).where(eq(prompts.text, PRICE_PROMPT)).get();
+    if (!price) throw new Error("no price prompt");
+    deletePrompt(t.db, price.id, "2026-12-08T00:00:00.000Z");
+    const listed = getClaims(t.db, t.projectId)?.groups.length;
+    expect(listed).toBeLessThan(3);
+    expect(getProjectHeader(t.db, t.projectId)?.shownRun?.claimCount).toBe(listed);
   });
 
   it("names a failed first run and its reason, with no run to show", () => {

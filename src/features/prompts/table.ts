@@ -57,6 +57,20 @@ export function cellLabel(view: CellView, model: string, now: number): string {
   }
 }
 
+/** Hover text for the quiet cells, whose icon alone doesn't say what it means; null when the cell's text does. */
+export function cellHint(view: CellView, brandName: string): string | null {
+  switch (view.kind) {
+    case "answered":
+      return "Answered. Mentions and claims appear when the run finishes";
+    case "ok":
+      return `Mentions ${brandName}, no conflicting claims`;
+    case "unknown":
+      return `Mention unknown until the next run (${brandName}'s names changed)`;
+    default:
+      return null;
+  }
+}
+
 export interface PromptFilters {
   show: ShowFilter;
   /** Search text. */

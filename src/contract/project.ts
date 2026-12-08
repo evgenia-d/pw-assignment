@@ -148,6 +148,8 @@ export const projectHeaderSchema = z.object({
       recordedAt: z.string().nullable(),
       succeeded: z.number().int(),
       total: z.number().int(),
+      /** Claims the Claims tab lists for this run (its tab count). */
+      claimCount: z.number().int(),
     })
     .nullable(),
   /** The newest finished run when it failed or was interrupted after the shown one. */
