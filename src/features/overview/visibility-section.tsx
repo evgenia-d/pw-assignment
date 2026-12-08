@@ -7,6 +7,7 @@ import { type Share, type VisibilityMode, formatShare, sharePercent } from "@/do
 import { cn } from "@/lib/utils";
 import { plural } from "@/ui/format";
 import { PROVIDER_LABELS } from "@/ui/labels";
+import { InfoNote } from "@/ui/info-note";
 import { visibilityHeadline } from "./headline";
 
 type Visibility = NonNullable<OverviewResponse["visibility"]>;
@@ -81,7 +82,7 @@ export function VisibilitySection({ projectId, visibility, mode, onModeChange }:
           <h2 id="vis-h" className="text-[15px] font-semibold">
             Visibility
           </h2>
-          <p className="text-[15px] leading-[22px]">{visibilityHeadline(set, names, visibility.brandId, mode)}</p>
+          <InfoNote>{visibilityHeadline(set, names, visibility.brandId, mode)}</InfoNote>
         </div>
         <ModeToggle mode={mode} onChange={onModeChange} />
       </div>

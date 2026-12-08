@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /*
- * Design tokens (plans/DESIGN-HANDOFF.md): zinc neutrals, outcome colors, warning yellow, brand highlight blue.
+ * Design tokens (plans/DESIGN-HANDOFF.md): zinc neutrals, outcome colors, warning yellow, brand highlight blue,
+ * info blue (paler than the highlight, for "how to read this" notes).
  * Raw colors live only here; components use the token classes (bg-background, text-outcome-confirmed, ...).
  * Names follow shadcn/ui's convention so its primitives pick them up in Slice 3.
  */
@@ -36,6 +37,8 @@
   --warning-bg: #fefce8;
   --hedge: #a16207;
   --brand-highlight: #dbeafe;
+  --info: #1e40af;
+  --info-bg: #eff6ff;
 }
 
 @theme inline {
@@ -68,6 +71,8 @@
   --color-warning-bg: var(--warning-bg);
   --color-hedge: var(--hedge);
   --color-brand-highlight: var(--brand-highlight);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
