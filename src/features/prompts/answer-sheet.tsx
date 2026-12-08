@@ -9,38 +9,25 @@ import { type UnderlineKind, answerSegments } from "@/domain/answer-segments";
 import type { Provider } from "@/domain/runs";
 import { cn } from "@/lib/utils";
 import { ErrorCard } from "@/ui/error-card";
-import { dateTime, hostOf, plural } from "@/ui/format";
+import { dateTime, plural } from "@/ui/format";
 import { PROVIDER_LABELS, SOURCE_TYPE_LABELS, failureLabel } from "@/ui/labels";
 import { claimsHref } from "@/ui/links";
 import { ModalDialog } from "@/ui/modal-dialog";
 import { SourceLink } from "@/ui/source-link";
 import { OUTCOME_ORDER, outcomeStatus } from "@/ui/status-map";
 import type { ApiState } from "@/ui/use-api";
-
-/** Longest page value shown inline ("linear.app says $10"); a longer one reads "linear.app disagrees". */
-const MAX_INLINE_VALUE = 60;
+import { claimNote } from "./lines";
 
 const UNDERLINE_CLASS: Record<UnderlineKind, string> = {
   conflicting: "underline decoration-wavy decoration-outcome-conflicting decoration-[1.5px] underline-offset-4",
   inconclusive: "underline decoration-dotted decoration-outcome-inconclusive decoration-2 underline-offset-4",
 };
 
-function claimNote(c: AnswerClaim): string {
-  if (c.status === "conflicting") {
-    if (!c.pageSays) return "A checked page disagrees";
-    const host = hostOf(c.pageSays.url);
-    return c.pageSays.value && c.pageSays.value.length <= MAX_INLINE_VALUE ? `${host} says ${c.pageSays.value}` : `${host} disagrees`;
-  }
-  if (c.status === "inconclusive") return c.sourcesDisagree ? "Third-party pages disagree" : "Not stated on any checked page";
-  if (c.status === "check_failed") return "Couldn't check this claim";
-  return "";
-}
-
 function claimHref(projectId: string, c: AnswerClaim): string {
   return claimsHref(projectId, { outcome: c.status, claim: c.groupId });
 }
 
-function ClaimLink({ projectId, claim, note }: { projectId: string; claim: AnswerClaim; note: boolean }) {
+function ClaimLink({ projectId, claim, note }: { projectId: string; claim: AnswerClaim; note: string | null }) {
   const s = outcomeStatus[claim.status];
   const Icon = s.icon;
   return (
@@ -51,7 +38,7 @@ function ClaimLink({ projectId, claim, note }: { projectId: string; claim: Answe
           <span className="sr-only">{s.label}: </span>
           {claim.text}
         </span>
-        {note ? <span className={cn("col-start-2 text-[12.5px]", claim.status === "conflicting" ? s.textClass : "text-muted-foreground")}>{claimNote(claim)}</span> : null}
+        {note ? <span className={cn("col-start-2 text-[12.5px]", claim.status === "conflicting" ? s.textClass : "text-muted-foreground")}>{note}</span> : null}
       </Link>
     </li>
   );
@@ -76,7 +63,7 @@ function ClaimsSection({ detail, claims }: { detail: AnswerDetail; claims: Answe
       {problems.length > 0 ? (
         <ul>
           {problems.map((c) => (
-            <ClaimLink key={c.groupId} projectId={detail.projectId} claim={c} note />
+            <ClaimLink key={c.groupId} projectId={detail.projectId} claim={c} note={claimNote(c, detail.brand.domain)} />
           ))}
         </ul>
       ) : null}
@@ -96,7 +83,7 @@ function ClaimsSection({ detail, claims }: { detail: AnswerDetail; claims: Answe
           {showConfirmed ? (
             <ul>
               {confirmed.map((c) => (
-                <ClaimLink key={c.groupId} projectId={detail.projectId} claim={c} note={false} />
+                <ClaimLink key={c.groupId} projectId={detail.projectId} claim={c} note={null} />
               ))}
             </ul>
           ) : null}
@@ -145,8 +132,7 @@ function Body({ detail }: { detail: AnswerDetail }) {
           Failed · {failureLabel(detail.status, detail.errorType)}
         </p>
         <p className="text-[12.5px] text-muted-foreground">
-          {detail.retries > 0 ? `Retried ${plural(detail.retries, "time")}` : "Not retried"}
-          {detail.finishedAt ? ` · ${dateTime(detail.finishedAt)}` : ""} · Run now asks again.
+          {detail.retries > 0 ? `Retried ${plural(detail.retries, "time")}` : "Not retried"} · Run now asks again.
         </p>
       </div>
     );
@@ -215,7 +201,7 @@ export interface SheetModel {
  */
 export function AnswerSheet({ state, models, current, onSwitch, onClose }: { state: ApiState<AnswerDetail> & { retry: () => void }; models: readonly SheetModel[]; current: Provider; onSwitch: (answerId: string) => void; onClose: () => void }) {
   return (
-    <ModalDialog labelledBy="answer-title" onClose={onClose} className="m-0 ml-auto h-dvh max-h-none w-[min(560px,100%)] overflow-y-auto rounded-none border-y-0 border-r-0 backdrop:bg-foreground/10">
+    <ModalDialog labelledBy="answer-title" onClose={onClose} className="m-0 ml-auto h-dvh max-h-none w-[min(560px,100%)] overflow-y-auto overscroll-contain rounded-none border-y-0 border-r-0 backdrop:bg-foreground/10">
       {(close) => (
         <>
           <header className="flex flex-col gap-2.5 border-b px-6 pb-3.5 pt-4">

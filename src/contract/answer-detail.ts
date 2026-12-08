@@ -15,6 +15,8 @@ export const answerClaimSchema = z.object({
   status: z.enum(GROUP_STATUSES),
   /** Inconclusive because third-party pages disagree among themselves (the own site is silent). */
   sourcesDisagree: z.boolean(),
+  /** Conflicting with the brand's own pages disagreeing among themselves (Needs update). */
+  needsUpdate: z.boolean(),
   /** Offsets into `plainText` of this answer's claims in the group, bounds-checked. */
   spans: z.array(spanSchema),
   /** For Conflicting: the page that decided it and its value ("linear.app says $10"); value null = no short value. */

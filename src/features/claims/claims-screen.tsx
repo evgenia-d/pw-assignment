@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { type ClaimsResponse, type QuoteView, type SourceView, claimsResponseSchema, snapshotResponseSchema } from "@/contract/claims";
 import { CLAIM_CATEGORIES } from "@/domain/claims";
+import { NoRunState } from "@/features/project/no-run-state";
 import { useProjectRun } from "@/features/project/run-context";
 import { EmptyState } from "@/ui/empty-state";
 import { ErrorCard } from "@/ui/error-card";
@@ -91,7 +92,7 @@ function FilterSelect({ label, allLabel, value, options, onChange }: { label: st
 }
 
 export function ClaimsScreen({ projectId }: { projectId: string }) {
-  const { activeRunId, resultsVersion, runNow, recheck, starting } = useProjectRun();
+  const { activeRunId, resultsVersion, recheck, starting } = useProjectRun();
   const claims = useApi(`/api/projects/${projectId}/claims`, claimsResponseSchema, resultsVersion);
   const router = useRouter();
   const pathname = usePathname();
@@ -113,17 +114,7 @@ export function ClaimsScreen({ projectId }: { projectId: string }) {
   if (!run) {
     return (
       <section className="rounded-[10px] border bg-card">
-        <EmptyState
-          title="Run your prompts to see which facts AI answers get right"
-          description={activeRunId ? "The first run is in progress; claims appear here when it finishes." : undefined}
-          action={
-            activeRunId ? null : (
-              <Button onClick={runNow} disabled={starting}>
-                Run now
-              </Button>
-            )
-          }
-        />
+        <NoRunState title="Run your prompts to see which facts AI answers get right" waiting="The first run is in progress; claims appear here when it finishes." />
       </section>
     );
   }

@@ -40,7 +40,7 @@ function answerClaims(db: Db, answerId: string, plainText: string | null): Answe
     const group = checked.get(groupId);
     const first = members[0];
     if (!group || !first) return [];
-    const { status, decidedBy, sourcesDisagree } = group.verdicts;
+    const { status, decidedBy, sourcesDisagree, needsUpdate } = group.verdicts;
     const decider = status === "conflicting" ? group.pages.find((p) => p.view.id === decidedBy[0])?.view : undefined;
     return [
       {
@@ -48,6 +48,7 @@ function answerClaims(db: Db, answerId: string, plainText: string | null): Answe
         text: first.text,
         status,
         sourcesDisagree,
+        needsUpdate,
         spans: members.map((c) => ({ start: c.spanStart, end: c.spanEnd })),
         pageSays: decider ? { url: pageLink(decider) ?? decider.url, value: pageStatement(decider, "conflicting") } : null,
       },

@@ -4,6 +4,8 @@ import type { RunStatusResponse } from "@/contract/run";
 
 export interface ProjectRun {
   projectId: string;
+  /** Prompts in the project (server-rendered header; refreshed after a prompt is added or deleted). */
+  promptCount: number;
   /** The queued or running run, if any. */
   activeRunId: string | null;
   /** The active run's latest poll (null until it answers, and when no run is active): header progress and live Prompts cells. */

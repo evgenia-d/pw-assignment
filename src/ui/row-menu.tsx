@@ -1,6 +1,6 @@
 "use client";
 import { Ellipsis } from "lucide-react";
-import { type KeyboardEvent, useEffect, useId, useRef, useState } from "react";
+import { type KeyboardEvent, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
 export interface MenuItem {
   label: string;
@@ -8,25 +8,58 @@ export interface MenuItem {
   destructive?: boolean;
 }
 
+/** Gap between the ⋯ button and its menu, in px. */
+const GAP = 4;
+
+/**
+ * Where the menu goes: under the button, right edges aligned, or above it when it doesn't fit below the
+ * viewport. Fixed to the viewport, so a scrolling or clipping parent (the table's overflow wrapper) can't
+ * cut it off.
+ */
+function placeMenu(menu: HTMLElement, button: DOMRect): void {
+  // clientWidth/Height leave out a classic (always-visible) scrollbar; innerWidth would shift the menu left by it.
+  const viewport = document.documentElement;
+  const below = button.bottom + GAP + menu.offsetHeight <= viewport.clientHeight;
+  menu.style.top = `${String(below ? button.bottom + GAP : Math.max(GAP, button.top - GAP - menu.offsetHeight))}px`;
+  menu.style.right = `${String(viewport.clientWidth - button.right)}px`;
+}
+
 /**
  * A "⋯" button with a small menu of actions. Opens with focus on the first item; arrow keys move between
- * items; Escape, Tab out or a click elsewhere closes it.
+ * items; Escape, Tab out, a click elsewhere, scrolling or resizing closes it.
  */
-export function RowMenu({ label, items }: { label: string; items: readonly MenuItem[] }) {
+export function RowMenu({ label, items, buttonId }: { label: string; items: readonly MenuItem[]; buttonId?: string }) {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const id = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
+  // Placed before paint, so the menu never shows in the wrong place for a frame.
+  useLayoutEffect(() => {
+    if (open && buttonRef.current && menuRef.current) placeMenu(menuRef.current, buttonRef.current.getBoundingClientRect());
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
-    rootRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus();
+    // preventScroll: a scroll would close the menu (below).
+    rootRef.current?.querySelector<HTMLElement>('[role="menuitem"]')?.focus({ preventScroll: true });
     const onPointer = (e: PointerEvent) => {
       if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
     };
+    // A fixed menu would drift away from its row; close it instead, and keep focus off <body>.
+    const onMove = (e: Event) => {
+      if (e.target instanceof Node && menuRef.current?.contains(e.target)) return;
+      if (menuRef.current?.contains(document.activeElement)) buttonRef.current?.focus({ preventScroll: true });
+      setOpen(false);
+    };
     document.addEventListener("pointerdown", onPointer);
+    window.addEventListener("scroll", onMove, true);
+    window.addEventListener("resize", onMove);
     return () => {
       document.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("scroll", onMove, true);
+      window.removeEventListener("resize", onMove);
     };
   }, [open]);
 
@@ -57,6 +90,7 @@ export function RowMenu({ label, items }: { label: string; items: readonly MenuI
     >
       <button
         ref={buttonRef}
+        id={buttonId}
         type="button"
         aria-label={label}
         title={label}
@@ -71,7 +105,13 @@ export function RowMenu({ label, items }: { label: string; items: readonly MenuI
         <Ellipsis className="size-4" aria-hidden="true" />
       </button>
       {open ? (
-        <div id={id} role="menu" aria-label={label} className="absolute right-0 top-9 z-20 flex min-w-36 flex-col rounded-md border bg-card p-1 shadow-lg">
+        <div
+          ref={menuRef}
+          id={id}
+          role="menu"
+          aria-label={label}
+          className="fixed z-20 flex min-w-36 flex-col rounded-md border bg-card p-1 shadow-lg"
+        >
           {items.map((item) => (
             <button
               key={item.label}

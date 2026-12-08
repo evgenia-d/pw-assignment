@@ -67,10 +67,11 @@ function Line({ line }: { line: LookLine }) {
 /** "Run cost $2.84 · about $0.066 per claim checked", expanding to the four stages. */
 function CostLine({ cost }: { cost: AccuracyData["cost"] }) {
   const stages: { label: string; value: string }[] = [
-    { label: "Answers", value: cost.answersReused ? "reused from an earlier run" : money(cost.answer) },
-    { label: "Claim extraction", value: money(cost.extract) },
-    { label: "Grouping", value: money(cost.group) },
-    { label: "Checking", value: money(cost.judge) },
+    // One precision for every row, so the column lines up.
+    { label: "Answers", value: cost.answersReused ? "reused from an earlier run" : money(cost.answer, { cents: true }) },
+    { label: "Claim extraction", value: money(cost.extract, { cents: true }) },
+    { label: "Grouping", value: money(cost.group, { cents: true }) },
+    { label: "Checking", value: money(cost.judge, { cents: true }) },
   ];
   return (
     <details className="group text-[13px] text-foreground/80">
@@ -88,7 +89,8 @@ function CostLine({ cost }: { cost: AccuracyData["cost"] }) {
         ))}
       </dl>
       <p className="mt-1 pl-5 text-[12px] text-muted-foreground">
-        Per claim = extraction + grouping + checking ÷ {plural(cost.groupsChecked, "claim")} checked.
+        Per claim = (extraction + grouping + checking) ÷ {plural(cost.groupsChecked, "claim")} checked. A claim several answers state is checked
+        once; the score counts each answer&apos;s mention.
       </p>
     </details>
   );

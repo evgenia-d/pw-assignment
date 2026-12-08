@@ -49,12 +49,14 @@ export function pageLabel(url: string): string {
 
 /**
  * Micro-dollars as money: "$2.84"; three decimals under $0.10 so a per-claim cost reads "$0.066", not
- * "$0.07"; null (a call with no known price) → "unknown", never "$0".
+ * "$0.07"; null (a call with no known price) → "unknown", never "$0". `cents`: always two decimals, so
+ * the rows of a breakdown line up ("$0.22", "$0.05", "$5.84").
  */
-export function money(micros: number | null): string {
+export function money(micros: number | null, { cents = false }: { cents?: boolean } = {}): string {
   if (micros === null) return "unknown";
-  if (micros === 0) return "$0";
+  if (micros === 0) return cents ? "$0.00" : "$0";
   const dollars = micros / 1_000_000;
+  if (cents) return dollars < 0.01 ? "<$0.01" : `$${dollars.toFixed(2)}`;
   if (dollars < 0.001) return "<$0.001";
   return `$${dollars.toFixed(dollars < 0.1 ? 3 : 2)}`;
 }

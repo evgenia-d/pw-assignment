@@ -94,6 +94,8 @@ export function CellStatus({ view, label, now, selected, onOpen }: { view: CellV
       type="button"
       aria-label={label}
       aria-pressed={selected}
+      // Lets the Prompts screen put focus back on this cell when the overlay closes on another model's answer.
+      data-answer-id={view.kind === "not_run" ? undefined : view.answerId}
       onClick={onOpen}
       className={cn(base, "outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring", selected && "bg-muted ring-2 ring-inset ring-ring")}
     >

@@ -81,6 +81,14 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+  /* A modal (dialog or the answer sheet) is open: the page behind doesn't scroll. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  /* Keep the scrollbar's space when it hides, so the page doesn't shift sideways as a modal opens. */
+  html {
+    scrollbar-gutter: stable;
+  }
   /* Tailwind v4 dropped the browser's pointer cursor on buttons; restore it for everything clickable. */
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),

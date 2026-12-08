@@ -7,10 +7,10 @@ import { deletePromptResponseSchema, promptImpactSchema, promptRequestSchema, pr
 import { ApiError, requestJson } from "@/ui/api-client";
 import { ErrorCard } from "@/ui/error-card";
 import { Field } from "@/ui/field";
-import { plural } from "@/ui/format";
 import { ModalDialog } from "@/ui/modal-dialog";
 import { useApi } from "@/ui/use-api";
 import { useFocusFirstInvalid } from "@/ui/use-focus-first-invalid";
+import { deleteImpactLine } from "./lines";
 
 /** Add a prompt (no `prompt`) or edit one in place. Validates as the server does; a duplicate shows inline. */
 export function PromptFormDialog({ projectId, prompt, onSaved, onClose }: { projectId: string; prompt: { id: string; text: string } | null; onSaved: () => void; onClose: () => void }) {
@@ -82,7 +82,7 @@ export function PromptFormDialog({ projectId, prompt, onSaved, onClose }: { proj
   );
 }
 
-/** Confirms a delete with what it removes ("Deletes 3 answers and 6 claim mentions."). */
+/** Confirms a delete with what it removes ("Deletes 8 answers and 10 claim mentions across 3 runs."). */
 export function DeletePromptDialog({ promptId, onDeleted, onClose }: { promptId: string; onDeleted: () => void; onClose: () => void }) {
   const impact = useApi(`/api/prompts/${promptId}`, promptImpactSchema);
   const [error, setError] = useState<string | null>(null);
@@ -102,11 +102,7 @@ export function DeletePromptDialog({ promptId, onDeleted, onClose }: { promptId:
           ) : (
             <>
               <p className="text-sm text-foreground/85">&ldquo;{impact.data.text}&rdquo;</p>
-              <p className="text-sm text-muted-foreground">
-                {impact.data.answers === 0
-                  ? "It hasn't been run yet, so nothing else is deleted."
-                  : `Deletes ${plural(impact.data.answers, "answer")} and ${plural(impact.data.claimMentions, "claim mention")}.`}
-              </p>
+              <p className="text-sm text-muted-foreground">{deleteImpactLine(impact.data)}</p>
             </>
           )}
           {error ? (

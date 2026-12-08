@@ -1,11 +1,10 @@
 "use client";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { overviewResponseSchema } from "@/contract/overview";
 import type { VisibilityMode } from "@/domain/visibility";
+import { NoRunState } from "@/features/project/no-run-state";
 import { useProjectRun } from "@/features/project/run-context";
-import { EmptyState } from "@/ui/empty-state";
 import { ErrorCard } from "@/ui/error-card";
 import { PreviousRunNote } from "@/ui/previous-run-note";
 import { useApi } from "@/ui/use-api";
@@ -28,7 +27,7 @@ function OverviewSkeleton() {
 }
 
 export function OverviewScreen({ projectId }: { projectId: string }) {
-  const { activeRunId, resultsVersion, runNow, starting } = useProjectRun();
+  const { activeRunId, resultsVersion } = useProjectRun();
   const overview = useApi(`/api/projects/${projectId}/overview`, overviewResponseSchema, resultsVersion);
   const router = useRouter();
   const pathname = usePathname();
@@ -50,17 +49,7 @@ export function OverviewScreen({ projectId }: { projectId: string }) {
   if (!run || !visibility || !accuracy) {
     return (
       <section className="rounded-[10px] border bg-card">
-        <EmptyState
-          title="Run your prompts to see visibility and accuracy"
-          description={activeRunId ? "The first run is in progress; results appear here when it finishes." : undefined}
-          action={
-            activeRunId ? null : (
-              <Button onClick={runNow} disabled={starting}>
-                Run now
-              </Button>
-            )
-          }
-        />
+        <NoRunState title="Run your prompts to see visibility and accuracy" waiting="The first run is in progress; results appear here when it finishes." />
       </section>
     );
   }

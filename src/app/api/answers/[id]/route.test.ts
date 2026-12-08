@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { answerDetailSchema } from "@/contract/answer-detail";
-import { answers, claimGroups, claims, groupSources, prompts, quotes, runs } from "@/server/db/schema";
+import { answers, claimGroups, claims, groupSources, prompts, quotes, runs, snapshots } from "@/server/db/schema";
 import type { RunContext } from "@/server/runs/context";
 import { NOW, type TestDb, seededTestDb } from "@/server/testing/helpers";
 import { JIRA_PROMPT, PRICE_PROMPT, SOC2_PROMPT, runScenario, scenarioContext } from "@/server/testing/scenario";
@@ -40,6 +40,27 @@ describe("GET /api/answers/:id", () => {
     expect(claim?.pageSays?.value).toMatch(/^\$10/);
     // Both "$8" sentences are underlined, each exactly at its stored span.
     expect(claim?.spans.map((s) => d.plainText?.slice(s.start, s.end))).toEqual(["Linear Basic costs $8 per user per month.", "Linear Basic costs $8 per user per month, billed monthly."]);
+  });
+
+  it("says when the brand's own pages disagree with each other (Needs update)", async () => {
+    await runScenario(t.db, t.projectId);
+    const id = answerId(PRICE_PROMPT, "openai");
+    expect((await detail(id)).claims?.[0]).toMatchObject({ status: "conflicting", needsUpdate: false });
+    // Another own page of the $8 group now supports it, with a quote that is on that page.
+    const groupId = t.db.select({ g: claims.groupId }).from(claims).where(eq(claims.answerId, id)).get()?.g ?? "";
+    const other = t.db
+      .select({ id: groupSources.id, text: snapshots.text })
+      .from(groupSources)
+      .innerJoin(snapshots, eq(snapshots.id, groupSources.snapshotId))
+      .where(and(eq(groupSources.groupId, groupId), eq(groupSources.tier, "own"), eq(snapshots.status, "ok"), eq(groupSources.verdict, "nothing_relevant")))
+      .get();
+    if (!other?.text) throw new Error("no other own page");
+    const line = other.text.split("\n").find((l) => l.length >= 20 && l.length <= 400);
+    if (!line) throw new Error("no quotable line on the page");
+    const start = other.text.indexOf(line);
+    t.db.update(groupSources).set({ verdict: "supports" }).where(eq(groupSources.id, other.id)).run();
+    t.db.insert(quotes).values({ groupSourceId: other.id, text: line, label: "supports", start, end: start + line.length, position: 0 }).run();
+    expect((await detail(id)).claims?.[0]).toMatchObject({ status: "conflicting", needsUpdate: true });
   });
 
   it("returns the brand's positions in the answer text and its citations with their type", async () => {

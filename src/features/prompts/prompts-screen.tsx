@@ -1,7 +1,7 @@
 "use client";
 import { Check, Plus, Search } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -22,6 +22,35 @@ import { useApi } from "@/ui/use-api";
 import { AnswerSheet, type SheetModel } from "./answer-sheet";
 import { DeletePromptDialog, PromptFormDialog } from "./prompt-dialogs";
 import { PROMPT_PARAMS, SHOW_LABELS, type TableSection, cellLabel, liveCellView, parsePromptFilters, shownCellView, tableSections } from "./table";
+
+/** The Add prompt button (toolbar or empty state; one of them is on screen): focus lands there after deleting the last row. */
+const ADD_PROMPT_ID = "add-prompt";
+const menuId = (promptId: string) => `prompt-menu-${promptId}`;
+
+/** The ⋯ button of the row shown after the deleted one (or before it, for the last row), in screen order. */
+function neighbourMenu(promptId: string): string | null {
+  const menus = [...document.querySelectorAll<HTMLElement>('[id^="prompt-menu-"]')];
+  const at = menus.findIndex((m) => m.id === menuId(promptId));
+  if (at === -1) return null;
+  return (menus[at + 1] ?? menus[at - 1])?.id ?? null;
+}
+
+/**
+ * After a delete the row's ⋯ (where the dialog returned focus) disappears with the refetch, dropping focus
+ * to <body>. Once the row is gone, focus the neighbouring row's ⋯, or Add prompt when none is left.
+ */
+function useFocusAfterDelete(rowIds: readonly string[] | null): (promptId: string) => void {
+  const pending = useRef<{ deleted: string; next: string | null } | null>(null);
+  useEffect(() => {
+    const p = pending.current;
+    if (!p || rowIds === null || rowIds.includes(p.deleted)) return;
+    pending.current = null;
+    ((p.next ? document.getElementById(p.next) : null) ?? document.getElementById(ADD_PROMPT_ID))?.focus();
+  });
+  return (promptId) => {
+    pending.current = { deleted: promptId, next: neighbourMenu(promptId) };
+  };
+}
 
 type DialogState = { kind: "add" } | { kind: "edit"; prompt: { id: string; text: string } } | { kind: "delete"; promptId: string } | null;
 
@@ -84,6 +113,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
   const [searchKey, setSearchKey] = useState(0);
   const live = activeRunId ? liveRun(runStatus) : null;
   const now = useTicker(live !== null);
+  const focusAfterDelete = useFocusAfterDelete(data.status === "ok" ? data.data.prompts.map((p) => p.id) : null);
 
   const setParam = (key: string, value: string | null) => {
     const q = new URLSearchParams(params);
@@ -96,6 +126,10 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
   const changed = () => {
     setLocalVersion((v) => v + 1);
     router.refresh();
+  };
+  const deleted = (promptId: string) => {
+    focusAfterDelete(promptId);
+    changed();
   };
 
   if (data.status === "loading") return <PromptsSkeleton />;
@@ -135,6 +169,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
             description="Each prompt is asked to every configured model on Run now."
             action={
               <Button
+                id={ADD_PROMPT_ID}
                 onClick={() => {
                   setDialog({ kind: "add" });
                 }}
@@ -145,7 +180,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
             }
           />
         </section>
-        <Dialogs projectId={projectId} dialog={dialog} setDialog={setDialog} changed={changed} />
+        <Dialogs projectId={projectId} dialog={dialog} setDialog={setDialog} changed={changed} deleted={deleted} />
       </>
     );
   }
@@ -180,6 +215,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
           )}
         </div>
         <Button
+          id={ADD_PROMPT_ID}
           variant="outline"
           size="sm"
           onClick={() => {
@@ -285,6 +321,7 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
                       })}
                       <td className="px-1 text-center align-middle">
                         <RowMenu
+                          buttonId={menuId(row.id)}
                           label={`Edit or delete prompt: ${row.text}`}
                           items={[
                             {
@@ -329,11 +366,14 @@ export function PromptsScreen({ projectId }: { projectId: string }) {
           current={currentModel}
           onSwitch={openAnswer}
           onClose={() => {
+            // The dialog returns focus to the cell it was opened from; after a model switch, move it to the cell of the answer shown.
+            const shown = filters.answer;
             setParam(PROMPT_PARAMS.answer, null);
+            if (shown) document.querySelector<HTMLElement>(`[data-answer-id="${CSS.escape(shown)}"]`)?.focus();
           }}
         />
       ) : null}
-      <Dialogs projectId={projectId} dialog={dialog} setDialog={setDialog} changed={changed} />
+      <Dialogs projectId={projectId} dialog={dialog} setDialog={setDialog} changed={changed} deleted={deleted} />
     </>
   );
 }
@@ -355,11 +395,21 @@ function AnswerLoader({ answerId, refreshKey, models, current, onSwitch, onClose
   return <AnswerSheet state={state} models={shownModels} current={provider ?? "anthropic"} onSwitch={onSwitch} onClose={onClose} />;
 }
 
-function Dialogs({ projectId, dialog, setDialog, changed }: { projectId: string; dialog: DialogState; setDialog: (d: DialogState) => void; changed: () => void }) {
+function Dialogs({ projectId, dialog, setDialog, changed, deleted }: { projectId: string; dialog: DialogState; setDialog: (d: DialogState) => void; changed: () => void; deleted: (promptId: string) => void }) {
   const close = () => {
     setDialog(null);
   };
   if (!dialog) return null;
-  if (dialog.kind === "delete") return <DeletePromptDialog key={dialog.promptId} promptId={dialog.promptId} onDeleted={changed} onClose={close} />;
+  if (dialog.kind === "delete")
+    return (
+      <DeletePromptDialog
+        key={dialog.promptId}
+        promptId={dialog.promptId}
+        onDeleted={() => {
+          deleted(dialog.promptId);
+        }}
+        onClose={close}
+      />
+    );
   return <PromptFormDialog key={dialog.kind === "edit" ? dialog.prompt.id : "add"} projectId={projectId} prompt={dialog.kind === "edit" ? dialog.prompt : null} onSaved={changed} onClose={close} />;
 }

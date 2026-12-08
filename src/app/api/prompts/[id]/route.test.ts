@@ -39,6 +39,13 @@ describe("GET /api/prompts/:id", () => {
     expect(promptImpactSchema.parse(await res.json())).toMatchObject({ text: PRICE_PROMPT, answers: 2, claimMentions: 2 });
   });
 
+  it("counts the runs its answers come from", async () => {
+    await runScenario(t.db, t.projectId);
+    await runScenario(t.db, t.projectId);
+    const res = await GET(req("GET"), params(idOf(PRICE_PROMPT)));
+    expect(promptImpactSchema.parse(await res.json())).toMatchObject({ answers: 4, runs: 2 });
+  });
+
   it("returns 404 for an unknown prompt", async () => {
     expect((await GET(req("GET"), params("nope"))).status).toBe(404);
   });

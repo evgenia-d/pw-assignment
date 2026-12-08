@@ -14,12 +14,16 @@ export type PromptRequest = z.input<typeof promptRequestSchema>;
 export const promptSchema = z.object({ id: z.string(), text: z.string(), position: z.number().int() });
 export type PromptView = z.infer<typeof promptSchema>;
 
-/** GET /api/prompts/:id: what deleting it would remove (the confirm dialog's counts, every run included). */
-export const promptImpactSchema = promptSchema.extend({ projectId: z.string(), answers: count, claimMentions: count });
+/** What deleting a prompt removes, every run included: its answers and claim mentions (distinct answer × group). */
+export const promptCountsSchema = z.object({ answers: count, claimMentions: count });
+export type PromptCounts = z.infer<typeof promptCountsSchema>;
+
+/** GET /api/prompts/:id: the confirm dialog's counts; `runs` = runs those answers come from (the table shows one). */
+export const promptImpactSchema = promptSchema.extend({ projectId: z.string(), ...promptCountsSchema.shape, runs: count });
 export type PromptImpact = z.infer<typeof promptImpactSchema>;
 
 /** DELETE /api/prompts/:id */
-export const deletePromptResponseSchema = z.object({ deleted: z.object({ answers: count, claimMentions: count }) });
+export const deletePromptResponseSchema = z.object({ deleted: promptCountsSchema });
 
 /** One prompt × model answer in the shown run. */
 export const promptCellSchema = z.object({

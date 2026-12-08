@@ -1,6 +1,6 @@
 import "server-only";
-import { and, count, eq, inArray, isNotNull, max, ne, notExists, sql } from "drizzle-orm";
-import type { PromptImpact, PromptView } from "@/contract/prompts";
+import { and, count, countDistinct, eq, inArray, isNotNull, max, ne, notExists, sql } from "drizzle-orm";
+import type { PromptCounts, PromptImpact, PromptView } from "@/contract/prompts";
 import { type Db, type Tx, transaction } from "@/server/db/client";
 import { answers, citations, claimGroups, claims, groupSources, projects, prompts, snapshots } from "@/server/db/schema";
 import { activeRun } from "@/server/runs/latest";
@@ -11,7 +11,7 @@ const notFound = { ok: false, status: 404, code: "not_found", message: "Prompt n
 const duplicate = { ok: false, status: 409, code: "duplicate_prompt", message: "This prompt is already in the project." } as const;
 
 export type PromptWriteResult = { ok: true; prompt: PromptView } | Failure<404, "not_found"> | Failure<409, "duplicate_prompt">;
-export type DeletePromptResult = { ok: true; deleted: { answers: number; claimMentions: number } } | Failure<404, "not_found"> | Failure<409, "run_active">;
+export type DeletePromptResult = { ok: true; deleted: PromptCounts } | Failure<404, "not_found"> | Failure<409, "run_active">;
 
 const promptColumns = { id: prompts.id, text: prompts.text, position: prompts.position };
 
@@ -21,16 +21,19 @@ function takenBy(tx: Tx, projectId: string, text: string, exceptId?: string): bo
   return tx.select({ id: prompts.id }).from(prompts).where(where).get() !== undefined;
 }
 
-/** Answers and claim mentions (distinct answer × group) the prompt has across all runs: what a delete cascades. */
-function impactOf(db: Db | Tx, promptId: string): { answers: number; claimMentions: number } {
-  const answerCount = db.select({ n: count() }).from(answers).where(eq(answers.promptId, promptId)).get()?.n ?? 0;
+/**
+ * Answers and claim mentions (distinct answer × group) the prompt has across all runs: what a delete
+ * cascades; `runs` is how many runs those answers come from (the table shows only one run).
+ */
+function impactOf(db: Db | Tx, promptId: string): PromptCounts & Pick<PromptImpact, "runs"> {
+  const totals = db.select({ answers: count(), runs: countDistinct(answers.runId) }).from(answers).where(eq(answers.promptId, promptId)).get();
   const pairs = db
     .selectDistinct({ answerId: claims.answerId, groupId: claims.groupId })
     .from(claims)
     .innerJoin(answers, eq(answers.id, claims.answerId))
     .where(and(eq(answers.promptId, promptId), isNotNull(claims.groupId)))
     .all();
-  return { answers: answerCount, claimMentions: pairs.length };
+  return { answers: totals?.answers ?? 0, claimMentions: pairs.length, runs: totals?.runs ?? 0 };
 }
 
 /** A new prompt at the end of the list. Raises the stale banner. 409 for text already in the project. */
@@ -84,7 +87,8 @@ export function deletePrompt(db: Db, promptId: string, now: string): DeletePromp
     if (!prompt) return notFound;
     if (activeRun(tx, prompt.projectId)) return { ok: false, status: 409, code: "run_active", message: "A run is in progress. Delete the prompt when it finishes." };
 
-    const deleted = impactOf(tx, promptId);
+    const impact = impactOf(tx, promptId);
+    const deleted = { answers: impact.answers, claimMentions: impact.claimMentions };
     const touchedGroups = tx
       .selectDistinct({ id: claims.groupId })
       .from(claims)
