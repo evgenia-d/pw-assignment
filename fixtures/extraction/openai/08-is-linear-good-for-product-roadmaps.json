@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/08-is-linear-good-for-product-roadmaps.json"
   },
@@ -11,8 +11,8 @@
       {
         "text": "Linear lets you group projects under broader goals with Initiatives.",
         "category": "features",
-        "subject": "Linear Initiatives",
-        "attribute": "group projects under broader goals",
+        "subject": "Linear",
+        "attribute": "Initiatives for grouping projects under goals",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
@@ -21,27 +21,27 @@
       {
         "text": "Linear lets you view projects on a timeline.",
         "category": "features",
-        "subject": "Linear projects",
-        "attribute": "timeline view",
+        "subject": "Linear",
+        "attribute": "project timeline view",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
         "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
       },
       {
-        "text": "Linear project timelines support dates.",
+        "text": "Linear includes dates on project timelines.",
         "category": "features",
-        "subject": "Linear project timeline",
-        "attribute": "dates",
+        "subject": "Linear",
+        "attribute": "timeline dates",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
         "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
       },
       {
-        "text": "Linear project timelines support milestones.",
+        "text": "Linear includes milestones on project timelines.",
         "category": "features",
-        "subject": "Linear project timeline",
+        "subject": "Linear",
         "attribute": "milestones",
         "value": "yes",
         "polarity": "affirms",
@@ -49,9 +49,9 @@
         "span": "It lets you group projects under broader goals with Initiatives, then view projects on a timeline with dates, milestones, and dependencies."
       },
       {
-        "text": "Linear project timelines support dependencies.",
+        "text": "Linear includes dependencies on project timelines.",
         "category": "features",
-        "subject": "Linear project timeline",
+        "subject": "Linear",
         "attribute": "dependencies",
         "value": "yes",
         "polarity": "affirms",
@@ -61,8 +61,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 2147,
-    "outputTokens": 597,
+    "inputTokens": 2380,
+    "outputTokens": 594,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

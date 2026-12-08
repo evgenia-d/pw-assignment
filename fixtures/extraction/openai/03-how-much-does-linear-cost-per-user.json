@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/03-how-much-does-linear-cost-per-user.json"
   },
@@ -43,7 +43,7 @@
         "span": "Paid plans are $10 per user/month for Basic and $16 per user/month for Business, billed annually."
       },
       {
-        "text": "Linear's Enterprise pricing is custom.",
+        "text": "Linear's Enterprise plan pricing is custom.",
         "category": "pricing",
         "subject": "Linear Enterprise plan",
         "attribute": "price",
@@ -55,8 +55,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 1925,
-    "outputTokens": 433,
+    "inputTokens": 2158,
+    "outputTokens": 435,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

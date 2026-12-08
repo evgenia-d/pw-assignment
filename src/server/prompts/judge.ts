@@ -45,12 +45,12 @@ For each page that says something about the claim, return:
   - For prices and plan limits, include the plan name in the quote so the quote alone shows which plan it is about.
 - a label for each quote:
   - "supports": the passage states the claim is true (the same fact and value; a hedge in the claim such as "around" is fine).
-  - "contradicts": the passage states something incompatible with the claim: a different value for the same thing, a condition that conflicts with one the claim states, or a complete list or table (such as a plan table) that leaves out what the claim says.
+  - "contradicts": the passage states something incompatible with the claim: a different value for the same thing, a condition that conflicts with one the claim states, or a list or table that presents itself as the complete set (such as the plan table on a pricing page) and leaves out what the claim says. A page that names only some items in passing (for example a comparison or migration page that mentions a few plans) is not a complete set: what it leaves out is not a contradiction.
   - "related": on topic but neither. A condition the page adds that the claim doesn't mention (for example a billing period) is related, not a contradiction.
 - sourceValue: the shortest part of one of your quotes that states the page's value for what the claim is about (for example "$10 per user/month" or "SOC 2 Type II"), copied exactly; null if no quote states one.
 - rationale: one short sentence.
 
-A page that doesn't mention the claim's subject says nothing about it: leave it out. Absence of information is not a contradiction. Return an empty list when no page says anything about the claim.`;
+A page that doesn't mention the claim's subject says nothing about it: leave it out. Absence of information is not a contradiction: not mentioning something is not saying it is false. Return an empty list when no page says anything about the claim.`;
 }
 
 /** The own-site pages: the same for every claim of a run, so it is sent as the prompt-cached prefix. */

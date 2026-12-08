@@ -117,6 +117,8 @@ export function fakeCheckLlm(
 }
 
 export function testContext(db: Db, providers: AnswerProvider[], overrides: Partial<RunContext> = {}): RunContext {
+  // A high-resolution clock like performance.now(), so a fractional latency reaching an INTEGER column fails the seed round trip.
+  let ms = 0;
   return {
     db,
     providers,
@@ -124,7 +126,7 @@ export function testContext(db: Db, providers: AnswerProvider[], overrides: Part
     checkLlm: fakeCheckLlm(),
     openPageFetcher: () => testPageFetcher().fetcher,
     now: () => NOW,
-    clock: () => 0,
+    clock: () => (ms += 1.37),
     sleep: () => Promise.resolve(),
     answerTimeoutMs: 1_000,
     stages: DEFAULT_STAGES,

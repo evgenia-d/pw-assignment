@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-opus-5-5",
     "effort": "high",
-    "recordedAt": "2026-12-06T11:19:09.693Z",
+    "recordedAt": "2026-12-08T14:35:14.764Z",
     "script": "scripts/record-judge.ts",
     "source": "fixtures/pages/linear"
   },
@@ -85,25 +85,14 @@
           }
         ],
         "sourceValue": "$10 per user/month",
-        "rationale": "The pricing page lists Basic at $10 per user/month billed yearly, not $8."
-      },
-      {
-        "sourceId": "P2",
-        "quotes": [
-          {
-            "text": "For billing frequency, we offer either monthly or yearly options. On our Enterprise plan, we exclusively offer a yearly option.",
-            "label": "related"
-          }
-        ],
-        "sourceValue": null,
-        "rationale": "Describes billing frequency options but gives no Basic price."
+        "rationale": "The pricing page lists the Basic plan at $10 per user/month (billed yearly), not $8."
       }
     ]
   },
   "usage": {
-    "inputTokens": 32275,
-    "outputTokens": 218,
-    "cacheReadTokens": 32233,
+    "inputTokens": 32354,
+    "outputTokens": 116,
+    "cacheReadTokens": 32312,
     "cacheWriteTokens": 0,
     "searches": 0
   }

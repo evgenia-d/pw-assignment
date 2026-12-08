@@ -34,10 +34,12 @@ export interface CallOptions<T> {
  * the caller gets a typed failure and stores it on the cell.
  */
 export async function callWithRetry<T>(options: CallOptions<T>): Promise<CallResult<T>> {
+  // The clock may be high-resolution; latencies are stored in INTEGER columns, so whole milliseconds.
+  const since = (from: number) => Math.round(options.clock() - from);
   const started = options.clock();
   for (let retries = 0; ; retries++) {
     if (options.shouldStop()) {
-      return { ok: false, kind: "run_ended", message: "Run ended", retries, latencyMs: options.clock() - started };
+      return { ok: false, kind: "run_ended", message: "Run ended", retries, latencyMs: since(started) };
     }
     const attemptStarted = options.clock();
     let outcome: { value: T; usage: TokenUsage } | undefined;
@@ -48,16 +50,16 @@ export async function callWithRetry<T>(options: CallOptions<T>): Promise<CallRes
       failure = classifyError(error);
     }
     // Recording happens outside the try: our own error (e.g. a db write) must not pass for a provider failure.
-    const latencyMs = options.clock() - attemptStarted;
+    const latencyMs = since(attemptStarted);
     if (outcome) {
       options.onAttempt({ ok: true, usage: outcome.usage, errorKind: null, latencyMs });
-      return { ok: true, value: outcome.value, usage: outcome.usage, retries, latencyMs: options.clock() - started };
+      return { ok: true, value: outcome.value, usage: outcome.usage, retries, latencyMs: since(started) };
     }
     const f = failure ?? { kind: "invalid_response" as const, message: "No result" };
     options.onAttempt({ ok: false, usage: null, errorKind: f.kind, latencyMs });
     const delay = isRetryable(f.kind) && retries < MAX_RETRIES ? backoffMs(retries + 1, f.retryAfterMs) : null;
     if (delay === null) {
-      return { ok: false, kind: f.kind, message: f.message, retries, latencyMs: options.clock() - started };
+      return { ok: false, kind: f.kind, message: f.message, retries, latencyMs: since(started) };
     }
     await options.sleep(delay);
   }

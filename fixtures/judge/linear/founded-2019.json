@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-opus-5-5",
     "effort": "high",
-    "recordedAt": "2026-12-06T11:19:09.693Z",
+    "recordedAt": "2026-12-08T14:35:14.764Z",
     "script": "scripts/record-judge.ts",
     "source": "fixtures/pages/linear"
   },
@@ -84,15 +84,15 @@
             "label": "supports"
           }
         ],
-        "sourceValue": "2019",
-        "rationale": "The about page states Linear was founded in 2019."
+        "sourceValue": "Founded in 2019",
+        "rationale": "The About page states Linear was founded in 2019."
       }
     ]
   },
   "usage": {
-    "inputTokens": 32270,
-    "outputTokens": 133,
-    "cacheReadTokens": 32233,
+    "inputTokens": 32349,
+    "outputTokens": 138,
+    "cacheReadTokens": 32312,
     "cacheWriteTokens": 0,
     "searches": 0
   }

@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/01-best-issue-tracker-for-a-20-person-start.json"
   },
@@ -49,36 +49,36 @@
           "billed yearly",
           "listed"
         ],
-        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues."
+        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues. (linear.app)"
       },
       {
         "text": "Linear's Basic plan costs about $200/month for 20 people.",
         "category": "pricing",
-        "subject": "Linear Basic plan",
-        "attribute": "monthly cost for 20 people",
+        "subject": "Linear Basic plan for 20 people",
+        "attribute": "total price per month",
         "value": "$200",
         "polarity": "affirms",
         "qualifiers": [
           "about",
           "billed yearly"
         ],
-        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues."
+        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues. (linear.app)"
       },
       {
         "text": "Linear's Basic plan includes unlimited issues.",
         "category": "plans_limits",
         "subject": "Linear Basic plan",
-        "attribute": "issues limit",
-        "value": "unlimited",
+        "attribute": "unlimited issues",
+        "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
-        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues."
+        "span": "Its Basic plan is listed at $10 per user/month billed yearly—about $200/month for 20 people—with unlimited issues. (linear.app)"
       }
     ]
   },
   "usage": {
-    "inputTokens": 2319,
-    "outputTokens": 834,
+    "inputTokens": 2552,
+    "outputTokens": 854,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

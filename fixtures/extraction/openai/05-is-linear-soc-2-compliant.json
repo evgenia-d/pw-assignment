@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/05-is-linear-soc-2-compliant.json"
   },
@@ -32,10 +32,10 @@
         "span": "Its Trust Center lists a SOC 2 Type II report dated November 2025; you can request access to the report there."
       },
       {
-        "text": "Linear's Trust Center allows users to request access to the SOC 2 Type II report.",
+        "text": "Linear allows requesting access to its SOC 2 Type II report through its Trust Center.",
         "category": "security_compliance",
         "subject": "Linear Trust Center",
-        "attribute": "request access to SOC 2 Type II report",
+        "attribute": "SOC 2 Type II report access on request",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
@@ -44,8 +44,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 1933,
-    "outputTokens": 410,
+    "inputTokens": 2166,
+    "outputTokens": 411,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

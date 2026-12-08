@@ -1,0 +1,118 @@
+{
+  "recorded": {
+    "modelId": "claude-opus-5-5",
+    "effort": "high",
+    "recordedAt": "2026-12-08T14:35:14.764Z",
+    "script": "scripts/record-judge.ts",
+    "source": "fixtures/pages/linear"
+  },
+  "input": {
+    "claim": {
+      "text": "Linear offers a Plus plan.",
+      "qualifiers": []
+    },
+    "pages": [
+      {
+        "id": "P1",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "id": "P2",
+        "url": "https://linear.app/docs/billing-and-plans"
+      },
+      {
+        "id": "P3",
+        "url": "https://linear.app/security"
+      },
+      {
+        "id": "P4",
+        "url": "https://linear.app/docs/security"
+      },
+      {
+        "id": "P5",
+        "url": "https://linear.app/docs/saml-and-access-control"
+      },
+      {
+        "id": "P6",
+        "url": "https://linear.app/enterprise"
+      },
+      {
+        "id": "P7",
+        "url": "https://linear.app/"
+      },
+      {
+        "id": "P8",
+        "url": "https://linear.app/ai"
+      },
+      {
+        "id": "P9",
+        "url": "https://linear.app/agents"
+      },
+      {
+        "id": "P10",
+        "url": "https://linear.app/insights"
+      },
+      {
+        "id": "P11",
+        "url": "https://linear.app/asks"
+      },
+      {
+        "id": "P12",
+        "url": "https://linear.app/integrations"
+      },
+      {
+        "id": "P13",
+        "url": "https://linear.app/switch"
+      },
+      {
+        "id": "P14",
+        "url": "https://linear.app/about"
+      },
+      {
+        "id": "P15",
+        "url": "https://linear.app/customers"
+      }
+    ]
+  },
+  "output": {
+    "sources": [
+      {
+        "sourceId": "P1",
+        "quotes": [
+          {
+            "text": "Features\nFree\nBasic\nBusiness\nEnterprise",
+            "label": "contradicts"
+          },
+          {
+            "text": "Basic\n$10 per user/month\nBilled yearly\nAll Free features +",
+            "label": "related"
+          },
+          {
+            "text": "Business\n$16 per user/month\nBilled yearly\nAll Basic features +",
+            "label": "related"
+          }
+        ],
+        "sourceValue": null,
+        "rationale": "The pricing page's complete plan table lists Free, Basic, Business and Enterprise, with no Plus plan."
+      },
+      {
+        "sourceId": "P13",
+        "quotes": [
+          {
+            "text": "Linear offers three pricing tiers (Basic, Business, Enterprise) tailored to the needs of your team.",
+            "label": "contradicts"
+          }
+        ],
+        "sourceValue": null,
+        "rationale": "The FAQ states that the paid tiers are Basic, Business and Enterprise, with no Plus plan."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 32350,
+    "outputTokens": 772,
+    "cacheReadTokens": 32312,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

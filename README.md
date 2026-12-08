@@ -26,9 +26,21 @@ Other commands: `npm run check` (typecheck + lint + tests), `npm run build && np
 
 ## The recorded Linear run
 
-*Not recorded yet. Until `seed/run-*.json` exists, a fresh install starts with the Linear project and no run; add `ANTHROPIC_API_KEY` and click Run now.*
+`seed/run-2026-12-08.json`: one Run now on 2026-12-08, 8 prompts × 2 answer models (Claude Opus 5.5 and GPT-6.2 Astra, both with web search; Perplexity left out, see Known limits), fact-checked against 15 configured linear.app pages and the 30 third-party pages the answers cited. 16 of 16 answers succeeded, in 4 min 54 s.
 
-<!-- RUN-RESULTS -->
+| | Claude Opus 5.5 | GPT-6.2 Astra | All |
+|---|---|---|---|
+| Answers naming Linear | 8 / 8 | 7 / 8 | 15 / 16 |
+| Claim mentions checked | 83 | 54 | 137 |
+| Confirmed | 73 | 43 | 116 |
+| Conflicting | 1 | 0 | 1 |
+| Inconclusive | 9 | 11 | 20 |
+| **Accuracy** | **88%** | **80%** | **85%** |
+
+- 90 claim groups: 69 confirmed, 1 conflicting, 20 inconclusive, 0 Couldn't check, 0 Needs update. 343 quotes stored, every one an exact passage of its page; 0 dropped.
+- The one conflict: Claude said "Linear initiatives nest into projects"; three third-party guides it was checked against say initiatives contain projects (the reverse). linear.app's configured pages don't say, so the Overview line reads "contradict a checked page", not linear.app.
+- All 20 inconclusive groups are claims no checked page states (e.g. "Linear's app load time is about 0.5 seconds", sandbox pricing for coding agents). None came from third-party pages disagreeing.
+- Competitors named alongside: Jira 6 / 16 answers, GitHub Projects 4, Notion 4, Monday 3.
 
 ## Screenshots
 
@@ -87,7 +99,18 @@ The database enforces one active run per project (a partial unique index, so a s
 
 Every LLM call writes a usage row (step, model, tokens, cache reads/writes, searches, cost in integer micro-dollars), including failed attempts. The Overview cost line sums them by stage; "per claim checked" = (extraction + grouping + judging) ÷ claim groups checked (a group whose pages all failed to load counts, though it made no judge call). A call whose price is unknown makes the total "unknown", never $0.
 
-<!-- COST-TABLE -->
+The recorded run, from its usage log (122 calls, none failed):
+
+| Stage | Model | Calls | Input tokens (cache read) | Output tokens | Cost |
+|---|---|---|---|---|---|
+| Answers | Claude Opus 5.5 + web search | 8 | 113k | 9.2k | $0.72 |
+| Answers | GPT-6.2 Astra + web search | 8 | 89k (31k) | 3.2k | $0.93 |
+| Extraction | Sonnet 5.5 | 15 | 40k | 18.5k | $0.27 |
+| Grouping | Sonnet 5.5 | 1 | 12k | 3.3k | $0.06 |
+| Judging | Opus 5.5 | 90 | 3.69M (2.88M) | 59k | $5.04 |
+| **Total** | | **122** | | | **$7.01** |
+
+**Per claim checked: $0.060** ((extraction + grouping + judging) ÷ 90 groups). Judging is 72% of the run: each claim is sent with all 15 own pages (~32k tokens, cached after the first call, so 78% of judge input is cache reads) plus its cited pages. Answers are $0.10 per prompt per model.
 
 Prices live in `src/server/config/models.ts` (checked 2026-12-04). Opus 5.5 and Sonnet 5.5 cache reads are 5% of the input price ($0.20 and $0.10 per million tokens, checked 2026-12-06). Two prices are not verified and are set to overstate rather than understate: OpenAI cached input is charged at the full input price, and Haiku cache reads at 10% of input.
 
@@ -132,6 +155,7 @@ Chose X because Y; the alternative was Z; I'd change my mind if W.
 - **Mentions are exact.** "Monday" the weekday counts as Monday.com; a brand alias nobody configured is missed.
 - **A cited page can sway labels, not quotes.** Third-party pages share the judge call with the own pages. An injected page can't plant a quote (every quote must be on the page it's attributed to) and can't set an outcome (that's code), but it could push the model to label a real linear.app quote "contradicts". Next step: judge cited pages in a separate call from the own pages.
 - **Grouping prefers splitting.** Yes/no claims group only when their attribute matches after normalization, so "request the SOC 2 report via the Trust Center" worded two ways can show as two rows. A missed merge shows one fact twice; a wrong merge would check one claim against another's evidence.
+- **Third-party evidence is per group.** A group is checked against the pages its own answers cited, so a claim and its reverse can meet different pages: in the recorded run "initiatives nest into projects" is Conflicting from three guides, while "Initiatives can contain Projects" (cited elsewhere) is Inconclusive.
 - **Judge input**: one claim group's qualifiers are merged, so a group with mixed conditions ("billed yearly" and "monthly") is judged against both.
 - **Perplexity** isn't in the recorded run: its token prices aren't in the price table yet, so its cost would read "unknown". `[n]` markers render as superscripts, not links (stored citation positions are after dedupe).
 - **No auth, local only.** Single local user: the server listens on 127.0.0.1, and a request for another host name (DNS rebinding) or a write from another site gets 403, and no other site may frame the app (clickjacking). Snapshot ids can be read across projects.

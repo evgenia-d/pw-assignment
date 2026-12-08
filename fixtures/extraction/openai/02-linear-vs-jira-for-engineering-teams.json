@@ -2,62 +2,12 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/02-linear-vs-jira-for-engineering-teams.json"
   },
   "output": {
     "claims": [
-      {
-        "text": "Linear's planning includes issues.",
-        "category": "features",
-        "subject": "Linear planning",
-        "attribute": "issues",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
-      },
-      {
-        "text": "Linear's planning includes projects.",
-        "category": "features",
-        "subject": "Linear planning",
-        "attribute": "projects",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
-      },
-      {
-        "text": "Linear's planning includes initiatives.",
-        "category": "features",
-        "subject": "Linear planning",
-        "attribute": "initiatives",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
-      },
-      {
-        "text": "Linear's planning includes repeating cycles.",
-        "category": "features",
-        "subject": "Linear planning",
-        "attribute": "repeating cycles",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
-      },
-      {
-        "text": "Linear projects can involve multiple teams.",
-        "category": "features",
-        "subject": "Linear projects",
-        "attribute": "multi-team projects",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
-      },
       {
         "text": "Linear's Basic plan costs $10/user/month with annual billing.",
         "category": "pricing",
@@ -67,7 +17,7 @@
         "polarity": "affirms",
         "qualifiers": [
           "annual billing",
-          "current listed"
+          "current listed price"
         ],
         "span": "Pricing · Current listed annual-billing prices include $10/user/month for Basic and $16/user/month for Business. (linear.app) · Current listed prices include $7.91/user/month for Standard and $14.54/user/month for Premium; actual totals depend on plan and user count. (atlassian.com)"
       },
@@ -80,7 +30,7 @@
         "polarity": "affirms",
         "qualifiers": [
           "annual billing",
-          "current listed"
+          "current listed price"
         ],
         "span": "Pricing · Current listed annual-billing prices include $10/user/month for Basic and $16/user/month for Business. (linear.app) · Current listed prices include $7.91/user/month for Standard and $14.54/user/month for Premium; actual totals depend on plan and user count. (atlassian.com)"
       },
@@ -94,10 +44,62 @@
         "qualifiers": [
           "for gradual transitions"
         ],
-        "span": "If you’re considering a migration, pilot the real workflows and integrations; Linear supports Jira sync for gradual transitions, but its docs note that some Jira and Linear concepts don’t map one-to-one. (linear.app)"
+        "span": "• Don’t switch just because Linear feels cleaner in a demo. If Jira is working, first check whether your pain is the tool—or an overcomplicated setup. If you’re considering a migration, pilot the real workflows and integrations; Linear supports Jira sync for gradual transitions, but its docs note that some Jira and Linear concepts don’t map one-to-one. (linear.app)"
       },
       {
-        "text": "Linear offers team-specific workflows.",
+        "text": "Linear includes issues.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "issues",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
+      },
+      {
+        "text": "Linear includes projects.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "projects",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
+      },
+      {
+        "text": "Linear includes initiatives.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "initiatives",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
+      },
+      {
+        "text": "Linear includes repeating cycles.",
+        "category": "features",
+        "subject": "Linear",
+        "attribute": "repeating cycles",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
+      },
+      {
+        "text": "Linear projects can involve multiple teams.",
+        "category": "features",
+        "subject": "Linear projects",
+        "attribute": "multi-team projects",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "can"
+        ],
+        "span": "Planning · Issues, projects, initiatives, and repeating cycles; projects can involve multiple teams. (linear.app) · Scrum and Kanban boards, backlogs, sprints, epics, roadmaps, and reports. (support.atlassian.com)"
+      },
+      {
+        "text": "Linear supports team-specific workflows.",
         "category": "features",
         "subject": "Linear",
         "attribute": "team-specific workflows",
@@ -111,8 +113,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 2715,
-    "outputTokens": 1502,
+    "inputTokens": 2948,
+    "outputTokens": 1539,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

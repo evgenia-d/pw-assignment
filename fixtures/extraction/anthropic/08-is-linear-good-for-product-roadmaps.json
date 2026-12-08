@@ -2,14 +2,24 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/anthropic/08-is-linear-good-for-product-roadmaps.json"
   },
   "output": {
     "claims": [
       {
-        "text": "Linear offers a free plan, and one comparison notes it is the only product they looked at that does.",
+        "text": "Linear's roadmap updates automatically as underlying project data changes.",
+        "category": "features",
+        "subject": "Linear roadmap",
+        "attribute": "automatic updates from project data",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "The roadmap updates automatically as underlying project data changes."
+      },
+      {
+        "text": "Linear offers a free plan.",
         "category": "plans_limits",
         "subject": "Linear",
         "attribute": "free plan",
@@ -19,26 +29,6 @@
           "per one comparison"
         ],
         "span": "• It's cheap for small teams. One comparison notes that Linear is the only product they looked at that offers a free plan."
-      },
-      {
-        "text": "Linear's roadmap updates automatically as underlying project data changes.",
-        "category": "features",
-        "subject": "Linear roadmap",
-        "attribute": "automatic updates from project data",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "• Roadmap views update automatically as project data changes."
-      },
-      {
-        "text": "Linear has no native way to track business outcomes or KPIs alongside project delivery.",
-        "category": "features",
-        "subject": "Linear",
-        "attribute": "native business outcome or KPI tracking",
-        "value": "yes",
-        "polarity": "denies",
-        "qualifiers": [],
-        "span": "There is no native way to track business outcomes or KPIs alongside project delivery."
       },
       {
         "text": "Linear does not have critical-path analysis.",
@@ -81,17 +71,14 @@
         "span": "Linear does not offer a \"public viewer\" role."
       },
       {
-        "text": "Linear has no clean way to represent a roadmap item spanning several projects and teams in its roadmap view without creating artificial parent projects.",
+        "text": "Linear has no native way to track business outcomes or KPIs alongside project delivery.",
         "category": "features",
-        "subject": "Linear roadmap view",
-        "attribute": "hierarchy representation across projects and teams",
+        "subject": "Linear",
+        "attribute": "native business outcome or KPI tracking",
         "value": "yes",
         "polarity": "denies",
-        "qualifiers": [
-          "without creating artificial parent projects",
-          "per one guide"
-        ],
-        "span": "• Hierarchy is awkward. One guide notes that a roadmap item may span several projects and teams, and there is no clean way to represent that hierarchy in Linear's roadmap view without creating artificial parent projects."
+        "qualifiers": [],
+        "span": "There is no native way to track business outcomes or KPIs alongside project delivery."
       },
       {
         "text": "Linear does not have a native milestone entity.",
@@ -107,22 +94,35 @@
         "span": "• Sources disagree on milestones. One review says Linear does not have a native milestone entity, while another describes using milestones to group projects into quarterly goals."
       },
       {
-        "text": "Linear has a triage workflow for bugs.",
-        "category": "features",
+        "text": "Linear supports guest access.",
+        "category": "plans_limits",
         "subject": "Linear",
-        "attribute": "triage workflow",
+        "attribute": "guest access",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [
-          "per one guide"
+          "can"
         ],
-        "span": "One guide recommends keeping bugs in Linear's triage workflow and reserving the roadmap for items that require deliberate prioritization and cross-functional awareness."
+        "span": "Sharing with non-engineers can mean paid seats or guest access."
+      },
+      {
+        "text": "Linear projects with target dates produce a timeline in the roadmap.",
+        "category": "features",
+        "subject": "Linear projects",
+        "attribute": "timeline from target dates",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [
+          "per one reviewer",
+          "in about ten minutes"
+        ],
+        "span": "One reviewer says that projects with target dates produce a clean timeline in about ten minutes."
       }
     ]
   },
   "usage": {
-    "inputTokens": 2731,
-    "outputTokens": 1244,
+    "inputTokens": 2964,
+    "outputTokens": 1117,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

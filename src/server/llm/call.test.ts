@@ -10,7 +10,7 @@ function apiError(statusCode: number, responseBody = "{}", headers?: Record<stri
 }
 
 /** Runs callWithRetry with attempts that throw or succeed in order, and records sleeps and attempts. */
-async function run(outcomes: (Error | "ok")[], timeoutMs = 1_000) {
+async function run(outcomes: (Error | "ok")[], timeoutMs = 1_000, clock: () => number = () => 0) {
   const sleeps: number[] = [];
   const attempts: AttemptRecord[] = [];
   let calls = 0;
@@ -28,7 +28,7 @@ async function run(outcomes: (Error | "ok")[], timeoutMs = 1_000) {
       sleeps.push(ms);
       return Promise.resolve();
     },
-    clock: () => 0,
+    clock,
   });
   return { result, sleeps, attempts, calls };
 }
@@ -47,6 +47,13 @@ describe("callWithRetry", () => {
       [true, null],
     ]);
     expect(attempts[1]?.usage).toEqual(usage);
+  });
+
+  it("rounds latencies to whole milliseconds (they go into INTEGER columns and the seed schema)", async () => {
+    let now = 0;
+    const { result, attempts } = await run([apiError(503), "ok"], 1_000, () => (now += 1.4));
+    expect(attempts.map((a) => a.latencyMs)).toEqual([1, 1]);
+    expect(Number.isInteger(result.latencyMs)).toBe(true);
   });
 
   it("stops after 2 retries", async () => {

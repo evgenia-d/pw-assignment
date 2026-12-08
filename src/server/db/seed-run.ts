@@ -122,8 +122,15 @@ export function exportSeedRun(db: Db, runId: string, secrets: readonly string[])
   } satisfies SeedRun["tables"];
 
   const seed: SeedRun = { format: 1, recordedAt: run.createdAt, script: "scripts/export-seed-run.ts", tables };
-  const keyLike = findKeyLike(JSON.stringify(seed), secrets);
+  const json = JSON.stringify(seed);
+  const keyLike = findKeyLike(json, secrets);
   if (keyLike) return { ok: false, reason: `a value looks like an API key (${keyLike}); not writing` };
+  // Read back as a fresh install will, so a file the import would reject is never written.
+  const readBack = seedRunSchema.safeParse(JSON.parse(json));
+  if (!readBack.success) {
+    const paths = [...new Set(readBack.error.issues.map((i) => i.path.join(".")))].slice(0, 3);
+    return { ok: false, reason: `the import would reject it (${paths.join(", ")}); not writing` };
+  }
   return { ok: true, seed };
 }
 

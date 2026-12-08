@@ -2,24 +2,12 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/anthropic/02-linear-vs-jira-for-engineering-teams.json"
   },
   "output": {
     "claims": [
-      {
-        "text": "Linear has a GitHub integration.",
-        "category": "integrations",
-        "subject": "Linear",
-        "attribute": "GitHub integration",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [
-          "commonly described as signature integration"
-        ],
-        "span": "• Git integration. It is commonly described as signature integration: GitHub."
-      },
       {
         "text": "Linear does not support on-premise deployment.",
         "category": "features",
@@ -33,22 +21,22 @@
         "span": "Another notes that Linear does not support on-premise deployment, which rules it out for some regulated environments."
       },
       {
-        "text": "Linear does not let teams restructure workflows or issue types to match idiosyncratic processes.",
-        "category": "features",
+        "text": "Linear integrates with GitHub.",
+        "category": "integrations",
         "subject": "Linear",
-        "attribute": "restructuring workflows and issue types",
+        "attribute": "GitHub integration",
         "value": "yes",
-        "polarity": "denies",
+        "polarity": "affirms",
         "qualifiers": [
-          "per one source"
+          "commonly described as signature integration"
         ],
-        "span": "One source notes that teams can't restructure workflows or issue types to match idiosyncratic processes."
+        "span": "• Git integration. It is commonly described as signature integration: GitHub."
       }
     ]
   },
   "usage": {
-    "inputTokens": 2822,
-    "outputTokens": 353,
+    "inputTokens": 3055,
+    "outputTokens": 225,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

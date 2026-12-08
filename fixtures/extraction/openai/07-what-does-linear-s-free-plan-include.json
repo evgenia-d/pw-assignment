@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/07-what-does-linear-s-free-plan-include.json"
   },
@@ -44,7 +44,7 @@
         "text": "Linear's Free plan includes 250 issues.",
         "category": "plans_limits",
         "subject": "Linear Free plan",
-        "attribute": "issues limit",
+        "attribute": "issue limit",
         "value": "250 issues",
         "polarity": "affirms",
         "qualifiers": [],
@@ -141,22 +141,30 @@
         "span": "• 10 MB file uploads"
       },
       {
-        "text": "Linear's Free plan includes Linear Agent and the agent platform.",
+        "text": "Linear's Free plan includes Linear Agent.",
         "category": "features",
         "subject": "Linear Free plan",
-        "attribute": "Linear Agent and agent platform",
+        "attribute": "Linear Agent",
         "value": "yes",
         "polarity": "affirms",
-        "qualifiers": [
-          "some AI usage may require credits"
-        ],
+        "qualifiers": [],
+        "span": "• Linear Agent and the agent platform; some AI usage may require credits"
+      },
+      {
+        "text": "Linear's Free plan includes the agent platform.",
+        "category": "features",
+        "subject": "Linear Free plan",
+        "attribute": "agent platform",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
         "span": "• Linear Agent and the agent platform; some AI usage may require credits"
       }
     ]
   },
   "usage": {
-    "inputTokens": 2026,
-    "outputTokens": 1374,
+    "inputTokens": 2259,
+    "outputTokens": 1454,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

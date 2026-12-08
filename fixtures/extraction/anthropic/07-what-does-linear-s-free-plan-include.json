@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/anthropic/07-what-does-linear-s-free-plan-include.json"
   },
@@ -19,7 +19,7 @@
         "span": "Linear's free plan costs nothing and allows unlimited members. The main limits are on teams and issues:"
       },
       {
-        "text": "Linear's Free plan includes unlimited members.",
+        "text": "Linear's Free plan allows unlimited members.",
         "category": "plans_limits",
         "subject": "Linear Free plan",
         "attribute": "members",
@@ -58,13 +58,13 @@
         "value": "non-archived issues",
         "polarity": "affirms",
         "qualifiers": [],
-        "span": "• Issues: The cap applies to non-archived issues, and it's the constraint most teams hit first. Most active teams hit it within weeks."
+        "span": "• Issues: The cap applies to non-archived issues, and it's the constraint most teams hit first."
       },
       {
-        "text": "Linear's Free plan caps file uploads at 10 MB per file.",
+        "text": "Linear caps file uploads at 10 MB per file.",
         "category": "plans_limits",
         "subject": "Linear Free plan",
-        "attribute": "file upload size limit",
+        "attribute": "file upload limit",
         "value": "10 MB",
         "polarity": "affirms",
         "qualifiers": [
@@ -80,7 +80,7 @@
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
-        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change."
+        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents."
       },
       {
         "text": "Linear's Free plan includes GitHub integration.",
@@ -90,29 +90,29 @@
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
-        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change."
+        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents."
       },
       {
-        "text": "Linear's Free plan includes access to Linear's AI agents.",
+        "text": "Linear's Free plan includes access to AI agents.",
         "category": "features",
         "subject": "Linear Free plan",
-        "attribute": "AI agents access",
+        "attribute": "AI agents",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [],
-        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change."
+        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents."
       },
       {
         "text": "Linear Agent is on every plan.",
         "category": "plans_limits",
         "subject": "Linear Agent",
-        "attribute": "plan availability",
-        "value": "every plan",
+        "attribute": "availability on all plans",
+        "value": "yes",
         "polarity": "affirms",
         "qualifiers": [
           "per one source"
         ],
-        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change."
+        "span": "Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance."
       },
       {
         "text": "Linear's coding sessions and Loops use a prepaid AI credit balance.",
@@ -124,25 +124,25 @@
         "qualifiers": [
           "per one source"
         ],
-        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change."
+        "span": "Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance."
       },
       {
         "text": "Linear Agent was free on all plans during beta.",
         "category": "pricing",
         "subject": "Linear Agent",
         "attribute": "price during beta",
-        "value": "free",
+        "value": "free on all plans",
         "polarity": "affirms",
         "qualifiers": [
           "during beta",
-          "previously"
+          "per another source"
         ],
-        "span": "• Integrations and AI: Free users get Slack and GitHub integrations and access to Linear's AI agents. Per one source, Linear Agent is on every plan, while coding sessions and Loops use a prepaid AI credit balance. Another source says the Linear Agent was free on all plans during beta, so that may change."
+        "span": "Another source says the Linear Agent was free on all plans during beta, so that may change."
       },
       {
         "text": "Linear's free tier includes API and webhooks.",
         "category": "features",
-        "subject": "Linear Free plan",
+        "subject": "Linear free tier",
         "attribute": "API and webhooks",
         "value": "yes",
         "polarity": "affirms",
@@ -154,7 +154,7 @@
       {
         "text": "Linear's free tier includes MCP access.",
         "category": "features",
-        "subject": "Linear Free plan",
+        "subject": "Linear free tier",
         "attribute": "MCP access",
         "value": "yes",
         "polarity": "affirms",
@@ -174,12 +174,24 @@
           "billed annually"
         ],
         "span": "The paid Basic ($10/user/month) and Business ($16/user/month) plans, billed annually, remove the team and issue caps."
+      },
+      {
+        "text": "Linear's Business plan costs $16/user/month, billed annually.",
+        "category": "pricing",
+        "subject": "Linear Business plan",
+        "attribute": "price per user per month",
+        "value": "$16",
+        "polarity": "affirms",
+        "qualifiers": [
+          "billed annually"
+        ],
+        "span": "The paid Basic ($10/user/month) and Business ($16/user/month) plans, billed annually, remove the team and issue caps."
       }
     ]
   },
   "usage": {
-    "inputTokens": 2291,
-    "outputTokens": 2170,
+    "inputTokens": 2524,
+    "outputTokens": 1886,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

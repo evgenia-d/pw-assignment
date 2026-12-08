@@ -1,4 +1,4 @@
-/** The three Spike B claims end to end, judged by recorded real judge outputs (fixtures/judge/linear/, scripts/record-judge.ts). */
+/** The Spike B claims and two plan-list claims end to end, judged by recorded real judge outputs (fixtures/judge/linear/, scripts/record-judge.ts). */
 import { readFileSync } from "node:fs";
 import { asc, eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -22,14 +22,24 @@ function fixture(id: string) {
   return { output: record.output, pages: fixtureInput.parse(record.input).pages };
 }
 
-const FIXTURES = { basic10: fixture("basic-10"), basic8: fixture("basic-8"), founded: fixture("founded-2019") };
+const FIXTURES = { basic10: fixture("basic-10"), basic8: fixture("basic-8"), founded: fixture("founded-2019"), free: fixture("free-plan"), plus: fixture("plus-plan") };
+
+const OTHER_ANSWER = "Linear was founded in 2019.\nLinear has a free plan.\nLinear offers a Plus plan.";
 
 /** The recorded judge output for the group's value (groupByValue's canonical text is "Linear: <value>."). */
 function recordedJudge(request: CheckRequest) {
   const claim = claimIn(request);
   if (claim.includes("$10")) return FIXTURES.basic10.output;
   if (claim.includes("$8")) return FIXTURES.basic8.output;
-  return FIXTURES.founded.output;
+  if (claim.includes("free plan")) return FIXTURES.free.output;
+  if (claim.includes("Plus plan")) return FIXTURES.plus.output;
+  if (claim.includes("founded")) return FIXTURES.founded.output;
+  throw new Error(`no recorded judge output for ${claim}`);
+}
+
+/** lineClaims gives every claim without a price the value "available"; use the sentence so each claim is its own group. */
+function sentenceClaims(request: CheckRequest) {
+  return { claims: lineClaims(request).claims.map((c) => (c.value === "available" ? { ...c, value: c.text } : c)) };
 }
 
 let t: TestDb;
@@ -39,12 +49,12 @@ let judgeRequests: CheckRequest[] = [];
 beforeAll(async () => {
   t = seededTestDb();
   const providers = [
-    fakeProvider("anthropic", (prompt) => answer(prompt === PRICE_PROMPT ? "Linear Basic costs $10 per user per month." : "Linear was founded in 2019.")),
+    fakeProvider("anthropic", (prompt) => answer(prompt === PRICE_PROMPT ? "Linear Basic costs $10 per user per month." : OTHER_ANSWER)),
     fakeProvider("openai", (prompt) => answer(prompt === PRICE_PROMPT ? "Linear Basic costs $8 per user per month." : "Linear was founded in 2019.")),
   ];
   const checkLlm = fakeCheckLlm((request) => {
     const step = stepOf(request);
-    return step === "extract" ? lineClaims(request) : step === "group" ? groupByValue(request) : recordedJudge(request);
+    return step === "extract" ? sentenceClaims(request) : step === "group" ? groupByValue(request) : recordedJudge(request);
   });
   const ctx = testContext(t.db, providers, { checkLlm, openPageFetcher: () => testPageFetcher().fetcher });
   const started = startRun(ctx, t.projectId);
@@ -93,13 +103,27 @@ describe("the Spike B claims, judged by recorded outputs", () => {
   });
 
   it("confirms the founding year from /about", () => {
-    const founded = group("available");
+    const founded = group("founded");
     expect(founded.outcome).toBe("confirmed");
     expect(decidedBy(founded.sources, "confirmed").map((s) => s.url)).toEqual(["https://linear.app/about"]);
   });
 
+  it("confirms the free plan: /switch leaving Free out of its list is not a contradiction", () => {
+    const free = group("free plan");
+    expect(free.outcome).toBe("confirmed");
+    expect(free.sources.filter((s) => s.verdict === "contradicts" || s.verdict === "mixed").map((s) => s.url)).toEqual([]);
+  });
+
+  it("conflicts a retired plan name with the /pricing plan table, which leaves it out", () => {
+    const plus = group("Plus plan");
+    expect(plus.outcome).toBe("conflicting");
+    // /switch counts too: its sentence names the complete set of paid tiers, and Plus would be one. (For "free
+    // plan" the same sentence is only related: Free isn't a paid tier.)
+    expect(decidedBy(plus.sources, "conflicting").map((s) => s.url)).toEqual(["https://linear.app/pricing", "https://linear.app/switch"]);
+  });
+
   it("stores every quote as the page's own text at its offsets", () => {
-    for (const value of ["$10", "$8", "available"]) {
+    for (const value of ["$10", "$8", "founded", "free plan", "Plus plan"]) {
       const g = group(value);
       for (const q of g.quotes) {
         const page = g.sources.find((s) => s.id === q.groupSourceId)?.pageText;

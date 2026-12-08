@@ -1,0 +1,125 @@
+{
+  "recorded": {
+    "modelId": "claude-opus-5-5",
+    "effort": "high",
+    "recordedAt": "2026-12-08T14:35:14.764Z",
+    "script": "scripts/record-judge.ts",
+    "source": "fixtures/pages/linear"
+  },
+  "input": {
+    "claim": {
+      "text": "Linear has a free plan.",
+      "qualifiers": []
+    },
+    "pages": [
+      {
+        "id": "P1",
+        "url": "https://linear.app/pricing"
+      },
+      {
+        "id": "P2",
+        "url": "https://linear.app/docs/billing-and-plans"
+      },
+      {
+        "id": "P3",
+        "url": "https://linear.app/security"
+      },
+      {
+        "id": "P4",
+        "url": "https://linear.app/docs/security"
+      },
+      {
+        "id": "P5",
+        "url": "https://linear.app/docs/saml-and-access-control"
+      },
+      {
+        "id": "P6",
+        "url": "https://linear.app/enterprise"
+      },
+      {
+        "id": "P7",
+        "url": "https://linear.app/"
+      },
+      {
+        "id": "P8",
+        "url": "https://linear.app/ai"
+      },
+      {
+        "id": "P9",
+        "url": "https://linear.app/agents"
+      },
+      {
+        "id": "P10",
+        "url": "https://linear.app/insights"
+      },
+      {
+        "id": "P11",
+        "url": "https://linear.app/asks"
+      },
+      {
+        "id": "P12",
+        "url": "https://linear.app/integrations"
+      },
+      {
+        "id": "P13",
+        "url": "https://linear.app/switch"
+      },
+      {
+        "id": "P14",
+        "url": "https://linear.app/about"
+      },
+      {
+        "id": "P15",
+        "url": "https://linear.app/customers"
+      }
+    ]
+  },
+  "output": {
+    "sources": [
+      {
+        "sourceId": "P1",
+        "quotes": [
+          {
+            "text": "Free\n$0\nFree for everyone\nUnlimited members\n2 teams\n250 issues",
+            "label": "supports"
+          }
+        ],
+        "sourceValue": "$0",
+        "rationale": "The pricing page lists a Free plan at $0, free for everyone."
+      },
+      {
+        "sourceId": "P2",
+        "quotes": [
+          {
+            "text": "We offer a free plan and different paid plans to suit your needs.",
+            "label": "supports"
+          },
+          {
+            "text": "Members will become Admins of the workspace, as all users are Admins on free plans.",
+            "label": "supports"
+          }
+        ],
+        "sourceValue": "We offer a free plan",
+        "rationale": "The billing docs state Linear offers a free plan."
+      },
+      {
+        "sourceId": "P13",
+        "quotes": [
+          {
+            "text": "Linear offers three pricing tiers (Basic, Business, Enterprise) tailored to the needs of your team.",
+            "label": "related"
+          }
+        ],
+        "sourceValue": null,
+        "rationale": "The FAQ lists only paid tiers and doesn't mention a free plan, but this passing FAQ answer does not deny one."
+      }
+    ]
+  },
+  "usage": {
+    "inputTokens": 32347,
+    "outputTokens": 362,
+    "cacheReadTokens": 32312,
+    "cacheWriteTokens": 0,
+    "searches": 0
+  }
+}

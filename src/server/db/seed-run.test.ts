@@ -12,7 +12,7 @@ import { waitForRun } from "@/server/runs/registry";
 import { startRecheck } from "@/server/runs/recheck";
 import { runScenario, scenarioContext } from "@/server/testing/scenario";
 import { type Db, migrateDatabase, openDatabase } from "./client";
-import { answers, projects, runs } from "./schema";
+import { answers, projects, runs, usage } from "./schema";
 import { type SeedRun, exportSeedRun, importSeedRunIfEmpty, parseSeedRun } from "./seed-run";
 
 let source: TestDb;
@@ -115,6 +115,12 @@ describe("seed run export and import", () => {
     source.db.update(answers).set({ rawResponse: '{"echo":"sk-ant-api03-AbCdEf0123456789ghIJklMNop"}' }).where(eq(answers.runId, runId)).run();
     const result = exportSeedRun(source.db, runId, []);
     expect(result).toEqual({ ok: false, reason: expect.stringContaining("looks like an API key") as unknown });
+  });
+
+  it("refuses to export a run the import would reject (a fractional latency in an INTEGER column)", async () => {
+    const runId = await runScenario(source.db, source.projectId);
+    source.db.update(usage).set({ latencyMs: 3567.21 }).where(eq(usage.runId, runId)).run();
+    expect(exportSeedRun(source.db, runId, [])).toMatchObject({ ok: false, reason: expect.stringContaining("usage") as unknown });
   });
 
   it("refuses to export a run made before the project's settings changed", async () => {

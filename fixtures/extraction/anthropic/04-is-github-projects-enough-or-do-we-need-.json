@@ -2,14 +2,14 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/anthropic/04-is-github-projects-enough-or-do-we-need-.json"
   },
   "output": {
     "claims": [
       {
-        "text": "Linear has a free plan capped at 250 issues.",
+        "text": "Linear's free plan is capped at 250 issues.",
         "category": "plans_limits",
         "subject": "Linear free plan",
         "attribute": "issue limit",
@@ -25,13 +25,11 @@
         "attribute": "free plan",
         "value": "yes",
         "polarity": "affirms",
-        "qualifiers": [
-          "limited"
-        ],
+        "qualifiers": [],
         "span": "Its free plan is limited, with a free plan capped at 250 issues."
       },
       {
-        "text": "Linear has AI-assisted triage.",
+        "text": "Linear includes AI-assisted triage.",
         "category": "features",
         "subject": "Linear",
         "attribute": "AI-assisted triage",
@@ -45,8 +43,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 2677,
-    "outputTokens": 325,
+    "inputTokens": 2910,
+    "outputTokens": 323,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

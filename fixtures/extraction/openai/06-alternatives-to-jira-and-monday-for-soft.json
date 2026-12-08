@@ -2,14 +2,14 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/openai/06-alternatives-to-jira-and-monday-for-soft.json"
   },
   "output": {
     "claims": [
       {
-        "text": "Linear keeps issues connected.",
+        "text": "Linear includes issues.",
         "category": "features",
         "subject": "Linear",
         "attribute": "issues",
@@ -49,7 +49,7 @@
         "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
       },
       {
-        "text": "Linear has GitHub automations.",
+        "text": "Linear supports GitHub automations.",
         "category": "integrations",
         "subject": "Linear",
         "attribute": "GitHub automations",
@@ -59,7 +59,7 @@
         "span": "Linear · Teams that want a fast, focused engineering workflow · Issues, projects, cycles, and roadmaps stay connected, with GitHub/GitLab automations. It’s less appealing if you need highly customized, sprawling workflows. (linear.app)"
       },
       {
-        "text": "Linear has GitLab automations.",
+        "text": "Linear supports GitLab automations.",
         "category": "integrations",
         "subject": "Linear",
         "attribute": "GitLab automations",
@@ -71,8 +71,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 2487,
-    "outputTokens": 939,
+    "inputTokens": 2720,
+    "outputTokens": 938,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

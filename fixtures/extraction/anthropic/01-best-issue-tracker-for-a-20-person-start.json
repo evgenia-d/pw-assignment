@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/anthropic/01-best-issue-tracker-for-a-20-person-start.json"
   },
@@ -11,7 +11,7 @@
       {
         "text": "Linear's pricing is around $8/user/month.",
         "category": "pricing",
-        "subject": "Linear pricing",
+        "subject": "Linear",
         "attribute": "price per user per month",
         "value": "$8",
         "polarity": "affirms",
@@ -19,19 +19,29 @@
           "around",
           "per a comparison table"
         ],
-        "span": "• Pricing is around $8/user/month, per a comparison table, though Linear ~₹670 ($8) is from a secondary source."
+        "span": "• Pricing is around $8/user/month, per a comparison table, though Linear ~₹670 ($8) is from a secondary source. Check current pricing directly. One source notes that Linear's free plan caps at 250 issues, which fills quickly for an active team."
       },
       {
         "text": "Linear's free plan caps at 250 issues.",
         "category": "plans_limits",
         "subject": "Linear free plan",
-        "attribute": "issue limit",
+        "attribute": "issue cap",
         "value": "250 issues",
         "polarity": "affirms",
         "qualifiers": [
           "per one source"
         ],
-        "span": "One source notes that Linear's free plan caps at 250 issues, which fills quickly for an active team."
+        "span": "• Pricing is around $8/user/month, per a comparison table, though Linear ~₹670 ($8) is from a secondary source. Check current pricing directly. One source notes that Linear's free plan caps at 250 issues, which fills quickly for an active team."
+      },
+      {
+        "text": "Linear has a free plan.",
+        "category": "plans_limits",
+        "subject": "Linear",
+        "attribute": "free plan",
+        "value": "yes",
+        "polarity": "affirms",
+        "qualifiers": [],
+        "span": "• Pricing is around $8/user/month, per a comparison table, though Linear ~₹670 ($8) is from a secondary source. Check current pricing directly. One source notes that Linear's free plan caps at 250 issues, which fills quickly for an active team."
       },
       {
         "text": "Linear issues have built-in statuses.",
@@ -85,29 +95,19 @@
         "text": "Linear issues have relationships.",
         "category": "features",
         "subject": "Linear issues",
-        "attribute": "issue relationships",
+        "attribute": "relationships",
         "value": "yes",
         "polarity": "affirms",
         "qualifiers": [
           "per one comparison"
         ],
         "span": "• It is purpose-built. One comparison says issues have built-in statuses, priorities, assignees, labels, and relationships."
-      },
-      {
-        "text": "Linear has a free plan.",
-        "category": "plans_limits",
-        "subject": "Linear",
-        "attribute": "free plan",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "One source notes that Linear's free plan caps at 250 issues, which fills quickly for an active team."
       }
     ]
   },
   "usage": {
-    "inputTokens": 2611,
-    "outputTokens": 942,
+    "inputTokens": 2844,
+    "outputTokens": 1082,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

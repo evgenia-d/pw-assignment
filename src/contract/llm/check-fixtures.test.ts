@@ -65,7 +65,7 @@ describe("recorded extraction behaviour (SPEC extraction edge cases)", () => {
 
   it("splits a sentence that lists several prices into one claim per price", () => {
     expect(all.filter((c) => (c.value.match(/\$\d/g) ?? []).length > 1)).toEqual([]);
-    const tiers = claimsOf("fixtures/extraction/anthropic/03-how-much-does-linear-cost-per-user.json").filter((c) => c.span.includes("$10 per user per month") && c.span.includes("$16"));
+    const tiers = claimsOf("fixtures/extraction/anthropic/03-how-much-does-linear-cost-per-user.json").filter((c) => c.span.includes("$10 per user per month") && c.span.includes("$16") && c.value.startsWith("$"));
     expect(tiers.map((c) => c.value).sort()).toEqual(["$10", "$16"]);
   });
 });

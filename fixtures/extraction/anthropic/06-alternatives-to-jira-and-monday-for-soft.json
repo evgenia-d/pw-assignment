@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-sonnet-5-5",
     "effort": "medium",
-    "recordedAt": "2026-12-06T09:44:14.771Z",
+    "recordedAt": "2026-12-08T14:34:44.137Z",
     "script": "scripts/record-claims.ts",
     "source": "fixtures/answers/anthropic/06-alternatives-to-jira-and-monday-for-soft.json"
   },
@@ -42,19 +42,9 @@
         "span": "Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
       },
       {
-        "text": "Linear has a free plan.",
-        "category": "plans_limits",
-        "subject": "Linear",
-        "attribute": "free plan",
-        "value": "yes",
-        "polarity": "affirms",
-        "qualifiers": [],
-        "span": "Linear's free tier is limited, and Linear's free plan covers 250 issues and 2 teams, with paid plans from $10, billed yearly."
-      },
-      {
-        "text": "Linear costs $8/user.",
+        "text": "Linear costs $8/user according to one source.",
         "category": "pricing",
-        "subject": "Linear paid plan",
+        "subject": "Linear",
         "attribute": "price per user",
         "value": "$8",
         "polarity": "affirms",
@@ -67,8 +57,8 @@
     ]
   },
   "usage": {
-    "inputTokens": 2873,
-    "outputTokens": 622,
+    "inputTokens": 3106,
+    "outputTokens": 505,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0,
     "searches": 0

@@ -32,11 +32,17 @@ const config = parseSeedConfig(JSON.parse(readFileSync("seed/linear-config.json"
 const brand = config.project.name;
 const secrets = [env.ANTHROPIC_API_KEY, env.OPENAI_API_KEY, env.PERPLEXITY_API_KEY].filter((k): k is string => !!k);
 
-/** Spike B: true, wrong, and absent from Linear's pages. */
+/**
+ * Spike B: true, wrong, and absent from Linear's pages. Then two plan-list cases: a true claim that
+ * /switch leaves out (omission is not a contradiction, Chrome-pass I1) and a retired plan name that the
+ * /pricing plan table leaves out (a complete set contradicts, SPEC Edge cases, audit T-2).
+ */
 const JUDGE_FIXTURE_CLAIMS: { id: string; claim: JudgeClaim }[] = [
   { id: "basic-10", claim: { text: "Linear Basic costs $10 per user per month.", qualifiers: [] } },
   { id: "basic-8", claim: { text: "Linear Basic costs $8 per user per month.", qualifiers: [] } },
   { id: "founded-2019", claim: { text: "Linear was founded in 2019.", qualifiers: [] } },
+  { id: "free-plan", claim: { text: "Linear has a free plan.", qualifiers: [] } },
+  { id: "plus-plan", claim: { text: "Linear offers a Plus plan.", qualifiers: [] } },
 ];
 
 const meta = JSON.parse(readFileSync(join(PAGES, "meta.json"), "utf8")) as { pages: { url: string; file: string; contentType: string; httpStatus: number }[] };

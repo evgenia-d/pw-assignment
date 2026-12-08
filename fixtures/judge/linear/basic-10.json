@@ -2,7 +2,7 @@
   "recorded": {
     "modelId": "claude-opus-5-5",
     "effort": "high",
-    "recordedAt": "2026-12-06T11:19:09.693Z",
+    "recordedAt": "2026-12-08T14:35:14.764Z",
     "script": "scripts/record-judge.ts",
     "source": "fixtures/pages/linear"
   },
@@ -93,22 +93,18 @@
           {
             "text": "For billing frequency, we offer either monthly or yearly options. On our Enterprise plan, we exclusively offer a yearly option.",
             "label": "related"
-          },
-          {
-            "text": "You can switch to yearly at a later date when you are ready to commit longer term and take advantage of the discounted rates.",
-            "label": "related"
           }
         ],
         "sourceValue": null,
-        "rationale": "Mentions billing options and discounted yearly rates but no Basic price."
+        "rationale": "The billing docs describe monthly and yearly billing options but give no price for Basic."
       }
     ]
   },
   "usage": {
-    "inputTokens": 32275,
-    "outputTokens": 269,
+    "inputTokens": 32354,
+    "outputTokens": 224,
     "cacheReadTokens": 0,
-    "cacheWriteTokens": 32233,
+    "cacheWriteTokens": 32312,
     "searches": 0
   }
 }
