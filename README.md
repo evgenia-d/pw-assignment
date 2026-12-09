@@ -7,8 +7,12 @@ The demo brand is **Linear** (linear.app), compared with Jira, GitHub Projects, 
 ## Quick start
 
 ```bash
-npm install && npm run dev      # Node ≥ 22.12; open http://localhost:3000 (listens on 127.0.0.1 only)
+npm ci && npm run dev
 ```
+
+Needs Node ≥ 22.12. Then open http://localhost:3000 (the app listens on 127.0.0.1 only).
+
+Use `npm ci`, not `npm install`: npm 11's `npm install` skips the native binding Vitest needs, so `npm run check` fails (the app itself still runs).
 
 `npm run dev` applies the migrations and, on an empty database, imports the **recorded run** (`seed/run-*.json`): a real Linear check, so every tab works **without any API key**. The header tags it "Recorded run · date".
 
